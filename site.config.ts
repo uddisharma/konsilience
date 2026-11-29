@@ -36,12 +36,17 @@ export const siteConfig = {
   // {{ADDRESS}}: where the team works. Footer, /contact, ProfessionalService/LocalBusiness schema.
   office: {
     label: "Headquarters", // live
-    city: "Mohali", // live
-    region: "Punjab", // live
+    // city: "Mohali", // live
+    // region: "Punjab", // live
     country: "India", // live
     countryCode: "IN", // live
-    street: "Industrial Area, Sector 75, Sahibzada Ajit Singh Nagar", // live, confirmed 2026-11-17
-    postalCode: "160071", // live, confirmed 2026-11-17
+    // street: "Industrial Area, Sector 75, Sahibzada Ajit Singh Nagar", 
+    street: "1034/25, Ground Floor, Bhatnagar Colony",
+    city: "Jind",
+    region: "Haryana",
+    postalCode: "126102",
+
+    // postalCode: "160071",
     hours: "Mon – Fri, 9:30 AM – 6:30 PM IST", // live
   },
 

@@ -21,7 +21,7 @@ export default function Clients() {
       <div className="bg-[radial-gradient(50%_60%_at_50%_0%,rgb(var(--brand-rgb)/.18),transparent_70%)]">
         <LineReveal className="h2 wrap-sm text-center" lines={["Platforms We've", "Engineered"]} />
         <ul className="wrap mt-14 hidden grid-cols-5 gap-x-10 gap-y-2 md:grid">
-          {projects.map((p, i) => (
+          {projects.slice(0, 15).map((p, i) => (
             <Reveal as="li" key={p.slug} delay={(i % 5) * 70 + Math.floor(i / 5) * 90} variant="fade">
               <Link href={`/portfolio/${p.slug}`} className="group flex min-h-[100px] items-center justify-center">
                 <Wordmark name={p.client} i={i} />
