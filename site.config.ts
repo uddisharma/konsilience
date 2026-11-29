@@ -109,7 +109,7 @@ export const siteConfig = {
   },
 
   directories: {
-    clutch: "{{CLUTCH_URL}}",
+    clutch: "https://clutch.co/profile/konsilience",
     goodfirms: "https://www.goodfirms.co/company/konsilience-private-limited",
     techbehemoths: "{{TECHBEHEMOTHS_URL}}", // optional
     googleBusiness: "{{GOOGLE_BUSINESS_URL}}",

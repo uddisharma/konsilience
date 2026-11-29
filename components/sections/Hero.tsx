@@ -1,4 +1,5 @@
 import { heroTags } from "@/lib/content";
+import ClutchBadge from "../ClutchBadge";
 import Button from "../ui/Button";
 import BrandIcon, { type BrandName } from "../ui/BrandIcon";
 import Icon from "../ui/Icon";
@@ -33,8 +34,10 @@ export default function Hero() {
               Konsilience is an AI-first product studio. Our senior team of engineers, designers and AI specialists builds
               SaaS platforms, mobile apps and AI systems for startups and growing businesses, fast and without the agency overhead.
             </p>
-            <div className="anim-hero mt-10" style={{ animationDelay: "700ms" }}>
+            <div className="anim-hero mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" style={{ animationDelay: "700ms" }}>
               <Button>Book a Free Consultation</Button>
+              {/* Clutch review badge; renders nothing until consent allows third-party embeds */}
+              <ClutchBadge />
             </div>
           </div>
 
