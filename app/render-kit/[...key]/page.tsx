@@ -4,6 +4,7 @@ import { sectionCompositions } from "../compositions-a";
 import { otherCompositions } from "../compositions-b";
 import { industryCompositions } from "../compositions-c";
 import { blogCompositions } from "../compositions-d";
+import { trainingCompositions } from "../compositions-e";
 import { LOGOS, LogoArt } from "../logos";
 import { projects } from "@/lib/catalog";
 
@@ -19,7 +20,7 @@ const CSS = `
   * { animation: none !important; transition: none !important; }
 `;
 
-const compositions = { ...sectionCompositions, ...otherCompositions, ...industryCompositions, ...blogCompositions };
+const compositions = { ...sectionCompositions, ...otherCompositions, ...industryCompositions, ...blogCompositions, ...trainingCompositions };
 
 export default async function RenderKit({ params, searchParams }: { params: Promise<{ key: string[] }>; searchParams: Promise<{ og?: string }> }) {
   if (process.env.NODE_ENV === "production") notFound();

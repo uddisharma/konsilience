@@ -85,6 +85,7 @@ export const nav: NavItem[] = [
           { label: "Our Team", href: "/about/team" },
           { label: "How We Work", href: "/how-we-work" },
           { label: "Careers", href: "/careers" },
+          { label: "Training", href: "/training" },
         ],
       },
       {
@@ -165,6 +166,21 @@ export const aiPillars = [
 // Real client quotes only. The testimonial sections stay hidden while this list is empty.
 export const testimonials: { quote: string; name: string; role: string }[] = [];
 
+// Client video reviews on the home page. Real recordings only, used with the client's permission.
+// The section stays hidden while this list is empty.
+// Put the files in /public/videos/reviews/ (MP4, ideally under 15 MB each) with a poster frame (JPG).
+export type VideoReview = {
+  video: string; // e.g. "/videos/reviews/jane-doe.mp4"
+  poster: string; // still frame shown before play, e.g. "/videos/reviews/jane-doe.jpg"
+  name?: string; // shown on the card when given
+  role?: string; // job title and company, e.g. "CTO, Acme"
+  quote?: string; // one line said in the video, shown above the name
+};
+export const videoReviews: VideoReview[] = [
+  // TODO: add this client's name and role (not known when the video was added).
+  { video: "/videos/reviews/tourist-testimonial.mp4", poster: "/videos/reviews/tourist-testimonial.jpg" },
+];
+
 export const compliance = [
   { title: "Data Privacy & Protection", items: ["GDPR", "CCPA", "HIPAA"] },
   { title: "Security & Risk Management", items: ["ISO/IEC 27001", "PCI DSS", "NIST", "FedRAMP"] },
@@ -193,7 +209,7 @@ export const footer = {
     { title: "Services", links: [{ label: "AI Agents & Automation", href: "/services/ai-agents-and-workflow-automation" }, { label: "Cloud Migration", href: "/services/cloud-migration" }, { label: "Penetration Testing", href: "/services/penetration-testing" }, { label: "SaaS & MVP Development", href: "/services/saas-and-mvp-development" }, { label: "SEO & Local SEO", href: "/services/seo-and-local-seo" }, { label: "Trasys AI", href: "/trasys" }] },
     { title: "Industries", links: [{ label: "Travel & Hospitality", href: "/industries/travel" }, { label: "Aviation", href: "/industries/aviation" }, { label: "Healthcare", href: "/industries/healthcare" }, { label: "Finance", href: "/industries/finance" }, { label: "Logistics", href: "/industries/logistics" }, { label: "All 18 Industries →", href: "/industries" }] },
     { title: "Global Delivery", links: [{ label: "Dubai / UAE (App Dev)", href: "/ae/mobile-app-development-company-dubai" }, { label: "Canada (Software Dev)", href: "/ca/software-development-company-canada" }, { label: "USA (Enterprise Dev)", href: "/us/software-development-company-usa" }, { label: "UK / London (Mobile Apps)", href: "/uk/mobile-app-development-company-london" }, { label: "Australia (Tech Studio)", href: "/au/mobile-app-development-company-australia" }, { label: "All Global Locations →", href: "/locations" }] },
-    { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Portfolio", href: "/portfolio" }, { label: "Our Team", href: "/about/team" }, { label: "How We Work", href: "/how-we-work" }, { label: "Contact", href: "/contact" }] },
+    { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Training", href: "/training" }, { label: "Portfolio", href: "/portfolio" }, { label: "Our Team", href: "/about/team" }, { label: "How We Work", href: "/how-we-work" }, { label: "Contact", href: "/contact" }] },
     { title: "Resources", links: [{ label: "Blog", href: "/blog" }, { label: "Guides", href: "/resources/guides" }, { label: "Whitepapers", href: "/resources/whitepapers" }, { label: "Press Releases", href: "/resources/press-releases" }, { label: "FAQ", href: "/faq" }] },
   ],
 };

@@ -69,3 +69,6 @@ technique + layout + palette; images on the same page never share a technique, l
 | 56 | `blog/rag-architecture-patterns.webp` | /blog | Card | Isometric diagram | Asymmetric | #191918 / #CECECE / #5E96FE | cover + share |
 | 57 | `blog/devops-observability-consulting.webp` | /blog | Card | UI-fragment close-up | Edge-cropped | #000000 / #CECECE / #5E96FE | cover + share |
 | 58 | `portfolio/trasys-ai-observability-platform.webp` | /portfolio/trasys-ai | Share image | UI-fragment close-up | Right-weighted | #191918 / #F8F7F4 / #1A69FD | case + share |
+| 59 | `training/ai-skills-training-for-students.webp` | /training | Hero | Editorial typographic poster | Split | #000000 / #FFFFFF / #5E96FE | hero + share |
+| 60 | `training/ai-agent-capstone-project.webp` | /training | How it works | Isometric diagram | Right-weighted | #FFFFFF / #020615 / #5E96FE | wide |
+| 61 | `training/mentor-code-review.webp` | /training | Why learn with us | UI-fragment close-up | Edge-cropped | #031432 / #FFFFFF / #1A69FD | wide |

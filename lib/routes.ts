@@ -19,6 +19,7 @@ export const routeGroups: { title: string; links: Route[] }[] = [
       { label: "Our Team", href: "/about/team" },
       { label: "How We Work", href: "/how-we-work" },
       { label: "Careers", href: "/careers" },
+      { label: "Training", href: "/training" },
       { label: "Compliance", href: "/compliance" },
       { label: "Security", href: "/security" },
       { label: "FAQ", href: "/faq" },

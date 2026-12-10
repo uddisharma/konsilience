@@ -3,7 +3,7 @@ import { TURNSTILE_FIELD, turnstileSiteKey } from "./turnstile";
 import { getAttribution } from "./utm";
 import { siteConfig } from "@/site.config";
 
-export type FormType = "contact" | "application" | "newsletter" | "audit" | "design_partner";
+export type FormType = "contact" | "application" | "newsletter" | "audit" | "design_partner" | "training";
 export type SubmitResult = { readonly ok: boolean; readonly error: string };
 
 // How long to wait for the Turnstile token if the visitor submits very quickly.
@@ -40,7 +40,7 @@ export async function submitForm(form: HTMLFormElement, type: FormType, extra: R
     const res = await fetch(siteConfig.forms.endpoint, { method: "POST", body: data });
     const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
     if (!res.ok || !json.ok) return { ok: false, error: json.error || "Something went wrong. Please try again." };
-    if (type === "contact" || type === "audit" || type === "design_partner") track("generate_lead", { method: "form", form_name: type });
+    if (type === "contact" || type === "audit" || type === "design_partner" || type === "training") track("generate_lead", { method: "form", form_name: type });
     if (type === "audit") track("audit_form_submit");
     if (type === "newsletter") track("sign_up", { method: "newsletter" });
     return { ok: true, error: "" };

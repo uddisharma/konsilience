@@ -113,6 +113,7 @@ export function imagesByPage(): Record<string, SiteImage[]> {
     "/about": [image("about")],
     "/careers": [image("careers")],
     "/security": [image("security")],
+    "/training": [image("training-hero"), image("training-capstone"), image("training-review")],
   };
   for (const s of serviceList) pages[`/services/${s.slug}`] = [serviceCategoryImage(s.category)];
   for (const slug of Object.keys(AI_IMAGE)) pages[`/ai/${slug}`] = [aiSolutionImage(slug)];

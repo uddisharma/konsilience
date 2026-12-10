@@ -9,7 +9,7 @@ const SALES_EMAIL = siteConfig.contact.salesEmail;
 // the sales inbox. Leads (everything except job applications) are also sent to HubSpot CRM when
 // HUBSPOT_ACCESS_TOKEN is set. SMTP settings and TURNSTILE_SECRET_KEY come from environment variables; see .env.example.
 
-type FormType = "contact" | "audit" | "design_partner" | "application" | "newsletter";
+type FormType = "contact" | "audit" | "design_partner" | "training" | "application" | "newsletter";
 
 const TURNSTILE_VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
@@ -202,6 +202,22 @@ export async function POST(request: Request) {
       ["Page", source],
     ];
     lead = { formLabel: "Trasys design partner", stage: "lead", email, name, company, jobTitle: get("role") };
+  } else if (type === "training") {
+    const track = get("track");
+    if (!name || !track) return bad("Please fill in your name and pick a track.");
+    subject = `Training enquiry: ${track} (${name})`;
+    rows = [
+      ["Name", name],
+      ["Email", email],
+      ["Phone", get("phone")],
+      ["Track", track],
+      ["Current level", get("level")],
+      ["College / company", get("org")],
+      ["Preferred mode", get("mode")],
+      ["Goal", get("goal")],
+      ["Page", source],
+    ];
+    lead = { formLabel: "Training enquiry", stage: "lead", email, name, phone: get("phone"), company: get("org") };
   } else if (type === "newsletter") {
     subject = `Newsletter sign-up: ${email}`;
     rows = [
