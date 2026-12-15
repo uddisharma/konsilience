@@ -47,7 +47,8 @@ export default function ContactPage() {
           <div data-placement="contact_hero" className="flex flex-col gap-4">
             {[
               ["mail", brand.email, `mailto:${brand.email}`],
-              ["phone", brand.phone, `tel:${brand.phoneHref}`],
+              ["phone", `${brand.phone} (India)`, `tel:${brand.phoneHref}`],
+              ["phone", `${brand.usPhone} (US)`, `tel:${brand.usPhoneHref}`],
             ].map(([icon, label, href]) => (
               <a key={label} href={href} className="group flex items-center gap-4">
                 <span className="grid size-12 place-items-center rounded-full border border-line transition-colors group-hover:border-primary group-hover:bg-primary">
@@ -97,10 +98,11 @@ export default function ContactPage() {
       <section className="sec bg-black pt-0">
         <div className="wrap">
           <CardGrid
-            cols={4}
+            cols={3}
             items={[
               { icon: "mail", title: "Email Us", text: brand.email, href: `mailto:${brand.email}` },
-              { icon: "phone", title: "Call Us", text: brand.phone, href: `tel:${brand.phoneHref}` },
+              { icon: "phone", title: "Call Us (India)", text: brand.phone, href: `tel:${brand.phoneHref}` },
+              { icon: "phone", title: "Call Us (US)", text: brand.usPhone, href: `tel:${brand.usPhoneHref}` },
               ...(whatsappUrl ? [{ icon: "chat", title: "WhatsApp", text: "Message us on WhatsApp", href: whatsappUrl }] : []),
               { icon: "pin", title: "Visit Us", text: "Sector 75, Mohali, Punjab", href: "#office" },
             ]}

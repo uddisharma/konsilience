@@ -28,7 +28,7 @@ export const siteConfig = {
     salesEmail: "sales@konsilience.tech", // {{SALES_EMAIL}} (live)
     supportEmail: "sales@konsilience.tech",
     inPhone: "+91 82838 81336", // {{IN_PHONE}} (live)
-    usPhone: "+91 82838 81336", // E.164, e.g. +1XXXXXXXXXX
+    usPhone: "+1 509 253 1672", // display format, like inPhone
     whatsapp: "918283881336", // {{WHATSAPP}} digits only, no "+", for https://wa.me/<number> (same as IN_PHONE)
     mapEmbedUrl: "https://maps.app.goo.gl/Q32z4k1Q3Q4Q3Q4Q7?g_st=ic", // optional: Google Maps "Embed a map" link for /contact
   },

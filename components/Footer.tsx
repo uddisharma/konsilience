@@ -63,7 +63,8 @@ export default function Footer() {
           <div data-placement="footer">
             <p className="mb-5 text-xs font-semibold tracking-[.2em] text-muted uppercase">Get in touch</p>
             <a href={`mailto:${brand.email}`} className="u-link block text-lg font-semibold">{brand.email}</a>
-            <a href={`tel:${brand.phoneHref}`} className="u-link mt-2 block text-white/80">{brand.phone}</a>
+            <a href={`tel:${brand.phoneHref}`} className="u-link mt-2 block text-white/80">{brand.phone} (India)</a>
+            <a href={`tel:${brand.usPhoneHref}`} className="u-link mt-2 block text-white/80">{brand.usPhone} (US)</a>
             {whatsappUrl && (
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-2 flex items-center gap-2 text-white/80 hover:text-white">
                 <WhatsAppIcon className="size-4" /> <span className="u-link">WhatsApp</span>

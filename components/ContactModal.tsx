@@ -131,7 +131,11 @@ export default function ContactModal() {
               </div>
               <div className="flex items-center gap-2">
                 <Icon name="phone" className="size-4 text-primary" />
-                <a href={`tel:${brand.phoneHref}`} className="hover:text-white transition-colors">{brand.phone}</a>
+                <a href={`tel:${brand.phoneHref}`} className="hover:text-white transition-colors">{brand.phone} (India)</a>
+              </div>
+              <div className="flex items-center gap-2">
+                <Icon name="phone" className="size-4 text-primary" />
+                <a href={`tel:${brand.usPhoneHref}`} className="hover:text-white transition-colors">{brand.usPhone} (US)</a>
               </div>
             </div>
           </div>

@@ -16,6 +16,8 @@ export const brand = {
   teamSince: siteConfig.company.teamSince, // team formed + first project; not the incorporation year
   phone: siteConfig.contact.inPhone, // display format
   phoneHref: telHref(siteConfig.contact.inPhone).slice("tel:".length), // used in tel: links
+  usPhone: siteConfig.contact.usPhone,
+  usPhoneHref: telHref(siteConfig.contact.usPhone).slice("tel:".length),
   email: siteConfig.contact.salesEmail,
 };
 

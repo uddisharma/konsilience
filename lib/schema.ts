@@ -95,6 +95,14 @@ export function getGlobalSchema() {
             "email": brand.email,
             "availableLanguage": ["English", "Hindi", "Punjabi"],
           },
+          {
+            "@type": "ContactPoint",
+            "telephone": brand.usPhone,
+            "contactType": "sales",
+            "areaServed": "US",
+            "email": brand.email,
+            "availableLanguage": ["English"],
+          },
         ],
       },
       {

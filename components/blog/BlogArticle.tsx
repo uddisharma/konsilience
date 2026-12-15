@@ -139,7 +139,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
 
       <section className="sec bg-black">
         {centered ? (
-          <div className="mx-auto flex w-[min(100%-2rem,760px)] flex-col gap-8">
+          <div className="mx-auto flex w-[min(100%-2rem,1000px)] flex-col gap-8">
             {hero !== "split" && post.excerpt && <p className="subtitle !font-normal text-white/90">{post.excerpt}</p>}
             <BlockRenderer blocks={blocks} wideMedia />
             {(shareLinks || sidebarLinks) && (
@@ -150,7 +150,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
             )}
           </div>
         ) : (
-          <div className={`wrap grid gap-14 ${toc.length ? "lg:grid-cols-[240px_1fr_220px]" : "lg:grid-cols-[1fr_220px]"}`}>
+          <div className={`wrap grid gap-10 xl:gap-14 ${toc.length ? "lg:grid-cols-[220px_minmax(0,1fr)_180px]" : "lg:grid-cols-[minmax(0,1fr)_180px]"}`}>
             {toc.length > 0 && (
               <aside className="hidden lg:block">
                 <div className="sticky top-32">
@@ -167,7 +167,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
                 </div>
               </aside>
             )}
-            <article className="flex max-w-3xl min-w-0 flex-col gap-7">
+            <article className="flex min-w-0 flex-col gap-7">
               {hero !== "split" && post.excerpt && <p className="subtitle !font-normal text-white/90">{post.excerpt}</p>}
               <BlockRenderer blocks={blocks} />
             </article>
