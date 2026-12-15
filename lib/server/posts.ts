@@ -2,7 +2,7 @@ import "server-only";
 import { MongoServerError, ObjectId, type Filter, type WithId } from "mongodb";
 import { postInputSchema, postPatchSchema, SITES, type PostInput, type PostRecord, type PostStatus, type Site } from "@/lib/blog/schema";
 import { siteConfigs } from "@/lib/blog/sites";
-import { readingTime, slugify } from "@/lib/blog/utils";
+import { dropNestedNulls, readingTime, slugify } from "@/lib/blog/utils";
 import { getDb, isDbConfigured } from "./db";
 import { HttpError } from "./http";
 
@@ -18,6 +18,9 @@ type PostDoc = Omit<PostInput, "publishedAt"> & {
 
 export type Actor = { id: string; name: string; source: "admin" | "mcp" };
 
+// Without this, MongoDB stores unset optional fields (e.g. a heading's anchor) as null, which the schema rejects.
+const WRITE_OPTIONS = { ignoreUndefined: true } as const;
+
 const col = async () => (await getDb()).collection<PostDoc>("posts");
 
 /** Posts saved before `sites` existed were live on their one `site` when published. */
@@ -29,7 +32,7 @@ const onSite = (site: Site): Filter<PostDoc> => ({ $or: [{ sites: site }, { site
 function serialize(d: WithId<PostDoc>): PostRecord {
   const { _id, publishedAt, createdAt, updatedAt, ...rest } = d;
   return {
-    ...rest,
+    ...dropNestedNulls(rest),
     sites: sitesOf(d),
     id: _id.toHexString(),
     publishedAt: publishedAt ? publishedAt.toISOString() : null,
@@ -127,11 +130,11 @@ export async function findPostBySlug(site: Site, slug: string) {
 
 export async function createPost(raw: unknown, actor: Actor) {
   const r = raw as Record<string, unknown>;
-  const input = postInputSchema.parse({ ...r, slug: r?.slug || slugify(String(r?.title ?? "")) });
+  const input = postInputSchema.parse(dropNestedNulls({ ...r, slug: r?.slug || slugify(String(r?.title ?? "")) }));
   const now = new Date();
   const doc: PostDoc = { ...normalize(input), createdAt: now, updatedAt: now, createdBy: actor.name, updatedBy: actor.name, source: actor.source };
   await assertSlugFree(doc.slug);
-  const res = await write(async () => (await col()).insertOne(doc as PostDoc & { _id?: ObjectId }));
+  const res = await write(async () => (await col()).insertOne(doc as PostDoc & { _id?: ObjectId }, WRITE_OPTIONS));
   return serialize({ ...doc, _id: res.insertedId });
 }
 
@@ -149,16 +152,16 @@ export async function updatePost(id: string, raw: unknown, actor: Actor) {
   const known = new Set(Object.keys(postPatchSchema.shape));
   const patch = Object.fromEntries(Object.entries(raw).filter(([k, v]) => known.has(k) && v !== undefined));
   const design = isObj(raw.design) ? raw.design : {};
-  const merged = postInputSchema.parse({
+  const merged = postInputSchema.parse(dropNestedNulls({
     ...serialize(prev),
     ...patch,
     author: { ...prev.author, ...(isObj(raw.author) ? raw.author : {}) },
     design: { ...prev.design, ...design, ctaBand: { ...prev.design.ctaBand, ...(isObj(design.ctaBand) ? design.ctaBand : {}) } },
     seo: { ...prev.seo, ...(isObj(raw.seo) ? raw.seo : {}) },
-  });
+  }));
   const next = { ...normalize(merged, prev), updatedAt: new Date(), updatedBy: actor.name };
   if (next.slug !== prev.slug) await assertSlugFree(next.slug, prev._id);
-  await write(() => c.updateOne({ _id: prev._id }, { $set: next }));
+  await write(() => c.updateOne({ _id: prev._id }, { $set: next }, WRITE_OPTIONS));
   return { before: serialize(prev), after: serialize({ ...prev, ...next }) };
 }
 

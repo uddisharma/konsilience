@@ -113,3 +113,17 @@ export function hexToRgbTriplet(hex: string | undefined): string | null {
   const n = parseInt(hex.slice(1), 16);
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
 }
+
+function dropNulls(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(dropNulls);
+  if (!v || typeof v !== "object" || v instanceof Date) return v;
+  return Object.fromEntries(Object.entries(v).filter(([, x]) => x !== null).map(([k, x]) => [k, dropNulls(x)]));
+}
+
+/**
+ * Removes null fields inside a post's values (blocks, design, seo, author), where null just means "not set".
+ * The post's own top-level nulls stay, so e.g. `blocks: null` is still rejected instead of emptying the post.
+ */
+export function dropNestedNulls<T extends object>(post: T): T {
+  return Object.fromEntries(Object.entries(post).map(([k, v]) => [k, dropNulls(v)])) as T;
+}
