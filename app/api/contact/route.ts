@@ -1,15 +1,14 @@
 import nodemailer from "nodemailer";
 import { after } from "next/server";
 import { ATTRIBUTION_ROWS, clientIp, fieldReader, isEmail, passesTurnstile, rateLimited } from "@/lib/server/formGuard";
-import { sendLeadToHubSpot, type HubSpotLead } from "@/lib/server/hubspot";
-import { sendLeadToZoho } from "@/lib/server/zoho";
+import { sendLeadToZoho, type ZohoLead } from "@/lib/server/zoho";
 import { siteConfig } from "@/site.config";
 
 const SALES_EMAIL = siteConfig.contact.salesEmail;
 
 // Receives every website form (contact, free SEO audit, job application, newsletter) and emails it to
-// the sales inbox. Leads (everything except job applications) are also sent to HubSpot CRM when
-// HUBSPOT_ACCESS_TOKEN is set, and to Zoho CRM (except newsletter sign-ups) once it is connected. SMTP settings and TURNSTILE_SECRET_KEY come from environment variables; see .env.example.
+// the sales inbox. Everything except job applications is also saved as a lead in Zoho CRM, once an admin has
+// connected it at /api/zoho/callback. Settings come from environment variables; see .env.example.
 
 type FormType = "contact" | "audit" | "design_partner" | "training" | "application" | "newsletter";
 
@@ -82,8 +81,8 @@ export async function POST(request: Request) {
   let subject: string;
   let rows: [string, string][];
   const attachments: { filename: string; content: Buffer; contentType: string }[] = [];
-  // Contact details for HubSpot. Job applications are not sales leads, so they stay undefined.
-  let lead: Omit<HubSpotLead, "details"> | undefined;
+  // Contact details for Zoho CRM. Job applications are not sales leads, so they stay undefined.
+  let lead: Omit<ZohoLead, "details"> | undefined;
 
   if (type === "contact") {
     if (!name || !get("project")) return bad("Please fill in your name and project details.");
@@ -98,7 +97,7 @@ export async function POST(request: Request) {
       ["Project", get("project")],
       ["Page", source],
     ];
-    lead = { formLabel: "Contact form", stage: "lead", email, name, phone: get("phone"), company: get("company"), jobTitle: get("designation") };
+    lead = { formLabel: "Contact form", email, name, phone: get("phone"), company: get("company"), jobTitle: get("designation") };
   } else if (type === "application") {
     const role = get("role");
     if (!name || !role) return bad("Please fill in your name.");
@@ -130,7 +129,7 @@ export async function POST(request: Request) {
       ["Main goal", get("goal")],
       ["Page", source],
     ];
-    lead = { formLabel: "Free SEO audit", stage: "lead", email, name, website: site };
+    lead = { formLabel: "Free SEO audit", email, name, website: site };
   } else if (type === "design_partner") {
     const company = get("company");
     const useCase = get("use_case");
@@ -144,7 +143,7 @@ export async function POST(request: Request) {
       ["AI use case", useCase],
       ["Page", source],
     ];
-    lead = { formLabel: "Trasys design partner", stage: "lead", email, name, company, jobTitle: get("role") };
+    lead = { formLabel: "Trasys design partner", email, name, company, jobTitle: get("role") };
   } else if (type === "training") {
     const track = get("track");
     if (!name || !track) return bad("Please fill in your name and pick a track.");
@@ -160,26 +159,24 @@ export async function POST(request: Request) {
       ["Goal", get("goal")],
       ["Page", source],
     ];
-    lead = { formLabel: "Training enquiry", stage: "lead", email, name, phone: get("phone"), company: get("org") };
+    lead = { formLabel: "Training enquiry", email, name, phone: get("phone"), company: get("org") };
   } else if (type === "newsletter") {
     subject = `Newsletter sign-up: ${email}`;
     rows = [
       ["Email", email],
       ["Page", source],
     ];
-    lead = { formLabel: "Newsletter sign-up", stage: "subscriber", email };
+    lead = { formLabel: "Newsletter sign-up", name, email };
   } else {
     return bad("Unknown form type.");
   }
   rows.push(...ATTRIBUTION_ROWS.map(([label, key]): [string, string] => [label, get(key)]));
 
-  // Runs after the response is sent, so the CRMs never slow the form down. It still runs if the
+  // Runs after the response is sent, so Zoho never slows the form down. It still runs if the
   // email below fails, so the lead is not lost.
   if (lead) {
-    const hubspotLead: HubSpotLead = { ...lead, details: rows };
-    after(() => sendLeadToHubSpot(hubspotLead));
-    // Newsletter sign-ups are subscribers, not sales leads.
-    if (lead.stage === "lead") after(() => sendLeadToZoho({ ...hubspotLead, name }));
+    const zohoLead: ZohoLead = { ...lead, details: rows };
+    after(() => sendLeadToZoho(zohoLead));
   }
 
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_SECURE, MAIL_FROM, MAIL_TO } = process.env;
