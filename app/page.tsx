@@ -12,7 +12,6 @@ import Services from "@/components/sections/Services";
 import Stats from "@/components/sections/Stats";
 import StrategyCta from "@/components/sections/StrategyCta";
 import Testimonials from "@/components/sections/Testimonials";
-import VideoReviews from "@/components/sections/VideoReviews";
 import ContactModal from "@/components/ContactModal";
 import { industryList } from "@/lib/catalog";
 import { industryImage } from "@/lib/images";
@@ -28,7 +27,6 @@ export default function Home() {
       <Awards />
       <AiSection />
       <Testimonials />
-      <VideoReviews />
       <Clients />
       <Compliance />
       <StrategyCta />
