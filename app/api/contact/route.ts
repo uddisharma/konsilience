@@ -193,16 +193,22 @@ export async function POST(request: Request) {
     auth: { user: SMTP_USER, pass: SMTP_PASS },
   });
 
+  // Leads always reach the sales inbox, plus any other address set in MAIL_TO.
+  const mailTo = MAIL_TO || SALES_EMAIL;
+  const to = lead && !mailTo.toLowerCase().includes(SALES_EMAIL) ? `${SALES_EMAIL}, ${mailTo}` : mailTo;
+
   try {
-    await transporter.sendMail({
+    const info = await transporter.sendMail({
       from: MAIL_FROM || `Konsilience Website <${SMTP_USER}>`,
-      to: MAIL_TO || SALES_EMAIL,
+      to,
       replyTo: name ? `${name} <${email}>` : email,
       subject,
       text: rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"),
       html: emailHtml(subject, rows),
       attachments,
     });
+    // With several recipients, sendMail succeeds even if the server refuses some of them.
+    if (info.rejected.length) console.error("[contact] mail server refused recipients", info.rejected);
   } catch (err) {
     console.error("[contact] sendMail failed", err);
     return bad(`We couldn't send your message right now. Please email ${SALES_EMAIL}.`, HTTP.badGateway);
