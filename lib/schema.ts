@@ -121,7 +121,6 @@ export function getGlobalSchema() {
         "@id": `${siteUrl}/#service`,
         "name": `${brand.name} Digital Engineering & AI Studio`,
         "url": siteUrl,
-        "priceRange": "$$$$",
         "telephone": brand.phone,
         "email": brand.email,
         "image": `${siteUrl}/logo-white.png`,
@@ -492,17 +491,12 @@ export function buildLocationPageSchema(
   ]);
 
   const serviceSchema = {
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "@id": `${pageUrl}#service`,
     "name": `${loc.h1} | ${brand.name}`,
     "url": pageUrl,
     "description": loc.metaDescription,
-    "provider": {
-      "@type": "Organization",
-      "name": brand.name,
-      "url": siteUrl,
-      "logo": `${siteUrl}/logo-white.png`,
-    },
+    "provider": { "@id": `${siteUrl}/#organization` },
     "areaServed": {
       "@type": "Country",
       "name": loc.country,
@@ -539,17 +533,12 @@ export function buildRegionalServiceSchema(service: RegionalService) {
   ]);
 
   const serviceSchema = {
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "@id": `${pageUrl}#service`,
     "name": `${service.h1} | ${brand.name}`,
     "url": pageUrl,
     "description": service.metaDescription,
-    "provider": {
-      "@type": "Organization",
-      "name": brand.name,
-      "url": siteUrl,
-      "logo": `${siteUrl}/logo-white.png`,
-    },
+    "provider": { "@id": `${siteUrl}/#organization` },
     "areaServed": {
       "@type": "Country",
       "name": service.countryName,
@@ -586,17 +575,12 @@ export function buildCountryHubSchema(hub: CountryHub) {
   ]);
 
   const hubSchema = {
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "@id": `${pageUrl}#service`,
     "name": `${hub.heroHeadline} | ${brand.name}`,
     "url": pageUrl,
     "description": hub.metaDescription,
-    "provider": {
-      "@type": "Organization",
-      "name": brand.name,
-      "url": siteUrl,
-      "logo": `${siteUrl}/logo-white.png`,
-    },
+    "provider": { "@id": `${siteUrl}/#organization` },
     "areaServed": {
       "@type": "Country",
       "name": hub.name,
@@ -630,17 +614,12 @@ export function buildDigitalMarketingSchema(faqs: { q: string; a: string }[]) {
   ]);
 
   const serviceSchema = {
-    "@type": "ProfessionalService",
+    "@type": "Service",
     "@id": `${pageUrl}#service`,
     "name": `Digital Marketing & Performance Growth Services | ${brand.name}`,
     "url": pageUrl,
     "description": "Full-funnel digital marketing, AI-driven PPC, enterprise SEO, conversion rate optimization, and growth engineering for ambitious global brands.",
-    "provider": {
-      "@type": "Organization",
-      "name": brand.name,
-      "url": siteUrl,
-      "logo": `${siteUrl}/logo-white.png`,
-    },
+    "provider": { "@id": `${siteUrl}/#organization` },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Digital Marketing Services",
