@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/thank-you", "/admin", "/api/*", "/_next/*"],
+        disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "Googlebot",
@@ -57,6 +57,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
   };
 }
