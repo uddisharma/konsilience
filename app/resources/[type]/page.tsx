@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/resources/[type]"
   if (!r) return {};
   const url = `${siteUrl}/resources/${r.slug}`;
   return {
-    title: `${r.name} | Konsilience Resources`,
+    title: `${r.name} | Resources`,
     description: r.intro,
     alternates: { canonical: url },
     openGraph: { url, images: ogImage(`/resources/${r.slug}`) ? [ogImage(`/resources/${r.slug}`)!] : undefined },

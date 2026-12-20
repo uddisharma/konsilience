@@ -1,4 +1,5 @@
 import { serviceCategories, serviceList } from "@/lib/catalog";
+import { countryHubs } from "@/lib/regionalServiceData";
 import { isSet, registeredOfficeLine, siteConfig as c } from "@/site.config";
 
 // /llms.txt: plain-text site summary for AI crawlers and answer engines.
@@ -15,6 +16,10 @@ const phones = [c.contact.inPhone, c.contact.usPhone]
 const services = serviceCategories
   .map((cat) => `### ${cat.name}\n${serviceList.filter((x) => x.category === cat.name).map((x) => `- [${x.name}](${u}/services/${x.slug}): ${x.short}`).join("\n")}`)
   .join("\n\n");
+
+const regions = Object.values(countryHubs)
+  .map((h) => `- [${h.name}](${u}/${h.code}): ${h.tagline}`)
+  .join("\n");
 
 const body = `# Konsilience
 
@@ -56,8 +61,13 @@ ${services}
 - [Logistics & Fleet](${u}/industries/logistics): Real-time telematics, route optimization algorithms, fleet tracking, and warehouse dispatch software.
 - [Real Estate & PropTech](${u}/industries/real-estate): Property management SaaS, virtual tours, listing portals, and tenant screening systems.
 - [Education & EdTech](${u}/industries/education): Scalable learning management systems (LMS), interactive virtual classrooms, and adaptive testing.
-- [Field Services](${u}/industries/on-demand): Dispatching platforms, field crew mobile applications, job invoicing, and automated customer notifications.
+- [On-Demand & Service Marketplaces](${u}/industries/on-demand): Marketplace apps connecting customers with providers in real time: booking engines, provider apps, live tracking, and payments and payouts.
 - [Travel & Aviation](${u}/industries/travel): High-throughput booking engines, dynamic fare calculation, QR-code boarding systems, and itinerary management.
+
+---
+
+## Regional Hubs
+${regions}
 
 ---
 
@@ -82,6 +92,7 @@ ${services}
 - Homepage: ${u}
 - All Services: ${u}/services
 - AI Solutions: ${u}/ai
+- Digital Marketing: ${u}/digital
 - Portfolio & Case Studies: ${u}/portfolio
 - Careers: ${u}/careers
 - Frequently Asked Questions: ${u}/faq

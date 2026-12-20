@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     template: `%s | ${brand.name}`,
   },
   description:
-    "Konsilience brings strategy, human-centered design, software engineering, and AI together to build secure, scalable digital systems, SaaS platforms, and autonomous AI agents for startups and enterprises.",
+    "Konsilience is an AI-first product studio. Our senior engineers, designers and AI specialists build SaaS platforms, mobile apps and AI agents.",
   keywords: [
     "AI Digital Engineering",
     "AI Product Studio",
@@ -60,9 +60,6 @@ export const metadata: Metadata = {
   creator: brand.name,
   publisher: brand.name,
   category: "Technology & Software Engineering",
-  alternates: {
-    canonical: siteUrl,
-  },
   robots: {
     index: true,
     follow: true,

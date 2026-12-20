@@ -6,7 +6,7 @@ import Button from "@/components/ui/Button";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Compliance & Regulatory Engineering | Konsilience",
+  title: "Compliance & Regulatory Engineering",
   description: "How Konsilience builds compliance (HIPAA, SOC 2, GDPR, ISO 27001) into every layer of software and AI engineering.",
   alternates: { canonical: `${siteUrl}/compliance` },
 };

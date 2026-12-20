@@ -587,11 +587,16 @@ export type Job = {
   requirements: string[];
   niceToHave: string[];
   skills: string[];
+  /** Date the role was first published (YYYY-MM-DD). Used as JobPosting datePosted. */
+  posted: string;
+  /** Closing date (YYYY-MM-DD), if the role has one. Remove filled roles from this list. */
+  closes?: string;
 };
 
 export const jobs: Job[] = [
   {
     slug: "backend-engineer-golang",
+    posted: "2026-09-29",
     title: "Backend Engineer (Golang)",
     team: "Engineering",
     location: "Mohali, Punjab",
@@ -625,6 +630,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "motion-graphics-designer",
+    posted: "2026-09-29",
     title: "Motion Graphics Designer",
     team: "Design",
     location: "Mohali, Punjab",

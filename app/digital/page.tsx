@@ -14,7 +14,7 @@ import { CountUp, ServiceRows, Timeline } from "./Interactive";
 import "./digital.css";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing & Performance Growth Agency | Konsilience",
+  title: "Digital Marketing & Performance Growth Agency",
   description: "AI-driven digital marketing, technical SEO, multi-channel PPC, conversion rate optimization, and growth engineering delivering 4.8x average ROAS.",
   keywords: [
     "Digital Marketing Agency",

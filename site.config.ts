@@ -107,7 +107,7 @@ export const siteConfig = {
     instagram: "https://www.instagram.com/konsilience",
     youtube: "https://www.youtube.com/@konsilience",
     x: "{{X_URL}}", // the @handle for twitter:creator is taken from this URL
-    github: "http://github.com/trasys",
+    github: "https://github.com/trasys",
   },
 
   directories: {

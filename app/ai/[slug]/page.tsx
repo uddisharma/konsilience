@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/ai/[slug]">): Pro
   if (!a) return {};
   const url = `${siteUrl}/ai/${a.slug}`;
   return {
-    title: `${a.name} Solutions & Development | Agentic AI`,
+    title: `${a.name} Solutions & Development`,
     description: `${a.short} Build custom, production-grade ${a.name.toLowerCase()} with senior AI engineers at Konsilience.`,
     keywords: [a.name, `${a.name} Development`, "AI Solutions", "Agentic AI", "LLM Integration", "Konsilience"],
     alternates: { canonical: url },

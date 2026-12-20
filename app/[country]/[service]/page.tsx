@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { siteUrl } from "@/lib/routes";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 import { brand } from "@/lib/content";
 import {
   getRegionalService,
@@ -31,9 +32,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!data) return {};
 
   const url = `${siteUrl}/${data.countryCode}/${data.serviceSlug}`;
+  const image = `${siteUrl}/og-image.png`;
 
   return {
-    title: data.metaTitle,
+    title: { absolute: data.metaTitle },
     description: data.metaDescription,
     keywords: [
       data.h1,
@@ -51,11 +53,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "website",
       siteName: brand.name,
       locale: "en_US",
+      images: [{ url: image, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: data.h1 }],
     },
     twitter: {
       card: "summary_large_image",
       title: data.metaTitle,
       description: data.metaDescription,
+      images: [image],
     },
   };
 }

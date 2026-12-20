@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { services } from "@/lib/content";
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
@@ -62,38 +62,36 @@ export default function Services() {
     };
   }, []);
 
+  // One tree for all widths (no duplicate headings or links). The pinned scroll animation
+  // only applies from lg up; below that the same markup is a plain stack. CSS variables
+  // carry the scroll-driven values so lg: utilities can scope them.
+  const pin = {
+    "--pin-h": box.h ? `calc(${box.h}px + 160vh)` : "260vh",
+    "--pin-top": `${box.top}px`,
+  } as CSSProperties;
+
   return (
     <section id="services" className="bg-cream text-[#111]">
-      {/* Desktop: pinned section; cards rise into place one after another as you scroll */}
-      <div ref={ref} className="relative hidden lg:block" style={{ height: box.h ? `calc(${box.h}px + 160vh)` : "260vh" }}>
-        <div ref={pinned} className="sticky flex min-h-screen flex-col pt-24 pb-16" style={{ top: box.top }}>
+      <div ref={ref} className="max-lg:py-[clamp(56px,5.5vw,110px)] lg:relative lg:h-[var(--pin-h)]" style={pin}>
+        <div ref={pinned} className="lg:sticky lg:top-[var(--pin-top)] lg:flex lg:min-h-screen lg:flex-col lg:pt-24 lg:pb-16">
           <LineReveal className="h2 wrap-sm text-center" lines={["Technology Services Built", "Around Your Business Goals"]} />
-          <div className="wrap mt-10 grid flex-1 grid-cols-5 overflow-hidden [&>div+div>div]:border-l-0">
+          <div className="wrap mt-10 grid gap-4 sm:grid-cols-2 lg:flex-1 lg:grid-cols-5 lg:gap-0 lg:overflow-hidden lg:[&>div+div>div]:border-l-0">
             {services.map((s, i) => {
               const t = ease(clamp((p - i * 0.14) / 0.42));
               return (
-                <div key={s.title[0]} style={{ transform: `translateY(${(1 - t) * 75}vh)`, opacity: 0.4 + t * 0.6 }} className="will-change-transform">
+                <div
+                  key={s.title[0]}
+                  style={{ "--t": t } as CSSProperties}
+                  className="lg:[opacity:calc(0.4_+_var(--t)_*_0.6)] lg:[transform:translateY(calc((1_-_var(--t))_*_75vh))] lg:will-change-transform"
+                >
                   <Card s={s} />
                 </div>
               );
             })}
           </div>
-          <div className="mt-12 text-center" style={{ opacity: clamp((p - 0.55) / 0.2) }}>
+          <div className="mt-12 text-center lg:[opacity:var(--btn)]" style={{ "--btn": clamp((p - 0.55) / 0.2) } as CSSProperties}>
             <Button href="/services">View All Services</Button>
           </div>
-        </div>
-      </div>
-
-      {/* Mobile / tablet: simple stack */}
-      <div className="sec lg:hidden">
-        <LineReveal className="h2 wrap-sm text-center" lines={["Technology Services Built", "Around Your Business Goals"]} />
-        <div className="wrap mt-10 grid gap-4 sm:grid-cols-2">
-          {services.map((s) => (
-            <Card key={s.title[0]} s={s} />
-          ))}
-        </div>
-        <div className="mt-12 text-center">
-          <Button href="/services">View All Services</Button>
         </div>
       </div>
     </section>

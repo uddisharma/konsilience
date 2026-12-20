@@ -307,7 +307,9 @@ export default function Header() {
             </button>
           </div>
           <div className="wrap flex-1 overflow-y-auto py-4" data-lenis-prevent>
-            {nav.filter((item) => !item.wideOnly).map((item) => (
+            {/* All items, About included: wideOnly only limits the desktop bar. This drawer is always in the
+                HTML, so it is also how crawlers find the mega-menu links (the desktop menus render on hover). */}
+            {nav.map((item) => (
               <div key={item.label} className="border-b border-line">
                 <button onClick={() => setMobileGroup(mobileGroup === item.label ? null : item.label)} className="flex w-full items-center justify-between py-5 text-left text-lg font-semibold">
                   {item.label}

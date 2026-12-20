@@ -1,62 +1,62 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/routes";
 
+// /api/media/ serves media-library images used in blog posts and share cards; the rest of /api stays blocked.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: ["/thank-you", "/admin", "/api/*", "/_next/*"],
+        allow: ["/", "/api/media/"],
+        disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "Googlebot",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
       // LLM Crawlers & AI Search Agents
       {
         userAgent: "ChatGPT-User",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "GPTBot",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "PerplexityBot",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "ClaudeBot",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "anthropic-ai",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "Google-Extended",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "Applebot-Extended",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
       {
         userAgent: "cohere-ai",
-        allow: "/",
+        allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
   };
 }

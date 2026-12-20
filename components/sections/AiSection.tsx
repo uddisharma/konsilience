@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { aiPillars, brand } from "@/lib/content";
 import AdVideo from "../ui/AdVideo";
 import Button from "../ui/Button";
@@ -33,7 +34,7 @@ export default function AiSection() {
         <div className="flex flex-col justify-between gap-10 px-5 py-14 sm:px-10 lg:w-1/2 lg:py-20 lg:pr-12 lg:pl-20">
           <div className="flex flex-col gap-4">
             <span className="w-fit rounded-full border border-line bg-card px-4 py-1.5 text-xs font-semibold tracking-[.2em] uppercase">Our product</span>
-            <LineReveal className="h2 !font-normal" lines={["See Every Signal", <>Your <b className="font-extrabold">AI Stack</b> Produces</>]} />
+            <LineReveal className="h2 !font-normal" lines={["See Every Signal", <Fragment key="stack">Your <b className="font-extrabold">AI Stack</b> Produces</Fragment>]} />
             <Reveal delay={200}>
               <p className="subtitle !font-normal text-white/85">
                 <strong className="font-bold text-white">{brand.product.name}</strong> is our {brand.product.short}. Trace every LLM call, track

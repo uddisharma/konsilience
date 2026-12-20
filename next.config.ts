@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
       { source: "/trasys-ai", destination: "/trasys", statusCode: MOVED_PERMANENTLY },
       { source: "/ai-solutions/:path*", destination: "/ai/:path*", statusCode: MOVED_PERMANENTLY },
       { source: "/digital-marketing", destination: "/digital", statusCode: MOVED_PERMANENTLY },
+      // /resources only led to a noindexed placeholder (2026-12-20); the blog is the resources hub.
+      { source: "/resources", destination: "/blog", statusCode: MOVED_PERMANENTLY },
       // Service list reduced to 22 services under 5 main services (2026-11-28): each removed page goes to its
       // closest replacement, or to /services when there is none.
       { source: "/services/ui-ux-design", destination: "/services/web-and-mobile-apps", statusCode: MOVED_PERMANENTLY },
@@ -71,6 +73,11 @@ const nextConfig: NextConfig = {
           {
             key: "Referrer-Policy",
             value: "strict-origin-when-cross-origin",
+          },
+          {
+            // The site uses none of these; embeds (Tawk, Calendly, YouTube, Clutch, Maps) don't need them either.
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           },
         ],
       },

@@ -11,7 +11,7 @@ import { konsiliencePosts, toCard } from "@/lib/server/blogSource";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Blog & Insights | Konsilience Engineering & AI",
+  title: { absolute: "Blog & Insights | Konsilience Engineering & AI" },
   description: "Engineering, AI, design and business insights from the Konsilience team.",
   alternates: { canonical: `${siteUrl}/blog` },
 };

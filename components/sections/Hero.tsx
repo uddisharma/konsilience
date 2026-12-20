@@ -30,7 +30,7 @@ export default function Hero() {
                 </span>
               ))}
             </h1>
-            <p className="anim-hero fs-base mt-6 max-w-2xl leading-relaxed font-medium text-white/85" style={{ animationDelay: "550ms" }}>
+            <p className="anim-hero-text fs-base mt-6 max-w-2xl leading-relaxed font-medium text-white/85" style={{ animationDelay: "550ms" }}>
               Konsilience is an AI-first product studio. Our senior team of engineers, designers and AI specialists builds
               SaaS platforms, mobile apps and AI systems for startups and growing businesses, fast and without the agency overhead.
             </p>
