@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { siteUrl } from "@/lib/routes";
+import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 import { brand } from "@/lib/content";
 import {
   getCountryHub,
@@ -29,6 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!hub) return {};
 
   const url = `${siteUrl}/${hub.code}`;
+  const image = `${siteUrl}/og-image.png`;
 
   return {
     title: { absolute: hub.metaTitle },
@@ -48,11 +50,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: "website",
       siteName: brand.name,
       locale: "en_US",
+      images: [{ url: image, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: hub.metaTitle }],
     },
     twitter: {
       card: "summary_large_image",
       title: hub.metaTitle,
       description: hub.metaDescription,
+      images: [image],
     },
   };
 }
