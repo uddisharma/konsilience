@@ -14,10 +14,23 @@ import Reveal from "@/components/ui/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { deliveryProcess, engagementModels, industryList, projects, serviceList, whyUs } from "@/lib/catalog";
 import { locationsList } from "@/lib/locationData";
+import { getCountryHub } from "@/lib/regionalServiceData";
 import { siteUrl } from "@/lib/routes";
 import { buildLocationPageSchema } from "@/lib/schema";
 
 const findLocation = (slug: string) => locationsList.find((l) => l.slug === slug);
+
+// The /{country} hub that serves each location, so location pages link to it.
+const HUB_FOR_LOCATION: Record<string, string> = {
+  dubai: "ae",
+  uae: "ae",
+  canada: "ca",
+  usa: "us",
+  uk: "uk",
+  australia: "au",
+  germany: "de",
+  "saudi-arabia": "sa",
+};
 
 export function generateStaticParams() {
   return locationsList.map((l) => ({ slug: l.slug }));
@@ -66,6 +79,7 @@ export async function generateMetadata({ params }: PageProps<"/locations/[slug]"
 export default async function LocationPage({ params }: PageProps<"/locations/[slug]">) {
   const loc = findLocation((await params).slug);
   if (!loc) notFound();
+  const hub = getCountryHub(HUB_FOR_LOCATION[loc.slug] ?? "");
 
   const services = loc.featuredServices
     .map((slug) => serviceList.find((s) => s.slug === slug))
@@ -125,7 +139,12 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
           <SectionHead
             title={["Core Platform Services", `for ${loc.name}`]}
             text={`High-velocity mobile, web, and custom AI systems engineered to match ${loc.name} market standards.`}
-            action={<Button variant="ghost" href="/services">All Services</Button>}
+            action={
+              <div className="flex flex-wrap gap-3">
+                {hub && <Button variant="ghost" href={`/${hub.code}`}>{`Services in ${hub.name}`}</Button>}
+                <Button variant="ghost" href="/services">All Services</Button>
+              </div>
+            }
           />
           <div className="mt-14">
             <CardGrid
