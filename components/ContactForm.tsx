@@ -149,7 +149,7 @@ export default function ContactForm({
         <div className="grid gap-7 sm:grid-cols-2">
           <Field id={f("name")} label="Name" />
           <Field id={f("designation")} label="Designation" required={false} />
-          <Field id={f("phone")} label="Contact Number" type="tel" />
+          <Field id={f("phone")} label="Contact Number" type="tel" required={false} />
           <Field id={f("email")} label="Work Email" type="email" />
           <BudgetSelect id={f("budget")} budgets={budgets} value={budget} onChange={setBudget} />
           <div className="relative sm:col-span-2">

@@ -160,3 +160,33 @@ Inline Calendly embeds on /contact, /trasys-ai and the free-audit thank-you page
 
 - Each old URL has a 301 to its new one in `next.config.ts`. Internal links, canonicals, schema, the sitemap, `llms.txt` and the blog drafts' `target_page` now use the new URLs.
 - Not changed: the `/portfolio/trasys-ai` case study, the regional `/<country>/digital-marketing-agency-…` pages, and image file names under `ai-solutions/`.
+
+## SEO audit fixes (2026-12-20)
+
+From `KONSILIENCE_SEO_ISSUE_REGISTER.md` (audit of 2026-11-24). IDs in brackets.
+
+### Changed
+- `robots.txt`: `/_next/*` is no longer blocked for Bingbot and other crawlers without their own group, so they can load CSS and JS; dropped the non-standard `Host` line (KSA-014). `/api/media/` is allowed so crawlers can fetch admin-uploaded images; the rest of `/api` stays blocked (KSA-030).
+- Page titles no longer show the brand twice ("… | Konsilience | Konsilience"): regional and location titles use `title.absolute`, and static pages drop their own suffix (KSA-004).
+- `/<country>` and `/<country>/<service>` pages now have an `og:image` (KSA-008).
+- The homepage canonical is set in `app/page.tsx`, not the root layout, so other routes no longer inherit it (KSA-027).
+- Homepage hero paragraph slides in without fading, so it counts for LCP from the first paint (KSA-016).
+- Homepage Services section is rendered once for all widths instead of a desktop and a mobile copy: one H2, five H3s and 23 links instead of twice that (KSA-034, KSA-017).
+- Each `/locations/<slug>` page links to its `/<country>` hub (KSA-007).
+- `/llms.txt`: "Field Services" relabelled to match `/industries/on-demand`; added `/digital` and a Regional Hubs section (KSA-032).
+- Schema: location, country hub, regional service and `/digital` pages describe a `Service` provided by the Organization `@id` instead of a `ProfessionalService` in each country; removed `priceRange "$$$$"`; Trasys GitHub URL uses https (KSA-020).
+- Contact form: phone number is optional (KSA-019).
+- Homepage meta description shortened from 203 to 142 characters; AI solution titles no longer end "| Agentic AI" (KSA-013).
+- `next` and `eslint-config-next` 16.3.6 → 16.4.6, clearing every Next.js advisory including two critical RCEs fixed only from 16.4.5 (KSA-001). `nodemailer` 10.0.12 → 10.6.8.
+- `Permissions-Policy` header: camera, microphone, geolocation, payment and USB disabled (KSA-023, part 1).
+- JobPosting schema: `datePosted` comes from each job's new `posted` field (both current roles: 2026-09-29, when they were added) instead of a fixed 2026-01-01; `validThrough` is sent only when a job has a `closes` date, instead of a fixed 2027-12-31 (KSA-038).
+
+- Smooth scrolling (Lenis) runs on mouse and trackpad devices only and is loaded on demand; phones keep native scrolling and skip the library and its per-frame loop (KSA-040).
+- IndexNow workflow runs on pushes to `master` (it listened for `main`, which this repo doesn't use, so it never ran).
+- The mobile menu now includes About (Company, Trust, Global Hubs). It is always in the HTML, so its links are also how crawlers reach `/security`, `/compliance`, `/training` and the other About pages; the desktop mega menus render only on hover.
+
+### Removed
+| What | Reason |
+| --- | --- |
+| Guides, Whitepapers and Press Releases links in the footer | Noindexed placeholder pages whose buttons do nothing (KSA-021). The pages still exist. |
+| `/resources` (redirect to `/resources/guides`) | It sent visitors to a noindexed placeholder with a 307. **301 → `/blog`** (KSA-036). |

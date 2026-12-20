@@ -370,8 +370,9 @@ ${job.requirements.map((r) => `• ${r}`).join("\n")}
 
 Nice to have:
 ${job.niceToHave.map((n) => `• ${n}`).join("\n")}`,
-      "datePosted": "2026-01-01T00:00:00+05:30",
-      "validThrough": "2027-12-31T23:59:59+05:30",
+      "datePosted": `${job.posted}T00:00:00+05:30`,
+      // Only when the role has a real closing date; a fixed far-off date misleads Google for Jobs.
+      ...(job.closes ? { "validThrough": `${job.closes}T23:59:59+05:30` } : {}),
       "employmentType": job.type.toLowerCase().includes("full") ? "FULL_TIME" : "CONTRACTOR",
       "hiringOrganization": {
         "@type": "Organization",
