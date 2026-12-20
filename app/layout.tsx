@@ -60,9 +60,6 @@ export const metadata: Metadata = {
   creator: brand.name,
   publisher: brand.name,
   category: "Technology & Software Engineering",
-  alternates: {
-    canonical: siteUrl,
-  },
   robots: {
     index: true,
     follow: true,

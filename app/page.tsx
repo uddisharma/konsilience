@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import AiSection from "@/components/sections/AiSection";
 import Awards from "@/components/sections/Awards";
 import CaseStudies from "@/components/sections/CaseStudies";
@@ -15,6 +16,10 @@ import Testimonials from "@/components/sections/Testimonials";
 import ContactModal from "@/components/ContactModal";
 import { industryList } from "@/lib/catalog";
 import { industryImage } from "@/lib/images";
+import { siteUrl } from "@/lib/routes";
+
+// Set here, not in the root layout, so other routes don't inherit the homepage canonical.
+export const metadata: Metadata = { alternates: { canonical: siteUrl } };
 
 export default function Home() {
   return (
