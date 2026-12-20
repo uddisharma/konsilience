@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/locations/[slug]"
   const url = `${siteUrl}/locations/${loc.slug}`;
 
   return {
-    title: loc.metaTitle,
+    title: { absolute: loc.metaTitle },
     description: loc.metaDescription,
     keywords: [
       `Mobile app development ${loc.name}`,

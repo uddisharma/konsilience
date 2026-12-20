@@ -6,7 +6,7 @@ import { registeredOfficeLine, siteConfig } from "@/site.config";
 
 // NEEDS_CONFIRMATION: legal wording to be reviewed by a lawyer or CA (docs/OPEN_QUESTIONS.md).
 export const metadata: Metadata = {
-  title: "Privacy Policy | Konsilience",
+  title: "Privacy Policy",
   description: "How Konsilience collects, uses and protects personal information on this website, including forms, chat, bookings and analytics.",
   alternates: { canonical: `${siteUrl}/privacy-policy` },
 };

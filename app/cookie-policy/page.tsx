@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/routes";
 // NEEDS_CONFIRMATION: legal wording to be reviewed by a lawyer or CA (docs/OPEN_QUESTIONS.md).
 // Keep this list in sync with lib/consent.ts, lib/utm.ts, lib/popups.ts and the third-party loaders.
 export const metadata: Metadata = {
-  title: "Cookie Policy | Konsilience",
+  title: "Cookie Policy",
   description: "The cookies and similar storage used on konsilience.tech, what each is for, and how to change your choices at any time.",
   alternates: { canonical: `${siteUrl}/cookie-policy` },
 };

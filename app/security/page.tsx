@@ -7,7 +7,7 @@ import Button from "@/components/ui/Button";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Security Engineering & Data Protection | Konsilience",
+  title: "Security Engineering & Data Protection",
   description: "Enterprise security practices that protect client data, code, secrets and cloud infrastructure at Konsilience.",
   alternates: { canonical: `${siteUrl}/security` },
   openGraph: { url: `${siteUrl}/security`, images: [ogImage("/security")!] },

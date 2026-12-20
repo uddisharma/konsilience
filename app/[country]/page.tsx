@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const url = `${siteUrl}/${hub.code}`;
 
   return {
-    title: hub.metaTitle,
+    title: { absolute: hub.metaTitle },
     description: hub.metaDescription,
     keywords: [
       `Software development company ${hub.name}`,
