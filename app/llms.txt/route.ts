@@ -71,6 +71,12 @@ ${regions}
 
 ---
 
+## Konsilience Academy
+- [Konsilience Academy](${u}/academy): Live online training batches for students and developers, taught by Konsilience engineers. Weekly projects, GitHub code reviews, DSA practice, mock interviews and a deployed capstone.
+- [AI-Native Developer Roadmap](${u}/academy/developer-roadmap): Week-by-week curriculum. A 3-month full-stack track (JavaScript, React, TypeScript, Node.js, MongoDB) and a 6-month track that adds Docker, SQL, system design, AWS and AI agents.
+
+---
+
 ## Technical Insights & Research
 - [The Enterprise Playbook for Agentic AI in 2026](${u}/blog/agentic-ai-enterprise-playbook): Best practices for moving from simple chat pilots to resilient autonomous agents.
 - [Modernizing Legacy Systems Without Downtime](${u}/blog/modernize-legacy-without-downtime): Applying the strangler-fig pattern to replace legacy backends incrementally.

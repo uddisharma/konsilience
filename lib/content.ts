@@ -43,6 +43,7 @@ export type NavItem = {
   tabs?: boolean; // desktop layout: groups listed on the left, the chosen group's links on the right (Services)
   cases?: Project[]; // desktop layout: case-study tiles with logos (Portfolio)
   wideOnly?: boolean; // header shows it only on screens wider than a 12-inch laptop (About)
+  plain?: boolean; // a plain link with no mega menu (Academy); groups stay empty
 };
 
 // Case studies featured in the Portfolio mega menu, in display order.
@@ -75,6 +76,8 @@ export const nav: NavItem[] = [
     cases: NAV_CASE_STUDIES.map((slug) => projects.find((p) => p.slug === slug)!),
     featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and engineered.", href: "/portfolio" },
   },
+  // Our training arm: a plain top-level link after Services and Portfolio, kept apart from the client menus.
+  { label: "Academy", href: "/academy", groups: [], plain: true },
   {
     label: "About",
     href: "/about",
@@ -87,7 +90,6 @@ export const nav: NavItem[] = [
           { label: "Our Team", href: "/about/team" },
           { label: "How We Work", href: "/how-we-work" },
           { label: "Careers", href: "/careers" },
-          { label: "Training", href: "/training" },
         ],
       },
       {
@@ -211,9 +213,10 @@ export const footer = {
     { title: "Services", links: [{ label: "AI Agents & Automation", href: "/services/ai-agents-and-workflow-automation" }, { label: "Cloud Migration", href: "/services/cloud-migration" }, { label: "Penetration Testing", href: "/services/penetration-testing" }, { label: "SaaS & MVP Development", href: "/services/saas-and-mvp-development" }, { label: "SEO & Local SEO", href: "/services/seo-and-local-seo" }, { label: "Trasys AI", href: "/trasys" }] },
     { title: "Industries", links: [{ label: "Travel & Hospitality", href: "/industries/travel" }, { label: "Aviation", href: "/industries/aviation" }, { label: "Healthcare", href: "/industries/healthcare" }, { label: "Finance", href: "/industries/finance" }, { label: "Logistics", href: "/industries/logistics" }, { label: "All 18 Industries →", href: "/industries" }] },
     { title: "Global Delivery", links: [{ label: "Dubai / UAE (App Dev)", href: "/ae/mobile-app-development-company-dubai" }, { label: "Canada (Software Dev)", href: "/ca/software-development-company-canada" }, { label: "USA (Enterprise Dev)", href: "/us/software-development-company-usa" }, { label: "UK / London (Mobile Apps)", href: "/uk/mobile-app-development-company-london" }, { label: "Australia (Tech Studio)", href: "/au/mobile-app-development-company-australia" }, { label: "All Global Locations →", href: "/locations" }] },
-    { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Training", href: "/training" }, { label: "Portfolio", href: "/portfolio" }, { label: "Our Team", href: "/about/team" }, { label: "How We Work", href: "/how-we-work" }, { label: "Contact", href: "/contact" }] },
+    { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Portfolio", href: "/portfolio" }, { label: "Our Team", href: "/about/team" }, { label: "How We Work", href: "/how-we-work" }, { label: "Contact", href: "/contact" }] },
+    { title: "Academy", links: [{ label: "Konsilience Academy", href: "/academy" }, { label: "Developer Roadmap", href: "/academy/developer-roadmap" }, { label: "Batches", href: "/academy#tracks" }, { label: "How It Works", href: "/academy#method" }, { label: "Reserve a Seat", href: "/academy#apply" }] },
     // Guides, whitepapers and press releases are noindexed placeholders; link them here once they have real content.
-    { title: "Resources", links: [{ label: "Blog", href: "/blog" }, { label: "FAQ", href: "/faq" }] },
+    { title: "Resources", links: [{ label: "Blog", href: "/blog" }, { label: "Developer Roadmap", href: "/academy/developer-roadmap" }, { label: "FAQ", href: "/faq" }] },
   ],
 };
 

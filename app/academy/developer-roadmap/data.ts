@@ -1,0 +1,99 @@
+// Content for the developer roadmap page (/academy/developer-roadmap).
+
+export type Week = {
+  week: number;
+  track: "Foundation" | "Advanced" | "AI Engineering";
+  title: string;
+  text: string;
+  /** Topics as chips, when splitting `text` at commas would break a phrase. */
+  topics?: string[];
+  /** DSA practice for the week; none in Weeks 1–3, while JavaScript is taught. */
+  dsa?: string;
+  build: string;
+};
+
+/** Month = weeks 1–4, 5–8 … 21–24. */
+export const monthOf = (week: number) => Math.ceil(week / 4);
+
+export const months = [
+  { n: 1, title: "JavaScript & web foundations" },
+  { n: 2, title: "React & TypeScript" },
+  { n: 3, title: "Node.js backend & full-stack apps" },
+  { n: 4, title: "Docker, SQL & backend architecture" },
+  { n: 5, title: "Distributed systems, cloud & production" },
+  { n: 6, title: "Generative AI & AI agents" },
+];
+
+export const weeks: Week[] = [
+  { week: 1, track: "Foundation", title: "JavaScript Basics", text: "Setting up Node.js and VS Code; command-line basics; programming logic; variables and data types; operators; conditionals and loops; functions; Git and GitHub.", topics: ["Setting up Node.js and VS Code", "Command-line basics", "Programming logic", "Variables and data types", "Operators", "Conditionals and loops", "Functions", "Git and GitHub"], build: "Calculator, number guessing game and basic programming exercises." },
+  { week: 2, track: "Foundation", title: "Arrays, Objects & Modern JavaScript", text: "Arrays; array methods; objects; functions in depth; scope and hoisting; closures; classes and this; destructuring; spread and rest; template literals and optional chaining.", topics: ["Arrays", "Array methods", "Objects", "Functions in depth", "Scope and hoisting", "Closures", "Classes and this", "Destructuring", "Spread and rest", "Template literals and optional chaining"], build: "Expense tracker and interactive JavaScript exercises." },
+  { week: 3, track: "Foundation", title: "Asynchronous JavaScript", text: "Modules and code organization; callbacks; the event loop; promises; async/await; JSON; Fetch API; error handling with try/catch; debugging.", topics: ["Modules and code organization", "Callbacks", "The event loop", "Promises", "Async/await", "JSON", "Fetch API", "Error handling with try/catch", "Debugging"], build: "Node.js script that fetches data from a public API and prints a formatted report." },
+  { week: 4, track: "Foundation", title: "HTML, CSS & the DOM", text: "HTML5 and semantic markup; HTML forms; browser developer tools; CSS box model and positioning; Flexbox and Grid; responsive design and media queries; Tailwind CSS; DOM manipulation; browser events.", topics: ["HTML5 and semantic markup", "HTML forms", "Browser developer tools", "CSS box model and positioning", "Flexbox and Grid", "Responsive design and media queries", "Tailwind CSS", "DOM manipulation", "Browser events"], dsa: "Problem-solving approach, and time and space complexity with array examples.", build: "Responsive landing page with interactive features built on the DOM." },
+  { week: 5, track: "Foundation", title: "React Fundamentals", text: "React setup with Vite; JSX; components and props; state with useState; handling events; lists and keys; conditional rendering; thinking in components.", topics: ["React setup with Vite", "JSX", "Components and props", "State with useState", "Handling events", "Lists and keys", "Conditional rendering", "Thinking in components"], dsa: "Array basics: traversal, insertion, deletion and string basics.", build: "Interactive task-management interface." },
+  { week: 6, track: "Foundation", title: "React Data, Forms & Routing", text: "useEffect and side effects; fetching data from APIs; loading and error states; custom hooks; forms and controlled inputs; form validation; React Router.", topics: ["useEffect and side effects", "Fetching data from APIs", "Loading and error states", "Custom hooks", "Forms and controlled inputs", "Form validation", "React Router"], dsa: "Linear search and binary search on arrays.", build: "Multi-page React application with API integration." },
+  { week: 7, track: "Foundation", title: "TypeScript & State Management", text: "TypeScript fundamentals; types and interfaces; generics; TypeScript with React; reusable typed components; Context API; global state with Redux Toolkit.", topics: ["TypeScript fundamentals", "Types and interfaces", "Generics", "TypeScript with React", "Reusable typed components", "Context API", "Global state with Redux Toolkit"], dsa: "Sorting arrays: bubble, selection and insertion sort, and built-in sort.", build: "Dashboard with global state management." },
+  { week: 8, track: "Foundation", title: "Production-Ready Frontend", text: "Component architecture; server state with TanStack Query; performance optimization; lazy loading and code splitting; accessibility; testing with Vitest and React Testing Library; next.js basics: routing and server rendering.", topics: ["Component architecture", "Server state with TanStack Query", "Performance optimization", "Lazy loading and code splitting", "Accessibility", "Testing with Vitest and React Testing Library", "Next.js basics: routing and server rendering"], dsa: "Hashing on arrays and strings: frequency counts and fast lookups.", build: "Optimized production-style frontend application." },
+  { week: 9, track: "Foundation", title: "Node.js & Express APIs", text: "Node.js fundamentals; npm and project setup; environment variables with .env; Express.js; HTTP methods and status codes; REST API design; routing; middleware; cORS; validation and error handling; testing with Postman; API tests with Jest and Supertest.", topics: ["Node.js fundamentals", "npm and project setup", "Environment variables with .env", "Express.js", "HTTP methods and status codes", "REST API design", "Routing", "Middleware", "CORS", "Validation and error handling", "Testing with Postman", "API tests with Jest and Supertest"], dsa: "Two pointers on arrays.", build: "Tested REST API for a task-management application." },
+  { week: 10, track: "Foundation", title: "MongoDB & Redis", text: "MongoDB basics; Mongoose schemas and models; CRUD; data modelling and relationships; pagination and filtering; indexing; aggregation; Redis: key-value operations and caching.", topics: ["MongoDB basics", "Mongoose schemas and models", "CRUD", "Data modelling and relationships", "Pagination and filtering", "Indexing", "Aggregation", "Redis: key-value operations and caching"], dsa: "Two pointers on strings: palindromes and reversals.", build: "Database-driven backend application with tests." },
+  { week: 11, track: "Foundation", title: "Auth, Real-Time & Payments", text: "Connecting the React frontend to the API; password hashing; authentication with JWT; cookies and refresh tokens; authorization and roles; protected routes; file uploads; Socket.IO: events, rooms and real-time updates; Stripe: checkout, webhooks and test mode.", topics: ["Connecting the React frontend to the API", "Password hashing", "Authentication with JWT", "Cookies and refresh tokens", "Authorization and roles", "Protected routes", "File uploads", "Socket.IO: events, rooms and real-time updates", "Stripe: checkout, webhooks and test mode"], dsa: "Sliding window on arrays and strings.", build: "Full-stack app with registration, login, protected features, real-time updates and Stripe payments." },
+  { week: 12, track: "Foundation", title: "Full-Stack Capstone & Career Prep", text: "Finishing the capstone; testing and debugging; code reviews; deployment to Render or Vercel with MongoDB Atlas; GitHub documentation; project presentation; resume and portfolio; technical interviews.", topics: ["Finishing the capstone", "Testing and debugging", "Code reviews", "Deployment to Render or Vercel with MongoDB Atlas", "GitHub documentation", "Project presentation", "Resume and portfolio", "Technical interviews"], dsa: "Prefix sums and a coding assessment on arrays and strings.", build: "Deploy and present a complete full-stack application." },
+  { week: 13, track: "Advanced", title: "Linux, Networking & Docker", text: "Linux and the shell; file permissions and processes; shell scripting; networking fundamentals: IP, DNS, ports and HTTPS; Docker images and containers; writing Dockerfiles; Docker Compose.", topics: ["Linux and the shell", "File permissions and processes", "Shell scripting", "Networking fundamentals: IP, DNS, ports and HTTPS", "Docker images and containers", "Writing Dockerfiles", "Docker Compose"], dsa: "Merge sort and quick sort on arrays.", build: "Run a full-stack application and its database with Docker Compose." },
+  { week: 14, track: "Advanced", title: "SQL & Relational Databases", text: "SQL vs MongoDB: when to use each; MySQL setup with Docker; SQL queries; joins; relational schema design and normalization; indexes; transactions and ACID; MySQL from Node.js with Prisma.", topics: ["SQL vs MongoDB: when to use each", "MySQL setup with Docker", "SQL queries", "Joins", "Relational schema design and normalization", "Indexes", "Transactions and ACID", "MySQL from Node.js with Prisma"], dsa: "String manipulation: anagrams, substrings and pattern matching.", build: "Move the task API's data to MySQL using Prisma." },
+  { week: 15, track: "Advanced", title: "API Security & Background Jobs", text: "Advanced API design: pagination, versioning and idempotency; backend security and the OWASP Top 10; rate limiting; Node.js performance and profiling; background jobs with BullMQ; workers, retries and scheduling.", topics: ["Advanced API design: pagination, versioning and idempotency", "Backend security and the OWASP Top 10", "Rate limiting", "Node.js performance and profiling", "Background jobs with BullMQ", "Workers, retries and scheduling"], dsa: "Advanced sliding window problems.", build: "Secure, rate-limited API that sends emails through background jobs." },
+  { week: 16, track: "Advanced", title: "Microservices Architecture", text: "Monolith vs microservices; service decomposition; database per service; communication between services over REST; API Gateway.", topics: ["Monolith vs microservices", "Service decomposition", "Database per service", "Communication between services over REST", "API Gateway"], dsa: "Matrix (2D array) problems.", build: "Split a sample monolithic application into independent services running in Docker." },
+  { week: 17, track: "Advanced", title: "Distributed Systems & Messaging", text: "Distributed-system fundamentals; synchronous and asynchronous communication; message queues; event-driven architecture; Redis Pub/Sub; scaling Socket.IO with Redis; service discovery; fault tolerance: retries and circuit breakers.", topics: ["Distributed-system fundamentals", "Synchronous and asynchronous communication", "Message queues", "Event-driven architecture", "Redis Pub/Sub", "Scaling Socket.IO with Redis", "Service discovery", "Fault tolerance: retries and circuit breakers"], dsa: "Subarray problems: Kadane's algorithm and prefix-sum variations.", build: "Connect microservices using a message queue." },
+  { week: 18, track: "Advanced", title: "System Design", text: "HLD and LLD; scalability and availability; load balancing; caching strategies; database replication and sharding; CAP theorem and consistency; distributed databases; Real-world case studies.", topics: ["HLD and LLD", "Scalability and availability", "Load balancing", "Caching strategies", "Database replication and sharding", "CAP theorem and consistency", "Distributed databases", "Real-world case studies"], dsa: "Interval and sorting-based array problems.", build: "Design a scalable URL shortener, with HLD and LLD documentation." },
+  { week: 19, track: "Advanced", title: "Cloud Deployment & CI/CD", text: "AWS fundamentals and IAM; EC2; S3; RDS; Lambda; Nginx as a reverse proxy; CI/CD with GitHub Actions.", topics: ["AWS fundamentals and IAM", "EC2", "S3", "RDS", "Lambda", "Nginx as a reverse proxy", "CI/CD with GitHub Actions"], dsa: "String parsing and encoding problems.", build: "Deploy an application to AWS with a CI/CD pipeline that runs its tests." },
+  { week: 20, track: "Advanced", title: "Production Engineering", text: "Integration and end-to-end testing; load testing; logging; monitoring and alerting; error tracking; production debugging; deployment strategies: blue-green and canary; Kubernetes fundamentals.", topics: ["Integration and end-to-end testing", "Load testing", "Logging", "Monitoring and alerting", "Error tracking", "Production debugging", "Deployment strategies: blue-green and canary", "Kubernetes fundamentals"], dsa: "Mixed array and string assessments.", build: "Test, monitor and optimize a deployed application." },
+  { week: 21, track: "AI Engineering", title: "Building with LLMs", text: "How LLMs work: tokens and context windows; choosing a model: cost, latency and rate limits; OpenAI, Claude and Gemini APIs with the Vercel AI SDK; prompt engineering; streaming responses; structured outputs; tool and function calling; AI coding tools in your daily workflow.", topics: ["How LLMs work: tokens and context windows", "Choosing a model: cost, latency and rate limits", "OpenAI, Claude and Gemini APIs with the Vercel AI SDK", "Prompt engineering", "Streaming responses", "Structured outputs", "Tool and function calling", "AI coding tools in your daily workflow"], dsa: "Interview-level array problems.", build: "AI-powered application that streams answers and calls tools." },
+  { week: 22, track: "AI Engineering", title: "RAG: Embeddings & Vector Search", text: "Embeddings and semantic similarity; loading and chunking documents; vector databases: pgvector and Pinecone; semantic and hybrid search; reranking; RAG pipeline with citations; evaluating answer quality.", topics: ["Embeddings and semantic similarity", "Loading and chunking documents", "Vector databases: pgvector and Pinecone", "Semantic and hybrid search", "Reranking", "RAG pipeline with citations", "Evaluating answer quality"], dsa: "Interview-level string problems.", build: "Document question-answering application that cites its sources." },
+  { week: 23, track: "AI Engineering", title: "AI Agents & MCP", text: "The agent loop: plan, act and observe; multi-step workflows with LangGraph.js; agent memory and state; MCP: using and building MCP servers; human approval for risky actions; guardrails and prompt-injection safety; tracing with Langfuse or LangSmith; agent evaluation.", topics: ["The agent loop: plan, act and observe", "Multi-step workflows with LangGraph.js", "Agent memory and state", "MCP: using and building MCP servers", "Human approval for risky actions", "Guardrails and prompt-injection safety", "Tracing with Langfuse or LangSmith", "Agent evaluation"], dsa: "Timed array and string problem-solving.", build: "AI agent that uses tools and MCP to complete a workflow, with human approval for risky steps." },
+  { week: 24, track: "AI Engineering", title: "AI Capstone & Career Prep", text: "Project architecture; database design; AI and backend integration; testing and AI evals in CI; cloud deployment and CI/CD; LLM cost and usage tracking; code reviews; documentation; demo and mock interviews.", topics: ["Project architecture", "Database design", "AI and backend integration", "Testing and AI evals in CI", "Cloud deployment and CI/CD", "LLM cost and usage tracking", "Code reviews", "Documentation", "Demo and mock interviews"], dsa: "Final array and string coding assessment and interview simulation.", build: "Production-oriented AI-powered application, presented live." },
+];
+
+export const plans = [
+  {
+    duration: "3" as const,
+    tag: "12-week milestone",
+    name: "Full-Stack Developer",
+    title: "Build complete web applications",
+    text: "For learners who want a practical foundation in modern full-stack development.",
+    points: ["JavaScript, HTML, CSS and React", "TypeScript and frontend engineering", "Node.js, Express and MongoDB", "Authentication and full-stack integration", "Real-time apps with Socket.IO and Stripe payments", "DSA on arrays and strings, from Week 4", "Projects, deployment and interview preparation"],
+    cta: "View 12-week curriculum",
+  },
+  {
+    duration: "6" as const,
+    tag: "24-week path",
+    name: "Advanced AI-Native Developer",
+    title: "Go deeper into production engineering",
+    text: "Complete the same first 12 weeks, then continue into advanced architecture and AI.",
+    points: ["Everything in the 3-month program", "Linux and Docker", "SQL and relational databases with MySQL", "API security and background jobs", "Microservices and distributed systems", "System design: HLD and LLD", "CI/CD, AWS and production engineering", "Generative AI, RAG and AI agents", "Production-oriented AI capstone"],
+    cta: "View 24-week curriculum",
+  },
+];
+
+export const milestones = {
+  "3": { title: "End of the 3-month program", text: "Students finish with a deployed full-stack application, practical frontend/backend skills, DSA practice on arrays and strings, a GitHub portfolio and interview preparation. Students on the 6-month path continue from Week 13." },
+  "6": { title: "End of the 6-month program", text: "Students complete the full-stack foundation, advanced architecture, DevOps and cloud engineering, AI development, and a production-oriented AI capstone with final technical assessments." },
+};
+
+export const included = ["Practical assignments", "GitHub submissions", "DSA practice", "Code reviews", "Project evaluations", "Mock interviews"];
+
+export const technologies = ["JavaScript", "React", "TypeScript", "Node.js", "Express", "MongoDB", "MySQL", "Docker", "AWS", "LLMs"];
+
+export const teaching = [
+  { title: "Learn", icon: "book", text: "Understand core concepts through guided sessions, examples and technical discussions." },
+  { title: "Build", icon: "code", text: "Apply each topic through assignments, coding exercises and projects reviewed by mentors." },
+  { title: "Review", icon: "eye", text: "Submit your work on GitHub and get code reviews, project evaluations and feedback to improve it." },
+  { title: "Ship", icon: "rocket", text: "Document your work, publish projects, explain technical decisions and prepare for real interviews." },
+];
+
+export const faqs = [
+  { q: "Are the 3-month and 6-month programs separate batches?", a: "No. Both follow the same first 12 weeks. Students choosing the 3-month program finish at Week 12; students choosing 6 months continue from Week 13 without repeating earlier topics." },
+  { q: "When does DSA start?", a: "DSA begins in Week 4, after the first three weeks of JavaScript learning. It focuses on arrays and strings and is taught alongside the main development curriculum, not as a separate full-time track." },
+  { q: "Is AI taught in the 3-month program?", a: "No. The first 12 weeks focus on Full-Stack Web Development and DSA. Generative AI and AI engineering are introduced only in the 6-month continuation, starting in Month 6." },
+  { q: "What happens after Week 12?", a: "The advanced continuation starts with Linux and Docker, then SQL, API security and background jobs, microservices, distributed systems, system design, cloud deployment and production engineering, and finally Generative AI and AI agents." },
+  { q: "Is it online or offline?", a: "Online. Both options run as live online classes with your mentor, so you can join from anywhere." },
+  { q: "Will students build projects?", a: "Yes. Each week includes practical work or a deliverable. Students build progressively from small exercises to full-stack applications and an advanced AI capstone." },
+  { q: "Does the program include interview preparation?", a: "Yes. Coding practice, technical assessments, project presentations, resume and portfolio preparation, and mock interviews are included across the program." },
+];

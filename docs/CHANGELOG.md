@@ -190,3 +190,15 @@ From `KONSILIENCE_SEO_ISSUE_REGISTER.md` (audit of 2026-11-24). IDs in brackets.
 | --- | --- |
 | Guides, Whitepapers and Press Releases links in the footer | Noindexed placeholder pages whose buttons do nothing (KSA-021). The pages still exist. |
 | `/resources` (redirect to `/resources/guides`) | It sent visitors to a noindexed placeholder with a 307. **301 → `/blog`** (KSA-036). |
+
+## Academy placement (2026-12-21)
+
+### Changed
+- `/training` is now **Konsilience Academy** at `/academy`, and the roadmap moved to `/academy/developer-roadmap`. Old URLs: **301 `/training/:path*` → `/academy/:path*`**.
+- Header: "Academy" is a plain top-level link after Services and Portfolio (desktop and mobile menu). It left the About menu.
+- Footer: new "Academy" column (Academy, Developer Roadmap, Batches, How It Works, Reserve a Seat); "Training" left the Company column.
+- Homepage: one Academy band below Case Studies (`components/sections/AcademyBand.tsx`).
+- Sitemaps (`/sitemap`, `/sitemap.xml`): Academy pages are their own group.
+- Academy SEO: new titles and meta descriptions for `/academy` and `/academy/developer-roadmap`; `Course` JSON-LD for both programs (with month-by-month syllabus on the roadmap); Academy section in `/llms.txt`.
+- Internal links: Developer Roadmap in the footer Resources column; an Academy link on `/careers`.
+- Removed unused code: `app/training/GitJourney.tsx` (never imported; moved to `.claude-tmp/unused/`) and its CSS, plus unused `.kr-track*`, `.kt-blank` and `.kt-soon` rules.
