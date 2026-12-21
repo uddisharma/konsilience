@@ -50,6 +50,11 @@ async function ensureIndexes(db: Db) {
     // Expired one-time codes are removed by MongoDB's TTL monitor.
     db.collection("oauth_codes").createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
     db.collection("syndications").createIndex({ postId: 1, platform: 1 }, { unique: true }),
+    db.collection("leads").createIndex({ createdAt: -1 }),
+    db.collection("leads").createIndex({ email: 1 }),
+    db.collection("leads").createIndex({ phoneDigits: 1 }),
+    db.collection("leads").createIndex({ unsubscribeToken: 1 }, { unique: true }),
+    db.collection("leads").createIndex({ type: 1, status: 1, unsubscribed: 1, createdAt: -1 }),
   ]);
 }
 
