@@ -47,7 +47,7 @@ export default function Footer() {
           <OfficeMap className="min-h-[260px]" />
         </div>
 
-        <div className="mt-16 grid gap-10 border-t border-line pt-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[repeat(5,1fr)_1.2fr]">
+        <div className="mt-16 grid gap-10 border-t border-line pt-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-[repeat(6,1fr)_1.2fr]">
           {footer.columns.map((c) => (
             <div key={c.title}>
               <p className="mb-5 text-xs font-semibold tracking-[.2em] text-muted uppercase">{c.title}</p>

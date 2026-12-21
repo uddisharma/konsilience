@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
 import { submitForm } from "@/lib/submitForm";
-import { levels, modes, tracks } from "@/lib/training";
+import { levels, programs } from "@/lib/training";
 import { Field } from "./ContactForm";
 import FormGuard from "./FormGuard";
 
@@ -35,13 +35,12 @@ function Select({ id, label, options, value, onChange, required = true }: { id: 
 }
 
 // Training enrolment enquiry. Sent to the sales inbox as type "training" (see app/api/contact/route.ts).
-// Any element with data-track="<track slug>" pre-selects that track when clicked (the track cards use this).
+// Any element with data-track="<program slug>" pre-selects that program when clicked (the batch cards use this).
 export default function TrainingForm(): ReactNode {
   const uid = useId().replaceAll(":", "");
   const f = (name: string): string => `${uid}-${name}`;
   const [track, setTrack] = useState("");
   const [level, setLevel] = useState("");
-  const [mode, setMode] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
@@ -49,12 +48,23 @@ export default function TrainingForm(): ReactNode {
   useEffect(() => {
     const onClick = (e: MouseEvent): void => {
       const slug = (e.target as HTMLElement).closest<HTMLElement>("[data-track]")?.dataset.track;
-      const picked = tracks.find((t) => t.slug === slug);
+      const picked = programs.find((t) => t.slug === slug);
       if (picked) setTrack(picked.title);
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
+
+  // The hero's student card sends the name typed on it; fill the name field unless the visitor typed one here.
+  useEffect(() => {
+    const onName = (e: Event): void => {
+      const el = document.getElementById(`${uid}-name`) as HTMLInputElement | null;
+      if (!el || (el.value && el.value !== el.dataset.card)) return;
+      el.value = el.dataset.card = (e as CustomEvent<string>).detail;
+    };
+    window.addEventListener("training:name", onName);
+    return () => window.removeEventListener("training:name", onName);
+  }, [uid]);
 
   const submit = async (e: FormEvent<HTMLFormElement>): Promise<void> => {
     e.preventDefault();
@@ -89,10 +99,11 @@ export default function TrainingForm(): ReactNode {
         <Field id={f("phone")} label="Phone / WhatsApp" type="tel" />
         <Field id={f("org")} label="College / company" required={false} />
         <div className="sm:col-span-2">
-          <Select id={f("track")} label="Track you want to join" options={tracks.map((t) => t.title)} value={track} onChange={setTrack} />
+          <Select id={f("track")} label="Batch you want to join" options={programs.map((t) => t.title)} value={track} onChange={setTrack} />
         </div>
-        <Select id={f("level")} label="Where are you today?" options={levels} value={level} onChange={setLevel} />
-        <Select id={f("mode")} label="Preferred mode" options={modes} value={mode} onChange={setMode} required={false} />
+        <div className="sm:col-span-2">
+          <Select id={f("level")} label="Where are you today?" options={levels} value={level} onChange={setLevel} />
+        </div>
       </div>
       <div className="relative">
         <textarea

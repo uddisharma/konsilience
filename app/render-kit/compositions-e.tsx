@@ -3,7 +3,7 @@ import type { Entry } from "@/lib/image-registry";
 import { outdatedSkills, tracks } from "@/lib/training";
 import { BARLOW, Frame, Label, MONO, Slab, iso, tint, u } from "./kit";
 
-// Images for /training. One art direction each (see lib/image-registry.ts).
+// Images for /academy. One art direction each (see lib/image-registry.ts).
 
 type P = { e: Entry; og: boolean };
 

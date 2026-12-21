@@ -1,5 +1,5 @@
-// Content for /training: the skills we stopped teaching, the AI-era tracks we teach instead,
-// and the enrolment form options. Durations and formats are editable here in one place.
+// Content for /academy: the batches we run (and the enrolment form options), plus the older
+// skills/tracks lists still used by app/render-kit. Durations and formats are editable here in one place.
 
 /** Skills AI tools now do well enough on their own that they no longer make a career by themselves. */
 export const outdatedSkills = [
@@ -92,5 +92,57 @@ export const tracks: Track[] = [
   },
 ];
 
+/**
+ * Training batches shown on /academy and offered in the enrolment form.
+ * To launch a new batch (DevOps, AI/ML, ...): add an entry here. Set status "open" once it takes
+ * applications and give it a roadmap page; "soon" shows it as coming soon with a "notify me" option.
+ */
+export type Batch = {
+  slug: string;
+  name: string;
+  status: "open" | "soon";
+  duration: string;
+  text: string;
+  /** Detailed week-by-week page, if there is one. */
+  roadmap?: string;
+  /** Ways to join this batch; each becomes an option in the form. */
+  options: { slug: string; name: string; months: number; text: string }[];
+};
+
+export const batches: Batch[] = [
+  {
+    slug: "developer",
+    name: "AI-Native Developer",
+    status: "open",
+    duration: "3 or 6 months",
+    text: "From your first line of code to job-ready. Build full-stack web applications, then go further into production engineering and AI.",
+    roadmap: "/academy/developer-roadmap",
+    options: [
+      { slug: "developer-3", name: "Full-Stack Developer", months: 3, text: "Build complete web applications from scratch, practise problem-solving every week, and finish with a deployed project, a GitHub portfolio and interview preparation." },
+      { slug: "developer-6", name: "Advanced AI-Native Developer", months: 6, text: "Everything in the 3-month option, then production engineering and AI, ending with a capstone you present live and a final technical assessment." },
+    ],
+  },
+  {
+    slug: "devops",
+    name: "DevOps & Cloud",
+    status: "soon",
+    duration: "Coming soon",
+    text: "CI/CD, containers, infrastructure as code, cloud platforms and keeping production running.",
+    options: [{ slug: "devops", name: "DevOps & Cloud", months: 0, text: "" }],
+  },
+  {
+    slug: "ai-ml",
+    name: "AI / ML Engineering",
+    status: "soon",
+    duration: "Coming soon",
+    text: "Machine learning foundations, LLMs, RAG and AI agents, from notebook to production.",
+    options: [{ slug: "ai-ml", name: "AI / ML Engineering", months: 0, text: "" }],
+  },
+];
+
+/** Every option the enrolment form offers, in batch order. Coming-soon batches are a "notify me" choice. */
+export const programs = batches.flatMap((b) =>
+  b.options.map((o) => ({ slug: o.slug, title: b.status === "soon" ? `${o.name} (coming soon, notify me)` : `${o.name} (${o.months} months)` })),
+);
+
 export const levels = ["Student (no coding yet)", "Student (I can code)", "Fresher / 0-1 yrs", "Working developer (1-3 yrs)", "Senior developer (3+ yrs)"];
-export const modes = ["Online live", "Offline (Mohali)", "Either works"];

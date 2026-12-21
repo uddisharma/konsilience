@@ -81,6 +81,20 @@ export default function CareersPage() {
         </div>
       </section>
 
+      <section className="bg-black pb-4">
+        <div className="wrap">
+          <Link href="/academy" className="group flex flex-col gap-4 rounded-3xl border border-line p-8 transition-colors hover:border-primary sm:flex-row sm:items-center sm:justify-between">
+            <span>
+              <span className="subtitle block">Still learning? Start at our Academy.</span>
+              <span className="mt-1 block text-sm text-muted">Learners who do well in a Konsilience Academy batch are first in line for our internships and junior roles.</span>
+            </span>
+            <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line transition-all duration-500 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary">
+              <Icon name="upRight" className="size-4" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
       <section className="sec bg-black">
         <Split title={["Our Hiring", "Process"]} text="Fast, fair and transparent. Most processes finish within two weeks.">
           <NumberedRows items={hiring} />

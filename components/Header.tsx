@@ -209,13 +209,13 @@ export default function Header() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onMouseEnter={() => setOpen(item.label)}
-                  onFocus={() => setOpen(item.label)}
-                  className={`relative h-full items-center gap-1.5 text-[15px] font-medium transition-colors ${item.wideOnly ? WIDE_ONLY : "flex"} ${open === item.label ? "text-white" : "text-white/80 hover:text-white"}`}
+                  onMouseEnter={() => setOpen(item.plain ? null : item.label)}
+                  onFocus={() => setOpen(item.plain ? null : item.label)}
+                  className={`group relative h-full items-center gap-1.5 text-[15px] font-medium transition-colors ${item.wideOnly ? WIDE_ONLY : "flex"} ${open === item.label || (item.plain && pathname.startsWith(item.href)) ? "text-white" : "text-white/80 hover:text-white"}`}
                 >
                   {item.label}
-                  <Icon name="chevron" className={`size-3.5 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} />
-                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label ? "scale-x-100" : "scale-x-0"}`} />
+                  {!item.plain && <Icon name="chevron" className={`size-3.5 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} />}
+                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label || (item.plain && pathname.startsWith(item.href)) ? "scale-x-100" : item.plain ? "scale-x-0 group-hover:scale-x-100" : "scale-x-0"}`} />
                 </Link>
               ))}
             </nav>
@@ -309,7 +309,13 @@ export default function Header() {
           <div className="wrap flex-1 overflow-y-auto py-4" data-lenis-prevent>
             {/* All items, About included: wideOnly only limits the desktop bar. This drawer is always in the
                 HTML, so it is also how crawlers find the mega-menu links (the desktop menus render on hover). */}
-            {nav.map((item) => (
+            {nav.map((item) =>
+              item.plain ? (
+                <Link key={item.label} href={item.href} className="flex items-center justify-between border-b border-line py-5 text-lg font-semibold">
+                  {item.label}
+                  <Icon name="upRight" className="size-5" />
+                </Link>
+              ) : (
               <div key={item.label} className="border-b border-line">
                 <button onClick={() => setMobileGroup(mobileGroup === item.label ? null : item.label)} className="flex w-full items-center justify-between py-5 text-left text-lg font-semibold">
                   {item.label}
@@ -330,7 +336,8 @@ export default function Header() {
                   </div>
                 </div>
               </div>
-            ))}
+              ),
+            )}
             <Link href={navProduct.href} className="flex items-center justify-between border-b border-line py-5 text-lg font-semibold">
               {navProduct.label}
               <Icon name="upRight" className="size-5" />

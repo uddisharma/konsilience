@@ -243,13 +243,13 @@ export const registry: Entry[] = [
     technique: "fragment", layout: "right", palette: ["#191918", "#F8F7F4", "#1A69FD"], size: "case", og: "/portfolio/trasys-ai",
     alt: "The Trasys AI website, \"Monitor every AI request. Understand every trace.\", in a browser window" },
   /* ---------- Training ---------- */
-  { id: "training-hero", file: "training/ai-skills-training-for-students", page: "/training", section: "Hero", purpose: "Old skills out, AI-era tracks in",
-    technique: "poster", layout: "split", palette: ["#000000", "#FFFFFF", "#5E96FE"], size: "hero", og: "/training",
+  { id: "training-hero", file: "training/ai-skills-training-for-students", page: "/academy", section: "Hero", purpose: "Old skills out, AI-era tracks in",
+    technique: "poster", layout: "split", palette: ["#000000", "#FFFFFF", "#5E96FE"], size: "hero", og: "/academy",
     alt: "Skills AI can't replace: React JS basics, HTML and CSS, CRUD apps, WordPress theming and manual testing crossed out, next to the five tracks Konsilience teaches now, led by production-ready AI agents" },
-  { id: "training-capstone", file: "training/ai-agent-capstone-project", page: "/training", section: "How it works", purpose: "What a student builds and deploys",
+  { id: "training-capstone", file: "training/ai-agent-capstone-project", page: "/academy", section: "How it works", purpose: "What a student builds and deploys",
     technique: "isometric", layout: "right", palette: ["#FFFFFF", "#020615", "#5E96FE"], size: "wide",
     alt: "Isometric stack of a training capstone: data and retrieval, MCP tools, an AI agent, evals and tracing, and the live deployed product" },
-  { id: "training-review", file: "training/mentor-code-review", page: "/training", section: "Why learn with us", purpose: "Mentor reviews student pull requests",
+  { id: "training-review", file: "training/mentor-code-review", page: "/academy", section: "Why learn with us", purpose: "Mentor reviews student pull requests",
     technique: "fragment", layout: "edge", palette: ["#031432", "#FFFFFF", "#1A69FD"], size: "wide",
     alt: "A mentor reviewing a student's pull request for an AI agent, asking for human approval on refunds and an eval for the refund path" },
 ];

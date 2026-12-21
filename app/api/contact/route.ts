@@ -146,7 +146,7 @@ export async function POST(request: Request) {
     lead = { formLabel: "Trasys design partner", email, name, company, jobTitle: get("role") };
   } else if (type === "training") {
     const track = get("track");
-    if (!name || !track) return bad("Please fill in your name and pick a track.");
+    if (!name || !track) return bad("Please fill in your name and pick a batch.");
     subject = `Training enquiry: ${track} (${name})`;
     rows = [
       ["Name", name],
@@ -155,7 +155,6 @@ export async function POST(request: Request) {
       ["Track", track],
       ["Current level", get("level")],
       ["College / company", get("org")],
-      ["Preferred mode", get("mode")],
       ["Goal", get("goal")],
       ["Page", source],
     ];

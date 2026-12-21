@@ -21,6 +21,8 @@ const nextConfig: NextConfig = {
       { source: "/digital-marketing", destination: "/digital", statusCode: MOVED_PERMANENTLY },
       // /resources only led to a noindexed placeholder (2026-12-20); the blog is the resources hub.
       { source: "/resources", destination: "/blog", statusCode: MOVED_PERMANENTLY },
+      // Training moved under the Academy (2026-12-21): /training → /academy, /training/developer-roadmap → /academy/developer-roadmap.
+      { source: "/training/:path*", destination: "/academy/:path*", statusCode: MOVED_PERMANENTLY },
       // Service list reduced to 22 services under 5 main services (2026-11-28): each removed page goes to its
       // closest replacement, or to /services when there is none.
       { source: "/services/ui-ux-design", destination: "/services/web-and-mobile-apps", statusCode: MOVED_PERMANENTLY },

@@ -1,0 +1,385 @@
+import type { ReactNode } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { siClaude, siDocker, siExpress, siGit, siGithub, siJavascript, siMongodb, siMysql, siNodedotjs, siPostman, siReact, siTypescript } from "simple-icons";
+import JsonLd from "@/components/JsonLd";
+import StudentCard from "./StudentCard";
+import TrainingForm from "@/components/TrainingForm";
+import Button from "@/components/ui/Button";
+import Icon from "@/components/ui/Icon";
+import Reveal from "@/components/ui/Reveal";
+import { ogImage } from "@/lib/images";
+import { batches } from "@/lib/training";
+import { siteUrl } from "@/lib/routes";
+import { buildBreadcrumbSchema, buildCourseSchema, buildFaqSchema } from "@/lib/schema";
+import "./developer-roadmap/roadmap.css";
+import "./training.css";
+
+const title = "Academy: Live Full-Stack & AI Developer Training";
+const description =
+  "Live online developer batches taught by Konsilience engineers. Weekly projects, GitHub code reviews, DSA practice, mock interviews and a deployed capstone.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: `${siteUrl}/academy` },
+  openGraph: { url: `${siteUrl}/academy`, title, description, images: [ogImage("/academy")!] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage("/academy")!.url] },
+};
+
+const why = [
+  { icon: "briefcase", title: "Taught by working engineers", text: "Your mentor spends the rest of the week building AI agents and web apps for our clients, so the examples come from real projects." },
+  { icon: "rocket", title: "Ship, don't just watch", text: "Every batch ends with a deployed project on a real URL that you can show in any interview." },
+  { icon: "users", title: "Small live batches", text: "Live sessions, code reviews on your pull requests and doubt-clearing with the same mentor all the way through." },
+  { icon: "target", title: "Built for hiring", text: "Portfolio reviews, mock system-design interviews and a GitHub that proves you can build with AI." },
+];
+
+// How every batch is taught.
+const steps = [
+  { icon: "book", title: "Learn", text: "Live sessions with a mentor on the ideas behind each topic, with worked examples and open discussion." },
+  { icon: "code", title: "Build", text: "Every week ends with practical work: assignments, coding exercises and a project that grows with you." },
+  { icon: "eye", title: "Review", text: "Push your work to GitHub. A mentor reviews your code and evaluates your project so you know what to improve." },
+  { icon: "rocket", title: "Ship", text: "Deploy it, document it and explain your decisions, then take that project into mock interviews." },
+];
+
+
+// What every batch includes.
+const included = ["Week-by-week curriculum", "Live mentor-led sessions", "Practical work every week", "GitHub submissions", "Problem-solving practice", "Code reviews", "Project evaluations", "Mock interviews"];
+
+// What you finish with.
+const outcomes = [
+  { icon: "rocket", title: "A deployed capstone", text: "A production-style project on a live URL, which you present and defend in front of mentors." },
+  { icon: "code", title: "A GitHub portfolio", text: "Every week's work submitted on GitHub, reviewed and improved, so your profile shows how you build." },
+  { icon: "target", title: "Regular problem-solving", text: "A few DSA problems every week, starting with arrays and strings, so interviews don't catch you cold." },
+  { icon: "doc", title: "Technical assessments", text: "Short tests during the batch and a final one at the end. Your mentor goes through the results with you." },
+  { icon: "briefcase", title: "Interview preparation", text: "Resume and portfolio reviews, project presentations and mock technical interviews." },
+  { icon: "award", title: "A certificate", text: "A Konsilience certificate for the batch, linked to the project you shipped." },
+];
+
+const faqs = [
+  { q: "Do I need to know coding already?", a: "Not for the AI-Native Developer batch, which starts from the basics. Each new batch says what it expects before you apply." },
+  { q: "Is it online or offline?", a: "Online. Every batch runs as live online classes with your mentor, so you can join from anywhere." },
+  { q: "What does it cost?", a: "Fees depend on the batch and its length. Send the form and our team will call you with the fee, dates and any student discount." },
+  { q: "Will I get a certificate?", a: "Yes, a Konsilience certificate for each batch you complete, linked to the project you shipped." },
+  { q: "Will I build projects?", a: "Yes. Every week has practical work or a deliverable. You build up from small exercises to complete applications and finish with a deployed capstone that you present live." },
+  { q: "Does the training include interview preparation?", a: "Yes. Problem-solving practice, technical assessments, project presentations, resume and portfolio reviews and mock interviews run through every batch." },
+  { q: "Which batch should I join?", a: "If you are starting out, join the AI-Native Developer batch. New batches such as DevOps and AI/ML are on the way: pick one in the form and we will tell you when it opens. Not sure? Our team will help you decide on the call." },
+];
+
+// Tools in the current developer batch, with their brand marks (simple-icons, CC0). Dark marks are drawn white so they show on the navy page.
+type Tool = { name: string; path: string; hex: string };
+const mark = (name: string, si: { path: string; hex: string }): Tool => {
+  const n = parseInt(si.hex, 16);
+  const lum = 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+  return { name, path: si.path, hex: lum < 120 ? "#ffffff" : `#${si.hex}` };
+};
+const STACK: Tool[] = [
+  mark("JavaScript", siJavascript), mark("TypeScript", siTypescript), mark("React", siReact), mark("Node.js", siNodedotjs), mark("Express", siExpress),
+  mark("MongoDB", siMongodb), mark("MySQL", siMysql), mark("Postman", siPostman), mark("Git", siGit), mark("GitHub", siGithub), mark("Docker", siDocker), mark("Claude", siClaude),
+];
+
+function SectionHead({ title, text, center, action }: { title: ReactNode; text?: string; center?: boolean; action?: ReactNode }) {
+  return (
+    <Reveal className={center ? "mx-auto max-w-3xl text-center" : "flex flex-wrap items-end justify-between gap-6"}>
+      <div className={center ? "" : "max-w-3xl"}>
+        <h2 className="kr-h2 text-white">{title}</h2>
+        {text && <p className={`mt-5 text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg ${center ? "mx-auto max-w-2xl" : "max-w-2xl"}`}>{text}</p>}
+      </div>
+      {action}
+    </Reveal>
+  );
+}
+
+
+const open = batches.filter((b) => b.status === "open");
+const soon = batches.filter((b) => b.status === "soon");
+
+export default function TrainingPage() {
+  return (
+    <div className="kr kt">
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: "Home", item: siteUrl },
+            { name: "Academy", item: `${siteUrl}/academy` },
+          ]),
+          ...open.flatMap((b) =>
+            b.options.map((o) =>
+              buildCourseSchema({ name: o.name, description: o.text, url: `${siteUrl}${b.roadmap ?? "/academy"}`, weeks: o.months * 4 }),
+            ),
+          ),
+          buildFaqSchema(faqs)!,
+        ]}
+      />
+
+      {/* ---------- Hero ---------- */}
+      <section className="relative overflow-hidden pt-36 pb-20 sm:pt-40 lg:pt-44 lg:pb-28">
+        <div className="kr-aurora pointer-events-none absolute inset-0" />
+        <div className="kr-dots pointer-events-none absolute inset-0" />
+        <div className="wrap relative">
+          <nav aria-label="Breadcrumb" className="anim-hero mb-10 flex items-center gap-2 text-sm text-[var(--kr-muted)]">
+            <Link href="/" className="hover:text-white">Home</Link>
+            <span>/</span>
+            <span className="text-white">Academy</span>
+          </nav>
+
+          <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
+            <div className="min-w-0">
+              <h1 className="anim-hero kr-h1 text-white" style={{ animationDelay: "120ms" }}>
+                Learn to build software that ships.
+              </h1>
+              <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
+                Live, mentor-led training for students and developers. New batches launch through the year, starting with AI-Native Developer. Every batch is built around weekly projects, code reviews, problem-solving practice and interview preparation.
+              </p>
+              <div className="anim-hero mt-9 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
+                <Button href="#apply">Reserve your seat</Button>
+                <Button href="#tracks" variant="outline">Explore batches</Button>
+              </div>
+              <ul className="anim-hero kt-facts" style={{ animationDelay: "480ms" }}>
+                <li>{open.length === 1 ? "1 batch open now" : `${open.length} batches open now`}</li>
+                {soon.length > 0 && <li>{soon.length} more coming soon</li>}
+                <li>Live classes with a mentor</li>
+                <li>Fully online</li>
+              </ul>
+            </div>
+            <div className="anim-hero min-w-0" style={{ animationDelay: "300ms" }}>
+              <StudentCard batch={open[0]?.name ?? "Developer"} length={open[0]?.duration ?? "3 or 6 months"} mode="Live online" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Tools ---------- */}
+      <section className="border-y border-[var(--kr-line)] bg-[var(--kr-panel)]/40 py-10">
+        <div className="wrap">
+          <ul className="flex flex-wrap justify-center gap-2.5" aria-label="Tools you'll use in the developer batch">
+            {STACK.map((x) => (
+              <li key={x.name} className="kr-tech">
+                <svg viewBox="0 0 24 24" className="size-5" style={{ fill: x.hex }} aria-hidden>
+                  <path d={x.path} />
+                </svg>
+                {x.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- Tracks ---------- */}
+      <section id="tracks" className="sec scroll-mt-24 border-t border-[var(--kr-line)]">
+        <div className="wrap">
+          <SectionHead title="Pick your batch." text="Each batch is a live, mentor-led program with its own roadmap. Join one that is open now, or get notified when the next one launches." action={<Button href="#apply">Apply now</Button>} />
+
+          {open.map((b) => (
+            <Reveal key={b.slug} className="mt-12">
+              <div className="kr-panel p-6 sm:p-8">
+                <div className="flex flex-wrap items-end justify-between gap-6">
+                  <div className="max-w-2xl">
+                    <p className="flex flex-wrap items-center gap-3 text-sm text-[var(--kr-muted)]">
+                      <span className="kt-open">Admissions open</span> {b.duration}
+                    </p>
+                    <h3 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">{b.name}</h3>
+                    <p className="mt-3 text-base leading-relaxed text-[var(--kr-muted)]">{b.text}</p>
+                  </div>
+                  {b.roadmap && (
+                    <Link href={b.roadmap} className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[var(--kr-blue-l)]">
+                      See the weekly roadmap <Icon name="arrow" className="size-4" strokeWidth={2} />
+                    </Link>
+                  )}
+                </div>
+                <div className={`mt-8 grid gap-5 ${b.options.length > 1 ? "lg:grid-cols-2" : ""}`}>
+                  {b.options.map((o, i) => (
+                    <article key={o.slug} className={`kt-ticket ${i === 0 ? "kt-ticket-main" : ""}`}>
+                      <div className="flex flex-col gap-5 p-7 sm:p-8">
+                        <h4 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{o.name}</h4>
+                        <p className="text-[15px] leading-relaxed text-[var(--kr-muted)]">{o.text}</p>
+                        <div className="mt-auto">
+                          <a href="#apply" data-track={o.slug} className={`swap-btn ${i === 0 ? "primary" : "outline"}`}>Apply for {o.months} months</a>
+                        </div>
+                      </div>
+                      <div className="kt-stub" aria-hidden>
+                        <span className="kt-stub-n">{o.months}</span>
+                        <span>months</span>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          ))}
+
+          {soon.length > 0 && (
+            <>
+              <div className="mt-16 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h3 className="kt-h3 text-white">Next in line</h3>
+                  <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-[var(--kr-muted)]">These cards aren&apos;t printed yet. Ask to be told first, and we&apos;ll call you before the batch opens.</p>
+                </div>
+              </div>
+              <div className="mt-8 grid gap-8 md:grid-cols-2">
+                {soon.map((b, i) => (
+                  <Reveal key={b.slug} delay={i * 90} className="h-full">
+                    <article className="kt-pending h-full" style={{ ["--tone" as string]: i % 2 ? "var(--kr-adv)" : "var(--kr-ai)", ["--tilt" as string]: i % 2 ? "1deg" : "-1deg" }}>
+                      <div className="kt-pending-band">
+                        <span>Konsilience</span>
+                        <span className="kt-pending-tag">Not printed yet</span>
+                      </div>
+                      <div className="kt-pending-body">
+                        <div className="kt-pending-photo" aria-hidden>
+                          <svg viewBox="0 0 24 24" className="size-8" fill="none" stroke="currentColor" strokeWidth={1.6}><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+                        </div>
+                        <div className="min-w-0">
+                          <h4 className="text-xl font-bold tracking-tight text-white sm:text-2xl">{b.name}</h4>
+                          <p className="mt-2 text-[15px] leading-relaxed text-[var(--kr-muted)]">{b.text}</p>
+                        </div>
+                      </div>
+                      <div className="kt-pending-foot">
+                        <span className="kt-pending-lines" aria-hidden><i /><i /></span>
+                        <a href="#apply" data-track={b.options[0].slug} className="kt-notify">Notify me when it opens</a>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+            </>
+          )}
+
+          <Reveal className="mt-5">
+            <div className="kr-panel flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-5">
+              <span className="text-[15px] font-bold text-white">Every batch includes</span>
+              {included.map((x) => (
+                <span key={x} className="flex items-center gap-2 text-[15px] text-[#cdd7f0]">
+                  <Icon name="check" className="size-3.5 text-[#7ee2a8]" strokeWidth={3} />
+                  {x}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- How it works ---------- */}
+      <section id="method" className="sec scroll-mt-24 border-t border-[var(--kr-line)]">
+        <div className="wrap">
+          <SectionHead center title="Learn. Build. Review. Ship." text="The same hands-on model runs through every week: do the work, get real feedback, and finish with something you can show." />
+          <ol className="kr-flow mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
+            {steps.map((s, i) => (
+              <Reveal key={s.title} as="li" delay={i * 110} className="flex gap-5 md:flex-col">
+                <span className="kr-node">
+                  <Icon name={s.icon} className="size-6" />
+                </span>
+                <div>
+                  <h3 className="text-xl font-bold text-white">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--kr-muted)]">{s.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- What you finish with ---------- */}
+      <section id="outcomes" className="sec scroll-mt-24 border-t border-[var(--kr-line)]">
+        <div className="wrap">
+          <SectionHead title="Proof you can do the job." text="Whichever batch you join, you leave with the same things employers look for." />
+          <Reveal className="mt-12">
+            <div className="kt-sheet">
+              <div className="kt-sheet-head">
+                <span>Konsilience</span>
+                <span>End-of-batch record</span>
+              </div>
+              <ul className="kt-sheet-list">
+                {outcomes.map((o) => (
+                  <li key={o.title}>
+                    <span className="kt-tick" aria-hidden>
+                      <Icon name="check" className="size-3.5" strokeWidth={3.2} />
+                    </span>
+                    <div>
+                      <h3>{o.title}</h3>
+                      <p>{o.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <span className="kt-stamp" aria-hidden>Interview-ready</span>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- Why Konsilience ---------- */}
+      <section className="sec border-t border-[var(--kr-line)]">
+        <div className="wrap">
+          <SectionHead title="An AI company that trains." text="Not a course platform: the people teaching you ship AI for clients every week." />
+          <div className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {why.map((w, i) => (
+              <Reveal key={w.title} delay={i * 90} className="kt-why">
+                <h3 className="text-lg font-bold text-white">{w.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-[var(--kr-muted)]">{w.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Enrolment form ---------- */}
+      <section id="apply" className="kr-apply sec scroll-mt-24 border-t border-[var(--kr-line)]">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+          <div className="flex flex-col gap-6 lg:sticky lg:top-32 lg:self-start">
+            <Reveal>
+              <h2 className="kr-h2 text-white">Reserve your seat in the next batch.</h2>
+            </Reveal>
+            <Reveal delay={150}>
+              <p className="text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg">Tell us where you are and what you want to build. Our training team calls you within a few days with batch dates, fees and the right option for you.</p>
+            </Reveal>
+            <Reveal delay={220}>
+              <ul className="flex flex-col gap-3">
+                {["Small batches, seats are limited", "Student discounts available", "No payment to apply"].map((l) => (
+                  <li key={l} className="flex items-center gap-2.5 text-[15px] text-[#cdd7f0]">
+                    <Icon name="check" className="size-4 shrink-0 text-[#7ee2a8]" strokeWidth={3} />
+                    {l}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+          <Reveal delay={120}>
+            <TrainingForm />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- FAQ ---------- */}
+      <section id="faq" className="sec scroll-mt-24 border-t border-[var(--kr-line)]">
+        <div className="wrap">
+          <SectionHead title="Questions students ask." />
+          <div className="mt-12 grid items-start gap-3 lg:grid-cols-2">
+            {faqs.map((f) => (
+              <details key={f.q} className="kr-faq">
+                <summary>{f.q}</summary>
+                <p className="mt-3 text-[15px] leading-relaxed text-[var(--kr-muted)]">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Closing call to action ---------- */}
+      <section className="px-[clamp(16px,3.4vw,48px)] pb-[clamp(56px,5.5vw,110px)]">
+        <Reveal variant="zoom">
+          <div className="kr-cta relative overflow-hidden rounded-[32px] px-7 py-16 text-center sm:py-20">
+            <div className="kr-dots pointer-events-none absolute inset-0 opacity-60" />
+            <div className="relative mx-auto max-w-2xl">
+              <h2 className="kr-h2 text-white">Start building today.</h2>
+              <p className="mt-5 text-base text-white/80 sm:text-lg">Join an open batch, or tell us which one you are waiting for.</p>
+              <div className="mt-9 flex flex-wrap justify-center gap-3">
+                <Button href="#apply" variant="white">Reserve your seat</Button>
+                <Button href="/academy/developer-roadmap" variant="outline">See the developer roadmap</Button>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    </div>
+  );
+}

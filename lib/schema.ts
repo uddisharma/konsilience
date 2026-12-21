@@ -45,6 +45,26 @@ export function buildBreadcrumbSchema(crumbs: BreadcrumbItem[]) {
 }
 
 /**
+ * Schema.org Course for an Academy program, taught online by the Organization.
+ * No price is given: fees are shared on the enquiry call, so there is no Offer to list.
+ */
+export function buildCourseSchema(course: { name: string; description: string; url: string; weeks: number; syllabus?: string[] }) {
+  return {
+    "@type": "Course",
+    "name": course.name,
+    "description": course.description,
+    "url": course.url,
+    "inLanguage": "en",
+    "isAccessibleForFree": false,
+    "provider": { "@id": `${siteUrl}/#organization` },
+    "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online", "courseWorkload": `P${course.weeks}W` },
+    ...(course.syllabus && {
+      "syllabusSections": course.syllabus.map((name) => ({ "@type": "Syllabus", "name": name })),
+    }),
+  };
+}
+
+/**
  * Helper to build a Schema.org FAQPage block
  */
 export function buildFaqSchema(faqs: FaqItem[]) {

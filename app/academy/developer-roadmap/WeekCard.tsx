@@ -1,0 +1,113 @@
+"use client";
+
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { weeks } from "./data";
+import { WEEK_EVENT } from "./Roadmap";
+
+// Hero illustration for the developer roadmap: a course card with one punch hole per week.
+// Slide (or click a hole) to see what you study and build that week; Weeks 12 and 24 get the finish stamp.
+// On load the holes punch through to Week 12 once (skipped under prefers-reduced-motion).
+// Styles: roadmap.css (.kw-*).
+
+const FINISH: Record<number, string> = { 12: "3-month finish", 24: "6-month finish" };
+
+const left = (k: number, to: string): string => `${k} ${k === 1 ? "week" : "weeks"} to the ${to}`;
+const progress = (n: number): string =>
+  n < 12 ? left(12 - n, "3-month finish") : n === 12 ? "Finish here, or carry on to Week 24" : n < 24 ? left(24 - n, "6-month finish") : "The full path, done";
+
+export default function WeekCard(): ReactNode {
+  const id = useId();
+  const [n, setN] = useState(1);
+  const touched = useRef(false);
+  const w = weeks[n - 1];
+
+  // One orchestrated moment: punch weeks 1 to 12, then stop on the 3-month milestone.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const t = window.setTimeout(() => setN(12), 0);
+      return () => window.clearTimeout(t);
+    }
+    let i = 1;
+    const t = window.setInterval(() => {
+      if (touched.current || i >= 12) return window.clearInterval(t);
+      i += 1;
+      setN(i);
+    }, 90);
+    return () => window.clearInterval(t);
+  }, []);
+
+  const pick = (v: number): void => {
+    touched.current = true;
+    setN(v);
+  };
+
+  const openInRoadmap = (): void => {
+    window.dispatchEvent(new CustomEvent<number>(WEEK_EVENT, { detail: n }));
+  };
+
+  return (
+    <div className="kw">
+      <div className="kw-card">
+        <div className="kw-band">
+          <span>Konsilience</span>
+          <span className="kw-role">Course card</span>
+        </div>
+
+        <div className="kw-body" aria-live="polite">
+          <div className="kw-top">
+            <p className="kw-num">
+              <span>Week</span>
+              {String(n).padStart(2, "0")}
+            </p>
+            <span className="kw-track" data-track={w.track}>
+              {w.track}
+            </span>
+          </div>
+          <p className="kw-title">{w.title}</p>
+          <p className="kw-build">
+            <b>You build</b> {w.build}
+          </p>
+          {FINISH[n] && (
+            <span key={n} className="kw-stamp" aria-hidden>
+              {FINISH[n]}
+            </span>
+          )}
+        </div>
+
+        <div className="kw-holes" role="group" aria-label="Pick a week">
+          {[0, 12].map((from) => (
+            <div key={from} className="kw-row">
+              <span className="kw-row-label">{from === 0 ? "Both options" : "6-month option"}</span>
+              <div className="kw-row-holes">
+                {weeks.slice(from, from + 12).map((x) => (
+                  <button
+                    key={x.week}
+                    type="button"
+                    className="kw-hole"
+                    data-track={x.track}
+                    data-punched={x.week <= n || undefined}
+                    aria-current={x.week === n || undefined}
+                    aria-label={`Week ${x.week}: ${x.title}`}
+                    onClick={() => pick(x.week)}
+                  />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="kw-foot">
+          <span>{progress(n)}</span>
+          <a href={`#kr-week-${n}`} onClick={(e) => { e.preventDefault(); openInRoadmap(); }}>
+            Open Week {n}
+          </a>
+        </div>
+      </div>
+
+      <div className="kw-input">
+        <label htmlFor={id}>Slide through the 24 weeks</label>
+        <input id={id} type="range" min={1} max={24} value={n} onChange={(e) => pick(Number(e.target.value))} aria-valuetext={`Week ${n}: ${w.title}`} />
+      </div>
+    </div>
+  );
+}

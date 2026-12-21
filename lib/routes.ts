@@ -19,11 +19,17 @@ export const routeGroups: { title: string; links: Route[] }[] = [
       { label: "Our Team", href: "/about/team" },
       { label: "How We Work", href: "/how-we-work" },
       { label: "Careers", href: "/careers" },
-      { label: "Training", href: "/training" },
       { label: "Compliance", href: "/compliance" },
       { label: "Security", href: "/security" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Academy",
+    links: [
+      { label: "Konsilience Academy", href: "/academy" },
+      { label: "Developer Roadmap", href: "/academy/developer-roadmap" },
     ],
   },
   { title: "Services", links: [{ label: "All Services", href: "/services" }, { label: "Digital Marketing & Growth", href: "/digital" }, ...serviceList.map((s) => ({ label: s.name, href: `/services/${s.slug}` }))] },
