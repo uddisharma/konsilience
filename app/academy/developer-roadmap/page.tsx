@@ -94,10 +94,10 @@ export default function DeveloperRoadmapPage() {
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
             <div className="min-w-0">
               <h1 className="anim-hero kr-h1 text-white" style={{ animationDelay: "120ms" }}>
-                Build the skills to become a job-ready developer.
+                Your one plan to <br /><span className="text-[#ffb84d]">become a developer.</span>
               </h1>
               <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
-                One connected learning path: start with JavaScript and full-stack web development, then continue into microservices, system design, DevOps, cloud and AI engineering.
+                Follow one plan instead of ten playlists. JavaScript, full-stack apps, DSA and interview prep in 3 months. Stay for 6 and add system design, DevOps, cloud and AI.
               </p>
               <div className="anim-hero mt-9 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
                 <Button href="#program">Explore the program</Button>
