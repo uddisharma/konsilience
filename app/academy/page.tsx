@@ -126,10 +126,10 @@ export default function TrainingPage() {
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
             <div className="min-w-0">
               <h1 className="anim-hero kr-h1 text-white" style={{ animationDelay: "120ms" }}>
-                Learn to build software that ships.
+                Your one stop for <br /><span className="text-[#ffb84d]">a career in tech.</span>
               </h1>
               <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
-                Live, mentor-led training for students and developers. New batches launch through the year, starting with AI-Native Developer. Every batch is built around weekly projects, code reviews, problem-solving practice and interview preparation.
+                Stop jumping between ten courses. Live classes, real projects, code reviews, DSA, resume help and mock interviews are all here, with one mentor from start to finish.
               </p>
               <div className="anim-hero mt-9 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
                 <Button href="#apply">Reserve your seat</Button>
