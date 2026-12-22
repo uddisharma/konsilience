@@ -105,6 +105,11 @@ export type Batch = {
   text: string;
   /** Detailed week-by-week page, if there is one. */
   roadmap?: string;
+  /**
+   * Start date of the next batch, as "YYYY-MM-DD" (India time). Shown in the confirmation email, and
+   * enquirers get a "seats closing" reminder a few days before it. Leave it out until the date is fixed.
+   */
+  nextStart?: string;
   /** Ways to join this batch; each becomes an option in the form. */
   options: { slug: string; name: string; months: number; text: string }[];
 };
@@ -117,6 +122,9 @@ export const batches: Batch[] = [
     duration: "3 or 6 months",
     text: "From your first line of code to job-ready. Build full-stack web applications, then go further into production engineering and AI.",
     roadmap: "/academy/developer-roadmap",
+    // PLACEHOLDER: the real start date is not fixed yet. Replace it once it is. Until then the
+    // confirmation email says "starts 1 Jan 2027" and enquirers get "seats closing" from 29 Dec.
+    nextStart: "2027-01-01",
     options: [
       { slug: "developer-3", name: "Full-Stack Developer", months: 3, text: "Build complete web applications from scratch, practise problem-solving every week, and finish with a deployed project, a GitHub portfolio and interview preparation." },
       { slug: "developer-6", name: "Advanced AI-Native Developer", months: 6, text: "Everything in the 3-month option, then production engineering and AI, ending with a capstone you present live and a final technical assessment." },
@@ -144,5 +152,15 @@ export const batches: Batch[] = [
 export const programs = batches.flatMap((b) =>
   b.options.map((o) => ({ slug: o.slug, title: b.status === "soon" ? `${o.name} (coming soon, notify me)` : `${o.name} (${o.months} months)` })),
 );
+
+/** The batch and option behind an enrolment form choice (the form sends the option's title). */
+export function programFromTitle(title: string): { batch: Batch; option: Batch["options"][number] } | undefined {
+  const slug = programs.find((p) => p.title === title)?.slug;
+  for (const batch of batches) {
+    const option = batch.options.find((o) => o.slug === slug);
+    if (option) return { batch, option };
+  }
+  return undefined;
+}
 
 export const levels = ["Student (no coding yet)", "Student (I can code)", "Fresher / 0-1 yrs", "Working developer (1-3 yrs)", "Senior developer (3+ yrs)"];

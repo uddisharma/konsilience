@@ -1,14 +1,22 @@
-import nodemailer from "nodemailer";
 import { after } from "next/server";
 import { ATTRIBUTION_ROWS, clientIp, fieldReader, isEmail, passesTurnstile, rateLimited } from "@/lib/server/formGuard";
+import { sendCandidateConfirmation } from "@/lib/server/leadMessages";
+import { phoneDigits, saveLead, setZohoLeadId, type NewLead } from "@/lib/server/leads";
+import { escapeHtml as escape, mailFrom, mailTransport } from "@/lib/server/mailer";
+import { alertTeam } from "@/lib/server/teamAlert";
 import { sendLeadToZoho, type ZohoLead } from "@/lib/server/zoho";
+import { programFromTitle } from "@/lib/training";
 import { siteConfig } from "@/site.config";
 
 const SALES_EMAIL = siteConfig.contact.salesEmail;
 
-// Receives every website form (contact, free SEO audit, job application, newsletter) and emails it to
-// the sales inbox. Everything except job applications is also saved as a lead in Zoho CRM, once an admin has
-// connected it at /api/zoho/callback. Settings come from environment variables; see .env.example.
+// Receives every website form (contact, free SEO audit, job application, newsletter, training).
+//   1. Saves it in MongoDB ("leads", see lib/server/leads.ts) before anything else, so nothing is lost.
+//   2. Emails it to the sales inbox.
+//   3. After the response: creates a Zoho CRM lead with a "call within 24 hours" task (everything except
+//      job applications, once an admin has connected Zoho at /api/zoho/callback), alerts the team in Slack,
+//      and sends training candidates a confirmation by email and WhatsApp.
+// Settings come from environment variables; see .env.example.
 
 type FormType = "contact" | "audit" | "design_partner" | "training" | "application" | "newsletter";
 
@@ -18,20 +26,12 @@ const HTTP_TOO_MANY_REQUESTS = 429;
 const HTTP_SERVER_ERROR = 500;
 const HTTP_BAD_GATEWAY = 502;
 const HTTP = { badRequest: HTTP_BAD_REQUEST, forbidden: HTTP_FORBIDDEN, tooMany: HTTP_TOO_MANY_REQUESTS, serverError: HTTP_SERVER_ERROR, badGateway: HTTP_BAD_GATEWAY } as const;
-const SMTP_DEFAULT_PORT = 587; // STARTTLS
-const SMTP_IMPLICIT_TLS_PORT = 465;
 
 const BYTES_PER_KB = 1024;
 const BYTES_PER_MB = BYTES_PER_KB * BYTES_PER_KB;
 const MAX_CV_MB = 5;
 const MAX_CV_BYTES = MAX_CV_MB * BYTES_PER_MB;
 const CV_TYPES = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
-// Matches each HTML-special character: in `a<b & "c"` it matches "<", "&" and the two quotes;
-// letters, digits and spaces are never matched.
-// Tester: https://regex101.com/?regex=%5B%26%3C%3E%22%27%5D&testString=a%3Cb%20%26%20%22c%22
-const HTML_SPECIAL_RE = /[&<>"']/g;
-const HTML_ENTITIES: Readonly<Record<string, string>> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-const escape = (s: string): string => s.replace(HTML_SPECIAL_RE, (c) => HTML_ENTITIES[c] ?? c);
 
 const bad = (error: string, status: number = HTTP.badRequest): Response => Response.json({ ok: false, error }, { status });
 
@@ -171,34 +171,51 @@ export async function POST(request: Request) {
   }
   rows.push(...ATTRIBUTION_ROWS.map(([label, key]): [string, string] => [label, get(key)]));
 
-  // Runs after the response is sent, so Zoho never slows the form down. It still runs if the
-  // email below fails, so the lead is not lost.
-  if (lead) {
-    const zohoLead: ZohoLead = { ...lead, details: rows };
-    after(() => sendLeadToZoho(zohoLead));
-  }
+  // 1. Save first, so the lead survives even if email, Zoho and Slack all fail.
+  const track = type === "training" ? get("track") : "";
+  const record: NewLead = {
+    type,
+    formLabel: lead?.formLabel ?? "Job application",
+    name,
+    email,
+    phone: get("phone") || undefined,
+    phoneDigits: phoneDigits(get("phone")),
+    company: lead?.company || undefined,
+    track: track || undefined,
+    batch: track ? programFromTitle(track)?.batch.slug : undefined,
+    details: rows,
+    source,
+  };
+  const saved = await saveLead(record);
+  // Job applications carry the CV only in the email, so they still need the email to succeed.
+  const safelyStored = !!saved && type !== "application";
 
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_SECURE, MAIL_FROM, MAIL_TO } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+  // 3. Runs after the response is sent, so none of it slows the form down. It still runs if the
+  // email below fails.
+  after(async () => {
+    const zohoLeadId = lead ? await sendLeadToZoho({ ...lead, details: rows }) : undefined;
+    if (saved?._id && zohoLeadId) await setZohoLeadId(saved._id, zohoLeadId);
+    await Promise.all([
+      lead && type !== "newsletter" ? alertTeam(saved ?? record, zohoLeadId) : undefined,
+      saved ? sendCandidateConfirmation(saved) : undefined,
+    ]);
+  });
+
+  // 2. Email the sales inbox.
+  const transporter = mailTransport();
+  if (!transporter) {
     console.error("[contact] SMTP is not configured: set SMTP_HOST, SMTP_USER and SMTP_PASS");
+    if (safelyStored) return Response.json({ ok: true });
     return bad(`Our form is temporarily unavailable. Please email ${SALES_EMAIL}.`, HTTP.serverError);
   }
 
-  const port = Number(SMTP_PORT || SMTP_DEFAULT_PORT);
-  const transporter = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port,
-    secure: SMTP_SECURE ? SMTP_SECURE === "true" : port === SMTP_IMPLICIT_TLS_PORT,
-    auth: { user: SMTP_USER, pass: SMTP_PASS },
-  });
-
   // Leads always reach the sales inbox, plus any other address set in MAIL_TO.
-  const mailTo = MAIL_TO || SALES_EMAIL;
+  const mailTo = process.env.MAIL_TO || SALES_EMAIL;
   const to = lead && !mailTo.toLowerCase().includes(SALES_EMAIL) ? `${SALES_EMAIL}, ${mailTo}` : mailTo;
 
   try {
     const info = await transporter.sendMail({
-      from: MAIL_FROM || `Konsilience Website <${SMTP_USER}>`,
+      from: mailFrom(),
       to,
       replyTo: name ? `${name} <${email}>` : email,
       subject,
@@ -210,6 +227,7 @@ export async function POST(request: Request) {
     if (info.rejected.length) console.error("[contact] mail server refused recipients", info.rejected);
   } catch (err) {
     console.error("[contact] sendMail failed", err);
+    if (safelyStored) return Response.json({ ok: true });
     return bad(`We couldn't send your message right now. Please email ${SALES_EMAIL}.`, HTTP.badGateway);
   }
 
