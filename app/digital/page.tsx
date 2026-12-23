@@ -15,7 +15,7 @@ import "./digital.css";
 
 export const metadata: Metadata = {
   title: "Digital Marketing & Performance Growth Agency",
-  description: "AI-driven digital marketing, technical SEO, multi-channel PPC, conversion rate optimization, and growth engineering delivering 4.8x average ROAS.",
+  description: "AI-driven digital marketing, technical SEO, multi-channel PPC, conversion rate optimization, and growth engineering built to grow your ROAS.",
   keywords: [
     "Digital Marketing Agency",
     "Performance Marketing Agency",
@@ -158,7 +158,7 @@ const faqs = [
   },
   {
     q: "What return on ad spend (ROAS) can we expect?",
-    a: "While outcomes depend on industry margins and product-market fit, our cross-client average blended ROAS is 4.8x on paid acquisition, paired with a 35%–45% reduction in customer acquisition cost (CAC) within the first 90 days of engagement.",
+    a: "Outcomes depend on your industry margins and product-market fit, so we don't quote a fixed number. We build campaigns to improve your blended ROAS on paid acquisition and bring down customer acquisition cost (CAC), and we report both transparently from the first month.",
   },
   {
     q: "Do we retain full ownership of our ad accounts and conversion pixels?",
@@ -187,7 +187,7 @@ const platforms = [
 
 // Headline numbers shown in the cream band under the hero.
 const stats: [string, string][] = [
-  ["4.8x", "Average client ROAS"],
+  ["ROAS-led", "Paid campaigns"],
   ["$25M+", "Ad spend managed"],
   ["240%+", "Organic search lift"],
   ["60%", "Cost advantage"],

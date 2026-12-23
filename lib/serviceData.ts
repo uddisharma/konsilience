@@ -120,9 +120,9 @@ export const serviceData: Record<string, ServiceDetailData> = {
   },
   "performance-marketing": {
     heroStats: [
-      ["4.8x", "Average Client ROAS"],
+      ["ROAS-led", "Paid campaigns"],
       ["$25M+", "Ad Spend Engineered"],
-      ["-38%", "CPA Reduction"],
+      ["Lower", "CPA & CAC focus"],
       ["Omnichannel", "Google, Meta & LinkedIn"],
     ],
     deliverables: [

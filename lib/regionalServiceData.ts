@@ -2406,13 +2406,13 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "digital-marketing-agency-dubai",
     h1: "Digital Marketing & Performance Agency in Dubai, UAE",
     metaTitle: "Digital Marketing Agency Dubai, UAE | Konsilience AE",
-    metaDescription: "Leading digital marketing & performance agency for Dubai & UAE enterprises. AI-driven PPC, bilingual Arabic/English SEO, social growth, and full-funnel CRO delivering 4.8x ROAS.",
+    metaDescription: "Leading digital marketing & performance agency for Dubai & UAE enterprises. AI-driven PPC, bilingual Arabic/English SEO, social growth, and full-funnel CRO built to grow ROAS.",
     eyebrow: "Dubai • UAE Growth & Performance Studio",
     tagline: "Data-driven performance marketing, multi-channel customer acquisition, and conversion engineering for Dubai's ambitious brands.",
     currency: "AED",
     currencySymbol: "AED ",
     heroStats: [
-      ["4.8x", "Avg Client ROAS in UAE"],
+      ["ROAS-led", "UAE campaigns"],
       ["90 Min", "Timezone Sync (GST vs IST)"],
       ["Lower cost", "vs Dubai Studios"],
       ["Bilingual", "Arabic RTL & English Fluent"],
@@ -2582,8 +2582,8 @@ export const regionalServicesList: RegionalService[] = [
     currency: "USD",
     currencySymbol: "$",
     heroStats: [
-      ["4.6x", "Average Client ROAS"],
-      ["-38%", "Lower Customer Acquisition Cost"],
+      ["ROAS-led", "Paid campaigns"],
+      ["Lower", "Customer Acquisition Cost"],
       ["Lower cost", "vs US Consultancies"],
       ["100%", "Transparent Ad Account Ownership"],
     ],
@@ -2668,7 +2668,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "GBP",
     currencySymbol: "£",
     heroStats: [
-      ["4.9x", "Average Client ROAS"],
+      ["ROAS-led", "Paid campaigns"],
       ["4.5 Hours", "Overlapping Daily Sync with London"],
       ["Lower cost", "vs Central London Studios"],
       ["Built to", "UK GDPR & PECR"],
@@ -2753,7 +2753,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "CAD",
     currencySymbol: "C$",
     heroStats: [
-      ["4.7x", "Average Client ROAS"],
+      ["ROAS-led", "Paid campaigns"],
       ["Bilingual", "English & French Canadian Campaigns"],
       ["Lower cost", "vs Local Canadian Agencies"],
       ["Built to", "PIPEDA & CASL anti-spam"],
@@ -2838,7 +2838,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "AUD",
     currencySymbol: "A$",
     heroStats: [
-      ["4.8x", "Average Client ROAS"],
+      ["ROAS-led", "Paid campaigns"],
       ["Top 3", "Rankings on Google.com.au"],
       ["Lower cost", "vs Sydney Agencies"],
       ["Built to", "Australian Privacy Principles"],
@@ -2923,7 +2923,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "SAR",
     currencySymbol: "SAR ",
     heroStats: [
-      ["5.1x", "Average Client ROAS in KSA"],
+      ["ROAS-led", "KSA campaigns"],
       ["Arabic First", "Culturally Native Copy & Visuals"],
       ["Lower cost", "vs Riyadh Studios"],
       ["Built to", "KSA PDPL & CITC"],
@@ -3008,7 +3008,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "EUR",
     currencySymbol: "€",
     heroStats: [
-      ["4.7x", "Average Client ROAS"],
+      ["ROAS-led", "Paid campaigns"],
       ["Built to", "EU GDPR & TTDSG"],
       ["Lower cost", "vs German Agencies"],
       ["B2B Focus", "Enterprise & Mittelstand Lead Gen"],
