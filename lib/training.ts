@@ -122,9 +122,9 @@ export const batches: Batch[] = [
     duration: "3 or 6 months",
     text: "From your first line of code to job-ready. Build full-stack web applications, then go further into production engineering and AI.",
     roadmap: "/academy/developer-roadmap",
-    // PLACEHOLDER: the real start date is not fixed yet. Replace it once it is. Until then the
-    // confirmation email says "starts 1 Jan 2027" and enquirers get "seats closing" from 29 Dec.
-    nextStart: "2027-01-01",
+    // No nextStart until the launch date is confirmed. Without it the confirmation email says the
+    // date will be confirmed on the call, and no "seats closing" reminders are sent.
+    // Add it as "YYYY-MM-DD" once the date is fixed.
     options: [
       { slug: "developer-3", name: "Full-Stack Developer", months: 3, text: "Build complete web applications from scratch, practise problem-solving every week, and finish with a deployed project, a GitHub portfolio and interview preparation." },
       { slug: "developer-6", name: "Advanced AI-Native Developer", months: 6, text: "Everything in the 3-month option, then production engineering and AI, ending with a capstone you present live and a final technical assessment." },

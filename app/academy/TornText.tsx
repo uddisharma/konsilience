@@ -6,7 +6,7 @@ import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 // On load the sheet drops in, shakes, rips open, and the words jump out one by one while scraps fly off.
 // Hovering or tapping the paper makes the words hop and throws the scraps again.
 // The paper is an SVG drawn in em units (100 units = 1em), so it scales with the heading. It is sized for
-// about 14 characters; for longer or shorter text change W. Styles and the rip animation: training.css (.kt-torn*).
+// about 14 characters; for longer or shorter text change W. Styles and the rip animation: academy.css (.kc-torn*).
 
 const W = 800;
 const H = 230;
@@ -92,8 +92,8 @@ export default function TornText({ text }: { text: string }): ReactNode {
   };
 
   return (
-    <span className="kt-torn" onPointerEnter={replay} onPointerDown={replay}>
-      <svg className="kt-torn-paper" viewBox={`0 0 ${W} ${H}`} aria-hidden>
+    <span className="kc-torn" onPointerEnter={replay} onPointerDown={replay}>
+      <svg className="kc-torn-paper" viewBox={`0 0 ${W} ${H}`} aria-hidden>
         <defs>
           <linearGradient id="torn-inside" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#02050f" />
@@ -119,10 +119,10 @@ export default function TornText({ text }: { text: string }): ReactNode {
             <path key={y} d={`M0 ${y}H${W}`} stroke="#a9bdea" />
           ))}
         </g>
-        <g className="kt-torn-rip">
+        <g className="kc-torn-rip">
           <path d={hole(6)} fill="#ffffff" />
           <path d={hole()} fill="url(#torn-inside)" />
-          <g className="kt-torn-flaps">
+          <g className="kc-torn-flaps">
             {TOP_FLAPS.map((f) => (
               <path key={f[0]} d={flap(f, -1)} fill="url(#torn-flap-top)" />
             ))}
@@ -132,21 +132,21 @@ export default function TornText({ text }: { text: string }): ReactNode {
           </g>
         </g>
       </svg>
-      <span key={`words-${plays}`} className={plays ? "kt-torn-words kt-torn-again" : "kt-torn-words"}>
+      <span key={`words-${plays}`} className={plays ? "kc-torn-words kc-torn-again" : "kc-torn-words"}>
         {text.split(" ").map((word, i) => (
           <span key={word}>
             {i > 0 && " "}
-            <span className="kt-torn-word" style={{ "--i": i } as CSSProperties}>
+            <span className="kc-torn-word" style={{ "--i": i } as CSSProperties}>
               {word}
             </span>
           </span>
         ))}
       </span>
-      <span key={`scraps-${plays}`} className={plays ? "kt-torn-scraps kt-torn-again" : "kt-torn-scraps"} aria-hidden>
+      <span key={`scraps-${plays}`} className={plays ? "kc-torn-scraps kc-torn-again" : "kc-torn-scraps"} aria-hidden>
         {SCRAPS.map(([label, x, y, spin, delay]) => (
           <span
             key={`${x},${y}`}
-            className={label ? "kt-scrap" : "kt-scrap kt-scrap-bit"}
+            className={label ? "kc-scrap" : "kc-scrap kc-scrap-bit"}
             data-label={label}
             style={{ "--x": `${x}em`, "--y": `${y}em`, "--spin": `${spin}deg`, "--wait": `${delay}ms` } as CSSProperties}
           />

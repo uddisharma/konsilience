@@ -7,7 +7,7 @@ import { WEEK_EVENT } from "./Roadmap";
 // Hero illustration for the developer roadmap: a course card with one punch hole per week.
 // Slide (or click a hole) to see what you study and build that week; Weeks 12 and 24 get the finish stamp.
 // On load the holes punch through to Week 12 once (skipped under prefers-reduced-motion).
-// Styles: roadmap.css (.kw-*).
+// Styles: academy.css (.kc-course-*).
 
 const FINISH: Record<number, string> = { 12: "3-month finish", 24: "6-month finish" };
 
@@ -46,44 +46,44 @@ export default function WeekCard(): ReactNode {
   };
 
   return (
-    <div className="kw">
-      <div className="kw-card">
-        <div className="kw-band">
+    <div className="kc-course">
+      <div className="kc-course-card">
+        <div className="kc-course-band">
           <span>Konsilience</span>
-          <span className="kw-role">Course card</span>
+          <span className="kc-course-role">Course card</span>
         </div>
 
-        <div className="kw-body" aria-live="polite">
-          <div className="kw-top">
-            <p className="kw-num">
+        <div className="kc-course-body" aria-live="polite">
+          <div className="kc-course-top">
+            <p className="kc-course-num">
               <span>Week</span>
               {String(n).padStart(2, "0")}
             </p>
-            <span className="kw-track" data-track={w.track}>
+            <span className="kc-course-track" data-track={w.track}>
               {w.track}
             </span>
           </div>
-          <p className="kw-title">{w.title}</p>
-          <p className="kw-build">
+          <p className="kc-course-title">{w.title}</p>
+          <p className="kc-course-build">
             <b>You build</b> {w.build}
           </p>
           {FINISH[n] && (
-            <span key={n} className="kw-stamp" aria-hidden>
+            <span key={n} className="kc-course-stamp" aria-hidden>
               {FINISH[n]}
             </span>
           )}
         </div>
 
-        <div className="kw-holes" role="group" aria-label="Pick a week">
+        <div className="kc-course-holes" role="group" aria-label="Pick a week">
           {[0, 12].map((from) => (
-            <div key={from} className="kw-row">
-              <span className="kw-row-label">{from === 0 ? "Both options" : "6-month option"}</span>
-              <div className="kw-row-holes">
+            <div key={from} className="kc-course-row">
+              <span className="kc-course-row-label">{from === 0 ? "Both options" : "6-month option"}</span>
+              <div className="kc-course-row-holes">
                 {weeks.slice(from, from + 12).map((x) => (
                   <button
                     key={x.week}
                     type="button"
-                    className="kw-hole"
+                    className="kc-course-hole"
                     data-track={x.track}
                     data-punched={x.week <= n || undefined}
                     aria-current={x.week === n || undefined}
@@ -96,15 +96,15 @@ export default function WeekCard(): ReactNode {
           ))}
         </div>
 
-        <div className="kw-foot">
+        <div className="kc-course-foot">
           <span>{progress(n)}</span>
-          <a href={`#kr-week-${n}`} onClick={(e) => { e.preventDefault(); openInRoadmap(); }}>
+          <a href={`#kc-week-${n}`} onClick={(e) => { e.preventDefault(); openInRoadmap(); }}>
             Open Week {n}
           </a>
         </div>
       </div>
 
-      <div className="kw-input">
+      <div className="kc-course-input">
         <label htmlFor={id}>Slide through the 24 weeks</label>
         <input id={id} type="range" min={1} max={24} value={n} onChange={(e) => pick(Number(e.target.value))} aria-valuetext={`Week ${n}: ${w.title}`} />
       </div>
