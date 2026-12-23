@@ -13,6 +13,11 @@ const nextConfig: NextConfig = {
   // Every removed or renamed URL gets a 301 here (logged in docs/CHANGELOG.md).
   async redirects() {
     return [
+      // konsilience.net serves a full duplicate of the site from the same deployment, which Google
+      // reads as a second copy. Send every .net URL permanently to the same path on the .tech site.
+      // Matching is on the Host header, so it covers http and https; www and non-www are two rules.
+      { source: "/:path*", has: [{ type: "host", value: "konsilience.net" }], destination: "https://www.konsilience.tech/:path*", statusCode: MOVED_PERMANENTLY },
+      { source: "/:path*", has: [{ type: "host", value: "www.konsilience.net" }], destination: "https://www.konsilience.tech/:path*", statusCode: MOVED_PERMANENTLY },
       // Duplicate of /llms.txt under a non-standard name.
       { source: "/llm.txt", destination: "/llms.txt", statusCode: MOVED_PERMANENTLY },
       // Shorter slugs (2026-11-28): /trasys-ai → /trasys, /ai-solutions → /ai, /digital-marketing → /digital.
