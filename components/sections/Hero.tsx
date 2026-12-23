@@ -1,4 +1,5 @@
 import { heroTags } from "@/lib/content";
+import { getClutchRating } from "@/lib/clutch";
 import ClutchBadge from "../ClutchBadge";
 import Button from "../ui/Button";
 import BrandIcon, { type BrandName } from "../ui/BrandIcon";
@@ -8,7 +9,8 @@ import HeroCanvas from "./HeroCanvas";
 
 const lines = ["Engineering the Next", "Generation of Digital", "Systems with AI"];
 
-export default function Hero() {
+export default async function Hero() {
+  const clutchRating = await getClutchRating();
   return (
     <section className="relative overflow-hidden bg-black">
       <div className="relative flex min-h-[min(100svh,820px)] flex-col justify-center pt-36 lg:pt-40">
@@ -37,7 +39,7 @@ export default function Hero() {
             <div className="anim-hero mt-10 flex flex-wrap items-center gap-x-8 gap-y-5" style={{ animationDelay: "700ms" }}>
               <Button>Book a Free Consultation</Button>
               {/* Clutch review badge; renders nothing until consent allows third-party embeds */}
-              <ClutchBadge />
+              <ClutchBadge rating={clutchRating} />
             </div>
           </div>
 
