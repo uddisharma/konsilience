@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Counts from 0 to `value` with an ease-out curve once visible.
+// Renders `value` on the server and before scroll (so crawlers and no-JS readers see the real
+// number, not "0"), then counts up from 0 to `value` with an ease-out curve once it scrolls in.
 export default function Counter({ value, suffix = "", duration = 2000 }: { value: number; suffix?: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
 
   useEffect(() => {
     const el = ref.current;
