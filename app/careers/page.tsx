@@ -8,7 +8,7 @@ import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
 import { jobs } from "@/lib/catalog";
-import { brand, facts } from "@/lib/content";
+import { brand, facts, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -43,10 +43,10 @@ export default function CareersPage() {
         crumbs={[{ label: "Careers" }]}
         eyebrow="We're hiring"
         title={["Build What's Next", <span key="w" className="text-primary">With Us</span>]}
-        text="Join a small, senior, AI-first team building SaaS platforms, apps and AI systems from Mohali."
+        text={`Join a small, senior, AI-first team building SaaS platforms, apps and AI systems from ${office.city}.`}
         actions={<Button href="#openings">View Open Roles</Button>}
         aside={<SiteImg img={image("careers")} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}
-        stats={[["35+", "Projects done"], [String(facts.industries), "Industries served"], ["AI-first", "Tooling"], ["HQ", "Mohali, Punjab"]]}
+        stats={[["35+", "Projects done"], [String(facts.industries), "Industries served"], ["AI-first", "Tooling"], ["HQ", `${office.city}, ${office.region}`]]}
       />
 
       <section className="sec bg-black">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siClaude, siDocker, siExpress, siGit, siGithub, siJavascript, siMongodb, siMysql, siNodedotjs, siPostman, siReact, siTypescript } from "simple-icons";
 import JsonLd from "@/components/JsonLd";
 import { AcademyFaq, ClosingBanner, SectionHead } from "./Sections";
 import StudentCard from "./StudentCard";
+import ToolStrip, { type Tool } from "./ToolStrip";
 import TornText from "./TornText";
 import TrainingForm from "@/components/TrainingForm";
 import Button from "@/components/ui/Button";
@@ -71,17 +71,36 @@ const faqs = [
   { q: "Which batch should I join?", a: "If you are starting out, join the AI-Native Developer batch. New batches such as DevOps and AI/ML are on the way: pick one in the form and we will tell you when it opens. Not sure? Our team will help you decide on the call." },
 ];
 
-// Tools in the current developer batch, with their brand marks (simple-icons, CC0). Dark marks are drawn white so they show on the navy page.
-type Tool = { name: string; path: string; hex: string };
-const mark = (name: string, si: { path: string; hex: string }): Tool => {
-  const n = parseInt(si.hex, 16);
-  const lum = 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
-  return { name, path: si.path, hex: lum < 120 ? "#ffffff" : `#${si.hex}` };
-};
+// Tools across all Academy tech stacks, not only the current developer batch.
 const STACK: Tool[] = [
-  mark("JavaScript", siJavascript), mark("TypeScript", siTypescript), mark("React", siReact), mark("Node.js", siNodedotjs), mark("Express", siExpress),
-  mark("MongoDB", siMongodb), mark("MySQL", siMysql), mark("Postman", siPostman), mark("Git", siGit), mark("GitHub", siGithub), mark("Docker", siDocker), mark("Claude", siClaude),
+  { name: "HTML", logo: "html" },
+  { name: "CSS", logo: "css" },
+  { name: "JavaScript", logo: "javascript" },
+  { name: "TypeScript", logo: "typescript" },
+  { name: "React", logo: "react" },
+  { name: "Next.js", logo: "nextjs" },
+  { name: "Node.js", logo: "nodejs" },
+  { name: "Python", logo: "python" },
+  { name: "Django", logo: "django" },
+  { name: "FastAPI", logo: "fastapi" },
+  { name: "MongoDB", logo: "mongodb" },
+  { name: "MySQL", logo: "mysql" },
+  { name: "PostgreSQL", logo: "postgresql" },
+  { name: "Git", logo: "git" },
+  { name: "System Design", icon: "layers" },
+  { name: "Microservices", icon: "grid" },
+  { name: "Docker", logo: "docker" },
+  { name: "Kubernetes", logo: "kubernetes" },
+  { name: "Linux", logo: "linux" },
+  { name: "AWS", logo: "aws" },
+  { name: "CI/CD", icon: "rocket" },
+  { name: "Terraform", logo: "terraform" },
+  { name: "LangChain", logo: "langchain" },
+  { name: "AI Agents", icon: "agent" },
+  { name: "RAG", icon: "search" },
 ];
+const half = Math.ceil(STACK.length / 2);
+const STACK_ROWS = [{ tools: STACK.slice(0, half) }, { tools: STACK.slice(half) }];
 
 const open = batches.filter((b) => b.status === "open");
 const soon = batches.filter((b) => b.status === "soon");
@@ -142,20 +161,7 @@ export default function TrainingPage() {
       </section>
 
       {/* ---------- Tools ---------- */}
-      <section className="border-y border-[var(--kc-line)] bg-[var(--kc-panel)]/40 py-10">
-        <div className="wrap">
-          <ul className="flex flex-wrap justify-center gap-2.5" aria-label="Tools you'll use in the developer batch">
-            {STACK.map((x) => (
-              <li key={x.name} className="kc-tech">
-                <svg viewBox="0 0 24 24" className="size-5" style={{ fill: x.hex }} aria-hidden>
-                  <path d={x.path} />
-                </svg>
-                {x.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <ToolStrip rows={STACK_ROWS} label="Tools and skills across the Academy" />
 
       {/* ---------- Hook: tutorials vs this batch ---------- */}
       <section className="sec">

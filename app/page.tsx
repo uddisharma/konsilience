@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import AcademyBand from "@/components/sections/AcademyBand";
 import AiSection from "@/components/sections/AiSection";
-import Awards from "@/components/sections/Awards";
+import FindUs from "@/components/sections/FindUs";
 import CaseStudies from "@/components/sections/CaseStudies";
 import Clients from "@/components/sections/Clients";
 import Compliance from "@/components/sections/Compliance";
@@ -31,7 +31,7 @@ export default function Home() {
       <AcademyBand />
       <GrowthCta />
       <Stats />
-      <Awards />
+      <FindUs />
       <AiSection />
       <Testimonials />
       <Clients />

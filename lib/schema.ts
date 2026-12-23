@@ -14,7 +14,7 @@ const toPostalAddress = (a: { street: string; city: string; region: string; post
   "addressCountry": a.countryCode,
 });
 
-// Where the team works (Mohali): ProfessionalService, LocalBusiness, job location.
+// Operating office (Mohali): ProfessionalService, LocalBusiness, job location. Registered office (Jind) is below.
 const postalAddress = toPostalAddress(siteConfig.office);
 // Registered (legal) office (Jind): the Organization entity.
 const registeredAddress = toPostalAddress(siteConfig.registeredOffice);
@@ -48,7 +48,7 @@ export function buildBreadcrumbSchema(crumbs: BreadcrumbItem[]) {
  * Schema.org Course for an Academy program, taught online by the Organization.
  * No price is given: fees are shared on the enquiry call, so there is no Offer to list.
  */
-export function buildCourseSchema(course: { name: string; description: string; url: string; weeks: number; syllabus?: string[] }) {
+export function buildCourseSchema(course: { name: string; description: string; url: string; weeks: number; syllabus?: string[]; teaches?: string[] }) {
   return {
     "@type": "Course",
     "name": course.name,
@@ -58,6 +58,7 @@ export function buildCourseSchema(course: { name: string; description: string; u
     "isAccessibleForFree": false,
     "provider": { "@id": `${siteUrl}/#organization` },
     "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online", "courseWorkload": `P${course.weeks}W` },
+    ...(course.teaches && { "teaches": course.teaches }),
     ...(course.syllabus && {
       "syllabusSections": course.syllabus.map((name) => ({ "@type": "Syllabus", "name": name })),
     }),
@@ -107,6 +108,14 @@ export function getGlobalSchema() {
         ...(isSet(siteConfig.company.incorporatedYear) ? { "foundingDate": siteConfig.company.incorporatedYear } : {}),
         "sameAs": sameAs,
         "address": registeredAddress,
+        // GSTIN is India's VAT-type number; schema.org has no CIN property, so it goes in as a named identifier.
+        "vatID": siteConfig.company.gstin,
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "CIN",
+          "name": "Corporate Identification Number",
+          "value": siteConfig.company.cin,
+        },
         "contactPoint": [
           {
             "@type": "ContactPoint",

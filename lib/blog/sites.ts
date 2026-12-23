@@ -1,4 +1,5 @@
 import type { Site } from "./schema";
+import { siteConfig } from "@/site.config";
 
 /*
  * Where each site's blog lives and how its posts are written.
@@ -31,7 +32,7 @@ export const siteConfigs: Record<Site, SiteConfig> = {
       label: "Book a 15-min call",
       href: "/contact#book",
     },
-    guidelines: `Konsilience is a software, AI and growth studio (Mohali, India; clients worldwide).
+    guidelines: `Konsilience is a software, AI and growth studio (${siteConfig.office.city}, ${siteConfig.office.country}; clients worldwide).
 Audience: founders, CTOs and marketing heads at small and mid-size businesses.
 Goal: Google and AI-search traffic that turns into audit requests and discovery calls.
 

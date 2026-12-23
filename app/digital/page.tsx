@@ -15,7 +15,7 @@ import "./digital.css";
 
 export const metadata: Metadata = {
   title: "Digital Marketing & Performance Growth Agency",
-  description: "AI-driven digital marketing, technical SEO, multi-channel PPC, conversion rate optimization, and growth engineering delivering 4.8x average ROAS.",
+  description: "AI-driven digital marketing, technical SEO, multi-channel PPC, conversion rate optimization, and growth engineering built to grow your ROAS.",
   keywords: [
     "Digital Marketing Agency",
     "Performance Marketing Agency",
@@ -94,8 +94,8 @@ const differentiators = [
     text: "You retain full administrative ownership of every Google Ads, Meta, LinkedIn, and GA4 property from day one. Zero hidden markups, zero proprietary locks, and complete financial transparency.",
   },
   {
-    title: "60% Cost Advantage via Dedicated Growth Pods",
-    text: "Access senior digital strategists, full-stack developers, copywriters, and performance media buyers at 55%–65% lower rates than boutique London, New York, or Dubai agencies.",
+    title: "Strong Cost Advantage via Dedicated Growth Pods",
+    text: "Access senior digital strategists, full-stack developers, copywriters, and performance media buyers at lower rates than boutique London, New York, or Dubai agencies.",
   },
 ];
 
@@ -104,49 +104,49 @@ const regionalHubs = [
     city: "Dubai & UAE",
     service: "Digital Marketing & Bilingual Arabic/EN SEO",
     href: "/ae/digital-marketing-agency-dubai",
-    savings: "60% Cost Advantage",
+    savings: "Strong Cost Advantage",
     highlight: "UAE PDPL & GCC Ad Fluency",
   },
   {
     city: "United States",
     service: "B2B SaaS Demand Gen & Enterprise PPC",
     href: "/us/digital-marketing-agency-usa",
-    savings: "65% Cost Advantage",
-    highlight: "Silicon Valley Growth Velocity",
+    savings: "Strong Cost Advantage",
+    highlight: "Enterprise Growth Velocity",
   },
   {
     city: "London & UK",
     service: "UK GDPR-Compliant PPC & Growth Engineering",
     href: "/uk/digital-marketing-agency-london",
-    savings: "60% Cost Advantage",
+    savings: "Strong Cost Advantage",
     highlight: "4.5h Overlapping London Sync",
   },
   {
     city: "Canada (Toronto)",
     service: "Bilingual English/French Digital Marketing",
     href: "/ca/digital-marketing-agency-canada",
-    savings: "60% Cost Advantage",
+    savings: "Strong Cost Advantage",
     highlight: "PIPEDA & CASL Compliant",
   },
   {
     city: "Australia (Sydney)",
     service: "Google.com.au SEO & Performance Ads",
     href: "/au/digital-marketing-agency-australia",
-    savings: "60% Cost Advantage",
+    savings: "Strong Cost Advantage",
     highlight: "Morning Timezone Alignment",
   },
   {
     city: "Saudi Arabia (Riyadh)",
     service: "Arabic-First Performance & Snapchat Marketing",
     href: "/sa/digital-marketing-agency-saudi-arabia",
-    savings: "55% Cost Advantage",
+    savings: "Strong Cost Advantage",
     highlight: "Vision 2030 Directives",
   },
   {
     city: "Germany & DACH",
     service: "GDPR/TTDSG B2B Lead Gen & Technical SEO",
     href: "/de/digital-marketing-agency-germany",
-    savings: "55% Cost Advantage",
+    savings: "Strong Cost Advantage",
     highlight: "Mittelstand B2B Focus",
   },
 ];
@@ -158,7 +158,7 @@ const faqs = [
   },
   {
     q: "What return on ad spend (ROAS) can we expect?",
-    a: "While outcomes depend on industry margins and product-market fit, our cross-client average blended ROAS is 4.8x on paid acquisition, paired with a 35%–45% reduction in customer acquisition cost (CAC) within the first 90 days of engagement.",
+    a: "Outcomes depend on your industry margins and product-market fit, so we don't quote a fixed number. We build campaigns to improve your blended ROAS on paid acquisition and bring down customer acquisition cost (CAC), and we report both transparently from the first month.",
   },
   {
     q: "Do we retain full ownership of our ad accounts and conversion pixels?",
@@ -187,7 +187,7 @@ const platforms = [
 
 // Headline numbers shown in the cream band under the hero.
 const stats: [string, string][] = [
-  ["4.8x", "Average client ROAS"],
+  ["ROAS-led", "Paid campaigns"],
   ["$25M+", "Ad spend managed"],
   ["240%+", "Organic search lift"],
   ["60%", "Cost advantage"],

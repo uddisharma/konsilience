@@ -22,6 +22,9 @@ export const siteConfig = {
     teamSince: TEAM_SINCE_YEAR,
     // Year Konsilience Private Limited was incorporated. Enables schema foundingDate when set.
     incorporatedYear: "2026",
+    // Government registration numbers, supplied 2026-12-23. Footer small print and legal pages.
+    cin: "U62011HR2026PTC152039",
+    gstin: "06AANCK3506B1ZW",
   },
 
   contact: {
@@ -33,21 +36,17 @@ export const siteConfig = {
     mapEmbedUrl: "https://maps.app.goo.gl/Q32z4k1Q3Q4Q3Q4Q7?g_st=ic", // optional: Google Maps "Embed a map" link for /contact
   },
 
-  // {{ADDRESS}}: where the team works. Footer, /contact, ProfessionalService/LocalBusiness schema.
+  // Operating office — where the team works (matches the Google Business Profile). Footer, /contact,
+  // ProfessionalService/LocalBusiness schema. The legal registered office (Jind) is separate, below.
   office: {
-    label: "Headquarters", // live
-    // city: "Mohali", // live
-    // region: "Punjab", // live
-    country: "India", // live
-    countryCode: "IN", // live
-    // street: "Industrial Area, Sector 75, Sahibzada Ajit Singh Nagar", 
-    street: "1034/25, Ground Floor, Bhatnagar Colony",
-    city: "Jind",
-    region: "Haryana",
-    postalCode: "126102",
-
-    // postalCode: "160071",
-    hours: "Mon – Fri, 9:30 AM – 6:30 PM IST", // live
+    label: "Headquarters",
+    street: "Industrial Area, Sector 75, Sahibzada Ajit Singh Nagar",
+    city: "Mohali",
+    region: "Punjab",
+    postalCode: "160071",
+    country: "India",
+    countryCode: "IN",
+    hours: "Mon – Fri, 9:30 AM – 6:30 PM IST",
   },
 
   // Registered (legal) office of Konsilience Private Limited, confirmed 2026-11-17. Organization schema, footer small print.
@@ -180,6 +179,12 @@ export const officeAddressLines = [
 
 const r = siteConfig.registeredOffice;
 export const registeredOfficeLine = `${r.street}, ${r.city}, ${r.region} ${r.postalCode}, ${r.country}`;
+
+/** Company registration numbers as [label, value], in display order. */
+export const companyRegistrations = [
+  ["CIN", siteConfig.company.cin],
+  ["GSTIN", siteConfig.company.gstin],
+] as const;
 
 // Opening line pre-filled in WhatsApp; the visitor can edit it before sending.
 const WHATSAPP_GREETING = "Hi Konsilience, I'd like to talk about a project.";

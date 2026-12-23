@@ -9,7 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import SiteChrome from "@/components/SiteChrome";
 import SmoothScroll from "@/components/SmoothScroll";
 import ThemePicker from "@/components/ThemePicker";
-import { brand } from "@/lib/content";
+import { brand, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 import { themeBootScript } from "@/lib/theme";
 import { xHandle } from "@/site.config";
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     "Trasys AI",
     "CTO as a Service",
     "Digital Transformation Agency",
-    "Mohali Software Studio",
+    `${office.city} Software Studio`,
     "Konsilience Tech",
   ],
   authors: [{ name: "Konsilience", url: siteUrl }],

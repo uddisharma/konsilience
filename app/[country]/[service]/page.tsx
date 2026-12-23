@@ -160,7 +160,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
                 Offshore Advantage vs Local {data.cityName || data.countryName} Agencies
               </h2>
               <p className="text-sm md:text-base text-white/60 mt-3 max-w-xl mx-auto">
-                Direct access to top 3% senior engineers without boutique agency markups or local recruitment overhead.
+                Direct access to senior engineers without boutique agency markups or local recruitment overhead.
               </p>
             </div>
 
@@ -227,7 +227,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
                   </li>
                   <li className="flex items-center gap-2">
                     <Icon name="check" className="w-4 h-4 text-primary" />
-                    <span>100% full IP & source code ownership</span>
+                    <span>IP &amp; source code ownership, assigned to you</span>
                   </li>
                 </ul>
               </div>

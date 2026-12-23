@@ -9,12 +9,12 @@ import { image, ogImage } from "@/lib/images";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import { team } from "@/lib/catalog";
-import { brand, facts } from "@/lib/content";
+import { brand, facts, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${brand.name} is an AI-first product studio from Mohali: a senior team building SaaS platforms, apps and AI systems.`,
+  description: `${brand.name} is an AI-first product studio from ${office.city}: a senior team building SaaS platforms, apps and AI systems.`,
   alternates: { canonical: `${siteUrl}/about` },
   openGraph: { url: `${siteUrl}/about`, images: [ogImage("/about")!] },
   twitter: { card: "summary_large_image", images: [ogImage("/about")!.url] },
@@ -47,7 +47,7 @@ export default function AboutPage() {
         crumbs={[{ label: "About Us" }]}
         eyebrow="About Konsilience"
         title={["A Young Studio", "With a Proven", <span key="p" className="text-primary">Portfolio</span>]}
-        text={`${brand.name} is an AI-first product studio in Mohali, Punjab. Our senior team brings strategy, design, engineering and AI together to build products that last.`}
+        text={`${brand.name} is an AI-first product studio in ${office.city}, ${office.region}. Our senior team brings strategy, design, engineering and AI together to build products that last.`}
         actions={
           <>
             <Button>Work With Us</Button>

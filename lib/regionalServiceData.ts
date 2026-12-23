@@ -68,19 +68,19 @@ export const countryHubs: Record<string, CountryHub> = {
     flag: "🇦🇪",
     currency: "AED",
     heroHeadline: "Premier Mobile App & Custom Software Development in Dubai, UAE",
-    heroSubheadline: "Engineered for UAE unicorns, government initiatives, and fast-growing GCC enterprises. 90-minute timezone overlap, UAE PASS integration, Arabic RTL mastery, and 60% cost efficiency.",
-    metaTitle: "Best Mobile App & Software Development Company Dubai, UAE | Konsilience AE",
+    heroSubheadline: "Engineered for UAE unicorns, government initiatives, and fast-growing GCC enterprises. 90-minute timezone overlap, UAE PASS integration, Arabic RTL mastery, and offshore cost efficiency.",
+    metaTitle: "Mobile App & Software Development Company Dubai, UAE | Konsilience AE",
     metaDescription: "Top software & mobile app development company for Dubai & UAE enterprises. Accelerate your digital roadmap with UAE PASS, Telr, and Dubai PDPL compliant offshore engineering.",
     tagline: "Connecting Dubai's D33 vision with India's senior engineering powerhouse.",
     timezoneNote: "GST (UTC+4) • 90-minute timezone difference with our IST engineering center",
-    costAdvantage: "60% cost savings compared to boutique Dubai & Abu Dhabi tech agencies",
+    costAdvantage: "major cost savings compared to boutique Dubai & Abu Dhabi tech agencies",
     complianceNote: "Full compliance with UAE PDPL, Dubai Smart City protocols, and CBUAE fintech guidelines",
     services: [
       {
         slug: "mobile-app-development-company-dubai",
         title: "Mobile App Development Company Dubai",
         desc: "Native iOS, Android & Flutter apps engineered for Dubai's consumer and enterprise markets.",
-        searchQuery: "Best Mobile App Development Company Dubai",
+        searchQuery: "Mobile App Development Company Dubai",
       },
       {
         slug: "software-development-company-dubai",
@@ -116,7 +116,7 @@ export const countryHubs: Record<string, CountryHub> = {
         slug: "seo-agency-dubai",
         title: "Enterprise SEO & Search Growth Dubai",
         desc: "Arabic and English technical SEO, Google.ae first-page domination, and generative engine optimization.",
-        searchQuery: "Best SEO Company in Dubai UAE",
+        searchQuery: "SEO Company in Dubai UAE",
       },
     ],
     regionalHighlights: [
@@ -145,13 +145,13 @@ export const countryHubs: Record<string, CountryHub> = {
     flag: "🇨🇦",
     currency: "CAD",
     heroHeadline: "Custom Software & Mobile App Development Company in Canada",
-    heroSubheadline: "Helping Canadian enterprises, FinTechs, and scaleups in Toronto, Vancouver, and Montreal scale world-class software at 55%–65% cost efficiency.",
-    metaTitle: "Best Software & Mobile App Development Company in Canada | Konsilience CA",
+    heroSubheadline: "Helping Canadian enterprises, FinTechs, and scaleups in Toronto, Vancouver, and Montreal scale world-class software at offshore cost efficiency.",
+    metaTitle: "Software & Mobile App Development Company in Canada | Konsilience CA",
     metaDescription: "Leading custom software and mobile app development company for Canadian businesses. Vetted senior engineers, PIPEDA compliance, Interac integration, and rapid sprint cycles.",
     tagline: "Empowering Canadian tech leaders from Toronto to Vancouver with high-velocity offshore engineering.",
     timezoneNote: "Full Eastern & Pacific business day coverage with dedicated overlapping sprint hours",
     costAdvantage: "Save $100K+ per engineering team compared to local Toronto/Vancouver rates",
-    complianceNote: "PIPEDA, Law 25 (Quebec), SOC 2 Type II, and Canadian data privacy compliant",
+    complianceNote: "Built to PIPEDA, Law 25 (Quebec), SOC 2 and Canadian data-privacy controls",
     services: [
       {
         slug: "mobile-app-development-company-canada",
@@ -212,17 +212,17 @@ export const countryHubs: Record<string, CountryHub> = {
   us: {
     code: "us",
     name: "United States",
-    primaryCity: "New York & San Francisco",
+    primaryCity: "United States",
     flag: "🇺🇸",
     currency: "USD",
     heroHeadline: "Enterprise Software & Mobile App Development Company in the USA",
-    heroSubheadline: "The proven offshore engineering partner for US startups, mid-market enterprises, and Fortune 500 innovators. Silicon Valley engineering caliber with India's high-speed scale.",
-    metaTitle: "Best Software & Mobile App Development Company USA | Konsilience US",
-    metaDescription: "Top software & mobile app development company for US enterprises. SOC 2 Type II, HIPAA, CCPA compliant offshore engineering teams delivering at 60% cost efficiency.",
+    heroSubheadline: "The proven offshore engineering partner for US startups and mid-market enterprises. Enterprise engineering caliber with India's high-speed scale.",
+    metaTitle: "Software & Mobile App Development Company USA | Konsilience US",
+    metaDescription: "Software and mobile app development for US enterprises. Offshore engineering built to SOC 2, HIPAA and CCPA controls.",
     tagline: "Bridging US product vision with India's elite engineering powerhouse.",
     timezoneNote: "Overlapping Eastern, Central, and Pacific working hours for frictionless daily agile standups",
-    costAdvantage: "60%–70% cost reduction compared to Bay Area, NYC, and Austin engineering agencies",
-    complianceNote: "SOC 2 Type II, HIPAA, CCPA, and ISO 27001 compliant architectures",
+    costAdvantage: "major cost reduction compared to Bay Area, NYC, and Austin engineering agencies",
+    complianceNote: "Architectures built to SOC 2, HIPAA, CCPA and ISO 27001 controls",
     services: [
       {
         slug: "mobile-app-development-company-usa",
@@ -251,7 +251,7 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         slug: "hire-dedicated-developers",
         title: "Hire Dedicated Indian Developers for US",
-        desc: "Vetted top 3% Indian software engineers operating as seamless extensions of your US engineering team.",
+        desc: "Vetted senior Indian software engineers operating as seamless extensions of your US engineering team.",
         searchQuery: "Outsource Software Development to India USA",
       },
       {
@@ -263,11 +263,11 @@ export const countryHubs: Record<string, CountryHub> = {
     ],
     regionalHighlights: [
       {
-        title: "Silicon Valley Engineering Rigor",
+        title: "Senior Engineering Rigor",
         desc: "Strict CI/CD, 80%+ test coverage, clean code architecture, and automated containerized pipelines.",
       },
       {
-        title: "HIPAA & SOC 2 Certified Security",
+        title: "HIPAA & SOC 2 Security Controls",
         desc: "End-to-end data encryption in transit and at rest, zero-trust network access, and strict role-based controls.",
       },
       {
@@ -288,7 +288,7 @@ export const countryHubs: Record<string, CountryHub> = {
     currency: "GBP",
     heroHeadline: "Custom Software & Mobile App Development Company in the UK",
     heroSubheadline: "Engineering resilient digital platforms, FinTech products, and enterprise applications for London, Manchester, and UK-wide industry innovators.",
-    metaTitle: "Best Software & Mobile App Development Company UK & London | Konsilience UK",
+    metaTitle: "Software & Mobile App Development Company UK & London | Konsilience UK",
     metaDescription: "Leading custom software and mobile app development company for UK businesses. UK GDPR, FCA compliant architecture, Open Banking integration, and senior engineering teams.",
     tagline: "Connecting UK commercial vision with world-class offshore development teams.",
     timezoneNote: "GMT / BST • 4.5-hour time difference allowing over 4 hours of live joint working time daily",
@@ -359,11 +359,11 @@ export const countryHubs: Record<string, CountryHub> = {
     currency: "AUD",
     heroHeadline: "Mobile App & Software Development Company in Australia",
     heroSubheadline: "Powering Australian enterprises, scaleups, and innovators across Sydney, Melbourne, and Brisbane with high-velocity offshore engineering from India.",
-    metaTitle: "Best Mobile App & Software Development Company Australia | Konsilience AU",
-    metaDescription: "Premier software & mobile app development company for Australia. Vetted senior engineers, Privacy Act 1988 compliance, PayID/BPAY integrations, and 60% cost efficiency.",
+    metaTitle: "Mobile App & Software Development Company Australia | Konsilience AU",
+    metaDescription: "Premier software & mobile app development company for Australia. Vetted senior engineers, Privacy Act 1988 compliance, PayID/BPAY integrations, and offshore cost efficiency.",
     tagline: "Fueling Australia's digital acceleration with senior offshore engineering talent.",
     timezoneNote: "AEST / AWST compatible sprint schedules with morning overlapping hours",
-    costAdvantage: "60% cost savings compared to Sydney and Melbourne engineering studios",
+    costAdvantage: "major cost savings compared to Sydney and Melbourne engineering studios",
     complianceNote: "Full compliance with Australia Privacy Principles (APPs), CDR, and Australian Standards",
     services: [
       {
@@ -430,11 +430,11 @@ export const countryHubs: Record<string, CountryHub> = {
     currency: "SAR",
     heroHeadline: "Mobile App & Software Development Company in Saudi Arabia",
     heroSubheadline: "Empowering Saudi enterprises, government entities, and Vision 2030 megaprojects in Riyadh and Jeddah with enterprise-grade mobile, cloud, and AI engineering.",
-    metaTitle: "Best Mobile App & Software Development Company Saudi Arabia | Konsilience KSA",
-    metaDescription: "Premier software and mobile app development company for Saudi Arabia. Mada, STC Pay, Nafath, and KSA PDPL compliant engineering delivering at 55% cost efficiency.",
+    metaTitle: "Mobile App & Software Development Company Saudi Arabia | Konsilience KSA",
+    metaDescription: "Premier software and mobile app development company for Saudi Arabia. Mada, STC Pay, Nafath, and KSA PDPL compliant engineering delivering at offshore cost efficiency.",
     tagline: "Accelerating Saudi Arabia's Vision 2030 through world-class engineering execution.",
     timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
-    costAdvantage: "55% cost advantage over local Riyadh IT consultancies and European contractors",
+    costAdvantage: "a strong cost advantage over local Riyadh IT consultancies and European contractors",
     complianceNote: "KSA PDPL, NCA Essential Cybersecurity Controls (ECC), and Vision 2030 compliant",
     services: [
       {
@@ -494,12 +494,12 @@ export const countryHubs: Record<string, CountryHub> = {
     flag: "🇩🇪",
     currency: "EUR",
     heroHeadline: "Enterprise Software & Mobile App Development Company in Germany",
-    heroSubheadline: "Engineered for German Mittelstand leaders, DAX corporations, and high-growth scaleups in Berlin, Munich, and Frankfurt. Strict German data security standards and 55% cost advantage.",
-    metaTitle: "Best Software & Mobile App Development Company Germany | Konsilience DE",
-    metaDescription: "Top software and mobile app development partner for German enterprises. GDPR, BSI IT-Grundschutz compliant engineering delivering at 55% cost efficiency from India.",
+    heroSubheadline: "Engineered for German Mittelstand leaders, DAX corporations, and high-growth scaleups in Berlin, Munich, and Frankfurt. Strict German data security standards and a strong cost advantage.",
+    metaTitle: "Software & Mobile App Development Company Germany | Konsilience DE",
+    metaDescription: "Top software and mobile app development partner for German enterprises. GDPR, BSI IT-Grundschutz compliant engineering delivering at offshore cost efficiency from India.",
     tagline: "German architectural precision paired with India's agile software engineering speed.",
     timezoneNote: "CET / CEST • 3.5-hour time difference allowing over 5 hours of overlapping working time daily",
-    costAdvantage: "55% cost savings compared to Berlin, Munich, and Frankfurt software consultancies",
+    costAdvantage: "major cost savings compared to Berlin, Munich, and Frankfurt software consultancies",
     complianceNote: "EU GDPR, BSI IT-Grundschutz, ISO 27001, and German data privacy compliant",
     services: [
       {
@@ -559,17 +559,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "mobile-app",
     serviceSlug: "mobile-app-development-company-dubai",
     h1: "Mobile App Development Company in Dubai, UAE",
-    metaTitle: "Best Mobile App Development Company in Dubai, UAE | Konsilience AE",
+    metaTitle: "Mobile App Development Company in Dubai, UAE | Konsilience AE",
     metaDescription: "Award-winning mobile app development company in Dubai, UAE. We build custom iOS, Android & Flutter apps with UAE PASS, Telr, Arabic RTL & Dubai PDPL compliance.",
     eyebrow: "Dubai • UAE Mobile Product Studio",
     tagline: "Engineering transformative consumer & enterprise mobile apps for Dubai's fastest-growing startups and government entities.",
     currency: "AED",
     currencySymbol: "AED ",
     heroStats: [
-      ["100%", "Dubai PDPL Compliant"],
+      ["Built to", "Dubai PDPL"],
       ["90 Min", "Timezone Difference (GST vs IST)"],
-      ["60%", "Cost Advantage vs Local Agencies"],
-      ["100%", "Full Source Code & IP Ownership"],
+      ["Lower cost", "vs Local Agencies"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "140 - 250 AED/hr",
@@ -629,7 +629,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "check-circle",
       },
     ],
-    complianceBadge: "Dubai PDPL & UAE PASS Certified",
+    complianceBadge: "Built to Dubai PDPL & UAE PASS",
     complianceList: [
       {
         title: "UAE Personal Data Protection Law (PDPL)",
@@ -694,7 +694,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         q: "Who owns the intellectual property (IP) and source code?",
-        a: "You retain 100% full ownership of all source code, design files, databases, and intellectual property from day one under a legally binding international contract with standard NDA protections.",
+        a: "You retain ownership of your source code, design files, databases, and intellectual property, assigned under a legally binding contract with standard NDA protections.",
       },
     ],
   },
@@ -706,7 +706,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "software",
     serviceSlug: "software-development-company-dubai",
     h1: "Custom Software Development Company in Dubai, UAE",
-    metaTitle: "Best Software Development Company in Dubai, UAE | Konsilience AE",
+    metaTitle: "Software Development Company in Dubai, UAE | Konsilience AE",
     metaDescription: "Premier custom software development company in Dubai. We engineer enterprise SaaS, cloud-native ERPs, and high-concurrency platforms with UAE PDPL compliance.",
     eyebrow: "Dubai • UAE Enterprise Engineering",
     tagline: "Scalable enterprise software, multi-tenant SaaS architectures, and digital modernization engineered to power Dubai's bold commercial vision.",
@@ -714,9 +714,9 @@ export const regionalServicesList: RegionalService[] = [
     currencySymbol: "AED ",
     heroStats: [
       ["99.99%", "Uptime Architecture SLA"],
-      ["60%", "Cost Advantage vs Local Consultancies"],
+      ["Lower cost", "vs Local Consultancies"],
       ["90 Min", "Timezone Overlap with India"],
-      ["100%", "Source Code Ownership"],
+      ["Yours", "Source code"],
     ],
     rateComparison: {
       localAgencyRate: "160 - 280 AED/hr",
@@ -776,7 +776,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "lock",
       },
     ],
-    complianceBadge: "Dubai PDPL & DESC Ready",
+    complianceBadge: "Built to Dubai PDPL & DESC",
     complianceList: [
       {
         title: "Dubai ISR Compliance",
@@ -787,7 +787,7 @@ export const regionalServicesList: RegionalService[] = [
         desc: "Support for local data residency in AWS UAE (me-central-1) and Microsoft Cloud UAE regions.",
       },
       {
-        title: "SOC 2 Type II Standards",
+        title: "SOC 2 Controls",
         desc: "Comprehensive audit logging, role-based authentication, and immutable event streams.",
       },
     ],
@@ -825,7 +825,7 @@ export const regionalServicesList: RegionalService[] = [
     faqs: [
       {
         q: "Why outsource custom software development from Dubai to Konsilience India?",
-        a: "Offshoring to Konsilience gives Dubai organizations the exact same senior architectural talent and code quality as top European or local agencies, but at 55%–65% lower cost, backed by a 90-minute timezone overlap for real-time collaboration.",
+        a: "Offshoring to Konsilience gives Dubai organizations the exact same senior architectural talent and code quality as top European or local agencies, but at lower cost, backed by a 90-minute timezone overlap for real-time collaboration.",
       },
       {
         q: "Can you host our application in UAE data centers?",
@@ -845,7 +845,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "web",
     serviceSlug: "web-development-company-dubai",
     h1: "Enterprise Web Development Company in Dubai, UAE",
-    metaTitle: "Best Web Development Company in Dubai, UAE | Konsilience AE",
+    metaTitle: "Web Development Company in Dubai, UAE | Konsilience AE",
     metaDescription: "Premier web application development company in Dubai. We build ultra-fast Next.js, React & modern web portals with Arabic RTL, UAE payment gateways & enterprise SEO.",
     eyebrow: "Dubai • UAE Modern Web Engineering",
     tagline: "Ultra-fast, conversion-engineered web applications and digital platforms built to dominate Dubai's competitive digital landscape.",
@@ -854,7 +854,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["< 1.0s", "Average Core Web Vitals LCP"],
       ["100%", "Arabic RTL Layout Precision"],
-      ["60%", "Cost Efficiency vs Dubai Studios"],
+      ["Lower cost", "vs Dubai Studios"],
       ["100%", "SEO & Schema Optimized"],
     ],
     rateComparison: {
@@ -901,7 +901,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "trending-up",
       },
     ],
-    complianceBadge: "Dubai Web Standards Certified",
+    complianceBadge: "Built to Dubai web standards",
     complianceList: [
       {
         title: "WCAG 2.1 AA Accessibility",
@@ -946,7 +946,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "ai",
     serviceSlug: "ai-development-company-dubai",
     h1: "Enterprise AI Development Company in Dubai, UAE",
-    metaTitle: "Best AI Development Company in Dubai, UAE | Konsilience AE",
+    metaTitle: "AI Development Company in Dubai, UAE | Konsilience AE",
     metaDescription: "Top AI development company in Dubai. We engineer custom LLMs, Agentic AI workflows, RAG knowledge bases & Arabic NLP copilots for UAE enterprises.",
     eyebrow: "Dubai • UAE Artificial Intelligence Lab",
     tagline: "Empowering Dubai enterprises with autonomous AI agents, enterprise RAG knowledge bases, and culturally fluent Arabic conversational copilots.",
@@ -955,7 +955,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["100%", "Arabic NLP Fluent"],
       ["< 300ms", "Streaming LLM Response Latency"],
-      ["60%", "Cost Efficiency vs Local Labs"],
+      ["Lower cost", "vs Local Labs"],
       ["100%", "Private VPC Data Isolation"],
     ],
     rateComparison: {
@@ -1002,7 +1002,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "eye",
       },
     ],
-    complianceBadge: "Dubai AI Ethics & PDPL Ready",
+    complianceBadge: "Built to Dubai AI ethics & PDPL",
     complianceList: [
       {
         title: "Dubai AI Ethics Guidelines",
@@ -1047,15 +1047,15 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Dubai & UAE Companies",
     metaTitle: "Hire Dedicated Indian Developers for UAE | Konsilience AE",
-    metaDescription: "Hire pre-vetted senior software engineers for Dubai and UAE companies. 90-minute timezone overlap, English fluent, full IP ownership, and 60% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Dubai and UAE companies. 90-minute timezone overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Dubai • UAE Team Augmentation",
     tagline: "Augment your engineering team with pre-vetted, senior full-stack and mobile developers working on your exact UAE timezone.",
     currency: "AED",
     currencySymbol: "AED ",
     heroStats: [
-      ["Top 3%", "Vetted Engineering Talent"],
+      ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
-      ["60%", "Cost Reduction vs UAE Hiring"],
+      ["Lower cost", "vs UAE Hiring"],
       ["0", "Recruitment or Visa Headaches"],
     ],
     rateComparison: {
@@ -1152,17 +1152,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "software",
     serviceSlug: "software-development-company-canada",
     h1: "Custom Software Development Company in Canada",
-    metaTitle: "Best Software Development Company in Canada | Konsilience CA",
+    metaTitle: "Software Development Company in Canada | Konsilience CA",
     metaDescription: "Leading custom software development company for Canadian enterprises. We engineer scalable SaaS platforms, cloud architectures & enterprise apps with PIPEDA compliance.",
     eyebrow: "Canada • Enterprise Software Engineering",
-    tagline: "Helping Canadian enterprise leaders and high-growth scaleups build resilient, cloud-native software platforms at 60% cost efficiency.",
+    tagline: "Helping Canadian enterprise leaders and high-growth scaleups build resilient, cloud-native software platforms at offshore cost efficiency.",
     currency: "CAD",
     currencySymbol: "CAD $",
     heroStats: [
-      ["100%", "PIPEDA & Law 25 Compliant"],
-      ["60%", "Cost Reduction vs Canadian Agencies"],
+      ["Built to", "PIPEDA & Law 25"],
+      ["Lower cost", "vs Canadian Agencies"],
       ["Full", "Eastern & Pacific Timezone Coverage"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "$150 - $240 CAD/hr",
@@ -1208,7 +1208,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "server",
       },
     ],
-    complianceBadge: "PIPEDA & Law 25 Ready",
+    complianceBadge: "Built to PIPEDA & Law 25",
     complianceList: [
       {
         title: "PIPEDA Federal Privacy Act",
@@ -1252,17 +1252,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "mobile-app",
     serviceSlug: "mobile-app-development-company-canada",
     h1: "Mobile App Development Company in Canada",
-    metaTitle: "Best Mobile App Development Company in Canada | Konsilience CA",
+    metaTitle: "Mobile App Development Company in Canada | Konsilience CA",
     metaDescription: "Top mobile app development company for Canadian businesses. We build custom iOS, Android & Flutter apps with Interac, Moneris, and PIPEDA compliance.",
     eyebrow: "Canada • Mobile App Engineering Studio",
-    tagline: "High-performance iOS, Android, and Flutter applications engineered for Canadian startups and enterprises at 60% cost efficiency.",
+    tagline: "High-performance iOS, Android, and Flutter applications engineered for Canadian startups and enterprises at offshore cost efficiency.",
     currency: "CAD",
     currencySymbol: "CAD $",
     heroStats: [
       ["4.9 ★", "App Store Average Rating"],
-      ["60%", "Savings vs Local Toronto Studios"],
+      ["Lower cost", "vs Local Toronto Studios"],
       ["100%", "Native iOS & Android Mastery"],
-      ["100%", "PIPEDA Compliant Architecture"],
+      ["Built to", "PIPEDA architecture"],
     ],
     rateComparison: {
       localAgencyRate: "$140 - $220 CAD/hr",
@@ -1273,7 +1273,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why Canadian Founders Choose Konsilience for Mobile Development",
     whyChooseUsPoints: [
       {
-        title: "Silicon Valley-Standard Engineering at Offshore Rates",
+        title: "Enterprise-Standard Engineering at Offshore Rates",
         text: "Canadian mobile studios routinely charge $150K–$300K CAD for complex apps. We deliver the exact same architecture, 60 FPS animations, and clean code for under $40K–$70K CAD.",
       },
       {
@@ -1299,7 +1299,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "shield-check",
       },
     ],
-    complianceBadge: "PIPEDA & App Store Verified",
+    complianceBadge: "Built to PIPEDA; App Store-ready",
     complianceList: [
       { title: "PIPEDA Compliance", desc: "Rigorous personal data protection and user privacy controls." },
       { title: "Apple App Store & Google Play Standards", desc: "100% compliant with privacy nutrition labels and platform guidelines." },
@@ -1334,15 +1334,15 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Canadian Companies",
     metaTitle: "Hire Dedicated Indian Developers for Canada | Konsilience CA",
-    metaDescription: "Hire pre-vetted senior software engineers for Canadian startups and enterprises. EST/PST overlap, English fluent, full IP ownership, and 60% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Canadian startups and enterprises. EST/PST overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Canada • Engineering Staff Augmentation",
     tagline: "Augment your Canadian product team with vetted senior engineers working on your timezone with zero local payroll liabilities.",
     currency: "CAD",
     currencySymbol: "CAD $",
     heroStats: [
-      ["Top 3%", "Vetted Engineering Talent"],
+      ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Candidate Matching"],
-      ["60%", "Cost Reduction vs Canadian Hires"],
+      ["Lower cost", "vs Canadian Hires"],
       ["0", "Payroll Tax & Benefits Overhead"],
     ],
     rateComparison: {
@@ -1370,7 +1370,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Legally Protected IP & NDA",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under the contract." },
       { title: "Strict Confidentiality", desc: "International NDA and enterprise-grade data security protocols." },
     ],
     localIntegrations: [
@@ -1399,22 +1399,22 @@ export const regionalServicesList: RegionalService[] = [
   {
     countryCode: "us",
     countryName: "United States",
-    cityName: "New York & San Francisco",
+    cityName: "United States",
     region: "North America",
     serviceType: "software",
     serviceSlug: "software-development-company-usa",
     h1: "Enterprise Software Development Company in the USA",
-    metaTitle: "Best Software Development Company USA | Konsilience US",
-    metaDescription: "Premier custom software development company for US enterprises. SOC 2 Type II, HIPAA, and CCPA compliant offshore engineering delivering at 65% cost efficiency.",
+    metaTitle: "Software Development Company USA | Konsilience US",
+    metaDescription: "Custom software development for US enterprises. Offshore engineering built to SOC 2, HIPAA and CCPA controls.",
     eyebrow: "United States • Enterprise Digital Engineering",
-    tagline: "Silicon Valley-standard custom software, distributed cloud systems, and scalable SaaS platforms engineered at 65% cost efficiency.",
+    tagline: "Enterprise-standard custom software, distributed cloud systems, and scalable SaaS platforms engineered at offshore cost efficiency.",
     currency: "USD",
     currencySymbol: "$",
     heroStats: [
-      ["SOC 2", "Type II Audit Compliant"],
-      ["65%", "Cost Advantage vs US Consultancies"],
+      ["SOC 2", "Audit-ready controls"],
+      ["Lower cost", "vs US Consultancies"],
       ["100%", "US Working Hours Overlap"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "$150 - $250 USD/hr",
@@ -1425,7 +1425,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Companies Outsource Software Development to Konsilience India",
     whyChooseUsPoints: [
       {
-        title: "Silicon Valley Caliber at 65% Lower Cost",
+        title: "Enterprise Caliber at Lower Cost",
         text: "US software consultancies charge $175–$250/hr and often rely on overseas talent themselves. Working directly with Konsilience gives you Tier-1 senior engineers at $35–$55/hr.",
       },
       {
@@ -1444,9 +1444,9 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Cloud-Native Microservices", desc: "Distributed architectures built with Go, Node.js, and Python with Kafka and Redis.", icon: "server" },
       { title: "Modernization & Technical Debt Remediation", desc: "Strangler fig migration replacing monolithic codebases with modular services.", icon: "refresh-cw" },
     ],
-    complianceBadge: "SOC 2 Type II & HIPAA Ready",
+    complianceBadge: "Built to SOC 2 & HIPAA controls",
     complianceList: [
-      { title: "SOC 2 Type II Standards", desc: "Continuous security monitoring, RBAC, and encrypted data lifecycles." },
+      { title: "SOC 2 Controls", desc: "Continuous security monitoring, RBAC, and encrypted data lifecycles." },
       { title: "HIPAA Security & HITECH", desc: "Full business associate agreement (BAA) readiness with ePHI encryption." },
       { title: "CCPA / CPRA Compliance", desc: "Consumer data privacy, right-to-be-forgotten pipelines, and consent audit trails." },
     ],
@@ -1471,19 +1471,19 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         q: "What contracts and IP protections are in place for US clients?",
-        a: "All engagements operate under legally binding US-friendly Master Services Agreements (MSA) with strict non-disclosure (NDA) and 100% intellectual property assignment clauses.",
+        a: "All engagements operate under legally binding US-friendly Master Services Agreements (MSA) with non-disclosure (NDA) and intellectual property assignment clauses.",
       },
     ],
   },
   {
     countryCode: "us",
     countryName: "United States",
-    cityName: "New York & San Francisco",
+    cityName: "United States",
     region: "North America",
     serviceType: "mobile-app",
     serviceSlug: "mobile-app-development-company-usa",
     h1: "Mobile App Development Company in the USA",
-    metaTitle: "Best Mobile App Development Company USA | Konsilience US",
+    metaTitle: "Mobile App Development Company USA | Konsilience US",
     metaDescription: "Award-winning mobile app development company for US businesses. Custom iOS, Android & Flutter apps with Apple Pay, Stripe, and SOC 2 security compliance.",
     eyebrow: "United States • Mobile Innovation Studio",
     tagline: "High-retention consumer mobile apps and mission-critical enterprise mobility platforms engineered for US market leaders.",
@@ -1491,7 +1491,7 @@ export const regionalServicesList: RegionalService[] = [
     currencySymbol: "$",
     heroStats: [
       ["Top 10%", "App Store Rankings"],
-      ["65%", "Cost Savings vs US Agencies"],
+      ["Lower cost", "vs US Agencies"],
       ["< 0.1%", "Crash-Free Session Rate"],
       ["100%", "Native & Cross-Platform Mastery"],
     ],
@@ -1504,8 +1504,8 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Innovators Partner with Konsilience for Mobile Apps",
     whyChooseUsPoints: [
       {
-        title: "Premium Mobile Architecture Without San Francisco Rates",
-        text: "Building an iOS/Android app with a boutique agency in NYC or San Francisco typically costs $120,000 to $300,000 USD. We deliver the exact same code quality, design fidelity, and speed for $30,000 to $65,000 USD.",
+        title: "Premium Mobile Architecture at Offshore Rates",
+        text: "Building an iOS/Android app with a boutique US agency typically costs $120,000 to $300,000 USD. We deliver the exact same code quality, design fidelity, and speed for $30,000 to $65,000 USD.",
       },
       {
         title: "Apple Pay, Biometrics & US Payment Rails",
@@ -1518,7 +1518,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Cross-Platform Flutter & React Native", desc: "Single codebase apps with 60 FPS performance and 40% reduced maintenance costs.", icon: "layers" },
       { title: "App Store Optimization (ASO) & Publishing", desc: "Complete management of App Store review guidelines, screenshots, and privacy labels.", icon: "check-circle" },
     ],
-    complianceBadge: "App Store & HIPAA Compliant",
+    complianceBadge: "Built to HIPAA; App Store-ready",
     complianceList: [
       { title: "Apple App Store Review Guidelines", desc: "100% pass rate on initial submission with thorough compliance audits." },
       { title: "Google Play Store Policies", desc: "Full adherence to Google's updated target API requirements and privacy disclosures." },
@@ -1547,21 +1547,21 @@ export const regionalServicesList: RegionalService[] = [
   {
     countryCode: "us",
     countryName: "United States",
-    cityName: "New York & San Francisco",
+    cityName: "United States",
     region: "North America",
     serviceType: "dedicated-developers",
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Software Developers for US Companies",
     metaTitle: "Hire Dedicated Indian Developers for US Companies | Konsilience US",
-    metaDescription: "Hire pre-vetted senior software engineers for US startups and enterprises. Overlapping working hours, fluent English, full IP ownership, and 65% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for US startups and enterprises. Overlapping working hours, fluent English, IP ownership, and major cost savings.",
     eyebrow: "United States • Engineering Staff Augmentation",
     tagline: "Scale your US engineering team on demand with vetted senior developers working on your timezone with zero US payroll liabilities.",
     currency: "USD",
     currencySymbol: "$",
     heroStats: [
-      ["Top 3%", "Vetted Engineering Talent"],
+      ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Candidate Matching"],
-      ["65%", "Cost Reduction vs US Hires"],
+      ["Lower cost", "vs US Hires"],
       ["0", "US Employment Tax Overhead"],
     ],
     rateComparison: {
@@ -1573,7 +1573,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Engineering Leaders Hire Through Konsilience",
     whyChooseUsPoints: [
       {
-        title: "Cut US Engineering Payroll by 65%",
+        title: "Cut US Engineering Payroll",
         text: "A senior software engineer in the US costs $180,000 to $240,000+ per year including payroll taxes, 401(k), health insurance, and equity. Konsilience delivers equivalent senior talent on a flexible monthly contract at $4,000–$7,000/mo.",
       },
       {
@@ -1589,7 +1589,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Legally Protected IP & NDA",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property under US contract law." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under US contract law." },
       { title: "Strict NDA & Security", desc: "Hardware encryption, secure VPN, and background-checked senior professionals." },
     ],
     localIntegrations: [
@@ -1623,17 +1623,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "software",
     serviceSlug: "software-development-company-uk",
     h1: "Custom Software Development Company in the UK",
-    metaTitle: "Best Software Development Company UK & London | Konsilience UK",
+    metaTitle: "Software Development Company UK & London | Konsilience UK",
     metaDescription: "Leading custom software development company for UK businesses. We build resilient enterprise cloud platforms, SaaS architectures & FinTech solutions with UK GDPR compliance.",
     eyebrow: "United Kingdom • Enterprise Software Engineering",
-    tagline: "Helping UK enterprises, FinTechs, and scaleups in London, Manchester, and Birmingham build resilient, scalable software platforms at 60% cost efficiency.",
+    tagline: "Helping UK enterprises, FinTechs, and scaleups in London, Manchester, and Birmingham build resilient, scalable software platforms at offshore cost efficiency.",
     currency: "GBP",
     currencySymbol: "£",
     heroStats: [
-      ["100%", "UK GDPR & DPA 2018 Compliant"],
-      ["60%", "Cost Reduction vs London Agencies"],
+      ["Built to", "UK GDPR & DPA 2018"],
+      ["Lower cost", "vs London Agencies"],
       ["4.5 Hours", "Daily Working Time Overlap"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "£100 - £180 GBP/hr",
@@ -1662,7 +1662,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "UK Open Banking & FinTech Systems", desc: "Integration with Open Banking Directory, Faster Payments, and Barclaycard.", icon: "credit-card" },
       { title: "Legacy Modernization & Cloud Migration", desc: "Migrating legacy UK monolithic applications to AWS London (eu-west-2).", icon: "server" },
     ],
-    complianceBadge: "UK GDPR & FCA Ready",
+    complianceBadge: "Built to UK GDPR & FCA rules",
     complianceList: [
       { title: "UK GDPR & Data Protection Act 2018", desc: "Full personal data governance, privacy impact assessments, and data subject rights support." },
       { title: "FCA Security Guidelines", desc: "Strong customer authentication (SCA), tamper-proof audit trails, and encrypted data lifecycles." },
@@ -1696,7 +1696,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "mobile-app",
     serviceSlug: "mobile-app-development-company-london",
     h1: "Mobile App Development Company in London, UK",
-    metaTitle: "Best Mobile App Development Company in London, UK | Konsilience UK",
+    metaTitle: "Mobile App Development Company in London, UK | Konsilience UK",
     metaDescription: "Top mobile app development company for London and UK enterprises. Bespoke iOS, Android & Flutter apps engineered with Apple Pay, Open Banking, and UK GDPR compliance.",
     eyebrow: "London • UK Mobile Product Studio",
     tagline: "Engineering bespoke consumer and enterprise mobile applications for London's most ambitious tech startups and established enterprises.",
@@ -1704,7 +1704,7 @@ export const regionalServicesList: RegionalService[] = [
     currencySymbol: "£",
     heroStats: [
       ["Top Rated", "UK App Store Deployments"],
-      ["60%", "Cost Savings vs Shoreditch Agencies"],
+      ["Lower cost", "vs Shoreditch Agencies"],
       ["4.5 Hours", "Daily UK Timezone Overlap"],
       ["100%", "Native & Cross-Platform Mastery"],
     ],
@@ -1717,7 +1717,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why London Founders Partner with Konsilience for Mobile Apps",
     whyChooseUsPoints: [
       {
-        title: "Shoreditch Studio Quality at 60% Lower Cost",
+        title: "Shoreditch Studio Quality at lower cost",
         text: "London design and development studios quote £80,000 to £200,000 for standard apps. Konsilience delivers the exact same polished product for £22,000 to £50,000.",
       },
       {
@@ -1731,7 +1731,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Cross-Platform Flutter & React Native", desc: "Unified codebases with 60 FPS performance and 40% reduced maintenance costs.", icon: "layers" },
       { title: "App Store Publishing & UK ASO", desc: "End-to-end guidance through Apple and Google app store compliance reviews.", icon: "check-circle" },
     ],
-    complianceBadge: "UK GDPR & App Store Verified",
+    complianceBadge: "Built to UK GDPR; App Store-ready",
     complianceList: [
       { title: "UK GDPR Data Protection", desc: "Rigorous personal data governance and cookie/tracking consent adherence." },
     ],
@@ -1765,15 +1765,15 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for UK Companies",
     metaTitle: "Hire Dedicated Indian Developers for UK Companies | Konsilience UK",
-    metaDescription: "Hire pre-vetted senior software engineers for UK companies. 4.5-hour timezone overlap, English fluent, full IP ownership, and 60% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for UK companies. 4.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "United Kingdom • Engineering Staff Augmentation",
     tagline: "Scale your UK engineering team with vetted senior developers working on your timezone with zero UK employment liabilities.",
     currency: "GBP",
     currencySymbol: "£",
     heroStats: [
-      ["Top 3%", "Vetted Engineering Talent"],
+      ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Candidate Matching"],
-      ["60%", "Cost Reduction vs UK Contractors"],
+      ["Lower cost", "vs UK Contractors"],
       ["0", "IR35 or Employer NI Liability"],
     ],
     rateComparison: {
@@ -1801,7 +1801,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Outside IR35 & Fully Protected IP",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Complete intellectual property assignment directly to your UK business entity." },
+      { title: "IP Assigned to You", desc: "Intellectual property assigned to your UK business entity under the contract." },
       { title: "Comprehensive NDA", desc: "Strict confidentiality and international trade secret protections." },
     ],
     localIntegrations: [
@@ -1835,17 +1835,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "software",
     serviceSlug: "software-development-company-australia",
     h1: "Custom Software Development Company in Australia",
-    metaTitle: "Best Software Development Company Australia | Konsilience AU",
+    metaTitle: "Software Development Company Australia | Konsilience AU",
     metaDescription: "Premier software development company for Australian businesses. We build enterprise cloud platforms, SaaS architectures & mobile apps with Privacy Act 1988 compliance.",
     eyebrow: "Australia • Enterprise Digital Engineering",
-    tagline: "Helping Australian enterprises, scaleups, and innovators across Sydney, Melbourne, and Brisbane build world-class software at 60% cost efficiency.",
+    tagline: "Helping Australian enterprises, scaleups, and innovators across Sydney, Melbourne, and Brisbane build world-class software at offshore cost efficiency.",
     currency: "AUD",
     currencySymbol: "AUD $",
     heroStats: [
-      ["100%", "Privacy Act 1988 (APPs) Compliant"],
-      ["60%", "Cost Advantage vs Australian Studios"],
+      ["Built to", "Privacy Act 1988 (APPs)"],
+      ["Lower cost", "vs Australian Studios"],
       ["AEST / AWST", "Compatible Sprint Schedules"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "$150 - $240 AUD/hr",
@@ -1857,7 +1857,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "Overcome Australia's Skyrocketing Tech Salaries",
-        text: "Hiring senior full-stack developers in Sydney and Melbourne now exceeds $160K–$220K AUD plus superannuation. Konsilience delivers equivalent senior talent at 60% lower cost.",
+        text: "Hiring senior full-stack developers in Sydney and Melbourne now exceeds $160K–$220K AUD plus superannuation. Konsilience delivers equivalent senior talent at lower cost.",
       },
       {
         title: "Smooth Morning Timezone Overlap",
@@ -1874,7 +1874,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "PayID & Australian Payment Rails", desc: "Fast payments via PayID, BPAY, Eway, and major Australian banking APIs.", icon: "credit-card" },
       { title: "AWS Sydney & Cloud Optimization", desc: "Cloud architectures deployed to AWS Sydney (ap-southeast-2) with automated scaling.", icon: "server" },
     ],
-    complianceBadge: "Privacy Act 1988 & CDR Ready",
+    complianceBadge: "Built to Privacy Act 1988 & CDR",
     complianceList: [
       { title: "Australian Privacy Principles (APPs)", desc: "Full adherence to the Privacy Act 1988 regarding data storage, consent, and cross-border disclosures." },
       { title: "Consumer Data Right (CDR) Standards", desc: "Secure data-sharing architectures compliant with Australian CDR guidelines." },
@@ -1908,15 +1908,15 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "mobile-app",
     serviceSlug: "mobile-app-development-company-australia",
     h1: "Mobile App Development Company in Australia",
-    metaTitle: "Best Mobile App Development Company Australia | Konsilience AU",
+    metaTitle: "Mobile App Development Company Australia | Konsilience AU",
     metaDescription: "Top mobile app development company for Australian businesses. We build custom iOS, Android & Flutter apps with PayID, Apple Pay, and Privacy Act compliance.",
     eyebrow: "Australia • Mobile Innovation Studio",
-    tagline: "High-performance iOS, Android, and cross-platform Flutter applications engineered for Australian businesses at 60% cost efficiency.",
+    tagline: "High-performance iOS, Android, and cross-platform Flutter applications engineered for Australian businesses at offshore cost efficiency.",
     currency: "AUD",
     currencySymbol: "AUD $",
     heroStats: [
       ["Top Rated", "Australian App Store Apps"],
-      ["60%", "Cost Savings vs Sydney Studios"],
+      ["Lower cost", "vs Sydney Studios"],
       ["< 0.1%", "Crash-Free Session Rate"],
       ["100%", "Native & Cross-Platform Mastery"],
     ],
@@ -1929,7 +1929,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why Australian Brands Partner with Konsilience for Mobile Apps",
     whyChooseUsPoints: [
       {
-        title: "Sydney Agency Polish at 60% Lower Cost",
+        title: "Sydney Agency Polish at lower cost",
         text: "Australian mobile studios charge $100K to $250K AUD for native apps. Konsilience delivers the exact same UI polish, 60 FPS fluidity, and clean architecture for $30K to $65K AUD.",
       },
       {
@@ -1943,7 +1943,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Cross-Platform Flutter & React Native", desc: "Single-codebase mobile applications delivering native performance at 40% reduced cost.", icon: "layers" },
       { title: "App Store Publishing & Optimization", desc: "Complete management of App Store review guidelines and metadata optimization.", icon: "check-circle" },
     ],
-    complianceBadge: "Privacy Act 1988 Verified",
+    complianceBadge: "Built to Privacy Act 1988",
     complianceList: [
       { title: "Australian Privacy Principles (APPs)", desc: "Secure personal data handling and user privacy disclosures." },
     ],
@@ -1977,15 +1977,15 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Australian Companies",
     metaTitle: "Hire Dedicated Indian Developers for Australia | Konsilience AU",
-    metaDescription: "Hire pre-vetted senior software engineers for Australian startups and enterprises. AEST/AWST overlap, English fluent, full IP ownership, and 60% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Australian startups and enterprises. AEST/AWST overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Australia • Engineering Staff Augmentation",
     tagline: "Augment your Australian engineering team with vetted senior developers working on your timezone with zero local payroll liabilities.",
     currency: "AUD",
     currencySymbol: "AUD $",
     heroStats: [
-      ["Top 3%", "Vetted Engineering Talent"],
+      ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
-      ["60%", "Cost Reduction vs AU Salaries"],
+      ["Lower cost", "vs AU Salaries"],
       ["0", "Superannuation & Payroll Tax"],
     ],
     rateComparison: {
@@ -2013,7 +2013,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Legally Protected IP & NDA",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under the contract." },
       { title: "Strict NDA & Security", desc: "Hardware encryption, secure VPN, and background-checked senior professionals." },
     ],
     localIntegrations: [
@@ -2047,16 +2047,16 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "mobile-app",
     serviceSlug: "mobile-app-development-company-saudi-arabia",
     h1: "Mobile App Development Company in Saudi Arabia",
-    metaTitle: "Best Mobile App Development Company in Saudi Arabia | Konsilience KSA",
+    metaTitle: "Mobile App Development Company in Saudi Arabia | Konsilience KSA",
     metaDescription: "Premier mobile app development company for Saudi Arabia. We engineer custom iOS, Android & Flutter apps with Mada, STC Pay, Nafath & KSA PDPL compliance.",
     eyebrow: "Saudi Arabia • Vision 2030 Mobile Studio",
     tagline: "Engineering transformative Arabic-first consumer and enterprise mobile applications built to power Saudi Arabia's Vision 2030 digital economy.",
     currency: "SAR",
     currencySymbol: "SAR ",
     heroStats: [
-      ["100%", "KSA PDPL & NCA ECC Compliant"],
+      ["Built to", "KSA PDPL & NCA ECC"],
       ["2.5 Hours", "Timezone Overlap with India"],
-      ["55%", "Cost Advantage vs Local Studios"],
+      ["Lower cost", "vs Local Studios"],
       ["100%", "Arabic RTL & Nafath Mastery"],
     ],
     rateComparison: {
@@ -2087,7 +2087,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Nafath Digital Identity Integration", desc: "Citizen and resident authentication using Saudi Arabia's national digital identity.", icon: "shield-check" },
       { title: "Mada & STC Pay Checkout", desc: "PCI-compliant payment processing for Mada debit cards and digital wallets.", icon: "credit-card" },
     ],
-    complianceBadge: "KSA PDPL & NCA ECC Certified",
+    complianceBadge: "Built to KSA PDPL & NCA ECC",
     complianceList: [
       { title: "KSA Personal Data Protection Law (PDPL)", desc: "Full adherence to Saudi Arabia's personal data protection regulations and localized encryption." },
       { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Architectural alignment with National Cybersecurity Authority controls." },
@@ -2122,17 +2122,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "software",
     serviceSlug: "software-development-company-saudi-arabia",
     h1: "Custom Software Development Company in Saudi Arabia",
-    metaTitle: "Best Software Development Company Saudi Arabia | Konsilience KSA",
+    metaTitle: "Software Development Company Saudi Arabia | Konsilience KSA",
     metaDescription: "Top custom software development company for Saudi enterprises. We engineer scalable ERPs, cloud platforms & SaaS architectures with KSA PDPL compliance.",
     eyebrow: "Saudi Arabia • Vision 2030 Enterprise Software",
     tagline: "Enterprise software, cloud-native ERPs, and digital platforms engineered to power Saudi Arabia's industrial and commercial megaprojects.",
     currency: "SAR",
     currencySymbol: "SAR ",
     heroStats: [
-      ["100%", "KSA PDPL & NCA ECC Compliant"],
-      ["55%", "Cost Advantage vs Local IT Consultancies"],
+      ["Built to", "KSA PDPL & NCA ECC"],
+      ["Lower cost", "vs Local IT Consultancies"],
       ["2.5 Hours", "Timezone Overlap with India"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "180 - 320 SAR/hr",
@@ -2157,7 +2157,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Multi-Tenant Cloud Platforms", desc: "Scalable SaaS platforms featuring RBAC, automated tenant provisioning, and billing.", icon: "cloud" },
       { title: "Local Cloud Deployment in KSA", desc: "Deployments to local Saudi cloud regions satisfying government data residency regulations.", icon: "server" },
     ],
-    complianceBadge: "KSA PDPL & NCA ECC Certified",
+    complianceBadge: "Built to KSA PDPL & NCA ECC",
     complianceList: [
       { title: "KSA Personal Data Protection Law (PDPL)", desc: "Strict adherence to national data protection and localized encryption." },
       { title: "NCA Essential Cybersecurity Controls", desc: "Rigorous cybersecurity baseline compliance across all application tiers." },
@@ -2192,15 +2192,15 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Software Developers for Saudi Arabia",
     metaTitle: "Hire Dedicated Indian Developers for Saudi Arabia | Konsilience KSA",
-    metaDescription: "Hire pre-vetted senior software engineers for Saudi companies. 2.5-hour timezone overlap, English fluent, full IP ownership, and 55% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Saudi companies. 2.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Saudi Arabia • Engineering Staff Augmentation",
     tagline: "Augment your Saudi engineering team with vetted senior developers working on your timezone with zero local visa or sponsorship overhead.",
     currency: "SAR",
     currencySymbol: "SAR ",
     heroStats: [
-      ["Top 3%", "Vetted Engineering Talent"],
+      ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
-      ["55%", "Cost Reduction vs Local Hiring"],
+      ["Lower cost", "vs Local Hiring"],
       ["0", "Visa & Iqama Overhead"],
     ],
     rateComparison: {
@@ -2228,7 +2228,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Legally Protected IP & NDA",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under the contract." },
       { title: "Strict NDA & Security", desc: "Hardware encryption, secure VPN, and background-checked professionals." },
     ],
     localIntegrations: [
@@ -2248,7 +2248,7 @@ export const regionalServicesList: RegionalService[] = [
     faqs: [
       {
         q: "How does the contract and billing work for Saudi companies?",
-        a: "We bill on a simple monthly invoice in SAR or USD. There are no recruitment fees or hidden charges, and you retain 100% intellectual property ownership.",
+        a: "We bill on a simple monthly invoice in SAR or USD. There are no recruitment fees or hidden charges, and you retain intellectual property ownership.",
       },
     ],
   },
@@ -2262,17 +2262,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "software",
     serviceSlug: "software-development-company-germany",
     h1: "Enterprise Software Development Company in Germany",
-    metaTitle: "Best Software Development Company Germany | Konsilience DE",
+    metaTitle: "Software Development Company Germany | Konsilience DE",
     metaDescription: "Top software development partner for German enterprises. We engineer industrial IoT, enterprise cloud platforms & SaaS architectures with EU GDPR compliance.",
     eyebrow: "Germany • Enterprise Software Engineering",
-    tagline: "German architectural precision paired with India's agile software engineering speed, engineered for Mittelstand leaders and scaleups at 55% cost efficiency.",
+    tagline: "German architectural precision paired with India's agile software engineering speed, engineered for Mittelstand leaders and scaleups at offshore cost efficiency.",
     currency: "EUR",
     currencySymbol: "€",
     heroStats: [
-      ["100%", "EU GDPR & ISO 27001 Compliant"],
-      ["55%", "Cost Reduction vs German Consultancies"],
+      ["Built to", "EU GDPR & ISO 27001"],
+      ["Lower cost", "vs German Consultancies"],
       ["3.5 Hours", "Daily Working Time Overlap"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "€110 - €190 EUR/hr",
@@ -2301,7 +2301,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Multi-Tenant Cloud Platforms", desc: "Resilient SaaS architectures built with modern TypeScript, Go, and Python.", icon: "cloud" },
       { title: "European Payment Rails (SEPA, Giropay)", desc: "Integration with SEPA Direct Debit, Giropay, SOFORT, and Klarna.", icon: "credit-card" },
     ],
-    complianceBadge: "EU GDPR & BSI IT-Grundschutz Ready",
+    complianceBadge: "Built to EU GDPR & BSI IT-Grundschutz",
     complianceList: [
       { title: "EU General Data Protection Regulation (GDPR)", desc: "Full architectural compliance with strict EU data privacy mandates." },
       { title: "BSI IT-Grundschutz & ISO 27001", desc: "Baseline security protection protocols embedded into deployment pipelines." },
@@ -2336,16 +2336,16 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for German Companies",
     metaTitle: "Hire Dedicated Indian Developers for German Companies | Konsilience DE",
-    metaDescription: "Hire pre-vetted senior software engineers for German startups and Mittelstand companies. 3.5-hour timezone overlap, English fluent, full IP ownership, and 55% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for German startups and Mittelstand companies. 3.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Germany • Engineering Staff Augmentation",
     tagline: "Augment your German engineering team with vetted senior developers working on your timezone with zero German employment overhead.",
     currency: "EUR",
     currencySymbol: "€",
     heroStats: [
-      ["Top 3%", "Vetted Engineering Talent"],
+      ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
-      ["55%", "Cost Reduction vs German Salaries"],
-      ["100%", "EU DPA & IP Protection"],
+      ["Lower cost", "vs German Salaries"],
+      ["Yours", "EU DPA & IP protection"],
     ],
     rateComparison: {
       localAgencyRate: "€9,000 - €16,000 EUR/mo",
@@ -2372,7 +2372,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "EU DPA & Legally Protected IP",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under the contract." },
       { title: "EU Data Processing Agreement (DPA)", desc: "Standard Contractual Clauses (SCC) ensuring full GDPR compliance." },
     ],
     localIntegrations: [
@@ -2405,16 +2405,16 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "digital-marketing",
     serviceSlug: "digital-marketing-agency-dubai",
     h1: "Digital Marketing & Performance Agency in Dubai, UAE",
-    metaTitle: "Best Digital Marketing Agency Dubai, UAE | Konsilience AE",
-    metaDescription: "Leading digital marketing & performance agency for Dubai & UAE enterprises. AI-driven PPC, bilingual Arabic/English SEO, social growth, and full-funnel CRO delivering 4.8x ROAS.",
+    metaTitle: "Digital Marketing Agency Dubai, UAE | Konsilience AE",
+    metaDescription: "Leading digital marketing & performance agency for Dubai & UAE enterprises. AI-driven PPC, bilingual Arabic/English SEO, social growth, and full-funnel CRO built to grow ROAS.",
     eyebrow: "Dubai • UAE Growth & Performance Studio",
     tagline: "Data-driven performance marketing, multi-channel customer acquisition, and conversion engineering for Dubai's ambitious brands.",
     currency: "AED",
     currencySymbol: "AED ",
     heroStats: [
-      ["4.8x", "Avg Client ROAS in UAE"],
+      ["ROAS-led", "UAE campaigns"],
       ["90 Min", "Timezone Sync (GST vs IST)"],
-      ["60%", "Cost Advantage vs Dubai Studios"],
+      ["Lower cost", "vs Dubai Studios"],
       ["Bilingual", "Arabic RTL & English Fluent"],
     ],
     rateComparison: {
@@ -2435,7 +2435,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         title: "Full Transparency & Client Ad Account Ownership",
-        text: "You retain 100% administrative ownership of your Google Ads, Meta Business Manager, TikTok Ads, and Google Analytics 4 properties with zero hidden markups.",
+        text: "You retain administrative ownership of your Google Ads, Meta Business Manager, TikTok Ads, and Google Analytics 4 properties with zero hidden markups.",
       },
       {
         title: "Near-Zero Timezone Friction (GST vs IST)",
@@ -2451,11 +2451,11 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Server-Side GA4 & Attribution", desc: "First-party data tracking pipelines overcoming iOS privacy constraints with 98%+ attribution accuracy.", icon: "code" },
       { title: "Lifecycle Email & SMS Flows", desc: "Automated retention, cart recovery, and VIP nurture cadences in Arabic and English via Klaviyo and HubSpot.", icon: "mail" },
     ],
-    complianceBadge: "UAE PDPL & GCC Ad Standards Compliant",
+    complianceBadge: "Built to UAE PDPL & GCC ad standards",
     complianceList: [
       { title: "UAE Personal Data Protection Law (PDPL)", desc: "Strict adherence to Federal Decree-Law No. 45 regarding consumer consent, cookie opt-ins, and data localization." },
       { title: "National Media Council (NMC) Advertising Guidelines", desc: "Ad copy and influencer creatives aligned with UAE digital media advertising regulations." },
-      { title: "PCI-DSS Compliant Conversion Tracking", desc: "Zero sensitive customer financial data captured in conversion tracking or analytics pixels." },
+      { title: "PCI-DSS-Aware Conversion Tracking", desc: "Zero sensitive customer financial data captured in conversion tracking or analytics pixels." },
     ],
     localIntegrations: [
       { title: "Snapchat & TikTok GCC Ad Managers", text: "High-penetration youth and mobile advertising channels dominating the Arabian Gulf." },
@@ -2490,7 +2490,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "seo",
     serviceSlug: "seo-agency-dubai",
     h1: "Enterprise SEO Company in Dubai, UAE",
-    metaTitle: "Best SEO Company in Dubai, UAE | Konsilience AE",
+    metaTitle: "SEO Company in Dubai, UAE | Konsilience AE",
     metaDescription: "Premier SEO agency in Dubai. Dominate Google.ae with technical SEO, Arabic & English keyword architecture, programmatic pages, and high-authority digital PR.",
     eyebrow: "Dubai • UAE Organic Search Studio",
     tagline: "Engineering sustainable first-page organic rankings and AI search visibility for high-growth UAE enterprises.",
@@ -2536,7 +2536,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Generative AI Search Optimization (GEO)", desc: "Structured knowledge graphs ensuring presence in Perplexity and ChatGPT search answers.", icon: "spark" },
       { title: "Google Business Profile & Local 3-Pack", desc: "Optimization for Dubai, Abu Dhabi, and Sharjah localized map pack dominance.", icon: "pin" },
     ],
-    complianceBadge: "100% White-Hat Search Quality Guidelines",
+    complianceBadge: "Built to Google Search guidelines",
     complianceList: [
       { title: "Google Webmaster Guidelines", desc: "Zero spam, PBNs, or cloaking; strictly algorithmic best practices." },
       { title: "WCAG 2.2 Accessibility", desc: "Accessible heading structures and contrast supporting inclusive digital experiences." },
@@ -2570,22 +2570,22 @@ export const regionalServicesList: RegionalService[] = [
   {
     countryCode: "us",
     countryName: "United States",
-    cityName: "New York & San Francisco",
+    cityName: "United States",
     region: "North America",
     serviceType: "digital-marketing",
     serviceSlug: "digital-marketing-agency-usa",
     h1: "B2B SaaS & Enterprise Digital Marketing Agency in the USA",
-    metaTitle: "Best Digital Marketing Agency USA | Konsilience US",
+    metaTitle: "Digital Marketing Agency USA | Konsilience US",
     metaDescription: "Data-driven digital marketing agency for US B2B SaaS and enterprise brands. Full-funnel demand gen, Google Ads, LinkedIn ABM, technical SEO, and conversion optimization.",
     eyebrow: "USA • B2B Demand Generation Studio",
     tagline: "High-velocity pipeline generation, performance marketing, and conversion engineering for American technology innovators.",
     currency: "USD",
     currencySymbol: "$",
     heroStats: [
-      ["4.6x", "Average Client ROAS"],
-      ["-38%", "Lower Customer Acquisition Cost"],
-      ["65%", "Cost Advantage vs US Consultancies"],
-      ["100%", "Transparent Ad Account Ownership"],
+      ["ROAS-led", "Paid campaigns"],
+      ["Lower", "Customer Acquisition Cost"],
+      ["Lower cost", "vs US Consultancies"],
+      ["Yours", "Transparent ad accounts"],
     ],
     rateComparison: {
       localAgencyRate: "$175 - $325/hr",
@@ -2596,7 +2596,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Tech Leaders Partner with Konsilience for Growth",
     whyChooseUsPoints: [
       {
-        title: "Silicon Valley-Caliber Growth Strategy",
+        title: "Enterprise-Caliber Growth Strategy",
         text: "Our marketing squads combine quantitative data analysis, full-funnel CRO, and rapid multivariate creative testing to scale customer acquisition efficiently.",
       },
       {
@@ -2621,7 +2621,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Lifecycle Email & Retention Engineering", desc: "Automated onboarding, behavioral activation, and churn reduction flows via HubSpot and Klaviyo.", icon: "mail" },
       { title: "Server-Side GA4 & BigQuery Analytics", desc: "First-party event streaming and multi-touch attribution reporting dashboards.", icon: "code" },
     ],
-    complianceBadge: "CCPA, CAN-SPAM & FTC Compliant",
+    complianceBadge: "Built to CCPA, CAN-SPAM & FTC rules",
     complianceList: [
       { title: "California Consumer Privacy Act (CCPA)", desc: "Opt-out telemetry controls and compliant data processing workflows." },
       { title: "CAN-SPAM Act", desc: "Strict transactional and commercial email compliance with one-click unsubscribe automation." },
@@ -2661,17 +2661,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "digital-marketing",
     serviceSlug: "digital-marketing-agency-london",
     h1: "Digital Marketing & Performance Agency in London, UK",
-    metaTitle: "Best Digital Marketing Agency London, UK | Konsilience UK",
+    metaTitle: "Digital Marketing Agency London, UK | Konsilience UK",
     metaDescription: "Top digital marketing and performance agency for London and UK businesses. Data-led SEO, multi-channel PPC, conversion rate optimization, and UK GDPR-compliant marketing.",
     eyebrow: "London • UK Growth & Performance Agency",
     tagline: "Connecting UK commercial ambition with high-impact, data-driven digital marketing and revenue engineering.",
     currency: "GBP",
     currencySymbol: "£",
     heroStats: [
-      ["4.9x", "Average Client ROAS"],
+      ["ROAS-led", "Paid campaigns"],
       ["4.5 Hours", "Overlapping Daily Sync with London"],
-      ["60%", "Cost Savings vs Central London Studios"],
-      ["100%", "UK GDPR & PECR Compliant"],
+      ["Lower cost", "vs Central London Studios"],
+      ["Built to", "UK GDPR & PECR"],
     ],
     rateComparison: {
       localAgencyRate: "£130 - £240/hr",
@@ -2683,7 +2683,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "London Quality at Offshore Cost Efficiency",
-        text: "Central London marketing agencies charge £150+ per hour for overhead; Konsilience provides senior digital marketing strategists at 60% lower cost.",
+        text: "Central London marketing agencies charge £150+ per hour for overhead; Konsilience provides senior digital marketing strategists at lower cost.",
       },
       {
         title: "Generative Engine Optimization (GEO)",
@@ -2707,7 +2707,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Lifecycle Marketing & Nurture", desc: "Automated customer retention sequences configured in Klaviyo, HubSpot, and ActiveCampaign.", icon: "mail" },
       { title: "Server-Side Tracking & Analytics", desc: "Consent Mode v2 compliant GA4 measurement ensuring data integrity under UK GDPR.", icon: "code" },
     ],
-    complianceBadge: "UK GDPR, PECR & ICO Standards Compliant",
+    complianceBadge: "Built to UK GDPR, PECR & ICO rules",
     complianceList: [
       { title: "UK General Data Protection Regulation", desc: "Full adherence to the Data Protection Act 2018 and ICO guidance regarding marketing consent." },
       { title: "PECR Privacy & Electronic Communications", desc: "Strict opt-in compliance for email marketing, tracking cookies, and retargeting tags." },
@@ -2746,17 +2746,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "digital-marketing",
     serviceSlug: "digital-marketing-agency-canada",
     h1: "Digital Marketing & Growth Agency in Canada",
-    metaTitle: "Best Digital Marketing Agency Canada | Konsilience CA",
+    metaTitle: "Digital Marketing Agency Canada | Konsilience CA",
     metaDescription: "Leading digital marketing agency for Canadian businesses in Toronto, Vancouver, and Montreal. PIPEDA & CASL compliant SEO, Google Ads, and full-funnel CRO.",
     eyebrow: "Canada • Growth & Demand Generation",
     tagline: "Empowering Canadian businesses from Toronto to Vancouver with high-ROI digital marketing and conversion engineering.",
     currency: "CAD",
     currencySymbol: "C$",
     heroStats: [
-      ["4.7x", "Average Client ROAS"],
+      ["ROAS-led", "Paid campaigns"],
       ["Bilingual", "English & French Canadian Campaigns"],
-      ["60%", "Cost Advantage vs Local Canadian Agencies"],
-      ["100%", "PIPEDA & CASL Anti-Spam Compliant"],
+      ["Lower cost", "vs Local Canadian Agencies"],
+      ["Built to", "PIPEDA & CASL anti-spam"],
     ],
     rateComparison: {
       localAgencyRate: "C$160 - C$280/hr",
@@ -2789,10 +2789,10 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Technical & Programmatic SEO", desc: "Top-ranking keyword optimization across Google.ca for English and French searches.", icon: "search" },
       { title: "Conversion Rate Optimization (CRO)", desc: "UX friction testing, bilingual form optimization, and cart checkout lift.", icon: "chart" },
       { title: "B2B LinkedIn Demand Generation", desc: "Account-targeted campaigns reaching Canadian tech, financial, and industrial leaders.", icon: "share" },
-      { title: "CASL-Compliant Lifecycle Email", desc: "Automated retention and onboarding email cadences with strict opt-in governance.", icon: "mail" },
+      { title: "CASL-Aware Lifecycle Email", desc: "Automated retention and onboarding email cadences with strict opt-in governance.", icon: "mail" },
       { title: "Analytics & Server-Side GA4", desc: "Robust attribution pipelines measuring closed-loop Canadian commerce revenue.", icon: "code" },
     ],
-    complianceBadge: "PIPEDA, Law 25 & CASL Compliant",
+    complianceBadge: "Built to PIPEDA, Law 25 & CASL",
     complianceList: [
       { title: "Canada's Anti-Spam Legislation (CASL)", desc: "Explicit opt-in verification and automated subscriber management preventing regulatory fines." },
       { title: "PIPEDA & Quebec Law 25", desc: "Rigorous personal information governance and consent mechanisms." },
@@ -2831,17 +2831,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "digital-marketing",
     serviceSlug: "digital-marketing-agency-australia",
     h1: "Digital Marketing & SEO Agency in Australia",
-    metaTitle: "Best Digital Marketing Agency Australia | Konsilience AU",
+    metaTitle: "Digital Marketing Agency Australia | Konsilience AU",
     metaDescription: "Premier digital marketing and SEO agency for Australian businesses. Data-driven PPC, Google.com.au SEO, and conversion optimization for Sydney and Melbourne brands.",
     eyebrow: "Australia • Digital Growth Studio",
     tagline: "Accelerating revenue and customer acquisition for Australian enterprises through high-performance digital marketing.",
     currency: "AUD",
     currencySymbol: "A$",
     heroStats: [
-      ["4.8x", "Average Client ROAS"],
+      ["ROAS-led", "Paid campaigns"],
       ["Top 3", "Rankings on Google.com.au"],
-      ["60%", "Cost Advantage vs Sydney Agencies"],
-      ["100%", "Australian Privacy Principles Compliant"],
+      ["Lower cost", "vs Sydney Agencies"],
+      ["Built to", "Australian Privacy Principles"],
     ],
     rateComparison: {
       localAgencyRate: "A$160 - A$260/hr",
@@ -2874,10 +2874,10 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Technical & Programmatic SEO", desc: "Dominating competitive search results across Google.com.au with white-hat engineering.", icon: "search" },
       { title: "Conversion Rate Optimization (CRO)", desc: "A/B testing, user journey friction audits, and cart checkout optimization.", icon: "chart" },
       { title: "B2B LinkedIn Demand Generation", desc: "High-precision ABM campaigns connecting with Australian C-suite decision-makers.", icon: "share" },
-      { title: "Spam Act-Compliant Email Nurture", desc: "Automated customer retention, cart recovery, and loyalty flows in Klaviyo and HubSpot.", icon: "mail" },
+      { title: "Spam Act-Aware Email Nurture", desc: "Automated customer retention, cart recovery, and loyalty flows in Klaviyo and HubSpot.", icon: "mail" },
       { title: "GA4 Analytics & Edge Attribution", desc: "Server-side tracking pipelines measuring accurate customer acquisition cost and LTV.", icon: "code" },
     ],
-    complianceBadge: "Privacy Act 1988 & Spam Act 2003 Compliant",
+    complianceBadge: "Built to Privacy Act 1988 & Spam Act 2003",
     complianceList: [
       { title: "Australian Privacy Principles (APPs)", desc: "Adherence to Schedule 1 of the Privacy Act 1988 regarding collection, use, and security of personal information." },
       { title: "Spam Act 2003", desc: "Strict commercial electronic messaging compliance with express consent protocols." },
@@ -2916,17 +2916,17 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "digital-marketing",
     serviceSlug: "digital-marketing-agency-saudi-arabia",
     h1: "Digital Marketing Agency in Saudi Arabia (Riyadh)",
-    metaTitle: "Best Digital Marketing Agency Saudi Arabia | Konsilience KSA",
+    metaTitle: "Digital Marketing Agency Saudi Arabia | Konsilience KSA",
     metaDescription: "Leading digital marketing agency for Saudi enterprises. Arabic-first SEO, Snapchat & TikTok ads, Google Search, and Vision 2030 digital growth strategies.",
     eyebrow: "Riyadh • KSA Performance Marketing Studio",
     tagline: "Empowering Saudi brands, enterprises, and Vision 2030 initiatives with Arabic-first digital marketing and customer acquisition.",
     currency: "SAR",
     currencySymbol: "SAR ",
     heroStats: [
-      ["5.1x", "Average Client ROAS in KSA"],
+      ["ROAS-led", "KSA campaigns"],
       ["Arabic First", "Culturally Native Copy & Visuals"],
-      ["55%", "Cost Advantage vs Riyadh Studios"],
-      ["100%", "KSA PDPL & CITC Compliant"],
+      ["Lower cost", "vs Riyadh Studios"],
+      ["Built to", "KSA PDPL & CITC"],
     ],
     rateComparison: {
       localAgencyRate: "280 - 450 SAR/hr",
@@ -2962,7 +2962,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Executive Social & B2B Lead Gen", desc: "Targeted LinkedIn presence and thought leadership reaching Saudi government and corporate executives.", icon: "share" },
       { title: "Lifecycle SMS & Email Automation", desc: "Bilingual SMS and email journeys engineered for high engagement and repeat transactions.", icon: "mail" },
     ],
-    complianceBadge: "KSA PDPL & Media Regulatory Compliant",
+    complianceBadge: "Built to KSA PDPL & media rules",
     complianceList: [
       { title: "Saudi Personal Data Protection Law (PDPL)", desc: "Adherence to Royal Decree No. M/19 regarding consent management, data localization, and consumer rights." },
       { title: "General Authority for Media Regulation (GAMR)", desc: "Advertising copy and media assets conforming strictly to Saudi advertising licensing rules." },
@@ -3001,16 +3001,16 @@ export const regionalServicesList: RegionalService[] = [
     serviceType: "digital-marketing",
     serviceSlug: "digital-marketing-agency-germany",
     h1: "Digital Marketing & B2B SEO Agency in Germany",
-    metaTitle: "Best Digital Marketing Agency Germany | Konsilience DE",
+    metaTitle: "Digital Marketing Agency Germany | Konsilience DE",
     metaDescription: "GDPR-compliant digital marketing agency for German enterprises and Mittelstand leaders. Technical SEO, Google Ads, LinkedIn B2B lead generation, and conversion engineering.",
     eyebrow: "Germany • B2B Demand Generation Studio",
     tagline: "German data privacy rigor paired with agile, high-impact digital marketing and conversion optimization.",
     currency: "EUR",
     currencySymbol: "€",
     heroStats: [
-      ["4.7x", "Average Client ROAS"],
-      ["100%", "EU GDPR & TTDSG Compliant"],
-      ["55%", "Cost Savings vs German Agencies"],
+      ["ROAS-led", "Paid campaigns"],
+      ["Built to", "EU GDPR & TTDSG"],
+      ["Lower cost", "vs German Agencies"],
       ["B2B Focus", "Enterprise & Mittelstand Lead Gen"],
     ],
     rateComparison: {
@@ -3044,10 +3044,10 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Google Search & Shopping Ads", desc: "High-intent paid search management across Germany, Austria, and Switzerland.", icon: "target" },
       { title: "Technical & Programmatic SEO", desc: "Top Google.de search rankings built on clean architecture, semantic schema, and speed.", icon: "search" },
       { title: "Conversion Rate Optimization (CRO)", desc: "User journey testing and form optimization that overcomes European buyer skepticism.", icon: "chart" },
-      { title: "GDPR-Compliant Lifecycle Marketing", desc: "Double opt-in email flows configured in HubSpot and ActiveCampaign with full privacy safeguards.", icon: "mail" },
+      { title: "GDPR-Aware Lifecycle Marketing", desc: "Double opt-in email flows configured in HubSpot and ActiveCampaign with full privacy safeguards.", icon: "mail" },
       { title: "Server-Side Tracking & Analytics", desc: "Zero unauthorized third-party telemetry, ensuring full compliance with German TTDSG standards.", icon: "code" },
     ],
-    complianceBadge: "EU GDPR & German TTDSG Certified",
+    complianceBadge: "Built to EU GDPR & German TTDSG",
     complianceList: [
       { title: "EU General Data Protection Regulation (GDPR)", desc: "Strict adherence to privacy by design, data minimization, and standardized EU DPA agreements." },
       { title: "Telecommunications Telemedia Data Protection Act (TTDSG)", desc: "Zero tracking cookies activated without explicit, granular user consent." },

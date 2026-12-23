@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { CLUTCH_COMPANY_ID } from "@/lib/clutch";
 import { effectiveConsent } from "@/lib/consent";
 import { loadScript, runWhenIdle } from "@/lib/idle";
 import { useConsent } from "@/lib/useConsent";
@@ -11,7 +12,6 @@ import { siteConfig } from "@/site.config";
 // "Chat, maps and calendars" consent applies, and at an idle moment so it never slows the page.
 
 const CLUTCH_SCRIPT_URL = "https://widget.clutch.co/static/js/widget.js";
-const CLUTCH_COMPANY_ID = "2735148";
 // Badge style, as given in Clutch's embed code (round badge, height set by Clutch).
 const CLUTCH_WIDGET_TYPE = "10";
 // The round badge is a small logo that Clutch draws a little down and in from the corner of its
@@ -20,8 +20,6 @@ const CLUTCH_WIDGET_TYPE = "10";
 const CLUTCH_LOGO_PX = 46;
 const CLUTCH_LOGO_OFFSET = { top: 42, left: 7 };
 const CLUTCH_FRAME = { width: 120, height: 150 };
-// Our rating on Clutch, written out beside the badge. Update when the profile's rating changes.
-const CLUTCH_RATING = "5.0";
 
 declare global {
   interface Window {
@@ -29,7 +27,8 @@ declare global {
   }
 }
 
-export default function ClutchBadge({ className = "" }: { readonly className?: string }): ReactNode {
+/** `rating` is read from Clutch on the server (lib/clutch.ts); null means it couldn't be read, so no number is shown. */
+export default function ClutchBadge({ rating, className = "" }: { readonly rating: string | null; readonly className?: string }): ReactNode {
   const ref = useRef<HTMLDivElement>(null);
   const consent = useConsent();
   const allowed = consent.region !== "unknown" && effectiveConsent(consent).functional;
@@ -71,10 +70,10 @@ export default function ClutchBadge({ className = "" }: { readonly className?: s
         href={siteConfig.directories.clutch}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${CLUTCH_RATING} rated on Clutch: open our Clutch profile in a new tab`}
+        aria-label={`${rating ? `${rating} rated` : "Reviewed"} on Clutch: open our Clutch profile in a new tab`}
         className="relative -my-1.5 -mr-6 flex flex-col justify-center self-stretch rounded-r-full py-1.5 pr-6 text-sm leading-tight font-medium text-white/70"
       >
-        <span className="block text-lg font-bold text-white">{CLUTCH_RATING} rated</span>
+        <span className="block text-lg font-bold text-white">{rating ? `${rating} rated` : "Reviewed"}</span>
         on Clutch
       </a>
     </div>

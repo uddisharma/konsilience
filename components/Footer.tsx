@@ -3,7 +3,7 @@ import { brand, facts, footer } from "@/lib/content";
 import { Logo } from "./Header";
 import { OfficeDetails, OfficeMap } from "./Office";
 import Icon from "./ui/Icon";
-import { directoryProfiles, registeredOfficeLine, siteConfig, socialProfiles, whatsappUrl } from "@/site.config";
+import { companyRegistrations, directoryProfiles, registeredOfficeLine, siteConfig, socialProfiles, whatsappUrl } from "@/site.config";
 import CookieSettingsLink from "./consent/CookieSettingsLink";
 import WhatsAppIcon from "./ui/WhatsAppIcon";
 import BrandIcon from "./ui/BrandIcon";
@@ -84,9 +84,14 @@ export default function Footer() {
           <div className="text-center md:text-left">
             <p>© {new Date().getFullYear()} {brand.name}. All rights reserved.</p>
             <p className="mt-1 text-xs">{siteConfig.company.legalName} · Registered office: {registeredOfficeLine}</p>
+            <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs md:justify-start">
+              {companyRegistrations.map(([label, value]) => (
+                <span key={label} className="whitespace-nowrap">{label}: {value}</span>
+              ))}
+            </p>
           </div>
           <div className="flex flex-wrap justify-center gap-6">
-            {[["Global Hubs", "/locations"], ["Privacy Policy", "/privacy-policy"], ["Terms & Conditions", "/terms"], ["Cookie Policy", "/cookie-policy"], ["Sitemap", "/sitemap"]].map(([l, h]) => (
+            {[["Markets we serve", "/locations"], ["Privacy Policy", "/privacy-policy"], ["Terms & Conditions", "/terms"], ["Cookie Policy", "/cookie-policy"], ["Sitemap", "/sitemap"]].map(([l, h]) => (
               <Link key={h} href={h} className="hover:text-white">{l}</Link>
             ))}
             <CookieSettingsLink className="hover:text-white" />

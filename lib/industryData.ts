@@ -46,7 +46,7 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   finance: {
     challenges: [
-      { title: "Stringent Compliance Mandates", text: "Navigating strict regulatory landscapes including PCI-DSS Level 1, SOC 2 Type II, KYC/AML, and GLBA." },
+      { title: "Stringent Compliance Mandates", text: "Navigating strict regulatory landscapes including PCI-DSS Level 1, SOC 2, KYC/AML, and GLBA." },
       { title: "Real-Time Fraud & Abuse", text: "Sophisticated credential stuffing, synthetic identity theft, and account takeover attacks." },
       { title: "Legacy Core Banking Anchors", text: "Outdated mainframe cores that struggle to support sub-second mobile payment rails." },
       { title: "Consumer Expectation of Immediacy", text: "Demands for instant peer-to-peer transfers, biometric logins, and intuitive portfolio analytics." },
@@ -148,7 +148,7 @@ export const industryData: Record<string, IndustryDetailData> = {
     faqs: [
       {
         q: "Are your educational platforms compliant with FERPA and COPPA?",
-        a: "Yes. We implement strict role-based data partitioning, student consent workflows, automated PII redaction, and certified compliance controls required by school districts and universities.",
+        a: "Yes. We implement strict role-based data partitioning, student consent workflows, automated PII redaction, and the compliance controls required by school districts and universities.",
       },
       {
         q: "Do you support Learning Tools Interoperability (LTI) standards?",
@@ -527,7 +527,7 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "Who owns the code and intellectual property for our startup?",
-        a: "You own 100% of all intellectual property, source code, designs, and database schemas from day one. We sign NDAs before initial discovery calls.",
+        a: "You own the intellectual property, source code, designs, and database schemas for your project. We sign NDAs before initial discovery calls.",
       },
       {
         q: "How do you help startups survive investor technical due diligence?",

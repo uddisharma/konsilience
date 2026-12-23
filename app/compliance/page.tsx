@@ -6,8 +6,8 @@ import Button from "@/components/ui/Button";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Compliance & Regulatory Engineering",
-  description: "How Konsilience builds compliance (HIPAA, SOC 2, GDPR, ISO 27001) into every layer of software and AI engineering.",
+  title: "Compliance-Aware Engineering",
+  description: "How Konsilience builds software and AI to HIPAA, SOC 2, GDPR and ISO 27001 controls. We build to these frameworks; we don't hold the certifications ourselves.",
   alternates: { canonical: `${siteUrl}/compliance` },
 };
 
@@ -17,8 +17,8 @@ export default function CompliancePage() {
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "Compliance" }]}
         eyebrow="Compliance"
-        title={["Building With", "Compliance and", <span key="r" className="text-primary">Risk in Mind</span>]}
-        text="Regulatory requirements are engineered into the architecture from day one, not bolted on before launch."
+        title={["Compliance-aware", <span key="r" className="text-primary">engineering</span>]}
+        text="We build to the controls your auditors check — GDPR, HIPAA, SOC 2 and ISO 27001 — from day one. We don't hold these certifications ourselves; we engineer to them."
         actions={<Button>Talk to a Compliance Expert</Button>}
       />
       <Compliance />

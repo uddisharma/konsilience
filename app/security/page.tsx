@@ -55,7 +55,7 @@ export default function SecurityPage() {
       </section>
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Standards & Frameworks"]} />
+          <SectionHead title={["Frameworks We Build To"]} />
           <div className="mt-12">
             <Chips items={["ISO/IEC 27001", "SOC 2", "OWASP Top 10", "NIST CSF", "CIS Benchmarks", "GDPR", "HIPAA", "PCI DSS"]} />
           </div>

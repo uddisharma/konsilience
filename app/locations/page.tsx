@@ -16,7 +16,7 @@ import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Global Software & Mobile App Development Hub | Offshore Locations",
-  description: "Explore Konsilience's global technology delivery hubs across Dubai, UAE, Canada, USA, UK, Australia, and Germany. Senior engineering pods from India with local compliance.",
+  description: "Konsilience serves clients across Dubai, UAE, Canada, USA, UK, Australia, and Germany. Senior engineering pods from India, built to local compliance.",
   keywords: [
     "Outsource software development to India",
     "Offshore app development company",
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     "Software outsourcing Canada",
     "Offshore engineering USA",
     "UK software development partner",
-    "Konsilience Global Hubs",
+    "Konsilience markets served",
   ],
   alternates: { canonical: `${siteUrl}/locations` },
   openGraph: {
-    title: "Global Delivery Hubs & Offshore Engineering | Konsilience",
+    title: "Markets We Serve & Offshore Engineering | Konsilience",
     description: "Senior-led software engineering and mobile app development for international enterprises and startups.",
     url: `${siteUrl}/locations`,
-    images: [{ url: `${siteUrl}/og?title=Global+Delivery+Hubs&subtitle=Offshore+Engineering+Studio`, width: 1200, height: 630, alt: "Global Delivery Hubs" }],
+    images: [{ url: `${siteUrl}/og?title=Markets+We+Serve&subtitle=Offshore+Engineering+Studio`, width: 1200, height: 630, alt: "Markets Konsilience serves" }],
   },
 };
 
@@ -53,7 +53,7 @@ export default function LocationsIndexPage() {
           <SceneArt
             hue={210}
             icon="compass"
-            label="Global Delivery"
+            label="Markets we serve"
             className="hidden aspect-[4/3] rounded-3xl lg:block"
           />
         }
@@ -69,7 +69,7 @@ export default function LocationsIndexPage() {
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["International Delivery Hubs", "& Regional Focus"]}
+            title={["Markets We Serve", "& Regional Focus"]}
             text="Explore region-specific compliance frameworks, local payment integrations, and dedicated engineering pods."
           />
 

@@ -76,8 +76,6 @@ export const nav: NavItem[] = [
     cases: NAV_CASE_STUDIES.map((slug) => projects.find((p) => p.slug === slug)!),
     featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and engineered.", href: "/portfolio" },
   },
-  // Our training arm: a plain top-level link after Services and Portfolio, kept apart from the client menus.
-  { label: "Academy", href: "/academy", groups: [], plain: true },
   {
     label: "About",
     href: "/about",
@@ -102,9 +100,9 @@ export const nav: NavItem[] = [
         ],
       },
       {
-        title: "Global Hubs",
+        title: "Markets we serve",
         links: [
-          { label: "All Delivery Hubs", href: "/locations" },
+          { label: "All markets", href: "/locations" },
           { label: "Dubai, UAE", href: "/locations/dubai" },
           { label: "Canada", href: "/locations/canada" },
           { label: "USA", href: "/locations/usa" },
@@ -112,8 +110,10 @@ export const nav: NavItem[] = [
         ],
       },
     ],
-    featured: { title: "Global Delivery Hubs", text: "Senior offshore engineering pods delivering across Dubai, North America, UK and Europe.", href: "/locations" },
+    featured: { title: "Markets we serve", text: "Senior offshore engineering pods delivering across Dubai, North America, UK and Europe.", href: "/locations" },
   },
+  // Our training arm: a plain top-level link after About, kept apart from the client menus.
+  { label: "Academy", href: "/academy", groups: [], plain: true },
 ];
 
 // Our own product: a plain header link (no dropdown), shown just before the division buttons.
@@ -187,11 +187,11 @@ export const videoReviews: VideoReview[] = [
 
 export const compliance = [
   { title: "Data Privacy & Protection", items: ["GDPR", "CCPA", "HIPAA"] },
-  { title: "Security & Risk Management", items: ["ISO/IEC 27001", "PCI DSS", "NIST", "FedRAMP"] },
+  { title: "Security & Risk Management", items: ["ISO/IEC 27001", "PCI DSS", "NIST"] },
   { title: "AI & Technology-Specific Regulations", items: ["EU AI Act", "AI Ethics Frameworks", "ISO/IEC 42001", "Blockchain Compliance", "IoT Security"] },
   { title: "Industry-Specific Standards", items: ["SOX", "FTC Safeguards Rule", "ISO 9001", "ISO 22301"] },
   { title: "Global & Regulatory Frameworks", items: ["ISO 22301", "ISO 27001", "GDPR", "ISO 14001"] },
-  { title: "Compliance for Cloud & SaaS", items: ["CSA Cloud Controls Matrix", "SOC 2", "FedRAMP for Cloud"] },
+  { title: "Compliance for Cloud & SaaS", items: ["CSA Cloud Controls Matrix", "SOC 2"] },
 ];
 
 export const industries = industryList;
@@ -212,7 +212,7 @@ export const footer = {
   columns: [
     { title: "Services", links: [{ label: "AI Agents & Automation", href: "/services/ai-agents-and-workflow-automation" }, { label: "Cloud Migration", href: "/services/cloud-migration" }, { label: "Penetration Testing", href: "/services/penetration-testing" }, { label: "SaaS & MVP Development", href: "/services/saas-and-mvp-development" }, { label: "SEO & Local SEO", href: "/services/seo-and-local-seo" }, { label: "Trasys AI", href: "/trasys" }] },
     { title: "Industries", links: [{ label: "Travel & Hospitality", href: "/industries/travel" }, { label: "Aviation", href: "/industries/aviation" }, { label: "Healthcare", href: "/industries/healthcare" }, { label: "Finance", href: "/industries/finance" }, { label: "Logistics", href: "/industries/logistics" }, { label: "All 18 Industries →", href: "/industries" }] },
-    { title: "Global Delivery", links: [{ label: "Dubai / UAE (App Dev)", href: "/ae/mobile-app-development-company-dubai" }, { label: "Canada (Software Dev)", href: "/ca/software-development-company-canada" }, { label: "USA (Enterprise Dev)", href: "/us/software-development-company-usa" }, { label: "UK / London (Mobile Apps)", href: "/uk/mobile-app-development-company-london" }, { label: "Australia (Tech Studio)", href: "/au/mobile-app-development-company-australia" }, { label: "All Global Locations →", href: "/locations" }] },
+    { title: "Markets we serve", links: [{ label: "Dubai / UAE (App Dev)", href: "/ae/mobile-app-development-company-dubai" }, { label: "Canada (Software Dev)", href: "/ca/software-development-company-canada" }, { label: "USA (Enterprise Dev)", href: "/us/software-development-company-usa" }, { label: "UK / London (Mobile Apps)", href: "/uk/mobile-app-development-company-london" }, { label: "Australia (Tech Studio)", href: "/au/mobile-app-development-company-australia" }, { label: "All Global Locations →", href: "/locations" }] },
     { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Portfolio", href: "/portfolio" }, { label: "Our Team", href: "/about/team" }, { label: "How We Work", href: "/how-we-work" }, { label: "Contact", href: "/contact" }] },
     { title: "Academy", links: [{ label: "Konsilience Academy", href: "/academy" }, { label: "Developer Roadmap", href: "/academy/developer-roadmap" }, { label: "Batches", href: "/academy#tracks" }, { label: "How It Works", href: "/academy#method" }, { label: "Reserve a Seat", href: "/academy#apply" }] },
     // Guides, whitepapers and press releases are noindexed placeholders; link them here once they have real content.
@@ -225,6 +225,7 @@ const o = siteConfig.office;
 export const office = {
   label: o.label,
   city: o.city,
+  region: o.region,
   country: o.country,
   code: o.countryCode,
   address: officeAddressLines.join("\n"),
