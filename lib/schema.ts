@@ -108,6 +108,14 @@ export function getGlobalSchema() {
         ...(isSet(siteConfig.company.incorporatedYear) ? { "foundingDate": siteConfig.company.incorporatedYear } : {}),
         "sameAs": sameAs,
         "address": registeredAddress,
+        // GSTIN is India's VAT-type number; schema.org has no CIN property, so it goes in as a named identifier.
+        "vatID": siteConfig.company.gstin,
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "CIN",
+          "name": "Corporate Identification Number",
+          "value": siteConfig.company.cin,
+        },
         "contactPoint": [
           {
             "@type": "ContactPoint",

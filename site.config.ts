@@ -22,6 +22,9 @@ export const siteConfig = {
     teamSince: TEAM_SINCE_YEAR,
     // Year Konsilience Private Limited was incorporated. Enables schema foundingDate when set.
     incorporatedYear: "2026",
+    // Government registration numbers, supplied 2026-12-23. Footer small print and legal pages.
+    cin: "U62011HR2026PTC152039",
+    gstin: "06AANCK3506B1ZW",
   },
 
   contact: {
@@ -180,6 +183,12 @@ export const officeAddressLines = [
 
 const r = siteConfig.registeredOffice;
 export const registeredOfficeLine = `${r.street}, ${r.city}, ${r.region} ${r.postalCode}, ${r.country}`;
+
+/** Company registration numbers as [label, value], in display order. */
+export const companyRegistrations = [
+  ["CIN", siteConfig.company.cin],
+  ["GSTIN", siteConfig.company.gstin],
+] as const;
 
 // Opening line pre-filled in WhatsApp; the visitor can edit it before sending.
 const WHATSAPP_GREETING = "Hi Konsilience, I'd like to talk about a project.";
