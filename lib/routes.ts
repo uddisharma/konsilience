@@ -36,7 +36,7 @@ export const routeGroups: { title: string; links: Route[] }[] = [
   { title: "AI", links: [{ label: brand.product.name, href: "/trasys" }, { label: "AI Solutions", href: "/ai" }, ...aiSolutions.map((a) => ({ label: a.name, href: `/ai/${a.slug}` }))] },
   { title: "Industries", links: [{ label: "All Industries", href: "/industries" }, ...industryList.map((i) => ({ label: i.name, href: `/industries/${i.slug}` }))] },
   {
-    title: "Global Delivery",
+    title: "Markets we serve",
     links: [
       { label: "All Locations", href: "/locations" },
       ...locationsList.map((l) => ({ label: `${l.name}`, href: `/locations/${l.slug}` })),

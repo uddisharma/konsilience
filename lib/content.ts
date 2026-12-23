@@ -100,9 +100,9 @@ export const nav: NavItem[] = [
         ],
       },
       {
-        title: "Global Hubs",
+        title: "Markets we serve",
         links: [
-          { label: "All Delivery Hubs", href: "/locations" },
+          { label: "All markets", href: "/locations" },
           { label: "Dubai, UAE", href: "/locations/dubai" },
           { label: "Canada", href: "/locations/canada" },
           { label: "USA", href: "/locations/usa" },
@@ -110,7 +110,7 @@ export const nav: NavItem[] = [
         ],
       },
     ],
-    featured: { title: "Global Delivery Hubs", text: "Senior offshore engineering pods delivering across Dubai, North America, UK and Europe.", href: "/locations" },
+    featured: { title: "Markets we serve", text: "Senior offshore engineering pods delivering across Dubai, North America, UK and Europe.", href: "/locations" },
   },
   // Our training arm: a plain top-level link after About, kept apart from the client menus.
   { label: "Academy", href: "/academy", groups: [], plain: true },
@@ -212,7 +212,7 @@ export const footer = {
   columns: [
     { title: "Services", links: [{ label: "AI Agents & Automation", href: "/services/ai-agents-and-workflow-automation" }, { label: "Cloud Migration", href: "/services/cloud-migration" }, { label: "Penetration Testing", href: "/services/penetration-testing" }, { label: "SaaS & MVP Development", href: "/services/saas-and-mvp-development" }, { label: "SEO & Local SEO", href: "/services/seo-and-local-seo" }, { label: "Trasys AI", href: "/trasys" }] },
     { title: "Industries", links: [{ label: "Travel & Hospitality", href: "/industries/travel" }, { label: "Aviation", href: "/industries/aviation" }, { label: "Healthcare", href: "/industries/healthcare" }, { label: "Finance", href: "/industries/finance" }, { label: "Logistics", href: "/industries/logistics" }, { label: "All 18 Industries →", href: "/industries" }] },
-    { title: "Global Delivery", links: [{ label: "Dubai / UAE (App Dev)", href: "/ae/mobile-app-development-company-dubai" }, { label: "Canada (Software Dev)", href: "/ca/software-development-company-canada" }, { label: "USA (Enterprise Dev)", href: "/us/software-development-company-usa" }, { label: "UK / London (Mobile Apps)", href: "/uk/mobile-app-development-company-london" }, { label: "Australia (Tech Studio)", href: "/au/mobile-app-development-company-australia" }, { label: "All Global Locations →", href: "/locations" }] },
+    { title: "Markets we serve", links: [{ label: "Dubai / UAE (App Dev)", href: "/ae/mobile-app-development-company-dubai" }, { label: "Canada (Software Dev)", href: "/ca/software-development-company-canada" }, { label: "USA (Enterprise Dev)", href: "/us/software-development-company-usa" }, { label: "UK / London (Mobile Apps)", href: "/uk/mobile-app-development-company-london" }, { label: "Australia (Tech Studio)", href: "/au/mobile-app-development-company-australia" }, { label: "All Global Locations →", href: "/locations" }] },
     { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Portfolio", href: "/portfolio" }, { label: "Our Team", href: "/about/team" }, { label: "How We Work", href: "/how-we-work" }, { label: "Contact", href: "/contact" }] },
     { title: "Academy", links: [{ label: "Konsilience Academy", href: "/academy" }, { label: "Developer Roadmap", href: "/academy/developer-roadmap" }, { label: "Batches", href: "/academy#tracks" }, { label: "How It Works", href: "/academy#method" }, { label: "Reserve a Seat", href: "/academy#apply" }] },
     // Guides, whitepapers and press releases are noindexed placeholders; link them here once they have real content.

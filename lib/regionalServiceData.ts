@@ -212,7 +212,7 @@ export const countryHubs: Record<string, CountryHub> = {
   us: {
     code: "us",
     name: "United States",
-    primaryCity: "New York & San Francisco",
+    primaryCity: "United States",
     flag: "🇺🇸",
     currency: "USD",
     heroHeadline: "Enterprise Software & Mobile App Development Company in the USA",
@@ -1399,7 +1399,7 @@ export const regionalServicesList: RegionalService[] = [
   {
     countryCode: "us",
     countryName: "United States",
-    cityName: "New York & San Francisco",
+    cityName: "United States",
     region: "North America",
     serviceType: "software",
     serviceSlug: "software-development-company-usa",
@@ -1478,7 +1478,7 @@ export const regionalServicesList: RegionalService[] = [
   {
     countryCode: "us",
     countryName: "United States",
-    cityName: "New York & San Francisco",
+    cityName: "United States",
     region: "North America",
     serviceType: "mobile-app",
     serviceSlug: "mobile-app-development-company-usa",
@@ -1547,7 +1547,7 @@ export const regionalServicesList: RegionalService[] = [
   {
     countryCode: "us",
     countryName: "United States",
-    cityName: "New York & San Francisco",
+    cityName: "United States",
     region: "North America",
     serviceType: "dedicated-developers",
     serviceSlug: "hire-dedicated-developers",
@@ -2570,7 +2570,7 @@ export const regionalServicesList: RegionalService[] = [
   {
     countryCode: "us",
     countryName: "United States",
-    cityName: "New York & San Francisco",
+    cityName: "United States",
     region: "North America",
     serviceType: "digital-marketing",
     serviceSlug: "digital-marketing-agency-usa",

@@ -91,7 +91,7 @@ export default function Footer() {
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-6">
-            {[["Global Hubs", "/locations"], ["Privacy Policy", "/privacy-policy"], ["Terms & Conditions", "/terms"], ["Cookie Policy", "/cookie-policy"], ["Sitemap", "/sitemap"]].map(([l, h]) => (
+            {[["Markets we serve", "/locations"], ["Privacy Policy", "/privacy-policy"], ["Terms & Conditions", "/terms"], ["Cookie Policy", "/cookie-policy"], ["Sitemap", "/sitemap"]].map(([l, h]) => (
               <Link key={h} href={h} className="hover:text-white">{l}</Link>
             ))}
             <CookieSettingsLink className="hover:text-white" />

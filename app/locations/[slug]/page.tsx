@@ -285,11 +285,11 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         </div>
       </section>
 
-      {/* Switch Location / Global Delivery Network */}
+      {/* Switch Location / Markets we serve */}
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Global Delivery Hubs"]}
+            title={["Markets We Serve"]}
             text="Explore how Konsilience partners with startups and enterprises across major international tech centers."
             action={<Button variant="ghost" href="/locations">All Locations</Button>}
           />
