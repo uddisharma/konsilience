@@ -93,8 +93,8 @@ export default function DeveloperRoadmapPage() {
 
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
             <div className="min-w-0">
-              <h1 className="anim-hero kr-h1 text-white" style={{ animationDelay: "120ms" }}>
-                Your one plan to <br /><span className="text-[#ffb84d]">become a developer.</span>
+              <h1 className="anim-hero h1 text-white" style={{ animationDelay: "120ms" }}>
+                Your one plan to <br />become a developer.
               </h1>
               <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
                 Follow one plan instead of ten playlists. JavaScript, full-stack apps, DSA and interview prep in 3 months. Stay for 6 and add system design, DevOps, cloud and AI.

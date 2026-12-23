@@ -41,9 +41,40 @@
   .ks-bars i { transition: none; }
 }
 
+/* ---------- Headline words bursting through ripped paper (TornText.tsx) ----------
+   Timeline on load: sheet drops in (0.3s), shakes (0.8s), rips open (1.15s), words and scraps fly out (1.25s on). */
+.kt-torn { --start: 1.25s; position: relative; display: inline-block; margin: 0.78em 0 0.55em 0.1em; padding: 0 0.62em; font-size: min(1em, 9.2vw); white-space: nowrap; transform: rotate(-1.5deg); }
+.kt-torn-paper { position: absolute; left: 50%; top: 50%; width: 8em; height: 2.3em; transform: translate(-50%, -50%); overflow: visible; filter: drop-shadow(0 0.16em 0.22em rgba(0, 0, 0, 0.55)); animation: kt-drop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.3s backwards, kt-shake 0.35s linear 0.8s; }
+.kt-torn-rip { transform-box: fill-box; transform-origin: 50% 50%; animation: kt-rip 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 1.15s backwards; }
+.kt-torn-flaps { filter: drop-shadow(0 3px 3px rgba(4, 12, 40, 0.4)); }
+.kt-torn-words { position: relative; display: inline-block; color: #fff; text-shadow: 0 0.05em 0 rgba(3, 10, 35, 0.7), 0 0.12em 0.2em rgba(0, 0, 0, 0.6); }
+.kt-torn-word { display: inline-block; animation: kt-burst 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--start) + var(--i) * 0.16s) backwards; }
+.kt-torn-again .kt-torn-word { animation: kt-hop 0.55s ease-out calc(var(--i) * 0.09s); }
+.kt-torn-scraps { position: absolute; left: 50%; top: 50%; pointer-events: none; }
+.kt-torn-again { --start: 0s; }
+.kt-scrap { position: absolute; opacity: 0; animation: kt-fly 1.5s cubic-bezier(0.15, 0.7, 0.4, 1) calc(var(--start) + var(--wait)); }
+.kt-scrap::before { content: attr(data-label); display: block; padding: 0.35em 0.7em; background: #f3f5fa; color: #1a3fae; font-size: 0.27em; font-weight: 700; line-height: 1.2; letter-spacing: 0; transform: translate(-50%, -50%); clip-path: polygon(0 12%, 14% 0, 38% 9%, 63% 0, 86% 8%, 100% 0, 96% 48%, 100% 90%, 76% 100%, 52% 91%, 27% 100%, 4% 92%, 7% 50%); }
+.kt-scrap-bit::before { width: 0.9em; height: 0.7em; padding: 0; background: #dfe5f2; }
+@keyframes kt-drop { from { opacity: 0; scale: 1.5; rotate: 9deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes kt-shake { 0%, 100% { rotate: 0deg; scale: 1; } 20% { rotate: -1.6deg; } 40% { rotate: 1.8deg; scale: 1.02; } 60% { rotate: -2deg; } 80% { rotate: 1.6deg; scale: 1.05; } }
+@keyframes kt-rip { from { transform: scale(0.35, 0); } to { transform: none; } }
+@keyframes kt-burst {
+  0% { opacity: 0; transform: translateY(0.35em) scale(0.15) rotate(-14deg); }
+  45% { opacity: 1; transform: translateY(-0.22em) scale(1.35) rotate(5deg); }
+  70% { transform: translateY(0.04em) scale(0.94) rotate(-2deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes kt-hop { 0%, 100% { transform: none; } 35% { transform: translateY(-0.2em) scale(1.12) rotate(-3deg); } 70% { transform: translateY(0.03em) scale(0.97); } }
+@keyframes kt-fly {
+  0% { opacity: 0; transform: scale(0.2); }
+  12% { opacity: 1; }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--spin)); }
+}
+@media (prefers-reduced-motion: reduce) { .kt-torn-paper, .kt-torn-rip, .kt-torn-word, .kt-torn-again .kt-torn-word, .kt-scrap { animation: none; } }
+
 /* ---------- Page-wide finish (.kt): poster headings, paper and ticket details that match the ID card ---------- */
-.kt .kr-h1, .kt .kr-h2 { font-family: var(--font-barlow), var(--font-jakarta), sans-serif; font-weight: 600; letter-spacing: -0.01em; }
-.kt .kr-h1 { font-size: clamp(3.2rem, 1.6rem + 5.4vw, 6.4rem); line-height: 0.95; }
+.kt .kr-h2 { font-family: var(--font-barlow), var(--font-jakarta), sans-serif; font-weight: 600; letter-spacing: -0.01em; }
 .kt .kr-h2 { font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.4rem); line-height: 0.98; }
 
 .kt-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 36px; font-size: 0.95rem; color: #cdd7f0; }

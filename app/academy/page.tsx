@@ -4,6 +4,7 @@ import Link from "next/link";
 import { siClaude, siDocker, siExpress, siGit, siGithub, siJavascript, siMongodb, siMysql, siNodedotjs, siPostman, siReact, siTypescript } from "simple-icons";
 import JsonLd from "@/components/JsonLd";
 import StudentCard from "./StudentCard";
+import TornText from "./TornText";
 import TrainingForm from "@/components/TrainingForm";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
@@ -125,8 +126,8 @@ export default function TrainingPage() {
 
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
             <div className="min-w-0">
-              <h1 className="anim-hero kr-h1 text-white" style={{ animationDelay: "120ms" }}>
-                Your one stop for <br /><span className="text-[#ffb84d]">a career in tech.</span>
+              <h1 className="anim-hero h1 text-white" style={{ animationDelay: "120ms" }}>
+                Your one stop for <br />a <TornText text="career in tech." />
               </h1>
               <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
                 Stop jumping between ten courses. Live classes, real projects, code reviews, DSA, resume help and mock interviews are all here, with one mentor from start to finish.
