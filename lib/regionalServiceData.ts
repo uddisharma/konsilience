@@ -68,12 +68,12 @@ export const countryHubs: Record<string, CountryHub> = {
     flag: "🇦🇪",
     currency: "AED",
     heroHeadline: "Premier Mobile App & Custom Software Development in Dubai, UAE",
-    heroSubheadline: "Engineered for UAE unicorns, government initiatives, and fast-growing GCC enterprises. 90-minute timezone overlap, UAE PASS integration, Arabic RTL mastery, and 60% cost efficiency.",
+    heroSubheadline: "Engineered for UAE unicorns, government initiatives, and fast-growing GCC enterprises. 90-minute timezone overlap, UAE PASS integration, Arabic RTL mastery, and offshore cost efficiency.",
     metaTitle: "Mobile App & Software Development Company Dubai, UAE | Konsilience AE",
     metaDescription: "Top software & mobile app development company for Dubai & UAE enterprises. Accelerate your digital roadmap with UAE PASS, Telr, and Dubai PDPL compliant offshore engineering.",
     tagline: "Connecting Dubai's D33 vision with India's senior engineering powerhouse.",
     timezoneNote: "GST (UTC+4) • 90-minute timezone difference with our IST engineering center",
-    costAdvantage: "60% cost savings compared to boutique Dubai & Abu Dhabi tech agencies",
+    costAdvantage: "major cost savings compared to boutique Dubai & Abu Dhabi tech agencies",
     complianceNote: "Full compliance with UAE PDPL, Dubai Smart City protocols, and CBUAE fintech guidelines",
     services: [
       {
@@ -145,7 +145,7 @@ export const countryHubs: Record<string, CountryHub> = {
     flag: "🇨🇦",
     currency: "CAD",
     heroHeadline: "Custom Software & Mobile App Development Company in Canada",
-    heroSubheadline: "Helping Canadian enterprises, FinTechs, and scaleups in Toronto, Vancouver, and Montreal scale world-class software at 55%–65% cost efficiency.",
+    heroSubheadline: "Helping Canadian enterprises, FinTechs, and scaleups in Toronto, Vancouver, and Montreal scale world-class software at offshore cost efficiency.",
     metaTitle: "Software & Mobile App Development Company in Canada | Konsilience CA",
     metaDescription: "Leading custom software and mobile app development company for Canadian businesses. Vetted senior engineers, PIPEDA compliance, Interac integration, and rapid sprint cycles.",
     tagline: "Empowering Canadian tech leaders from Toronto to Vancouver with high-velocity offshore engineering.",
@@ -221,7 +221,7 @@ export const countryHubs: Record<string, CountryHub> = {
     metaDescription: "Software and mobile app development for US enterprises. Offshore engineering built to SOC 2, HIPAA and CCPA controls.",
     tagline: "Bridging US product vision with India's elite engineering powerhouse.",
     timezoneNote: "Overlapping Eastern, Central, and Pacific working hours for frictionless daily agile standups",
-    costAdvantage: "60%–70% cost reduction compared to Bay Area, NYC, and Austin engineering agencies",
+    costAdvantage: "major cost reduction compared to Bay Area, NYC, and Austin engineering agencies",
     complianceNote: "Architectures built to SOC 2, HIPAA, CCPA and ISO 27001 controls",
     services: [
       {
@@ -360,10 +360,10 @@ export const countryHubs: Record<string, CountryHub> = {
     heroHeadline: "Mobile App & Software Development Company in Australia",
     heroSubheadline: "Powering Australian enterprises, scaleups, and innovators across Sydney, Melbourne, and Brisbane with high-velocity offshore engineering from India.",
     metaTitle: "Mobile App & Software Development Company Australia | Konsilience AU",
-    metaDescription: "Premier software & mobile app development company for Australia. Vetted senior engineers, Privacy Act 1988 compliance, PayID/BPAY integrations, and 60% cost efficiency.",
+    metaDescription: "Premier software & mobile app development company for Australia. Vetted senior engineers, Privacy Act 1988 compliance, PayID/BPAY integrations, and offshore cost efficiency.",
     tagline: "Fueling Australia's digital acceleration with senior offshore engineering talent.",
     timezoneNote: "AEST / AWST compatible sprint schedules with morning overlapping hours",
-    costAdvantage: "60% cost savings compared to Sydney and Melbourne engineering studios",
+    costAdvantage: "major cost savings compared to Sydney and Melbourne engineering studios",
     complianceNote: "Full compliance with Australia Privacy Principles (APPs), CDR, and Australian Standards",
     services: [
       {
@@ -431,10 +431,10 @@ export const countryHubs: Record<string, CountryHub> = {
     heroHeadline: "Mobile App & Software Development Company in Saudi Arabia",
     heroSubheadline: "Empowering Saudi enterprises, government entities, and Vision 2030 megaprojects in Riyadh and Jeddah with enterprise-grade mobile, cloud, and AI engineering.",
     metaTitle: "Mobile App & Software Development Company Saudi Arabia | Konsilience KSA",
-    metaDescription: "Premier software and mobile app development company for Saudi Arabia. Mada, STC Pay, Nafath, and KSA PDPL compliant engineering delivering at 55% cost efficiency.",
+    metaDescription: "Premier software and mobile app development company for Saudi Arabia. Mada, STC Pay, Nafath, and KSA PDPL compliant engineering delivering at offshore cost efficiency.",
     tagline: "Accelerating Saudi Arabia's Vision 2030 through world-class engineering execution.",
     timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
-    costAdvantage: "55% cost advantage over local Riyadh IT consultancies and European contractors",
+    costAdvantage: "a strong cost advantage over local Riyadh IT consultancies and European contractors",
     complianceNote: "KSA PDPL, NCA Essential Cybersecurity Controls (ECC), and Vision 2030 compliant",
     services: [
       {
@@ -494,12 +494,12 @@ export const countryHubs: Record<string, CountryHub> = {
     flag: "🇩🇪",
     currency: "EUR",
     heroHeadline: "Enterprise Software & Mobile App Development Company in Germany",
-    heroSubheadline: "Engineered for German Mittelstand leaders, DAX corporations, and high-growth scaleups in Berlin, Munich, and Frankfurt. Strict German data security standards and 55% cost advantage.",
+    heroSubheadline: "Engineered for German Mittelstand leaders, DAX corporations, and high-growth scaleups in Berlin, Munich, and Frankfurt. Strict German data security standards and a strong cost advantage.",
     metaTitle: "Software & Mobile App Development Company Germany | Konsilience DE",
-    metaDescription: "Top software and mobile app development partner for German enterprises. GDPR, BSI IT-Grundschutz compliant engineering delivering at 55% cost efficiency from India.",
+    metaDescription: "Top software and mobile app development partner for German enterprises. GDPR, BSI IT-Grundschutz compliant engineering delivering at offshore cost efficiency from India.",
     tagline: "German architectural precision paired with India's agile software engineering speed.",
     timezoneNote: "CET / CEST • 3.5-hour time difference allowing over 5 hours of overlapping working time daily",
-    costAdvantage: "55% cost savings compared to Berlin, Munich, and Frankfurt software consultancies",
+    costAdvantage: "major cost savings compared to Berlin, Munich, and Frankfurt software consultancies",
     complianceNote: "EU GDPR, BSI IT-Grundschutz, ISO 27001, and German data privacy compliant",
     services: [
       {
@@ -568,7 +568,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Built to", "Dubai PDPL"],
       ["90 Min", "Timezone Difference (GST vs IST)"],
-      ["60%", "Cost Advantage vs Local Agencies"],
+      ["Lower cost", "vs Local Agencies"],
       ["100%", "Full Source Code & IP Ownership"],
     ],
     rateComparison: {
@@ -714,7 +714,7 @@ export const regionalServicesList: RegionalService[] = [
     currencySymbol: "AED ",
     heroStats: [
       ["99.99%", "Uptime Architecture SLA"],
-      ["60%", "Cost Advantage vs Local Consultancies"],
+      ["Lower cost", "vs Local Consultancies"],
       ["90 Min", "Timezone Overlap with India"],
       ["100%", "Source Code Ownership"],
     ],
@@ -825,7 +825,7 @@ export const regionalServicesList: RegionalService[] = [
     faqs: [
       {
         q: "Why outsource custom software development from Dubai to Konsilience India?",
-        a: "Offshoring to Konsilience gives Dubai organizations the exact same senior architectural talent and code quality as top European or local agencies, but at 55%–65% lower cost, backed by a 90-minute timezone overlap for real-time collaboration.",
+        a: "Offshoring to Konsilience gives Dubai organizations the exact same senior architectural talent and code quality as top European or local agencies, but at lower cost, backed by a 90-minute timezone overlap for real-time collaboration.",
       },
       {
         q: "Can you host our application in UAE data centers?",
@@ -854,7 +854,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["< 1.0s", "Average Core Web Vitals LCP"],
       ["100%", "Arabic RTL Layout Precision"],
-      ["60%", "Cost Efficiency vs Dubai Studios"],
+      ["Lower cost", "vs Dubai Studios"],
       ["100%", "SEO & Schema Optimized"],
     ],
     rateComparison: {
@@ -955,7 +955,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["100%", "Arabic NLP Fluent"],
       ["< 300ms", "Streaming LLM Response Latency"],
-      ["60%", "Cost Efficiency vs Local Labs"],
+      ["Lower cost", "vs Local Labs"],
       ["100%", "Private VPC Data Isolation"],
     ],
     rateComparison: {
@@ -1047,7 +1047,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Dubai & UAE Companies",
     metaTitle: "Hire Dedicated Indian Developers for UAE | Konsilience AE",
-    metaDescription: "Hire pre-vetted senior software engineers for Dubai and UAE companies. 90-minute timezone overlap, English fluent, full IP ownership, and 60% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Dubai and UAE companies. 90-minute timezone overlap, English fluent, full IP ownership, and major cost savings.",
     eyebrow: "Dubai • UAE Team Augmentation",
     tagline: "Augment your engineering team with pre-vetted, senior full-stack and mobile developers working on your exact UAE timezone.",
     currency: "AED",
@@ -1055,7 +1055,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
-      ["60%", "Cost Reduction vs UAE Hiring"],
+      ["Lower cost", "vs UAE Hiring"],
       ["0", "Recruitment or Visa Headaches"],
     ],
     rateComparison: {
@@ -1155,12 +1155,12 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Software Development Company in Canada | Konsilience CA",
     metaDescription: "Leading custom software development company for Canadian enterprises. We engineer scalable SaaS platforms, cloud architectures & enterprise apps with PIPEDA compliance.",
     eyebrow: "Canada • Enterprise Software Engineering",
-    tagline: "Helping Canadian enterprise leaders and high-growth scaleups build resilient, cloud-native software platforms at 60% cost efficiency.",
+    tagline: "Helping Canadian enterprise leaders and high-growth scaleups build resilient, cloud-native software platforms at offshore cost efficiency.",
     currency: "CAD",
     currencySymbol: "CAD $",
     heroStats: [
       ["Built to", "PIPEDA & Law 25"],
-      ["60%", "Cost Reduction vs Canadian Agencies"],
+      ["Lower cost", "vs Canadian Agencies"],
       ["Full", "Eastern & Pacific Timezone Coverage"],
       ["100%", "Source Code & IP Ownership"],
     ],
@@ -1255,12 +1255,12 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Mobile App Development Company in Canada | Konsilience CA",
     metaDescription: "Top mobile app development company for Canadian businesses. We build custom iOS, Android & Flutter apps with Interac, Moneris, and PIPEDA compliance.",
     eyebrow: "Canada • Mobile App Engineering Studio",
-    tagline: "High-performance iOS, Android, and Flutter applications engineered for Canadian startups and enterprises at 60% cost efficiency.",
+    tagline: "High-performance iOS, Android, and Flutter applications engineered for Canadian startups and enterprises at offshore cost efficiency.",
     currency: "CAD",
     currencySymbol: "CAD $",
     heroStats: [
       ["4.9 ★", "App Store Average Rating"],
-      ["60%", "Savings vs Local Toronto Studios"],
+      ["Lower cost", "vs Local Toronto Studios"],
       ["100%", "Native iOS & Android Mastery"],
       ["Built to", "PIPEDA architecture"],
     ],
@@ -1334,7 +1334,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Canadian Companies",
     metaTitle: "Hire Dedicated Indian Developers for Canada | Konsilience CA",
-    metaDescription: "Hire pre-vetted senior software engineers for Canadian startups and enterprises. EST/PST overlap, English fluent, full IP ownership, and 60% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Canadian startups and enterprises. EST/PST overlap, English fluent, full IP ownership, and major cost savings.",
     eyebrow: "Canada • Engineering Staff Augmentation",
     tagline: "Augment your Canadian product team with vetted senior engineers working on your timezone with zero local payroll liabilities.",
     currency: "CAD",
@@ -1342,7 +1342,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Candidate Matching"],
-      ["60%", "Cost Reduction vs Canadian Hires"],
+      ["Lower cost", "vs Canadian Hires"],
       ["0", "Payroll Tax & Benefits Overhead"],
     ],
     rateComparison: {
@@ -1407,12 +1407,12 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Software Development Company USA | Konsilience US",
     metaDescription: "Custom software development for US enterprises. Offshore engineering built to SOC 2, HIPAA and CCPA controls.",
     eyebrow: "United States • Enterprise Digital Engineering",
-    tagline: "Silicon Valley-standard custom software, distributed cloud systems, and scalable SaaS platforms engineered at 65% cost efficiency.",
+    tagline: "Silicon Valley-standard custom software, distributed cloud systems, and scalable SaaS platforms engineered at offshore cost efficiency.",
     currency: "USD",
     currencySymbol: "$",
     heroStats: [
       ["SOC 2", "Audit-ready controls"],
-      ["65%", "Cost Advantage vs US Consultancies"],
+      ["Lower cost", "vs US Consultancies"],
       ["100%", "US Working Hours Overlap"],
       ["100%", "Source Code & IP Ownership"],
     ],
@@ -1425,7 +1425,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Companies Outsource Software Development to Konsilience India",
     whyChooseUsPoints: [
       {
-        title: "Silicon Valley Caliber at 65% Lower Cost",
+        title: "Silicon Valley Caliber at lower cost",
         text: "US software consultancies charge $175–$250/hr and often rely on overseas talent themselves. Working directly with Konsilience gives you Tier-1 senior engineers at $35–$55/hr.",
       },
       {
@@ -1491,7 +1491,7 @@ export const regionalServicesList: RegionalService[] = [
     currencySymbol: "$",
     heroStats: [
       ["Top 10%", "App Store Rankings"],
-      ["65%", "Cost Savings vs US Agencies"],
+      ["Lower cost", "vs US Agencies"],
       ["< 0.1%", "Crash-Free Session Rate"],
       ["100%", "Native & Cross-Platform Mastery"],
     ],
@@ -1553,7 +1553,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Software Developers for US Companies",
     metaTitle: "Hire Dedicated Indian Developers for US Companies | Konsilience US",
-    metaDescription: "Hire pre-vetted senior software engineers for US startups and enterprises. Overlapping working hours, fluent English, full IP ownership, and 65% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for US startups and enterprises. Overlapping working hours, fluent English, full IP ownership, and major cost savings.",
     eyebrow: "United States • Engineering Staff Augmentation",
     tagline: "Scale your US engineering team on demand with vetted senior developers working on your timezone with zero US payroll liabilities.",
     currency: "USD",
@@ -1561,7 +1561,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Candidate Matching"],
-      ["65%", "Cost Reduction vs US Hires"],
+      ["Lower cost", "vs US Hires"],
       ["0", "US Employment Tax Overhead"],
     ],
     rateComparison: {
@@ -1573,7 +1573,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Engineering Leaders Hire Through Konsilience",
     whyChooseUsPoints: [
       {
-        title: "Cut US Engineering Payroll by 65%",
+        title: "Cut US Engineering Payroll",
         text: "A senior software engineer in the US costs $180,000 to $240,000+ per year including payroll taxes, 401(k), health insurance, and equity. Konsilience delivers equivalent senior talent on a flexible monthly contract at $4,000–$7,000/mo.",
       },
       {
@@ -1626,12 +1626,12 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Software Development Company UK & London | Konsilience UK",
     metaDescription: "Leading custom software development company for UK businesses. We build resilient enterprise cloud platforms, SaaS architectures & FinTech solutions with UK GDPR compliance.",
     eyebrow: "United Kingdom • Enterprise Software Engineering",
-    tagline: "Helping UK enterprises, FinTechs, and scaleups in London, Manchester, and Birmingham build resilient, scalable software platforms at 60% cost efficiency.",
+    tagline: "Helping UK enterprises, FinTechs, and scaleups in London, Manchester, and Birmingham build resilient, scalable software platforms at offshore cost efficiency.",
     currency: "GBP",
     currencySymbol: "£",
     heroStats: [
       ["Built to", "UK GDPR & DPA 2018"],
-      ["60%", "Cost Reduction vs London Agencies"],
+      ["Lower cost", "vs London Agencies"],
       ["4.5 Hours", "Daily Working Time Overlap"],
       ["100%", "Source Code & IP Ownership"],
     ],
@@ -1704,7 +1704,7 @@ export const regionalServicesList: RegionalService[] = [
     currencySymbol: "£",
     heroStats: [
       ["Top Rated", "UK App Store Deployments"],
-      ["60%", "Cost Savings vs Shoreditch Agencies"],
+      ["Lower cost", "vs Shoreditch Agencies"],
       ["4.5 Hours", "Daily UK Timezone Overlap"],
       ["100%", "Native & Cross-Platform Mastery"],
     ],
@@ -1717,7 +1717,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why London Founders Partner with Konsilience for Mobile Apps",
     whyChooseUsPoints: [
       {
-        title: "Shoreditch Studio Quality at 60% Lower Cost",
+        title: "Shoreditch Studio Quality at lower cost",
         text: "London design and development studios quote £80,000 to £200,000 for standard apps. Konsilience delivers the exact same polished product for £22,000 to £50,000.",
       },
       {
@@ -1765,7 +1765,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for UK Companies",
     metaTitle: "Hire Dedicated Indian Developers for UK Companies | Konsilience UK",
-    metaDescription: "Hire pre-vetted senior software engineers for UK companies. 4.5-hour timezone overlap, English fluent, full IP ownership, and 60% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for UK companies. 4.5-hour timezone overlap, English fluent, full IP ownership, and major cost savings.",
     eyebrow: "United Kingdom • Engineering Staff Augmentation",
     tagline: "Scale your UK engineering team with vetted senior developers working on your timezone with zero UK employment liabilities.",
     currency: "GBP",
@@ -1773,7 +1773,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Candidate Matching"],
-      ["60%", "Cost Reduction vs UK Contractors"],
+      ["Lower cost", "vs UK Contractors"],
       ["0", "IR35 or Employer NI Liability"],
     ],
     rateComparison: {
@@ -1838,12 +1838,12 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Software Development Company Australia | Konsilience AU",
     metaDescription: "Premier software development company for Australian businesses. We build enterprise cloud platforms, SaaS architectures & mobile apps with Privacy Act 1988 compliance.",
     eyebrow: "Australia • Enterprise Digital Engineering",
-    tagline: "Helping Australian enterprises, scaleups, and innovators across Sydney, Melbourne, and Brisbane build world-class software at 60% cost efficiency.",
+    tagline: "Helping Australian enterprises, scaleups, and innovators across Sydney, Melbourne, and Brisbane build world-class software at offshore cost efficiency.",
     currency: "AUD",
     currencySymbol: "AUD $",
     heroStats: [
       ["Built to", "Privacy Act 1988 (APPs)"],
-      ["60%", "Cost Advantage vs Australian Studios"],
+      ["Lower cost", "vs Australian Studios"],
       ["AEST / AWST", "Compatible Sprint Schedules"],
       ["100%", "Source Code & IP Ownership"],
     ],
@@ -1857,7 +1857,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "Overcome Australia's Skyrocketing Tech Salaries",
-        text: "Hiring senior full-stack developers in Sydney and Melbourne now exceeds $160K–$220K AUD plus superannuation. Konsilience delivers equivalent senior talent at 60% lower cost.",
+        text: "Hiring senior full-stack developers in Sydney and Melbourne now exceeds $160K–$220K AUD plus superannuation. Konsilience delivers equivalent senior talent at lower cost.",
       },
       {
         title: "Smooth Morning Timezone Overlap",
@@ -1911,12 +1911,12 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Mobile App Development Company Australia | Konsilience AU",
     metaDescription: "Top mobile app development company for Australian businesses. We build custom iOS, Android & Flutter apps with PayID, Apple Pay, and Privacy Act compliance.",
     eyebrow: "Australia • Mobile Innovation Studio",
-    tagline: "High-performance iOS, Android, and cross-platform Flutter applications engineered for Australian businesses at 60% cost efficiency.",
+    tagline: "High-performance iOS, Android, and cross-platform Flutter applications engineered for Australian businesses at offshore cost efficiency.",
     currency: "AUD",
     currencySymbol: "AUD $",
     heroStats: [
       ["Top Rated", "Australian App Store Apps"],
-      ["60%", "Cost Savings vs Sydney Studios"],
+      ["Lower cost", "vs Sydney Studios"],
       ["< 0.1%", "Crash-Free Session Rate"],
       ["100%", "Native & Cross-Platform Mastery"],
     ],
@@ -1929,7 +1929,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why Australian Brands Partner with Konsilience for Mobile Apps",
     whyChooseUsPoints: [
       {
-        title: "Sydney Agency Polish at 60% Lower Cost",
+        title: "Sydney Agency Polish at lower cost",
         text: "Australian mobile studios charge $100K to $250K AUD for native apps. Konsilience delivers the exact same UI polish, 60 FPS fluidity, and clean architecture for $30K to $65K AUD.",
       },
       {
@@ -1977,7 +1977,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Australian Companies",
     metaTitle: "Hire Dedicated Indian Developers for Australia | Konsilience AU",
-    metaDescription: "Hire pre-vetted senior software engineers for Australian startups and enterprises. AEST/AWST overlap, English fluent, full IP ownership, and 60% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Australian startups and enterprises. AEST/AWST overlap, English fluent, full IP ownership, and major cost savings.",
     eyebrow: "Australia • Engineering Staff Augmentation",
     tagline: "Augment your Australian engineering team with vetted senior developers working on your timezone with zero local payroll liabilities.",
     currency: "AUD",
@@ -1985,7 +1985,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
-      ["60%", "Cost Reduction vs AU Salaries"],
+      ["Lower cost", "vs AU Salaries"],
       ["0", "Superannuation & Payroll Tax"],
     ],
     rateComparison: {
@@ -2056,7 +2056,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Built to", "KSA PDPL & NCA ECC"],
       ["2.5 Hours", "Timezone Overlap with India"],
-      ["55%", "Cost Advantage vs Local Studios"],
+      ["Lower cost", "vs Local Studios"],
       ["100%", "Arabic RTL & Nafath Mastery"],
     ],
     rateComparison: {
@@ -2130,7 +2130,7 @@ export const regionalServicesList: RegionalService[] = [
     currencySymbol: "SAR ",
     heroStats: [
       ["Built to", "KSA PDPL & NCA ECC"],
-      ["55%", "Cost Advantage vs Local IT Consultancies"],
+      ["Lower cost", "vs Local IT Consultancies"],
       ["2.5 Hours", "Timezone Overlap with India"],
       ["100%", "Source Code & IP Ownership"],
     ],
@@ -2192,7 +2192,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Software Developers for Saudi Arabia",
     metaTitle: "Hire Dedicated Indian Developers for Saudi Arabia | Konsilience KSA",
-    metaDescription: "Hire pre-vetted senior software engineers for Saudi companies. 2.5-hour timezone overlap, English fluent, full IP ownership, and 55% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Saudi companies. 2.5-hour timezone overlap, English fluent, full IP ownership, and major cost savings.",
     eyebrow: "Saudi Arabia • Engineering Staff Augmentation",
     tagline: "Augment your Saudi engineering team with vetted senior developers working on your timezone with zero local visa or sponsorship overhead.",
     currency: "SAR",
@@ -2200,7 +2200,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
-      ["55%", "Cost Reduction vs Local Hiring"],
+      ["Lower cost", "vs Local Hiring"],
       ["0", "Visa & Iqama Overhead"],
     ],
     rateComparison: {
@@ -2265,12 +2265,12 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Software Development Company Germany | Konsilience DE",
     metaDescription: "Top software development partner for German enterprises. We engineer industrial IoT, enterprise cloud platforms & SaaS architectures with EU GDPR compliance.",
     eyebrow: "Germany • Enterprise Software Engineering",
-    tagline: "German architectural precision paired with India's agile software engineering speed, engineered for Mittelstand leaders and scaleups at 55% cost efficiency.",
+    tagline: "German architectural precision paired with India's agile software engineering speed, engineered for Mittelstand leaders and scaleups at offshore cost efficiency.",
     currency: "EUR",
     currencySymbol: "€",
     heroStats: [
       ["Built to", "EU GDPR & ISO 27001"],
-      ["55%", "Cost Reduction vs German Consultancies"],
+      ["Lower cost", "vs German Consultancies"],
       ["3.5 Hours", "Daily Working Time Overlap"],
       ["100%", "Source Code & IP Ownership"],
     ],
@@ -2336,7 +2336,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for German Companies",
     metaTitle: "Hire Dedicated Indian Developers for German Companies | Konsilience DE",
-    metaDescription: "Hire pre-vetted senior software engineers for German startups and Mittelstand companies. 3.5-hour timezone overlap, English fluent, full IP ownership, and 55% cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for German startups and Mittelstand companies. 3.5-hour timezone overlap, English fluent, full IP ownership, and major cost savings.",
     eyebrow: "Germany • Engineering Staff Augmentation",
     tagline: "Augment your German engineering team with vetted senior developers working on your timezone with zero German employment overhead.",
     currency: "EUR",
@@ -2344,7 +2344,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
-      ["55%", "Cost Reduction vs German Salaries"],
+      ["Lower cost", "vs German Salaries"],
       ["100%", "EU DPA & IP Protection"],
     ],
     rateComparison: {
@@ -2414,7 +2414,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["4.8x", "Avg Client ROAS in UAE"],
       ["90 Min", "Timezone Sync (GST vs IST)"],
-      ["60%", "Cost Advantage vs Dubai Studios"],
+      ["Lower cost", "vs Dubai Studios"],
       ["Bilingual", "Arabic RTL & English Fluent"],
     ],
     rateComparison: {
@@ -2584,7 +2584,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["4.6x", "Average Client ROAS"],
       ["-38%", "Lower Customer Acquisition Cost"],
-      ["65%", "Cost Advantage vs US Consultancies"],
+      ["Lower cost", "vs US Consultancies"],
       ["100%", "Transparent Ad Account Ownership"],
     ],
     rateComparison: {
@@ -2670,7 +2670,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["4.9x", "Average Client ROAS"],
       ["4.5 Hours", "Overlapping Daily Sync with London"],
-      ["60%", "Cost Savings vs Central London Studios"],
+      ["Lower cost", "vs Central London Studios"],
       ["Built to", "UK GDPR & PECR"],
     ],
     rateComparison: {
@@ -2683,7 +2683,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "London Quality at Offshore Cost Efficiency",
-        text: "Central London marketing agencies charge £150+ per hour for overhead; Konsilience provides senior digital marketing strategists at 60% lower cost.",
+        text: "Central London marketing agencies charge £150+ per hour for overhead; Konsilience provides senior digital marketing strategists at lower cost.",
       },
       {
         title: "Generative Engine Optimization (GEO)",
@@ -2755,7 +2755,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["4.7x", "Average Client ROAS"],
       ["Bilingual", "English & French Canadian Campaigns"],
-      ["60%", "Cost Advantage vs Local Canadian Agencies"],
+      ["Lower cost", "vs Local Canadian Agencies"],
       ["Built to", "PIPEDA & CASL anti-spam"],
     ],
     rateComparison: {
@@ -2840,7 +2840,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["4.8x", "Average Client ROAS"],
       ["Top 3", "Rankings on Google.com.au"],
-      ["60%", "Cost Advantage vs Sydney Agencies"],
+      ["Lower cost", "vs Sydney Agencies"],
       ["Built to", "Australian Privacy Principles"],
     ],
     rateComparison: {
@@ -2925,7 +2925,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["5.1x", "Average Client ROAS in KSA"],
       ["Arabic First", "Culturally Native Copy & Visuals"],
-      ["55%", "Cost Advantage vs Riyadh Studios"],
+      ["Lower cost", "vs Riyadh Studios"],
       ["Built to", "KSA PDPL & CITC"],
     ],
     rateComparison: {
@@ -3010,7 +3010,7 @@ export const regionalServicesList: RegionalService[] = [
     heroStats: [
       ["4.7x", "Average Client ROAS"],
       ["Built to", "EU GDPR & TTDSG"],
-      ["55%", "Cost Savings vs German Agencies"],
+      ["Lower cost", "vs German Agencies"],
       ["B2B Focus", "Enterprise & Mittelstand Lead Gen"],
     ],
     rateComparison: {

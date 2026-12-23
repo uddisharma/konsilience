@@ -41,11 +41,11 @@ export const locationsList: LocationDetail[] = [
     heroStats: [
       ["Built to", "Dubai PDPL"],
       ["90 Min", "Timezone Difference (GST vs IST)"],
-      ["60%", "Cost Advantage vs Local UAE Agencies"],
+      ["Lower cost", "vs Local UAE Agencies"],
       ["100%", "Source Code & IP Ownership"],
     ],
     whyOutsourceTitle: "Why Dubai Enterprises Outsource Software Engineering to Konsilience India",
-    whyOutsourceText: "Dubai is the digital capital of the Middle East, driven by the D33 economic agenda and rapid AI adoption. Partnering with Konsilience gives UAE founders and CTOs the best of both worlds: London/Dubai-standard architectural rigor paired with India's senior engineering powerhouse at 50%–65% cost efficiency.",
+    whyOutsourceText: "Dubai is the digital capital of the Middle East, driven by the D33 economic agenda and rapid AI adoption. Partnering with Konsilience gives UAE founders and CTOs the best of both worlds: London/Dubai-standard architectural rigor paired with India's senior engineering powerhouse at offshore cost efficiency.",
     outsourcingPoints: [
       {
         title: "Near-Zero Timezone Friction (1.5-Hour Difference)",
@@ -121,7 +121,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "How much does custom mobile app development cost in Dubai, UAE?",
-        a: "A production mobile app in Dubai typically ranges from AED 45,000 to AED 180,000 ($12,000 to $50,000 USD) depending on complexity, third-party integrations (UAE PASS, payment gateways), and whether native iOS/Android or cross-platform Flutter is chosen. Outsourcing to Konsilience typically saves 50% to 65% compared to local Dubai boutique agencies while delivering enterprise code quality.",
+        a: "A production mobile app in Dubai typically ranges from AED 45,000 to AED 180,000 ($12,000 to $50,000 USD) depending on complexity, third-party integrations (UAE PASS, payment gateways), and whether native iOS/Android or cross-platform Flutter is chosen. Outsourcing to Konsilience typically delivers major savings compared to local Dubai boutique agencies while delivering enterprise code quality.",
       },
       {
         q: "How do you handle the timezone difference between Dubai and India?",
@@ -266,11 +266,11 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Canadian Technology Partner",
     tagline: "Scalable SaaS platforms, mobile applications, and AI systems engineered for Canadian startups and enterprises in Toronto, Vancouver, and Montreal.",
     metaTitle: "Software & Mobile App Development Company for Canada | Konsilience",
-    metaDescription: "Top software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, PIPEDA compliance, and 60% cost advantage.",
+    metaDescription: "Top software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, PIPEDA compliance, and a strong cost advantage.",
     complianceBadge: "Built to PIPEDA; CAD billing",
     heroStats: [
       ["PIPEDA", "Built to its rules"],
-      ["60%+", "Cost Savings vs Canadian Agencies"],
+      ["Lower cost", "vs Canadian Agencies"],
       ["EST / PST", "Daily Timezone Overlap"],
       ["100%", "Source Code & IP Ownership"],
     ],
@@ -290,7 +290,7 @@ export const locationsList: LocationDetail[] = [
         text: "Hands-on experience integrating Canadian payment rails: Interac e-Transfer, Stripe Canada, Moneris, and Bambora for seamless CAD commerce.",
       },
       {
-        title: "60% Savings on Engineering Overhead",
+        title: "Savings on Engineering Overhead",
         text: "Eliminate expensive domestic recruiting fees, Canadian payroll taxes, and inflated local agency billings while working with senior developers who write clean, documented code.",
       },
     ],
@@ -352,7 +352,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "Why do Canadian tech companies outsource software development to India?",
-        a: "Hiring senior developers in Canada carries high salary costs ($120,000–$160,000+ CAD) plus benefits, equity, and recruitment fees. Partnering with Konsilience gives Canadian companies senior engineers with equal technical capability at 50% to 65% cost reduction, with transparent CAD billing and no long-term liabilities.",
+        a: "Hiring senior developers in Canada carries high salary costs ($120,000–$160,000+ CAD) plus benefits, equity, and recruitment fees. Partnering with Konsilience gives Canadian companies senior engineers with equal technical capability at major cost reduction, with transparent CAD billing and no long-term liabilities.",
       },
       {
         q: "How do you coordinate with Canadian teams across EST and PST time zones?",
@@ -377,7 +377,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "USA Technology Partner",
     tagline: "High-velocity product engineering, custom SaaS, and mobile apps built for American startups and enterprises in New York, California, Texas, and across the nation.",
     metaTitle: "Top Software & App Development Outsourcing Company for USA | Konsilience",
-    metaDescription: "Premier software and mobile app development partner for US companies. Senior engineering pods, SOC 2 and HIPAA compliance, 4-hour daily US overlap, and 60% cost efficiency.",
+    metaDescription: "Premier software and mobile app development partner for US companies. Senior engineering pods, SOC 2 and HIPAA compliance, 4-hour daily US overlap, and offshore cost efficiency.",
     complianceBadge: "Built to SOC 2 & HIPAA controls",
     heroStats: [
       ["SOC 2 & HIPAA", "Architecture Ready"],
@@ -490,12 +490,12 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "UK Technology Partner",
     tagline: "High-performance digital products, web platforms, and mobile apps engineered for British startups and enterprises in London, Manchester, and across the UK.",
     metaTitle: "Software & App Development Outsourcing Partner in UK | Konsilience",
-    metaDescription: "Top software and mobile app development partner for UK businesses. Senior engineering pods, UK GDPR compliance, 4.5h timezone synergy, and 60% cost efficiency.",
+    metaDescription: "Top software and mobile app development partner for UK businesses. Senior engineering pods, UK GDPR compliance, 4.5h timezone synergy, and offshore cost efficiency.",
     complianceBadge: "UK GDPR & FCA FinTech Ready",
     heroStats: [
       ["UK GDPR", "Built to its rules"],
       ["4.5 Hours", "Timezone Synergy (BST vs IST)"],
-      ["60%+", "Cost Savings vs London Agencies"],
+      ["Lower cost", "vs London Agencies"],
       ["100%", "IP Ownership & GBP Contracts"],
     ],
     whyOutsourceTitle: "Why British Businesses Partner with Konsilience India for Digital Engineering",
@@ -514,7 +514,7 @@ export const locationsList: LocationDetail[] = [
         text: "Extensive experience interfacing with UK Open Banking APIs, TrueLayer, GoCardless, and Stripe UK for domestic payments and direct debit collection.",
       },
       {
-        title: "60% Savings Compared to Central London Rates",
+        title: "Savings Compared to Central London Rates",
         text: "Avoid inflated London overheads and recruitment fees while scaling engineering capacity with senior full-stack developers and AI practitioners.",
       },
     ],
@@ -576,7 +576,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "Why do UK companies outsource software development to India?",
-        a: "Hiring senior developers in London or Manchester costs £75,000–£110,000+ base salary plus NI contributions and recruitment fees. Partnering with Konsilience gives UK businesses senior engineers at 50% to 65% cost savings, with an ideal 4.5-hour timezone difference allowing shared working afternoons.",
+        a: "Hiring senior developers in London or Manchester costs £75,000–£110,000+ base salary plus NI contributions and recruitment fees. Partnering with Konsilience gives UK businesses senior engineers at major cost savings, with an ideal 4.5-hour timezone difference allowing shared working afternoons.",
       },
       {
         q: "How does the UK-India timezone difference work in practice?",
@@ -601,12 +601,12 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Australia Technology Partner",
     tagline: "Scalable web applications, mobile platforms, and AI systems built for Australian startups and enterprises in Sydney, Melbourne, Brisbane, and Perth.",
     metaTitle: "Software & Mobile App Development Company for Australia | Konsilience",
-    metaDescription: "Premier software and mobile app development partner for Australian companies. Daytime timezone overlap, Privacy Act compliance, and 60% cost efficiency.",
+    metaDescription: "Premier software and mobile app development partner for Australian companies. Daytime timezone overlap, Privacy Act compliance, and offshore cost efficiency.",
     complianceBadge: "Australian Privacy Principles (APPs) Ready",
     heroStats: [
       ["Privacy Act", "Built to its rules"],
       ["4.5 Hours", "Daytime Timezone Overlap"],
-      ["60%+", "Cost Savings vs Sydney Agencies"],
+      ["Lower cost", "vs Sydney Agencies"],
       ["100%", "AUD Transparent Contracts"],
     ],
     whyOutsourceTitle: "Why Australian Businesses Partner with Konsilience India for Software Delivery",
@@ -625,7 +625,7 @@ export const locationsList: LocationDetail[] = [
         text: "Hands-on experience integrating PayID, BPAY, Stripe Australia, and local merchant payment processors for seamless AUD commerce.",
       },
       {
-        title: "60% Engineering Cost Efficiency",
+        title: "Engineering Cost Efficiency",
         text: "Scale from MVP to enterprise platform with senior full-stack developers at a fraction of domestic Australian recruitment and agency costs.",
       },
     ],
@@ -687,7 +687,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "Why do Australian companies outsource software engineering to India?",
-        a: "Australian senior developers command $130,000–$180,000+ AUD salaries plus superannuation and payroll taxes. Konsilience delivers senior agile pods at 50% to 65% cost savings, with daytime timezone alignment that makes remote collaboration effortless.",
+        a: "Australian senior developers command $130,000–$180,000+ AUD salaries plus superannuation and payroll taxes. Konsilience delivers senior agile pods at major cost savings, with daytime timezone alignment that makes remote collaboration effortless.",
       },
       {
         q: "How does the Australia-India timezone overlap work?",
@@ -712,7 +712,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Germany & DACH Technology Partner",
     tagline: "Industrial IoT platforms, enterprise cloud systems, and scalable mobile apps engineered for German, Austrian, and Swiss enterprises.",
     metaTitle: "Software & Mobile App Development Outsourcing in Germany | Konsilience",
-    metaDescription: "Premier software and app development partner for German businesses. GDPR & EU AI Act compliance, clean code, ISO 27001 standards, and 50% cost advantage.",
+    metaDescription: "Premier software and app development partner for German businesses. GDPR & EU AI Act compliance, clean code, ISO 27001 standards, and a strong cost advantage.",
     complianceBadge: "EU GDPR & EU AI Act Ready",
     heroStats: [
       ["EU GDPR", "Strict Compliance"],
@@ -799,7 +799,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "Why do German companies partner with software engineering studios in India?",
-        a: "Germany faces a structural deficit of over 100,000 IT specialists, with local agency rates averaging €90–€150/hour. Partnering with Konsilience gives German companies access to senior software architects and full-stack engineers at 50% to 60% cost savings, with shared European timezone working hours and high English fluency.",
+        a: "Germany faces a structural deficit of over 100,000 IT specialists, with local agency rates averaging €90–€150/hour. Partnering with Konsilience gives German companies access to senior software architects and full-stack engineers at major cost savings, with shared European timezone working hours and high English fluency.",
       },
       {
         q: "How do you guarantee EU GDPR compliance?",
