@@ -13,7 +13,7 @@ export const serviceData: Record<string, ServiceDetailData> = {
       ["Bespoke Code", "Clean Architecture"],
       ["Code reviews", "& Strict CI/CD Gates"],
       ["8–14 wks", "MVP Production Launch"],
-      ["100%", "Complete IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     faqs: [
       {
@@ -22,7 +22,7 @@ export const serviceData: Record<string, ServiceDetailData> = {
       },
       {
         q: "Who owns the intellectual property and source code?",
-        a: "You retain 100% ownership of all source code, architecture documentation, database schemas, and intellectual property upon delivery.",
+        a: "You retain ownership of your source code, architecture documentation, database schemas, and intellectual property, assigned on delivery.",
       },
       {
         q: "How do you guarantee architectural scalability?",
@@ -146,7 +146,7 @@ export const serviceData: Record<string, ServiceDetailData> = {
       },
       {
         q: "Do we maintain direct ownership of our ad accounts and billing?",
-        a: "Yes. You maintain 100% administrative ownership of all ad platforms, billing accounts, pixels, and historic conversion data at all times.",
+        a: "Yes. You maintain administrative ownership of all ad platforms, billing accounts, pixels, and historic conversion data at all times.",
       },
     ],
   },

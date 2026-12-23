@@ -227,7 +227,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
                   </li>
                   <li className="flex items-center gap-2">
                     <Icon name="check" className="w-4 h-4 text-primary" />
-                    <span>100% full IP & source code ownership</span>
+                    <span>IP &amp; source code ownership, assigned to you</span>
                   </li>
                 </ul>
               </div>

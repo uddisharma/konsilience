@@ -132,8 +132,8 @@ export const locationsList: LocationDetail[] = [
         a: "Yes. We engineer complete Arabic Right-to-Left (RTL) user interfaces with responsive layout mirroring, localized typography, and automated bidirectional translation workflows.",
       },
       {
-        q: "Will our company own 100% of the intellectual property (IP) and source code?",
-        a: "Yes. Upon milestone completion, 100% of the proprietary source code, design assets, and infrastructure blueprints are transferred to you under strict non-disclosure agreements (NDAs) and international IP assignment clauses.",
+        q: "Will our company own the intellectual property (IP) and source code?",
+        a: "Yes. Upon milestone completion, the proprietary source code, design assets, and infrastructure blueprints are transferred to you under strict non-disclosure agreements (NDAs) and international IP assignment clauses.",
       },
       {
         q: "Can you integrate UAE PASS and regional payment gateways?",
@@ -253,7 +253,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "What security measures protect our code and confidential data?",
-        a: "We sign enforceable bilateral NDAs, conduct automated SAST/DAST code security audits, enforce least-privilege repository access, and assign 100% of intellectual property to you in writing.",
+        a: "We sign enforceable bilateral NDAs, conduct automated SAST/DAST code security audits, enforce least-privilege repository access, and assign intellectual property to you in writing.",
       },
     ],
   },
@@ -383,7 +383,7 @@ export const locationsList: LocationDetail[] = [
       ["SOC 2 & HIPAA", "Architecture Ready"],
       ["$0", "Recruitment or Overhead Fees"],
       ["4–5 Hours", "Daily US Timezone Overlap"],
-      ["100%", "US Legal IP Assignment"],
+      ["Yours", "IP assigned by contract"],
     ],
     whyOutsourceTitle: "Why US Founders and CTOs Choose Konsilience as Their Offshore Engineering Studio",
     whyOutsourceText: "US domestic agency rates now exceed $150–$250/hour, while local hiring cycles in Silicon Valley, Austin, and New York stretch into months. Konsilience provides venture-backed startups and enterprises with dedicated senior agile squads that deliver silicon-grade code at substantial cost advantages.",
@@ -473,7 +473,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "Who owns the code, design assets, and intellectual property?",
-        a: "You own 100% of all intellectual property, source code, commits, and assets from day one. All deliverables are governed by enforceable US non-disclosure agreements (NDAs) and IP assignment contracts.",
+        a: "You own the intellectual property, source code, commits, and assets from day one. All deliverables are governed by enforceable US non-disclosure agreements (NDAs) and IP assignment contracts.",
       },
       {
         q: "Do you have experience building HIPAA and SOC 2 compliant software?",
@@ -496,7 +496,7 @@ export const locationsList: LocationDetail[] = [
       ["UK GDPR", "Built to its rules"],
       ["4.5 Hours", "Timezone Synergy (BST vs IST)"],
       ["Lower cost", "vs London Agencies"],
-      ["100%", "IP Ownership & GBP Contracts"],
+      ["Yours", "IP & GBP contracts"],
     ],
     whyOutsourceTitle: "Why British Businesses Partner with Konsilience India for Digital Engineering",
     whyOutsourceText: "London is a global fintech and enterprise hub, but local dev shop rates (£100–£180/hr) strain product budgets. With only a 4.5-hour timezone difference, UK companies and our India engineers share an entire afternoon working window, combining European UX sensibilities with high-throughput engineering.",

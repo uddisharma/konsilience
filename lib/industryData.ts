@@ -527,7 +527,7 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "Who owns the code and intellectual property for our startup?",
-        a: "You own 100% of all intellectual property, source code, designs, and database schemas from day one. We sign NDAs before initial discovery calls.",
+        a: "You own the intellectual property, source code, designs, and database schemas for your project. We sign NDAs before initial discovery calls.",
       },
       {
         q: "How do you help startups survive investor technical due diligence?",

@@ -569,7 +569,7 @@ export const regionalServicesList: RegionalService[] = [
       ["Built to", "Dubai PDPL"],
       ["90 Min", "Timezone Difference (GST vs IST)"],
       ["Lower cost", "vs Local Agencies"],
-      ["100%", "Full Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "140 - 250 AED/hr",
@@ -694,7 +694,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         q: "Who owns the intellectual property (IP) and source code?",
-        a: "You retain 100% full ownership of all source code, design files, databases, and intellectual property from day one under a legally binding international contract with standard NDA protections.",
+        a: "You retain ownership of your source code, design files, databases, and intellectual property, assigned under a legally binding contract with standard NDA protections.",
       },
     ],
   },
@@ -716,7 +716,7 @@ export const regionalServicesList: RegionalService[] = [
       ["99.99%", "Uptime Architecture SLA"],
       ["Lower cost", "vs Local Consultancies"],
       ["90 Min", "Timezone Overlap with India"],
-      ["100%", "Source Code Ownership"],
+      ["Yours", "Source code"],
     ],
     rateComparison: {
       localAgencyRate: "160 - 280 AED/hr",
@@ -1047,7 +1047,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Dubai & UAE Companies",
     metaTitle: "Hire Dedicated Indian Developers for UAE | Konsilience AE",
-    metaDescription: "Hire pre-vetted senior software engineers for Dubai and UAE companies. 90-minute timezone overlap, English fluent, full IP ownership, and major cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Dubai and UAE companies. 90-minute timezone overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Dubai • UAE Team Augmentation",
     tagline: "Augment your engineering team with pre-vetted, senior full-stack and mobile developers working on your exact UAE timezone.",
     currency: "AED",
@@ -1162,7 +1162,7 @@ export const regionalServicesList: RegionalService[] = [
       ["Built to", "PIPEDA & Law 25"],
       ["Lower cost", "vs Canadian Agencies"],
       ["Full", "Eastern & Pacific Timezone Coverage"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "$150 - $240 CAD/hr",
@@ -1334,7 +1334,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Canadian Companies",
     metaTitle: "Hire Dedicated Indian Developers for Canada | Konsilience CA",
-    metaDescription: "Hire pre-vetted senior software engineers for Canadian startups and enterprises. EST/PST overlap, English fluent, full IP ownership, and major cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Canadian startups and enterprises. EST/PST overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Canada • Engineering Staff Augmentation",
     tagline: "Augment your Canadian product team with vetted senior engineers working on your timezone with zero local payroll liabilities.",
     currency: "CAD",
@@ -1370,7 +1370,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Legally Protected IP & NDA",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under the contract." },
       { title: "Strict Confidentiality", desc: "International NDA and enterprise-grade data security protocols." },
     ],
     localIntegrations: [
@@ -1414,7 +1414,7 @@ export const regionalServicesList: RegionalService[] = [
       ["SOC 2", "Audit-ready controls"],
       ["Lower cost", "vs US Consultancies"],
       ["100%", "US Working Hours Overlap"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "$150 - $250 USD/hr",
@@ -1471,7 +1471,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         q: "What contracts and IP protections are in place for US clients?",
-        a: "All engagements operate under legally binding US-friendly Master Services Agreements (MSA) with strict non-disclosure (NDA) and 100% intellectual property assignment clauses.",
+        a: "All engagements operate under legally binding US-friendly Master Services Agreements (MSA) with non-disclosure (NDA) and intellectual property assignment clauses.",
       },
     ],
   },
@@ -1553,7 +1553,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Software Developers for US Companies",
     metaTitle: "Hire Dedicated Indian Developers for US Companies | Konsilience US",
-    metaDescription: "Hire pre-vetted senior software engineers for US startups and enterprises. Overlapping working hours, fluent English, full IP ownership, and major cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for US startups and enterprises. Overlapping working hours, fluent English, IP ownership, and major cost savings.",
     eyebrow: "United States • Engineering Staff Augmentation",
     tagline: "Scale your US engineering team on demand with vetted senior developers working on your timezone with zero US payroll liabilities.",
     currency: "USD",
@@ -1589,7 +1589,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Legally Protected IP & NDA",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property under US contract law." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under US contract law." },
       { title: "Strict NDA & Security", desc: "Hardware encryption, secure VPN, and background-checked senior professionals." },
     ],
     localIntegrations: [
@@ -1633,7 +1633,7 @@ export const regionalServicesList: RegionalService[] = [
       ["Built to", "UK GDPR & DPA 2018"],
       ["Lower cost", "vs London Agencies"],
       ["4.5 Hours", "Daily Working Time Overlap"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "£100 - £180 GBP/hr",
@@ -1765,7 +1765,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for UK Companies",
     metaTitle: "Hire Dedicated Indian Developers for UK Companies | Konsilience UK",
-    metaDescription: "Hire pre-vetted senior software engineers for UK companies. 4.5-hour timezone overlap, English fluent, full IP ownership, and major cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for UK companies. 4.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "United Kingdom • Engineering Staff Augmentation",
     tagline: "Scale your UK engineering team with vetted senior developers working on your timezone with zero UK employment liabilities.",
     currency: "GBP",
@@ -1801,7 +1801,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Outside IR35 & Fully Protected IP",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Complete intellectual property assignment directly to your UK business entity." },
+      { title: "IP Assigned to You", desc: "Intellectual property assigned to your UK business entity under the contract." },
       { title: "Comprehensive NDA", desc: "Strict confidentiality and international trade secret protections." },
     ],
     localIntegrations: [
@@ -1845,7 +1845,7 @@ export const regionalServicesList: RegionalService[] = [
       ["Built to", "Privacy Act 1988 (APPs)"],
       ["Lower cost", "vs Australian Studios"],
       ["AEST / AWST", "Compatible Sprint Schedules"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "$150 - $240 AUD/hr",
@@ -1977,7 +1977,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for Australian Companies",
     metaTitle: "Hire Dedicated Indian Developers for Australia | Konsilience AU",
-    metaDescription: "Hire pre-vetted senior software engineers for Australian startups and enterprises. AEST/AWST overlap, English fluent, full IP ownership, and major cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Australian startups and enterprises. AEST/AWST overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Australia • Engineering Staff Augmentation",
     tagline: "Augment your Australian engineering team with vetted senior developers working on your timezone with zero local payroll liabilities.",
     currency: "AUD",
@@ -2013,7 +2013,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Legally Protected IP & NDA",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under the contract." },
       { title: "Strict NDA & Security", desc: "Hardware encryption, secure VPN, and background-checked senior professionals." },
     ],
     localIntegrations: [
@@ -2132,7 +2132,7 @@ export const regionalServicesList: RegionalService[] = [
       ["Built to", "KSA PDPL & NCA ECC"],
       ["Lower cost", "vs Local IT Consultancies"],
       ["2.5 Hours", "Timezone Overlap with India"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "180 - 320 SAR/hr",
@@ -2192,7 +2192,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Software Developers for Saudi Arabia",
     metaTitle: "Hire Dedicated Indian Developers for Saudi Arabia | Konsilience KSA",
-    metaDescription: "Hire pre-vetted senior software engineers for Saudi companies. 2.5-hour timezone overlap, English fluent, full IP ownership, and major cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for Saudi companies. 2.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Saudi Arabia • Engineering Staff Augmentation",
     tagline: "Augment your Saudi engineering team with vetted senior developers working on your timezone with zero local visa or sponsorship overhead.",
     currency: "SAR",
@@ -2228,7 +2228,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "Legally Protected IP & NDA",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under the contract." },
       { title: "Strict NDA & Security", desc: "Hardware encryption, secure VPN, and background-checked professionals." },
     ],
     localIntegrations: [
@@ -2248,7 +2248,7 @@ export const regionalServicesList: RegionalService[] = [
     faqs: [
       {
         q: "How does the contract and billing work for Saudi companies?",
-        a: "We bill on a simple monthly invoice in SAR or USD. There are no recruitment fees or hidden charges, and you retain 100% intellectual property ownership.",
+        a: "We bill on a simple monthly invoice in SAR or USD. There are no recruitment fees or hidden charges, and you retain intellectual property ownership.",
       },
     ],
   },
@@ -2272,7 +2272,7 @@ export const regionalServicesList: RegionalService[] = [
       ["Built to", "EU GDPR & ISO 27001"],
       ["Lower cost", "vs German Consultancies"],
       ["3.5 Hours", "Daily Working Time Overlap"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Yours", "Source code & IP"],
     ],
     rateComparison: {
       localAgencyRate: "€110 - €190 EUR/hr",
@@ -2336,7 +2336,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "hire-dedicated-developers",
     h1: "Hire Dedicated Developers for German Companies",
     metaTitle: "Hire Dedicated Indian Developers for German Companies | Konsilience DE",
-    metaDescription: "Hire pre-vetted senior software engineers for German startups and Mittelstand companies. 3.5-hour timezone overlap, English fluent, full IP ownership, and major cost savings.",
+    metaDescription: "Hire pre-vetted senior software engineers for German startups and Mittelstand companies. 3.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
     eyebrow: "Germany • Engineering Staff Augmentation",
     tagline: "Augment your German engineering team with vetted senior developers working on your timezone with zero German employment overhead.",
     currency: "EUR",
@@ -2345,7 +2345,7 @@ export const regionalServicesList: RegionalService[] = [
       ["Senior", "Vetted Engineering Talent"],
       ["48 Hours", "Fast Talent Matching"],
       ["Lower cost", "vs German Salaries"],
-      ["100%", "EU DPA & IP Protection"],
+      ["Yours", "EU DPA & IP protection"],
     ],
     rateComparison: {
       localAgencyRate: "€9,000 - €16,000 EUR/mo",
@@ -2372,7 +2372,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     complianceBadge: "EU DPA & Legally Protected IP",
     complianceList: [
-      { title: "100% IP Assignment", desc: "Direct legal assignment of all code and intellectual property." },
+      { title: "IP Assigned to You", desc: "Code and intellectual property assigned to you under the contract." },
       { title: "EU Data Processing Agreement (DPA)", desc: "Standard Contractual Clauses (SCC) ensuring full GDPR compliance." },
     ],
     localIntegrations: [
@@ -2435,7 +2435,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         title: "Full Transparency & Client Ad Account Ownership",
-        text: "You retain 100% administrative ownership of your Google Ads, Meta Business Manager, TikTok Ads, and Google Analytics 4 properties with zero hidden markups.",
+        text: "You retain administrative ownership of your Google Ads, Meta Business Manager, TikTok Ads, and Google Analytics 4 properties with zero hidden markups.",
       },
       {
         title: "Near-Zero Timezone Friction (GST vs IST)",
@@ -2585,7 +2585,7 @@ export const regionalServicesList: RegionalService[] = [
       ["ROAS-led", "Paid campaigns"],
       ["Lower", "Customer Acquisition Cost"],
       ["Lower cost", "vs US Consultancies"],
-      ["100%", "Transparent Ad Account Ownership"],
+      ["Yours", "Transparent ad accounts"],
     ],
     rateComparison: {
       localAgencyRate: "$175 - $325/hr",
