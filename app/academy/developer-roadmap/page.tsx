@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { siDocker, siExpress, siJavascript, siMongodb, siMysql, siNodedotjs, siReact, siTypescript } from "simple-icons";
@@ -9,11 +8,11 @@ import Reveal from "@/components/ui/Reveal";
 import { ogImage } from "@/lib/images";
 import { siteUrl } from "@/lib/routes";
 import { buildBreadcrumbSchema, buildCourseSchema, buildFaqSchema } from "@/lib/schema";
+import { AcademyFaq, ClosingBanner, SectionHead } from "../Sections";
 import Roadmap, { PlanButton } from "./Roadmap";
 import WeekCard from "./WeekCard";
 import { faqs, included, months, plans, teaching } from "./data";
-import "./roadmap.css";
-import "../training.css";
+import "../academy.css";
 
 const path = "/academy/developer-roadmap";
 const title = "AI-Native Developer Roadmap: 3 & 6-Month Program";
@@ -43,21 +42,9 @@ const TECH: { name: string; path?: string; hex?: string; icon?: string }[] = [
   { name: "LLMs", icon: "spark", hex: "#ffb84d" },
 ];
 
-function SectionHead({ title, text, center, action }: { title: ReactNode; text?: string; center?: boolean; action?: ReactNode }) {
-  return (
-    <Reveal className={center ? "mx-auto max-w-3xl text-center" : "flex flex-wrap items-end justify-between gap-6"}>
-      <div className={center ? "" : "max-w-3xl"}>
-        <h2 className="kr-h2 text-white">{title}</h2>
-        {text && <p className={`mt-5 text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg ${center ? "mx-auto max-w-2xl" : "max-w-2xl"}`}>{text}</p>}
-      </div>
-      {action}
-    </Reveal>
-  );
-}
-
 export default function DeveloperRoadmapPage() {
   return (
-    <div className="kr kt">
+    <div className="kc">
       <JsonLd
         data={[
           buildBreadcrumbSchema([
@@ -80,10 +67,10 @@ export default function DeveloperRoadmapPage() {
 
       {/* ---------- Hero ---------- */}
       <section className="relative overflow-hidden pt-36 pb-20 sm:pt-40 lg:pt-44 lg:pb-28">
-        <div className="kr-aurora pointer-events-none absolute inset-0" />
-        <div className="kr-dots pointer-events-none absolute inset-0" />
+        <div className="kc-aurora pointer-events-none absolute inset-0" />
+        <div className="kc-dots pointer-events-none absolute inset-0" />
         <div className="wrap relative">
-          <nav aria-label="Breadcrumb" className="anim-hero mb-10 flex items-center gap-2 text-sm text-[var(--kr-muted)]">
+          <nav aria-label="Breadcrumb" className="anim-hero mb-10 flex items-center gap-2 text-sm text-[var(--kc-muted)]">
             <Link href="/" className="hover:text-white">Home</Link>
             <span>/</span>
             <Link href="/academy" className="hover:text-white">Academy</Link>
@@ -96,14 +83,14 @@ export default function DeveloperRoadmapPage() {
               <h1 className="anim-hero h1 text-white" style={{ animationDelay: "120ms" }}>
                 Your one plan to <br />become a developer.
               </h1>
-              <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kr-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
+              <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kc-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
                 Follow one plan instead of ten playlists. JavaScript, full-stack apps, DSA and interview prep in 3 months. Stay for 6 and add system design, DevOps, cloud and AI.
               </p>
               <div className="anim-hero mt-9 flex flex-wrap gap-3" style={{ animationDelay: "360ms" }}>
                 <Button href="#program">Explore the program</Button>
                 <Button href="#roadmap" variant="outline">View weekly roadmap</Button>
               </div>
-              <ul className="anim-hero kt-facts" style={{ animationDelay: "480ms" }}>
+              <ul className="anim-hero kc-facts" style={{ animationDelay: "480ms" }}>
                 <li>Weeks 1–12: full-stack foundation</li>
                 <li>Weeks 13–24: advanced and AI</li>
                 <li>DSA from Week 4</li>
@@ -118,11 +105,11 @@ export default function DeveloperRoadmapPage() {
       </section>
 
       {/* ---------- Core technologies ---------- */}
-      <section className="border-y border-[var(--kr-line)] bg-[var(--kr-panel)]/40 py-10">
+      <section className="border-y border-[var(--kc-line)] bg-[var(--kc-panel)]/40 py-10">
         <div className="wrap">
           <ul className="flex flex-wrap justify-center gap-2.5" aria-label="Core technologies">
             {TECH.map((x) => (
-              <li key={x.name} className="kr-tech">
+              <li key={x.name} className="kc-tech">
                 {x.path ? (
                   <svg viewBox="0 0 24 24" className="size-5" style={{ fill: x.hex }} aria-hidden>
                     <path d={x.path} />
@@ -145,18 +132,18 @@ export default function DeveloperRoadmapPage() {
           <SectionHead title="Choose how far you want to go." text="Both options begin with the same first 12 weeks. The 6-month option continues from Week 13 without repeating the foundation." action={<Button href="/academy#apply">Reserve your seat</Button>} />
 
           <Reveal className="mt-12">
-            <div className="kr-panel p-5 sm:p-8">
+            <div className="kc-panel p-5 sm:p-8">
               <div className="grid gap-5 lg:grid-cols-2">
                 {plans.map((p, i) => (
-                  <article key={p.duration} className={`kt-ticket ${i === 0 ? "kt-ticket-main" : ""}`}>
+                  <article key={p.duration} className={`kc-ticket ${i === 0 ? "kc-ticket-main" : ""}`}>
                     <div className="flex flex-col gap-6 p-7 sm:p-8">
                       <div>
-                        <p className="kr-ticket-tag">{p.tag}</p>
+                        <p className="kc-ticket-tag">{p.tag}</p>
                         <h3 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-[1.7rem]">{p.name}</h3>
                         <p className="mt-3 text-lg font-semibold text-white">{p.title}</p>
-                        <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--kr-muted)]">{p.text}</p>
+                        <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--kc-muted)]">{p.text}</p>
                       </div>
-                      <ul className="kr-ticket-points">
+                      <ul className="kc-ticket-points">
                         {p.points.map((pt) => (
                           <li key={pt}>
                             <Icon name="check" className="mt-1 size-4 shrink-0" strokeWidth={3} />
@@ -170,8 +157,8 @@ export default function DeveloperRoadmapPage() {
                         </PlanButton>
                       </div>
                     </div>
-                    <div className="kt-stub" aria-hidden>
-                      <span className="kt-stub-n">{p.duration}</span>
+                    <div className="kc-stub" aria-hidden>
+                      <span className="kc-stub-n">{p.duration}</span>
                       <span>months</span>
                     </div>
                   </article>
@@ -181,7 +168,7 @@ export default function DeveloperRoadmapPage() {
           </Reveal>
 
           <Reveal className="mt-5">
-            <div className="kr-panel flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-5">
+            <div className="kc-panel flex flex-wrap items-center gap-x-6 gap-y-3 px-6 py-5">
               <span className="text-[15px] font-bold text-white">Both programs include</span>
               {included.map((x) => (
                 <span key={x} className="flex items-center gap-2 text-[15px] text-[#cdd7f0]">
@@ -195,7 +182,7 @@ export default function DeveloperRoadmapPage() {
       </section>
 
       {/* ---------- Weekly roadmap: each month printed as a syllabus sheet ---------- */}
-      <section id="roadmap" className="sec scroll-mt-24 border-t border-[var(--kr-line)]">
+      <section id="roadmap" className="sec scroll-mt-24 border-t border-[var(--kc-line)]">
         <div className="wrap">
           <SectionHead title="One path. Two completion milestones." text="Explore the complete week-by-week curriculum. The 3-month option ends at Week 12; the 6-month option continues through Week 24." />
           <div className="mt-12">
@@ -205,18 +192,18 @@ export default function DeveloperRoadmapPage() {
       </section>
 
       {/* ---------- How we teach ---------- */}
-      <section id="method" className="sec scroll-mt-24 border-t border-[var(--kr-line)]">
+      <section id="method" className="sec scroll-mt-24 border-t border-[var(--kc-line)]">
         <div className="wrap">
           <SectionHead center title="Learn. Build. Review. Ship." text="A practical, engineering-focused learning model built around doing the work, receiving feedback and improving through projects." />
-          <ol className="kr-flow mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
+          <ol className="kc-flow mt-16 grid gap-10 md:grid-cols-4 md:gap-6">
             {teaching.map((s, i) => (
               <Reveal key={s.title} as="li" delay={i * 110} className="flex gap-5 md:flex-col">
-                <span className="kr-node">
+                <span className="kc-node">
                   <Icon name={s.icon} className="size-6" />
                 </span>
                 <div>
                   <h3 className="text-xl font-bold text-white">{s.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--kr-muted)]">{s.text}</p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[var(--kc-muted)]">{s.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -224,37 +211,12 @@ export default function DeveloperRoadmapPage() {
         </div>
       </section>
 
-      {/* ---------- FAQ ---------- */}
-      <section id="faq" className="sec scroll-mt-24 border-t border-[var(--kr-line)]">
-        <div className="wrap">
-          <SectionHead title="Questions students ask." />
-          <div className="mt-12 grid items-start gap-3 lg:grid-cols-2">
-            {faqs.map((f) => (
-              <details key={f.q} className="kr-faq">
-                <summary>{f.q}</summary>
-                <p className="mt-3 text-[15px] leading-relaxed text-[var(--kr-muted)]">{f.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <AcademyFaq items={faqs} />
 
-      {/* ---------- Closing call to action ---------- */}
-      <section className="px-[clamp(16px,3.4vw,48px)] pb-[clamp(56px,5.5vw,110px)]">
-        <Reveal variant="zoom">
-          <div className="kr-cta relative overflow-hidden rounded-[32px] px-7 py-16 text-center sm:py-20">
-            <div className="kr-dots pointer-events-none absolute inset-0 opacity-60" />
-            <div className="relative mx-auto max-w-2xl">
-              <h2 className="kr-h2 text-white">Different technologies. One solution.</h2>
-              <p className="mt-5 text-base text-white/80 sm:text-lg">Talk to the Konsilience team to find the right learning path.</p>
-              <div className="mt-9 flex flex-wrap justify-center gap-3">
-                <Button href="/academy#apply" variant="white">Reserve your seat</Button>
-                <Button href="/contact" variant="outline">Talk to us</Button>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </section>
+      <ClosingBanner title="Different technologies. One solution." text="Talk to the Konsilience team to find the right learning path.">
+        <Button href="/academy#apply" variant="white">Reserve your seat</Button>
+        <Button href="/contact" variant="outline">Talk to us</Button>
+      </ClosingBanner>
     </div>
   );
 }

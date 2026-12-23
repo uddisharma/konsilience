@@ -202,3 +202,10 @@ From `KONSILIENCE_SEO_ISSUE_REGISTER.md` (audit of 2026-11-24). IDs in brackets.
 - Academy SEO: new titles and meta descriptions for `/academy` and `/academy/developer-roadmap`; `Course` JSON-LD for both programs (with month-by-month syllabus on the roadmap); Academy section in `/llms.txt`.
 - Internal links: Developer Roadmap in the footer Resources column; an Academy link on `/careers`.
 - Removed unused code: `app/training/GitJourney.tsx` (never imported; moved to `.claude-tmp/unused/`) and its CSS, plus unused `.kr-track*`, `.kt-blank` and `.kt-soon` rules.
+
+## Academy styles match the other landing pages (2026-12-23)
+
+### Changed
+- `/academy` and `/academy/developer-roadmap` now share one stylesheet, `app/academy/academy.css`, scoped under `.kc`, the same way `/ai`, `/digital` and `/trasys` each have one file and prefix. It replaces `training.css` and `developer-roadmap/roadmap.css`.
+- Fixed a class-name clash: the Academy used `.kt`, which belongs to `/trasys`, so Trasys card headings changed font and size after a visit to the Academy.
+- Section heading, FAQ and closing banner are shared by both Academy pages (`app/academy/Sections.tsx`); the FAQ now uses the site's `FaqList`.
