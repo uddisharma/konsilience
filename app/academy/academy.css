@@ -42,6 +42,25 @@
 /* ---------- Tech tiles ---------- */
 .kc-tech { display: flex; align-items: center; gap: 10px; border: 1px solid var(--kc-line); background: var(--kc-panel); border-radius: 14px; padding: 12px 16px; font-size: 0.9rem; font-weight: 600; transition: border-color 0.3s, transform 0.3s; }
 .kc-tech:hover { border-color: var(--kc-line-2); transform: translateY(-2px); }
+/* The tools: original logos on white tiles, and smaller chips on phones. */
+.kc-tools .kc-tech { padding: 9px 14px 9px 10px; }
+/* tools.svg holds every logo in one row, 1.25 logo widths apart; --i picks one and --s is its size. */
+.kc-logo { --s: 20px; flex-shrink: 0; width: 28px; height: 28px; padding: 4px; border-radius: 8px; background: url("/images/academy/tools.svg") calc(var(--i) * var(--s) * -1.25) 0 / auto var(--s) no-repeat content-box content-box, #fff; }
+@media (max-width: 639px) {
+  .kc-tools .kc-tech { gap: 6px; padding: 6px 9px 6px 6px; border-radius: 11px; font-size: 0.8rem; }
+  .kc-tools .kc-tech svg { width: 16px; height: 16px; }
+  .kc-logo { --s: 16px; width: 22px; height: 22px; padding: 3px; border-radius: 6px; }
+}
+/* The moving strip: two rows, the second one the other way. Capped so that no tool is on screen twice at once. */
+.kc-strip { display: grid; gap: 12px; max-width: 1520px; margin-inline: auto; }
+.kc-strip .marquee { min-width: 0; padding-block: 3px; }
+.kc-strip-label { margin-bottom: 10px; text-align: center; font-size: 0.9rem; font-weight: 600; color: var(--kc-muted); }
+.kc-strip > * + * > .kc-strip-label { margin-top: 14px; }
+.kc-strip .kc-tech { flex-shrink: 0; margin-right: 24px; white-space: nowrap; }
+@media (max-width: 639px) { .kc-strip .kc-tech { margin-right: 12px; } }
+/* The full list stays readable by screen readers, and takes the strip's place when animations are turned off. */
+@media (prefers-reduced-motion: no-preference) { .kc-tools-all { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .kc-strip { display: none; } }
 
 /* ---------- Panels ---------- */
 .kc-panel { border: 1px solid var(--kc-line); background: var(--kc-panel); border-radius: 24px; }

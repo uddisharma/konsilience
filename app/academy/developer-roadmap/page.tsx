@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { siDocker, siExpress, siJavascript, siMongodb, siMysql, siNodedotjs, siReact, siTypescript } from "simple-icons";
 import JsonLd from "@/components/JsonLd";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
@@ -9,38 +8,76 @@ import { ogImage } from "@/lib/images";
 import { siteUrl } from "@/lib/routes";
 import { buildBreadcrumbSchema, buildCourseSchema, buildFaqSchema } from "@/lib/schema";
 import { AcademyFaq, ClosingBanner, SectionHead } from "../Sections";
+import ToolStrip, { type ToolRow } from "../ToolStrip";
 import Roadmap, { PlanButton } from "./Roadmap";
 import WeekCard from "./WeekCard";
 import { faqs, included, months, plans, teaching } from "./data";
 import "../academy.css";
 
 const path = "/academy/developer-roadmap";
-const title = "AI-Native Developer Roadmap: 3 & 6-Month Program";
+// With the " | Konsilience" ending from the layout this is 59 characters, short enough not to be cut off in results.
+const title = "AI-Native Developer Roadmap: 3 & 6-Month Plan";
+// Names the MERN stack that Weeks 5–12 teach, so the snippet matches what students search for. Not shown on the page.
 const description =
-  "Week-by-week developer roadmap: 3 months of full-stack JavaScript, then an optional 3 more on system design, DevOps, AWS and AI agents. Live and online.";
+  "Week-by-week roadmap: 3 months of full-stack MERN (MongoDB, Express, React, Node.js) with DSA, then optional system design, AWS and AI. Live online.";
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: `${siteUrl}${path}` },
-  openGraph: { url: `${siteUrl}${path}`, title: `${title} | Konsilience`, description, images: [ogImage("/academy")!] },
-  twitter: { card: "summary_large_image", title: `${title} | Konsilience`, description, images: [ogImage("/academy")!.url] },
+  // No " | Konsilience" here: share previews already show the site name.
+  openGraph: { url: `${siteUrl}${path}`, title, description, images: [ogImage("/academy")!] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage("/academy")!.url] },
 };
 
-// Core technologies with their brand marks (simple-icons, CC0). AWS and LLMs have no mark there, so they use site icons.
-// Marks that are black in their own colours are drawn white so they show on the dark page.
-const TECH: { name: string; path?: string; hex?: string; icon?: string }[] = [
-  { name: "JavaScript", path: siJavascript.path, hex: `#${siJavascript.hex}` },
-  { name: "React", path: siReact.path, hex: `#${siReact.hex}` },
-  { name: "TypeScript", path: siTypescript.path, hex: `#${siTypescript.hex}` },
-  { name: "Node.js", path: siNodedotjs.path, hex: `#${siNodedotjs.hex}` },
-  { name: "Express", path: siExpress.path, hex: "#ffffff" },
-  { name: "MongoDB", path: siMongodb.path, hex: `#${siMongodb.hex}` },
-  { name: "MySQL", path: siMysql.path, hex: `#${siMysql.hex}` },
-  { name: "Docker", path: siDocker.path, hex: `#${siDocker.hex}` },
-  { name: "AWS", icon: "cloud", hex: "#ff9900" },
-  { name: "LLMs", icon: "spark", hex: "#ffb84d" },
+// The tools this course teaches, taken from the weeks in data.ts: change them together.
+const TOOL_ROWS: ToolRow[] = [
+  {
+    label: "First 3 months",
+    tools: [
+      { name: "HTML", logo: "html" },
+      { name: "CSS", logo: "css" },
+      { name: "Tailwind CSS", logo: "tailwindcss" },
+      { name: "JavaScript", logo: "javascript" },
+      { name: "TypeScript", logo: "typescript" },
+      { name: "React", logo: "react" },
+      { name: "Redux", logo: "redux" },
+      { name: "Next.js", logo: "nextjs" },
+      { name: "Node.js", logo: "nodejs" },
+      { name: "Express", logo: "express" },
+      { name: "MongoDB", logo: "mongodb" },
+      { name: "Redis", logo: "redis" },
+      { name: "Git", logo: "git" },
+      { name: "Postman", logo: "postman" },
+      { name: "Socket.IO", logo: "socketio" },
+      { name: "Stripe", logo: "stripe" },
+    ],
+  },
+  {
+    label: "Added in the 6-month program",
+    tools: [
+      { name: "Linux", logo: "linux" },
+      { name: "Docker", logo: "docker" },
+      { name: "MySQL", logo: "mysql" },
+      { name: "Prisma", logo: "prisma" },
+      { name: "System Design", icon: "layers" },
+      { name: "Microservices", icon: "grid" },
+      { name: "Nginx", logo: "nginx" },
+      { name: "AWS", logo: "aws" },
+      { name: "CI/CD", icon: "rocket" },
+      { name: "Kubernetes", logo: "kubernetes" },
+      { name: "LLMs", icon: "spark" },
+      { name: "RAG", icon: "search" },
+      { name: "LangGraph", logo: "langgraph" },
+      { name: "AI Agents", icon: "agent" },
+      { name: "MCP", logo: "mcp" },
+    ],
+  },
 ];
+
+// What each plan teaches, for the Course structured data only (not shown on the page). Taken from the weeks in data.ts: change them together.
+const TEACHES_3 = ["MERN stack", "Full-stack web development", "JavaScript", "React", "TypeScript", "Node.js", "Express.js", "MongoDB", "REST APIs", "Data structures and algorithms"];
+const TEACHES_6 = ["System design", "Docker", "SQL and MySQL", "Microservices", "AWS", "CI/CD", "Generative AI", "AI agents"];
 
 export default function DeveloperRoadmapPage() {
   return (
@@ -59,6 +96,7 @@ export default function DeveloperRoadmapPage() {
               url: `${siteUrl}${path}`,
               weeks: Number(p.duration) * 4,
               syllabus: months.slice(0, Number(p.duration)).map((m) => `Month ${m.n}: ${m.title}`),
+              teaches: p.duration === "3" ? TEACHES_3 : [...TEACHES_3, ...TEACHES_6],
             }),
           ),
           buildFaqSchema(faqs)!,
@@ -80,7 +118,9 @@ export default function DeveloperRoadmapPage() {
 
           <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_.95fr]">
             <div className="min-w-0">
+              {/* The small first line says what the page is, for search; the big line stays the hook. */}
               <h1 className="anim-hero h1 text-white" style={{ animationDelay: "120ms" }}>
+                <span className="mb-4 block text-sm font-semibold tracking-normal text-[var(--kc-muted)] sm:text-base">AI-Native Developer Roadmap · Week by week</span>
                 Your one plan to <br />become a developer.
               </h1>
               <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kc-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
@@ -104,27 +144,8 @@ export default function DeveloperRoadmapPage() {
         </div>
       </section>
 
-      {/* ---------- Core technologies ---------- */}
-      <section className="border-y border-[var(--kc-line)] bg-[var(--kc-panel)]/40 py-10">
-        <div className="wrap">
-          <ul className="flex flex-wrap justify-center gap-2.5" aria-label="Core technologies">
-            {TECH.map((x) => (
-              <li key={x.name} className="kc-tech">
-                {x.path ? (
-                  <svg viewBox="0 0 24 24" className="size-5" style={{ fill: x.hex }} aria-hidden>
-                    <path d={x.path} />
-                  </svg>
-                ) : (
-                  <span style={{ color: x.hex }}>
-                    <Icon name={x.icon!} className="size-5" />
-                  </span>
-                )}
-                {x.name}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* ---------- Tools ---------- */}
+      <ToolStrip rows={TOOL_ROWS} label="Tools and skills in this course" />
 
       {/* ---------- Program: the two options as admission tickets ---------- */}
       <section id="program" className="sec scroll-mt-24">
@@ -213,9 +234,10 @@ export default function DeveloperRoadmapPage() {
 
       <AcademyFaq items={faqs} />
 
-      <ClosingBanner title="Different technologies. One solution." text="Talk to the Konsilience team to find the right learning path.">
+      {/* Student enquiries go to the Academy form, not /contact (the client project form). */}
+      <ClosingBanner title="Start Week 1 with a mentor." text="Reserve your seat in the next batch, or see everything a batch includes first.">
         <Button href="/academy#apply" variant="white">Reserve your seat</Button>
-        <Button href="/contact" variant="outline">Talk to us</Button>
+        <Button href="/academy" variant="outline">Explore the Academy</Button>
       </ClosingBanner>
     </div>
   );

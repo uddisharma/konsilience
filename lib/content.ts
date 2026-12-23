@@ -76,8 +76,6 @@ export const nav: NavItem[] = [
     cases: NAV_CASE_STUDIES.map((slug) => projects.find((p) => p.slug === slug)!),
     featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and engineered.", href: "/portfolio" },
   },
-  // Our training arm: a plain top-level link after Services and Portfolio, kept apart from the client menus.
-  { label: "Academy", href: "/academy", groups: [], plain: true },
   {
     label: "About",
     href: "/about",
@@ -114,6 +112,8 @@ export const nav: NavItem[] = [
     ],
     featured: { title: "Global Delivery Hubs", text: "Senior offshore engineering pods delivering across Dubai, North America, UK and Europe.", href: "/locations" },
   },
+  // Our training arm: a plain top-level link after About, kept apart from the client menus.
+  { label: "Academy", href: "/academy", groups: [], plain: true },
 ];
 
 // Our own product: a plain header link (no dropdown), shown just before the division buttons.
