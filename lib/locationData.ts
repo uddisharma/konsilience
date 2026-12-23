@@ -39,7 +39,7 @@ export const locationsList: LocationDetail[] = [
     metaDescription: "Top mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS, Arabic RTL, and Dubai PDPL compliance.",
     complianceBadge: "Dubai PDPL & UAE PASS Ready",
     heroStats: [
-      ["100%", "Dubai PDPL Compliant"],
+      ["Built to", "Dubai PDPL"],
       ["90 Min", "Timezone Difference (GST vs IST)"],
       ["60%", "Cost Advantage vs Local UAE Agencies"],
       ["100%", "Source Code & IP Ownership"],
@@ -267,9 +267,9 @@ export const locationsList: LocationDetail[] = [
     tagline: "Scalable SaaS platforms, mobile applications, and AI systems engineered for Canadian startups and enterprises in Toronto, Vancouver, and Montreal.",
     metaTitle: "Software & Mobile App Development Company for Canada | Konsilience",
     metaDescription: "Top software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, PIPEDA compliance, and 60% cost advantage.",
-    complianceBadge: "PIPEDA Compliant & CAD Billing",
+    complianceBadge: "Built to PIPEDA; CAD billing",
     heroStats: [
-      ["PIPEDA", "Data Privacy Compliant"],
+      ["PIPEDA", "Built to its rules"],
       ["60%+", "Cost Savings vs Canadian Agencies"],
       ["EST / PST", "Daily Timezone Overlap"],
       ["100%", "Source Code & IP Ownership"],
@@ -308,7 +308,7 @@ export const locationsList: LocationDetail[] = [
         text: "WCAG 2.1 AA compliant UI/UX design and frontend implementations ensuring accessibility for Canadian public and private sector web portals.",
       },
       {
-        title: "SOC 2 Type II Architecture Principles",
+        title: "SOC 2 Architecture Principles",
         text: "Continuous audit logging, immutable CI/CD pipelines, and vulnerability scanning integrated into all software build cycles.",
       },
     ],
@@ -378,7 +378,7 @@ export const locationsList: LocationDetail[] = [
     tagline: "High-velocity product engineering, custom SaaS, and mobile apps built for American startups and enterprises in New York, California, Texas, and across the nation.",
     metaTitle: "Top Software & App Development Outsourcing Company for USA | Konsilience",
     metaDescription: "Premier software and mobile app development partner for US companies. Senior engineering pods, SOC 2 and HIPAA compliance, 4-hour daily US overlap, and 60% cost efficiency.",
-    complianceBadge: "SOC 2 Type II & HIPAA Ready",
+    complianceBadge: "Built to SOC 2 & HIPAA controls",
     heroStats: [
       ["SOC 2 & HIPAA", "Architecture Ready"],
       ["$0", "Recruitment or Overhead Fees"],
@@ -397,7 +397,7 @@ export const locationsList: LocationDetail[] = [
         text: "While your US product team sleeps, our engineers build, test, and push code. By 9 AM EST, sprint deliverables are staged and ready for your product managers to test and approve.",
       },
       {
-        title: "Enforceable US-Compliant IP Protection & NDAs",
+        title: "Enforceable US IP Protection & NDAs",
         text: "We sign standard US mutual non-disclosure agreements with complete IP assignment. All code repositories, patents, and documentation remain 100% your proprietary property from commit one.",
       },
       {
@@ -411,7 +411,7 @@ export const locationsList: LocationDetail[] = [
         text: "Signed BAAs, immutable audit trails, AES-256 encrypted Protected Health Information (PHI), and role-based access controls for US healthcare providers.",
       },
       {
-        title: "SOC 2 Type II Security Controls",
+        title: "SOC 2 Security Controls",
         text: "Automated vulnerability scanning, least-privilege AWS IAM policies, encrypted CI/CD pipelines, and penetration testing support.",
       },
       {
@@ -477,7 +477,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "Do you have experience building HIPAA and SOC 2 compliant software?",
-        a: "Yes. We have built telehealth platforms, clinical communications tools, and financial ledgers that strictly follow HIPAA, SOC 2 Type II, and PCI-DSS compliance frameworks.",
+        a: "Yes. We have built telehealth platforms, clinical communications tools, and financial ledgers to HIPAA, SOC 2 and PCI-DSS controls.",
       },
     ],
   },
@@ -493,7 +493,7 @@ export const locationsList: LocationDetail[] = [
     metaDescription: "Top software and mobile app development partner for UK businesses. Senior engineering pods, UK GDPR compliance, 4.5h timezone synergy, and 60% cost efficiency.",
     complianceBadge: "UK GDPR & FCA FinTech Ready",
     heroStats: [
-      ["UK GDPR", "Fully Compliant Architecture"],
+      ["UK GDPR", "Built to its rules"],
       ["4.5 Hours", "Timezone Synergy (BST vs IST)"],
       ["60%+", "Cost Savings vs London Agencies"],
       ["100%", "IP Ownership & GBP Contracts"],
@@ -604,7 +604,7 @@ export const locationsList: LocationDetail[] = [
     metaDescription: "Premier software and mobile app development partner for Australian companies. Daytime timezone overlap, Privacy Act compliance, and 60% cost efficiency.",
     complianceBadge: "Australian Privacy Principles (APPs) Ready",
     heroStats: [
-      ["Privacy Act", "100% Compliant"],
+      ["Privacy Act", "Built to its rules"],
       ["4.5 Hours", "Daytime Timezone Overlap"],
       ["60%+", "Cost Savings vs Sydney Agencies"],
       ["100%", "AUD Transparent Contracts"],
@@ -859,7 +859,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         title: "ZATCA e-Invoicing Integration",
-        text: "Compliant cryptographic stamp generation, QR code encoding, and direct REST API reporting to ZATCA servers.",
+        text: "ZATCA-aligned cryptographic stamp generation, QR code encoding, and direct REST API reporting to ZATCA servers.",
       },
       {
         title: "Mada & SAMA Regulatory Standards",

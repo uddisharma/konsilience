@@ -34,11 +34,11 @@ export default function Compliance() {
               </div>
             </Reveal>
             <div className="flex flex-col gap-4">
-              <LineReveal className="h2" lines={["Building With", "Compliance and", "Risk in Mind"]} />
+              <LineReveal className="h2" lines={["Compliance-aware", "engineering"]} />
               <Reveal delay={250}>
                 <p className="fs-base max-w-md font-medium text-white/85">
-                  We integrate <Link href="/compliance" className="underline underline-offset-4">compliance</Link> into every layer of our engineering process,
-                  so your enterprise can navigate complex regulations while moving fast.
+                  We design systems to meet the requirements your auditors check &mdash; the GDPR, HIPAA, SOC 2 and ISO 27001 <Link href="/compliance" className="underline underline-offset-4">controls</Link> below.
+                  We don&rsquo;t hold these certifications ourselves; we build to them.
                 </p>
               </Reveal>
             </div>

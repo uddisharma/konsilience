@@ -87,7 +87,7 @@ ${regions}
 ---
 
 ## Compliance & Governance
-- Security Standards: ISO/IEC 27001, SOC 2 Type II, NIST, PCI DSS.
+- Frameworks we build to: ISO/IEC 27001, SOC 2, NIST, PCI DSS.
 - Privacy Frameworks: GDPR, CCPA, HIPAA.
 - AI Regulations: EU AI Act, ISO/IEC 42001 (Artificial Intelligence Management System).
 - IP Ownership: 100% intellectual property, designs, and code repositories are transferred directly to the client.

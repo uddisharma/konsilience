@@ -187,11 +187,11 @@ export const videoReviews: VideoReview[] = [
 
 export const compliance = [
   { title: "Data Privacy & Protection", items: ["GDPR", "CCPA", "HIPAA"] },
-  { title: "Security & Risk Management", items: ["ISO/IEC 27001", "PCI DSS", "NIST", "FedRAMP"] },
+  { title: "Security & Risk Management", items: ["ISO/IEC 27001", "PCI DSS", "NIST"] },
   { title: "AI & Technology-Specific Regulations", items: ["EU AI Act", "AI Ethics Frameworks", "ISO/IEC 42001", "Blockchain Compliance", "IoT Security"] },
   { title: "Industry-Specific Standards", items: ["SOX", "FTC Safeguards Rule", "ISO 9001", "ISO 22301"] },
   { title: "Global & Regulatory Frameworks", items: ["ISO 22301", "ISO 27001", "GDPR", "ISO 14001"] },
-  { title: "Compliance for Cloud & SaaS", items: ["CSA Cloud Controls Matrix", "SOC 2", "FedRAMP for Cloud"] },
+  { title: "Compliance for Cloud & SaaS", items: ["CSA Cloud Controls Matrix", "SOC 2"] },
 ];
 
 export const industries = industryList;

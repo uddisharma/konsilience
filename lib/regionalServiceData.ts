@@ -151,7 +151,7 @@ export const countryHubs: Record<string, CountryHub> = {
     tagline: "Empowering Canadian tech leaders from Toronto to Vancouver with high-velocity offshore engineering.",
     timezoneNote: "Full Eastern & Pacific business day coverage with dedicated overlapping sprint hours",
     costAdvantage: "Save $100K+ per engineering team compared to local Toronto/Vancouver rates",
-    complianceNote: "PIPEDA, Law 25 (Quebec), SOC 2 Type II, and Canadian data privacy compliant",
+    complianceNote: "Built to PIPEDA, Law 25 (Quebec), SOC 2 and Canadian data-privacy controls",
     services: [
       {
         slug: "mobile-app-development-company-canada",
@@ -218,11 +218,11 @@ export const countryHubs: Record<string, CountryHub> = {
     heroHeadline: "Enterprise Software & Mobile App Development Company in the USA",
     heroSubheadline: "The proven offshore engineering partner for US startups, mid-market enterprises, and Fortune 500 innovators. Silicon Valley engineering caliber with India's high-speed scale.",
     metaTitle: "Best Software & Mobile App Development Company USA | Konsilience US",
-    metaDescription: "Top software & mobile app development company for US enterprises. SOC 2 Type II, HIPAA, CCPA compliant offshore engineering teams delivering at 60% cost efficiency.",
+    metaDescription: "Software and mobile app development for US enterprises. Offshore engineering built to SOC 2, HIPAA and CCPA controls.",
     tagline: "Bridging US product vision with India's elite engineering powerhouse.",
     timezoneNote: "Overlapping Eastern, Central, and Pacific working hours for frictionless daily agile standups",
     costAdvantage: "60%–70% cost reduction compared to Bay Area, NYC, and Austin engineering agencies",
-    complianceNote: "SOC 2 Type II, HIPAA, CCPA, and ISO 27001 compliant architectures",
+    complianceNote: "Architectures built to SOC 2, HIPAA, CCPA and ISO 27001 controls",
     services: [
       {
         slug: "mobile-app-development-company-usa",
@@ -267,7 +267,7 @@ export const countryHubs: Record<string, CountryHub> = {
         desc: "Strict CI/CD, 80%+ test coverage, clean code architecture, and automated containerized pipelines.",
       },
       {
-        title: "HIPAA & SOC 2 Certified Security",
+        title: "HIPAA & SOC 2 Security Controls",
         desc: "End-to-end data encryption in transit and at rest, zero-trust network access, and strict role-based controls.",
       },
       {
@@ -566,7 +566,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "AED",
     currencySymbol: "AED ",
     heroStats: [
-      ["100%", "Dubai PDPL Compliant"],
+      ["Built to", "Dubai PDPL"],
       ["90 Min", "Timezone Difference (GST vs IST)"],
       ["60%", "Cost Advantage vs Local Agencies"],
       ["100%", "Full Source Code & IP Ownership"],
@@ -629,7 +629,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "check-circle",
       },
     ],
-    complianceBadge: "Dubai PDPL & UAE PASS Certified",
+    complianceBadge: "Built to Dubai PDPL & UAE PASS",
     complianceList: [
       {
         title: "UAE Personal Data Protection Law (PDPL)",
@@ -776,7 +776,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "lock",
       },
     ],
-    complianceBadge: "Dubai PDPL & DESC Ready",
+    complianceBadge: "Built to Dubai PDPL & DESC",
     complianceList: [
       {
         title: "Dubai ISR Compliance",
@@ -787,7 +787,7 @@ export const regionalServicesList: RegionalService[] = [
         desc: "Support for local data residency in AWS UAE (me-central-1) and Microsoft Cloud UAE regions.",
       },
       {
-        title: "SOC 2 Type II Standards",
+        title: "SOC 2 Controls",
         desc: "Comprehensive audit logging, role-based authentication, and immutable event streams.",
       },
     ],
@@ -901,7 +901,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "trending-up",
       },
     ],
-    complianceBadge: "Dubai Web Standards Certified",
+    complianceBadge: "Built to Dubai web standards",
     complianceList: [
       {
         title: "WCAG 2.1 AA Accessibility",
@@ -1002,7 +1002,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "eye",
       },
     ],
-    complianceBadge: "Dubai AI Ethics & PDPL Ready",
+    complianceBadge: "Built to Dubai AI ethics & PDPL",
     complianceList: [
       {
         title: "Dubai AI Ethics Guidelines",
@@ -1159,7 +1159,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "CAD",
     currencySymbol: "CAD $",
     heroStats: [
-      ["100%", "PIPEDA & Law 25 Compliant"],
+      ["Built to", "PIPEDA & Law 25"],
       ["60%", "Cost Reduction vs Canadian Agencies"],
       ["Full", "Eastern & Pacific Timezone Coverage"],
       ["100%", "Source Code & IP Ownership"],
@@ -1208,7 +1208,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "server",
       },
     ],
-    complianceBadge: "PIPEDA & Law 25 Ready",
+    complianceBadge: "Built to PIPEDA & Law 25",
     complianceList: [
       {
         title: "PIPEDA Federal Privacy Act",
@@ -1262,7 +1262,7 @@ export const regionalServicesList: RegionalService[] = [
       ["4.9 ★", "App Store Average Rating"],
       ["60%", "Savings vs Local Toronto Studios"],
       ["100%", "Native iOS & Android Mastery"],
-      ["100%", "PIPEDA Compliant Architecture"],
+      ["Built to", "PIPEDA architecture"],
     ],
     rateComparison: {
       localAgencyRate: "$140 - $220 CAD/hr",
@@ -1299,7 +1299,7 @@ export const regionalServicesList: RegionalService[] = [
         icon: "shield-check",
       },
     ],
-    complianceBadge: "PIPEDA & App Store Verified",
+    complianceBadge: "Built to PIPEDA; App Store-ready",
     complianceList: [
       { title: "PIPEDA Compliance", desc: "Rigorous personal data protection and user privacy controls." },
       { title: "Apple App Store & Google Play Standards", desc: "100% compliant with privacy nutrition labels and platform guidelines." },
@@ -1405,13 +1405,13 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "software-development-company-usa",
     h1: "Enterprise Software Development Company in the USA",
     metaTitle: "Best Software Development Company USA | Konsilience US",
-    metaDescription: "Premier custom software development company for US enterprises. SOC 2 Type II, HIPAA, and CCPA compliant offshore engineering delivering at 65% cost efficiency.",
+    metaDescription: "Custom software development for US enterprises. Offshore engineering built to SOC 2, HIPAA and CCPA controls.",
     eyebrow: "United States • Enterprise Digital Engineering",
     tagline: "Silicon Valley-standard custom software, distributed cloud systems, and scalable SaaS platforms engineered at 65% cost efficiency.",
     currency: "USD",
     currencySymbol: "$",
     heroStats: [
-      ["SOC 2", "Type II Audit Compliant"],
+      ["SOC 2", "Audit-ready controls"],
       ["65%", "Cost Advantage vs US Consultancies"],
       ["100%", "US Working Hours Overlap"],
       ["100%", "Source Code & IP Ownership"],
@@ -1444,9 +1444,9 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Cloud-Native Microservices", desc: "Distributed architectures built with Go, Node.js, and Python with Kafka and Redis.", icon: "server" },
       { title: "Modernization & Technical Debt Remediation", desc: "Strangler fig migration replacing monolithic codebases with modular services.", icon: "refresh-cw" },
     ],
-    complianceBadge: "SOC 2 Type II & HIPAA Ready",
+    complianceBadge: "Built to SOC 2 & HIPAA controls",
     complianceList: [
-      { title: "SOC 2 Type II Standards", desc: "Continuous security monitoring, RBAC, and encrypted data lifecycles." },
+      { title: "SOC 2 Controls", desc: "Continuous security monitoring, RBAC, and encrypted data lifecycles." },
       { title: "HIPAA Security & HITECH", desc: "Full business associate agreement (BAA) readiness with ePHI encryption." },
       { title: "CCPA / CPRA Compliance", desc: "Consumer data privacy, right-to-be-forgotten pipelines, and consent audit trails." },
     ],
@@ -1518,7 +1518,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Cross-Platform Flutter & React Native", desc: "Single codebase apps with 60 FPS performance and 40% reduced maintenance costs.", icon: "layers" },
       { title: "App Store Optimization (ASO) & Publishing", desc: "Complete management of App Store review guidelines, screenshots, and privacy labels.", icon: "check-circle" },
     ],
-    complianceBadge: "App Store & HIPAA Compliant",
+    complianceBadge: "Built to HIPAA; App Store-ready",
     complianceList: [
       { title: "Apple App Store Review Guidelines", desc: "100% pass rate on initial submission with thorough compliance audits." },
       { title: "Google Play Store Policies", desc: "Full adherence to Google's updated target API requirements and privacy disclosures." },
@@ -1630,7 +1630,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "GBP",
     currencySymbol: "£",
     heroStats: [
-      ["100%", "UK GDPR & DPA 2018 Compliant"],
+      ["Built to", "UK GDPR & DPA 2018"],
       ["60%", "Cost Reduction vs London Agencies"],
       ["4.5 Hours", "Daily Working Time Overlap"],
       ["100%", "Source Code & IP Ownership"],
@@ -1662,7 +1662,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "UK Open Banking & FinTech Systems", desc: "Integration with Open Banking Directory, Faster Payments, and Barclaycard.", icon: "credit-card" },
       { title: "Legacy Modernization & Cloud Migration", desc: "Migrating legacy UK monolithic applications to AWS London (eu-west-2).", icon: "server" },
     ],
-    complianceBadge: "UK GDPR & FCA Ready",
+    complianceBadge: "Built to UK GDPR & FCA rules",
     complianceList: [
       { title: "UK GDPR & Data Protection Act 2018", desc: "Full personal data governance, privacy impact assessments, and data subject rights support." },
       { title: "FCA Security Guidelines", desc: "Strong customer authentication (SCA), tamper-proof audit trails, and encrypted data lifecycles." },
@@ -1731,7 +1731,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Cross-Platform Flutter & React Native", desc: "Unified codebases with 60 FPS performance and 40% reduced maintenance costs.", icon: "layers" },
       { title: "App Store Publishing & UK ASO", desc: "End-to-end guidance through Apple and Google app store compliance reviews.", icon: "check-circle" },
     ],
-    complianceBadge: "UK GDPR & App Store Verified",
+    complianceBadge: "Built to UK GDPR; App Store-ready",
     complianceList: [
       { title: "UK GDPR Data Protection", desc: "Rigorous personal data governance and cookie/tracking consent adherence." },
     ],
@@ -1842,7 +1842,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "AUD",
     currencySymbol: "AUD $",
     heroStats: [
-      ["100%", "Privacy Act 1988 (APPs) Compliant"],
+      ["Built to", "Privacy Act 1988 (APPs)"],
       ["60%", "Cost Advantage vs Australian Studios"],
       ["AEST / AWST", "Compatible Sprint Schedules"],
       ["100%", "Source Code & IP Ownership"],
@@ -1874,7 +1874,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "PayID & Australian Payment Rails", desc: "Fast payments via PayID, BPAY, Eway, and major Australian banking APIs.", icon: "credit-card" },
       { title: "AWS Sydney & Cloud Optimization", desc: "Cloud architectures deployed to AWS Sydney (ap-southeast-2) with automated scaling.", icon: "server" },
     ],
-    complianceBadge: "Privacy Act 1988 & CDR Ready",
+    complianceBadge: "Built to Privacy Act 1988 & CDR",
     complianceList: [
       { title: "Australian Privacy Principles (APPs)", desc: "Full adherence to the Privacy Act 1988 regarding data storage, consent, and cross-border disclosures." },
       { title: "Consumer Data Right (CDR) Standards", desc: "Secure data-sharing architectures compliant with Australian CDR guidelines." },
@@ -1943,7 +1943,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Cross-Platform Flutter & React Native", desc: "Single-codebase mobile applications delivering native performance at 40% reduced cost.", icon: "layers" },
       { title: "App Store Publishing & Optimization", desc: "Complete management of App Store review guidelines and metadata optimization.", icon: "check-circle" },
     ],
-    complianceBadge: "Privacy Act 1988 Verified",
+    complianceBadge: "Built to Privacy Act 1988",
     complianceList: [
       { title: "Australian Privacy Principles (APPs)", desc: "Secure personal data handling and user privacy disclosures." },
     ],
@@ -2054,7 +2054,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "SAR",
     currencySymbol: "SAR ",
     heroStats: [
-      ["100%", "KSA PDPL & NCA ECC Compliant"],
+      ["Built to", "KSA PDPL & NCA ECC"],
       ["2.5 Hours", "Timezone Overlap with India"],
       ["55%", "Cost Advantage vs Local Studios"],
       ["100%", "Arabic RTL & Nafath Mastery"],
@@ -2087,7 +2087,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Nafath Digital Identity Integration", desc: "Citizen and resident authentication using Saudi Arabia's national digital identity.", icon: "shield-check" },
       { title: "Mada & STC Pay Checkout", desc: "PCI-compliant payment processing for Mada debit cards and digital wallets.", icon: "credit-card" },
     ],
-    complianceBadge: "KSA PDPL & NCA ECC Certified",
+    complianceBadge: "Built to KSA PDPL & NCA ECC",
     complianceList: [
       { title: "KSA Personal Data Protection Law (PDPL)", desc: "Full adherence to Saudi Arabia's personal data protection regulations and localized encryption." },
       { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Architectural alignment with National Cybersecurity Authority controls." },
@@ -2129,7 +2129,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "SAR",
     currencySymbol: "SAR ",
     heroStats: [
-      ["100%", "KSA PDPL & NCA ECC Compliant"],
+      ["Built to", "KSA PDPL & NCA ECC"],
       ["55%", "Cost Advantage vs Local IT Consultancies"],
       ["2.5 Hours", "Timezone Overlap with India"],
       ["100%", "Source Code & IP Ownership"],
@@ -2157,7 +2157,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Multi-Tenant Cloud Platforms", desc: "Scalable SaaS platforms featuring RBAC, automated tenant provisioning, and billing.", icon: "cloud" },
       { title: "Local Cloud Deployment in KSA", desc: "Deployments to local Saudi cloud regions satisfying government data residency regulations.", icon: "server" },
     ],
-    complianceBadge: "KSA PDPL & NCA ECC Certified",
+    complianceBadge: "Built to KSA PDPL & NCA ECC",
     complianceList: [
       { title: "KSA Personal Data Protection Law (PDPL)", desc: "Strict adherence to national data protection and localized encryption." },
       { title: "NCA Essential Cybersecurity Controls", desc: "Rigorous cybersecurity baseline compliance across all application tiers." },
@@ -2269,7 +2269,7 @@ export const regionalServicesList: RegionalService[] = [
     currency: "EUR",
     currencySymbol: "€",
     heroStats: [
-      ["100%", "EU GDPR & ISO 27001 Compliant"],
+      ["Built to", "EU GDPR & ISO 27001"],
       ["55%", "Cost Reduction vs German Consultancies"],
       ["3.5 Hours", "Daily Working Time Overlap"],
       ["100%", "Source Code & IP Ownership"],
@@ -2301,7 +2301,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Multi-Tenant Cloud Platforms", desc: "Resilient SaaS architectures built with modern TypeScript, Go, and Python.", icon: "cloud" },
       { title: "European Payment Rails (SEPA, Giropay)", desc: "Integration with SEPA Direct Debit, Giropay, SOFORT, and Klarna.", icon: "credit-card" },
     ],
-    complianceBadge: "EU GDPR & BSI IT-Grundschutz Ready",
+    complianceBadge: "Built to EU GDPR & BSI IT-Grundschutz",
     complianceList: [
       { title: "EU General Data Protection Regulation (GDPR)", desc: "Full architectural compliance with strict EU data privacy mandates." },
       { title: "BSI IT-Grundschutz & ISO 27001", desc: "Baseline security protection protocols embedded into deployment pipelines." },
@@ -2451,11 +2451,11 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Server-Side GA4 & Attribution", desc: "First-party data tracking pipelines overcoming iOS privacy constraints with 98%+ attribution accuracy.", icon: "code" },
       { title: "Lifecycle Email & SMS Flows", desc: "Automated retention, cart recovery, and VIP nurture cadences in Arabic and English via Klaviyo and HubSpot.", icon: "mail" },
     ],
-    complianceBadge: "UAE PDPL & GCC Ad Standards Compliant",
+    complianceBadge: "Built to UAE PDPL & GCC ad standards",
     complianceList: [
       { title: "UAE Personal Data Protection Law (PDPL)", desc: "Strict adherence to Federal Decree-Law No. 45 regarding consumer consent, cookie opt-ins, and data localization." },
       { title: "National Media Council (NMC) Advertising Guidelines", desc: "Ad copy and influencer creatives aligned with UAE digital media advertising regulations." },
-      { title: "PCI-DSS Compliant Conversion Tracking", desc: "Zero sensitive customer financial data captured in conversion tracking or analytics pixels." },
+      { title: "PCI-DSS-Aware Conversion Tracking", desc: "Zero sensitive customer financial data captured in conversion tracking or analytics pixels." },
     ],
     localIntegrations: [
       { title: "Snapchat & TikTok GCC Ad Managers", text: "High-penetration youth and mobile advertising channels dominating the Arabian Gulf." },
@@ -2536,7 +2536,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Generative AI Search Optimization (GEO)", desc: "Structured knowledge graphs ensuring presence in Perplexity and ChatGPT search answers.", icon: "spark" },
       { title: "Google Business Profile & Local 3-Pack", desc: "Optimization for Dubai, Abu Dhabi, and Sharjah localized map pack dominance.", icon: "pin" },
     ],
-    complianceBadge: "100% White-Hat Search Quality Guidelines",
+    complianceBadge: "Built to Google Search guidelines",
     complianceList: [
       { title: "Google Webmaster Guidelines", desc: "Zero spam, PBNs, or cloaking; strictly algorithmic best practices." },
       { title: "WCAG 2.2 Accessibility", desc: "Accessible heading structures and contrast supporting inclusive digital experiences." },
@@ -2621,7 +2621,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Lifecycle Email & Retention Engineering", desc: "Automated onboarding, behavioral activation, and churn reduction flows via HubSpot and Klaviyo.", icon: "mail" },
       { title: "Server-Side GA4 & BigQuery Analytics", desc: "First-party event streaming and multi-touch attribution reporting dashboards.", icon: "code" },
     ],
-    complianceBadge: "CCPA, CAN-SPAM & FTC Compliant",
+    complianceBadge: "Built to CCPA, CAN-SPAM & FTC rules",
     complianceList: [
       { title: "California Consumer Privacy Act (CCPA)", desc: "Opt-out telemetry controls and compliant data processing workflows." },
       { title: "CAN-SPAM Act", desc: "Strict transactional and commercial email compliance with one-click unsubscribe automation." },
@@ -2671,7 +2671,7 @@ export const regionalServicesList: RegionalService[] = [
       ["4.9x", "Average Client ROAS"],
       ["4.5 Hours", "Overlapping Daily Sync with London"],
       ["60%", "Cost Savings vs Central London Studios"],
-      ["100%", "UK GDPR & PECR Compliant"],
+      ["Built to", "UK GDPR & PECR"],
     ],
     rateComparison: {
       localAgencyRate: "£130 - £240/hr",
@@ -2707,7 +2707,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Lifecycle Marketing & Nurture", desc: "Automated customer retention sequences configured in Klaviyo, HubSpot, and ActiveCampaign.", icon: "mail" },
       { title: "Server-Side Tracking & Analytics", desc: "Consent Mode v2 compliant GA4 measurement ensuring data integrity under UK GDPR.", icon: "code" },
     ],
-    complianceBadge: "UK GDPR, PECR & ICO Standards Compliant",
+    complianceBadge: "Built to UK GDPR, PECR & ICO rules",
     complianceList: [
       { title: "UK General Data Protection Regulation", desc: "Full adherence to the Data Protection Act 2018 and ICO guidance regarding marketing consent." },
       { title: "PECR Privacy & Electronic Communications", desc: "Strict opt-in compliance for email marketing, tracking cookies, and retargeting tags." },
@@ -2756,7 +2756,7 @@ export const regionalServicesList: RegionalService[] = [
       ["4.7x", "Average Client ROAS"],
       ["Bilingual", "English & French Canadian Campaigns"],
       ["60%", "Cost Advantage vs Local Canadian Agencies"],
-      ["100%", "PIPEDA & CASL Anti-Spam Compliant"],
+      ["Built to", "PIPEDA & CASL anti-spam"],
     ],
     rateComparison: {
       localAgencyRate: "C$160 - C$280/hr",
@@ -2789,10 +2789,10 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Technical & Programmatic SEO", desc: "Top-ranking keyword optimization across Google.ca for English and French searches.", icon: "search" },
       { title: "Conversion Rate Optimization (CRO)", desc: "UX friction testing, bilingual form optimization, and cart checkout lift.", icon: "chart" },
       { title: "B2B LinkedIn Demand Generation", desc: "Account-targeted campaigns reaching Canadian tech, financial, and industrial leaders.", icon: "share" },
-      { title: "CASL-Compliant Lifecycle Email", desc: "Automated retention and onboarding email cadences with strict opt-in governance.", icon: "mail" },
+      { title: "CASL-Aware Lifecycle Email", desc: "Automated retention and onboarding email cadences with strict opt-in governance.", icon: "mail" },
       { title: "Analytics & Server-Side GA4", desc: "Robust attribution pipelines measuring closed-loop Canadian commerce revenue.", icon: "code" },
     ],
-    complianceBadge: "PIPEDA, Law 25 & CASL Compliant",
+    complianceBadge: "Built to PIPEDA, Law 25 & CASL",
     complianceList: [
       { title: "Canada's Anti-Spam Legislation (CASL)", desc: "Explicit opt-in verification and automated subscriber management preventing regulatory fines." },
       { title: "PIPEDA & Quebec Law 25", desc: "Rigorous personal information governance and consent mechanisms." },
@@ -2841,7 +2841,7 @@ export const regionalServicesList: RegionalService[] = [
       ["4.8x", "Average Client ROAS"],
       ["Top 3", "Rankings on Google.com.au"],
       ["60%", "Cost Advantage vs Sydney Agencies"],
-      ["100%", "Australian Privacy Principles Compliant"],
+      ["Built to", "Australian Privacy Principles"],
     ],
     rateComparison: {
       localAgencyRate: "A$160 - A$260/hr",
@@ -2874,10 +2874,10 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Technical & Programmatic SEO", desc: "Dominating competitive search results across Google.com.au with white-hat engineering.", icon: "search" },
       { title: "Conversion Rate Optimization (CRO)", desc: "A/B testing, user journey friction audits, and cart checkout optimization.", icon: "chart" },
       { title: "B2B LinkedIn Demand Generation", desc: "High-precision ABM campaigns connecting with Australian C-suite decision-makers.", icon: "share" },
-      { title: "Spam Act-Compliant Email Nurture", desc: "Automated customer retention, cart recovery, and loyalty flows in Klaviyo and HubSpot.", icon: "mail" },
+      { title: "Spam Act-Aware Email Nurture", desc: "Automated customer retention, cart recovery, and loyalty flows in Klaviyo and HubSpot.", icon: "mail" },
       { title: "GA4 Analytics & Edge Attribution", desc: "Server-side tracking pipelines measuring accurate customer acquisition cost and LTV.", icon: "code" },
     ],
-    complianceBadge: "Privacy Act 1988 & Spam Act 2003 Compliant",
+    complianceBadge: "Built to Privacy Act 1988 & Spam Act 2003",
     complianceList: [
       { title: "Australian Privacy Principles (APPs)", desc: "Adherence to Schedule 1 of the Privacy Act 1988 regarding collection, use, and security of personal information." },
       { title: "Spam Act 2003", desc: "Strict commercial electronic messaging compliance with express consent protocols." },
@@ -2926,7 +2926,7 @@ export const regionalServicesList: RegionalService[] = [
       ["5.1x", "Average Client ROAS in KSA"],
       ["Arabic First", "Culturally Native Copy & Visuals"],
       ["55%", "Cost Advantage vs Riyadh Studios"],
-      ["100%", "KSA PDPL & CITC Compliant"],
+      ["Built to", "KSA PDPL & CITC"],
     ],
     rateComparison: {
       localAgencyRate: "280 - 450 SAR/hr",
@@ -2962,7 +2962,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Executive Social & B2B Lead Gen", desc: "Targeted LinkedIn presence and thought leadership reaching Saudi government and corporate executives.", icon: "share" },
       { title: "Lifecycle SMS & Email Automation", desc: "Bilingual SMS and email journeys engineered for high engagement and repeat transactions.", icon: "mail" },
     ],
-    complianceBadge: "KSA PDPL & Media Regulatory Compliant",
+    complianceBadge: "Built to KSA PDPL & media rules",
     complianceList: [
       { title: "Saudi Personal Data Protection Law (PDPL)", desc: "Adherence to Royal Decree No. M/19 regarding consent management, data localization, and consumer rights." },
       { title: "General Authority for Media Regulation (GAMR)", desc: "Advertising copy and media assets conforming strictly to Saudi advertising licensing rules." },
@@ -3009,7 +3009,7 @@ export const regionalServicesList: RegionalService[] = [
     currencySymbol: "€",
     heroStats: [
       ["4.7x", "Average Client ROAS"],
-      ["100%", "EU GDPR & TTDSG Compliant"],
+      ["Built to", "EU GDPR & TTDSG"],
       ["55%", "Cost Savings vs German Agencies"],
       ["B2B Focus", "Enterprise & Mittelstand Lead Gen"],
     ],
@@ -3044,10 +3044,10 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Google Search & Shopping Ads", desc: "High-intent paid search management across Germany, Austria, and Switzerland.", icon: "target" },
       { title: "Technical & Programmatic SEO", desc: "Top Google.de search rankings built on clean architecture, semantic schema, and speed.", icon: "search" },
       { title: "Conversion Rate Optimization (CRO)", desc: "User journey testing and form optimization that overcomes European buyer skepticism.", icon: "chart" },
-      { title: "GDPR-Compliant Lifecycle Marketing", desc: "Double opt-in email flows configured in HubSpot and ActiveCampaign with full privacy safeguards.", icon: "mail" },
+      { title: "GDPR-Aware Lifecycle Marketing", desc: "Double opt-in email flows configured in HubSpot and ActiveCampaign with full privacy safeguards.", icon: "mail" },
       { title: "Server-Side Tracking & Analytics", desc: "Zero unauthorized third-party telemetry, ensuring full compliance with German TTDSG standards.", icon: "code" },
     ],
-    complianceBadge: "EU GDPR & German TTDSG Certified",
+    complianceBadge: "Built to EU GDPR & German TTDSG",
     complianceList: [
       { title: "EU General Data Protection Regulation (GDPR)", desc: "Strict adherence to privacy by design, data minimization, and standardized EU DPA agreements." },
       { title: "Telecommunications Telemedia Data Protection Act (TTDSG)", desc: "Zero tracking cookies activated without explicit, granular user consent." },
