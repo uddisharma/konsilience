@@ -225,6 +225,7 @@ const o = siteConfig.office;
 export const office = {
   label: o.label,
   city: o.city,
+  region: o.region,
   country: o.country,
   code: o.countryCode,
   address: officeAddressLines.join("\n"),

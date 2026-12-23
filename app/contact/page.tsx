@@ -104,7 +104,7 @@ export default function ContactPage() {
               { icon: "phone", title: "Call Us (India)", text: brand.phone, href: `tel:${brand.phoneHref}` },
               { icon: "phone", title: "Call Us (US)", text: brand.usPhone, href: `tel:${brand.usPhoneHref}` },
               ...(whatsappUrl ? [{ icon: "chat", title: "WhatsApp", text: "Message us on WhatsApp", href: whatsappUrl }] : []),
-              { icon: "pin", title: "Visit Us", text: "Sector 75, Mohali, Punjab", href: "#office" },
+              { icon: "pin", title: "Visit Us", text: `${office.city}, ${office.region}`, href: "#office" },
             ]}
           />
         </div>
