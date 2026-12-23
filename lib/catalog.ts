@@ -1,3 +1,4 @@
+import { siteConfig } from "@/site.config";
 // Structured data that drives the template pages (/services/[slug], /industries/[slug], ...).
 // PLACEHOLDER COPY: replace with Konsilience's real offerings, projects and people.
 
@@ -599,7 +600,7 @@ export const jobs: Job[] = [
     posted: "2026-09-29",
     title: "Backend Engineer (Golang)",
     team: "Engineering",
-    location: "Mohali, Punjab",
+    location: `${siteConfig.office.city}, ${siteConfig.office.region}`,
     type: "Full-time",
     exp: "3+ years",
     summary:
@@ -633,7 +634,7 @@ export const jobs: Job[] = [
     posted: "2026-09-29",
     title: "Motion Graphics Designer",
     team: "Design",
-    location: "Mohali, Punjab",
+    location: `${siteConfig.office.city}, ${siteConfig.office.region}`,
     type: "Full-time",
     exp: "2+ years",
     summary:

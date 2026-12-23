@@ -22,7 +22,7 @@ const CONTACT_FAQ_COUNT = 6;
 export const metadata: Metadata = {
   title: "Contact Us | Get a Free Project Estimate & Consultation",
   description: `Contact ${brand.name} to discuss your SaaS, mobile app, or AI project. Speak directly with senior architects and get a detailed response within 24 hours.`,
-  keywords: ["Contact Konsilience", "Software Consultation", "AI Project Estimate", "CTO Advisory", "Mohali Tech Studio"],
+  keywords: ["Contact Konsilience", "Software Consultation", "AI Project Estimate", "CTO Advisory", `${office.city} Tech Studio`],
   alternates: { canonical: `${siteUrl}/contact` },
   openGraph: {
     title: "Contact Konsilience | Digital Engineering & AI Studio",

@@ -14,7 +14,7 @@ const toPostalAddress = (a: { street: string; city: string; region: string; post
   "addressCountry": a.countryCode,
 });
 
-// Where the team works (Mohali): ProfessionalService, LocalBusiness, job location.
+// Operating office (Mohali): ProfessionalService, LocalBusiness, job location. Registered office (Jind) is below.
 const postalAddress = toPostalAddress(siteConfig.office);
 // Registered (legal) office (Jind): the Organization entity.
 const registeredAddress = toPostalAddress(siteConfig.registeredOffice);
