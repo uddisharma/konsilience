@@ -112,7 +112,7 @@ const regionalHubs = [
     service: "B2B SaaS Demand Gen & Enterprise PPC",
     href: "/us/digital-marketing-agency-usa",
     savings: "Strong Cost Advantage",
-    highlight: "Silicon Valley Growth Velocity",
+    highlight: "Enterprise Growth Velocity",
   },
   {
     city: "London & UK",

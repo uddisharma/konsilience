@@ -216,7 +216,7 @@ export const countryHubs: Record<string, CountryHub> = {
     flag: "🇺🇸",
     currency: "USD",
     heroHeadline: "Enterprise Software & Mobile App Development Company in the USA",
-    heroSubheadline: "The proven offshore engineering partner for US startups, mid-market enterprises, and Fortune 500 innovators. Silicon Valley engineering caliber with India's high-speed scale.",
+    heroSubheadline: "The proven offshore engineering partner for US startups and mid-market enterprises. Enterprise engineering caliber with India's high-speed scale.",
     metaTitle: "Software & Mobile App Development Company USA | Konsilience US",
     metaDescription: "Software and mobile app development for US enterprises. Offshore engineering built to SOC 2, HIPAA and CCPA controls.",
     tagline: "Bridging US product vision with India's elite engineering powerhouse.",
@@ -263,7 +263,7 @@ export const countryHubs: Record<string, CountryHub> = {
     ],
     regionalHighlights: [
       {
-        title: "Silicon Valley Engineering Rigor",
+        title: "Senior Engineering Rigor",
         desc: "Strict CI/CD, 80%+ test coverage, clean code architecture, and automated containerized pipelines.",
       },
       {
@@ -1273,7 +1273,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why Canadian Founders Choose Konsilience for Mobile Development",
     whyChooseUsPoints: [
       {
-        title: "Silicon Valley-Standard Engineering at Offshore Rates",
+        title: "Enterprise-Standard Engineering at Offshore Rates",
         text: "Canadian mobile studios routinely charge $150K–$300K CAD for complex apps. We deliver the exact same architecture, 60 FPS animations, and clean code for under $40K–$70K CAD.",
       },
       {
@@ -1407,7 +1407,7 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Software Development Company USA | Konsilience US",
     metaDescription: "Custom software development for US enterprises. Offshore engineering built to SOC 2, HIPAA and CCPA controls.",
     eyebrow: "United States • Enterprise Digital Engineering",
-    tagline: "Silicon Valley-standard custom software, distributed cloud systems, and scalable SaaS platforms engineered at offshore cost efficiency.",
+    tagline: "Enterprise-standard custom software, distributed cloud systems, and scalable SaaS platforms engineered at offshore cost efficiency.",
     currency: "USD",
     currencySymbol: "$",
     heroStats: [
@@ -1425,7 +1425,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Companies Outsource Software Development to Konsilience India",
     whyChooseUsPoints: [
       {
-        title: "Silicon Valley Caliber at lower cost",
+        title: "Enterprise Caliber at Lower Cost",
         text: "US software consultancies charge $175–$250/hr and often rely on overseas talent themselves. Working directly with Konsilience gives you Tier-1 senior engineers at $35–$55/hr.",
       },
       {
@@ -1504,8 +1504,8 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Innovators Partner with Konsilience for Mobile Apps",
     whyChooseUsPoints: [
       {
-        title: "Premium Mobile Architecture Without San Francisco Rates",
-        text: "Building an iOS/Android app with a boutique agency in NYC or San Francisco typically costs $120,000 to $300,000 USD. We deliver the exact same code quality, design fidelity, and speed for $30,000 to $65,000 USD.",
+        title: "Premium Mobile Architecture at Offshore Rates",
+        text: "Building an iOS/Android app with a boutique US agency typically costs $120,000 to $300,000 USD. We deliver the exact same code quality, design fidelity, and speed for $30,000 to $65,000 USD.",
       },
       {
         title: "Apple Pay, Biometrics & US Payment Rails",
@@ -2596,7 +2596,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsTitle: "Why US Tech Leaders Partner with Konsilience for Growth",
     whyChooseUsPoints: [
       {
-        title: "Silicon Valley-Caliber Growth Strategy",
+        title: "Enterprise-Caliber Growth Strategy",
         text: "Our marketing squads combine quantitative data analysis, full-funnel CRO, and rapid multivariate creative testing to scale customer acquisition efficiently.",
       },
       {

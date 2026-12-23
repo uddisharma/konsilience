@@ -11,7 +11,7 @@ export const serviceData: Record<string, ServiceDetailData> = {
   "saas-and-mvp-development": {
     heroStats: [
       ["Bespoke Code", "Clean Architecture"],
-      ["Zero Tech Debt", "Strict CI/CD Gates"],
+      ["Code reviews", "& Strict CI/CD Gates"],
       ["8–14 wks", "MVP Production Launch"],
       ["100%", "Complete IP Ownership"],
     ],
