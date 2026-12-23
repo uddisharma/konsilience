@@ -35,7 +35,7 @@ export const locationsList: LocationDetail[] = [
     h1: "Mobile App & Software Development Company in Dubai, UAE",
     eyebrow: "Dubai & UAE Digital Engineering",
     tagline: "Custom iOS, Android, and AI-driven enterprise platforms built for Dubai's ambitious startups and visionary enterprises.",
-    metaTitle: "Best Mobile App & Software Development Company in Dubai, UAE | Konsilience",
+    metaTitle: "Mobile App & Software Development Company in Dubai, UAE | Konsilience",
     metaDescription: "Top mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS, Arabic RTL, and Dubai PDPL compliance.",
     complianceBadge: "Dubai PDPL & UAE PASS Ready",
     heroStats: [
@@ -489,7 +489,7 @@ export const locationsList: LocationDetail[] = [
     h1: "Software & Mobile App Development Company for UK Businesses",
     eyebrow: "UK Technology Partner",
     tagline: "High-performance digital products, web platforms, and mobile apps engineered for British startups and enterprises in London, Manchester, and across the UK.",
-    metaTitle: "Best Software & App Development Outsourcing Partner in UK | Konsilience",
+    metaTitle: "Software & App Development Outsourcing Partner in UK | Konsilience",
     metaDescription: "Top software and mobile app development partner for UK businesses. Senior engineering pods, UK GDPR compliance, 4.5h timezone synergy, and 60% cost efficiency.",
     complianceBadge: "UK GDPR & FCA FinTech Ready",
     heroStats: [
