@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CardGrid, CtaBand, NumberedRows, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
 import Compliance from "@/components/sections/Compliance";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function CompliancePage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "About", path: "/about" }, { name: "Compliance", path: "/compliance" }]} />
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "Compliance" }]}
         eyebrow="Compliance"

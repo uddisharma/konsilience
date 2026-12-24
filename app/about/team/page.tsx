@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CtaBand, NumberedRows, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
 import { RoleCard } from "@/components/page/People";
@@ -23,6 +24,7 @@ const why = [
 export default function TeamPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "About Us", path: "/about" }, { name: "Our Team", path: "/about/team" }]} />
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "Our Team" }]}
         eyebrow="Our people"

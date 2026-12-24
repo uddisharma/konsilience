@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
 import { CardGrid, CtaBand, NumberedRows, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
@@ -39,6 +40,7 @@ const hiring = [
 export default function CareersPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Careers", path: "/careers" }]} />
       <PageHero
         crumbs={[{ label: "Careers" }]}
         eyebrow="We're hiring"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CardGrid, CtaBand, NumberedRows, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
 import { RoleCard } from "@/components/page/People";
@@ -43,6 +44,7 @@ const timeline = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "About Us", path: "/about" }]} />
       <PageHero
         crumbs={[{ label: "About Us" }]}
         eyebrow="About Konsilience"

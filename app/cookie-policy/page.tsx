@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import LegalPage from "@/components/page/LegalPage";
 import { siteUrl } from "@/lib/routes";
 
@@ -12,7 +13,9 @@ export const metadata: Metadata = {
 
 export default function CookiePage() {
   return (
-    <LegalPage
+    <>
+      <BreadcrumbJsonLd trail={[{ name: "Cookie Policy", path: "/cookie-policy" }]} />
+      <LegalPage
       title="Cookie Policy"
       updated="November 17, 2026"
       sections={[
@@ -50,6 +53,7 @@ export default function CookiePage() {
         { h: "Managing Cookies in Your Browser", p: ["You can also block or delete cookies in your browser settings. Blocking essential storage may stop parts of the site, such as forms, from working."] },
         { h: "Changes", p: ["We update this policy when the cookies or services on the site change. The date above shows the latest version."] },
       ]}
-    />
+      />
+    </>
   );
 }

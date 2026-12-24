@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
 import { CardGrid, Chips, CtaBand, ProcessSteps, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
 export default function LocationsIndexPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Locations", path: "/locations" }]} />
       <PageHero
         crumbs={[{ label: "Locations" }]}
         eyebrow="Global Technology Delivery"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import AuditForm from "@/components/AuditForm";
 import { ProcessSteps, SectionHead } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
@@ -23,6 +24,7 @@ const CHECKS = [
 export default function FreeSeoAuditPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Digital Marketing", path: "/digital" }, { name: "Free SEO Audit", path: "/free-seo-audit" }]} />
       <PageHero
         crumbs={[{ label: "Digital Marketing", href: "/digital" }, { label: "Free SEO audit" }]}
         eyebrow="Free SEO audit"

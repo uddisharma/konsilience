@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CtaBand } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
 import PortfolioGrid from "@/components/page/PortfolioGrid";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Portfolio", path: "/portfolio" }]} />
       <PageHero
         crumbs={[{ label: "Portfolio" }]}
         eyebrow="Our work"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import BlogCard from "@/components/page/BlogCard";
 import BlogGrid from "@/components/page/BlogGrid";
 import Newsletter from "@/components/page/Newsletter";
@@ -22,6 +23,7 @@ export default async function BlogPage() {
   const categories = [...new Set([...blogCategories, ...cards.map((c) => c.category)])].filter((c) => cards.some((p) => p.category === c));
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Blog", path: "/blog" }]} />
       <PageHero
         crumbs={[{ label: "Blog" }]}
         eyebrow="Insights"

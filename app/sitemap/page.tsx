@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
 import PageHero from "@/components/page/PageHero";
 import Reveal from "@/components/ui/Reveal";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function SitemapPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Sitemap", path: "/sitemap" }]} />
       <PageHero crumbs={[{ label: "Sitemap" }]} title={["Sitemap"]} text="Every page on our site, in one place." />
       <section className="sec bg-black pt-0">
         <div className="wrap columns-1 gap-10 sm:columns-2 lg:columns-4">
