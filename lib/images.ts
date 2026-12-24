@@ -89,6 +89,16 @@ export function blogCover(slug: string): SiteImage | null {
   return e ? toImage(e) : null;
 }
 
+/* Real photos (not generated, so not in the registry), shown in the home Recognition section. Sizes are the files' pixels. */
+const ACIC_WIDTH = 1242;
+const ACIC_HEIGHT = 620;
+const AWARD_WIDTH = 979;
+const AWARD_HEIGHT = 786;
+export const recognitionImages: readonly SiteImage[] = [
+  { src: "/images/us/acic.jpg", alt: "Five people, two of them holding documents, at an ACIC RISE Association signing", width: ACIC_WIDTH, height: ACIC_HEIGHT },
+  { src: "/images/us/award.jpg", alt: "A plaque and medal being presented on stage at the Times Business Awards", width: AWARD_WIDTH, height: AWARD_HEIGHT },
+];
+
 /* ---------- Share images (og:image / twitter:image), 1200×630 JPEG ---------- */
 
 export type OgImage = { url: string; width: number; height: number; alt: string };
@@ -120,7 +130,7 @@ export function imagesByPage(): Record<string, SiteImage[]> {
   for (const t of resourceTypes) pages[`/resources/${t.slug}`] = t.items.map((it) => resourceCover(it.title));
   pages["/industries"] = [image("industries-overview"), ...industryList.map((i) => industryImage(i.slug))];
   for (const i of industryList) pages[`/industries/${i.slug}`] = [industryImage(i.slug)];
-  pages["/"] = industryList.map((i) => industryImage(i.slug)); // home Industries section
+  pages["/"] = [...recognitionImages, ...industryList.map((i) => industryImage(i.slug))]; // home Recognition and Industries sections
   // built-in posts; admin posts get theirs in app/sitemap.ts
   pages["/blog"] = posts.map((p) => blogCover(p.slug)).filter((x): x is SiteImage => Boolean(x));
   return pages;
