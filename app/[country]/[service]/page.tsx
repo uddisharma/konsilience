@@ -200,7 +200,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
               {/* Konsilience Offshore Card (Highlighted) */}
               <div className="p-8 rounded-2xl border-2 border-primary bg-primary/10 relative flex flex-col justify-between shadow-2xl shadow-primary/20 scale-[1.02]">
                 <div className="absolute -top-3.5 right-6 px-3 py-1 rounded-full bg-primary text-white text-xs font-bold uppercase tracking-wider shadow">
-                  Save {data.rateComparison.savingsPct}
+                  Lower cost
                 </div>
                 <div>
                   <div className="text-xs font-mono uppercase tracking-wider text-primary font-semibold mb-2">

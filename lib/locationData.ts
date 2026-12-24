@@ -36,7 +36,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Dubai & UAE Digital Engineering",
     tagline: "Custom iOS, Android, and AI-driven enterprise platforms built for Dubai's ambitious startups and visionary enterprises.",
     metaTitle: "Mobile App & Software Development Company in Dubai, UAE | Konsilience",
-    metaDescription: "Top mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS, Arabic RTL, and Dubai PDPL compliance.",
+    metaDescription: "Mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS, Arabic RTL, and Dubai PDPL compliance.",
     complianceBadge: "Dubai PDPL & UAE PASS Ready",
     heroStats: [
       ["Built to", "Dubai PDPL"],
@@ -153,8 +153,8 @@ export const locationsList: LocationDetail[] = [
     h1: "Custom Software & App Development Company in UAE",
     eyebrow: "Emirates-Wide Engineering",
     tagline: "Enterprise software, cloud platforms, and mobile apps engineered for corporations and fast-growing ventures across Abu Dhabi, Dubai, and Sharjah.",
-    metaTitle: "Top Software & Mobile App Development Company in UAE | Konsilience",
-    metaDescription: "Premier software and mobile app development partner in the UAE. We deliver AI solutions, enterprise SaaS, and iOS/Android apps compliant with UAE PDPL and sovereign cloud standards.",
+    metaTitle: "Software & Mobile App Development Company in UAE | Konsilience",
+    metaDescription: "Software and mobile app development partner in the UAE. We deliver AI solutions, enterprise SaaS, and iOS/Android apps compliant with UAE PDPL and sovereign cloud standards.",
     complianceBadge: "UAE Federal PDPL & Sovereign Cloud Ready",
     heroStats: [
       ["100%", "UAE Sovereign Cloud Ready"],
@@ -266,7 +266,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Canadian Technology Partner",
     tagline: "Scalable SaaS platforms, mobile applications, and AI systems engineered for Canadian startups and enterprises in Toronto, Vancouver, and Montreal.",
     metaTitle: "Software & Mobile App Development Company for Canada | Konsilience",
-    metaDescription: "Top software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, PIPEDA compliance, and a strong cost advantage.",
+    metaDescription: "Software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, PIPEDA compliance, and a strong cost advantage.",
     complianceBadge: "Built to PIPEDA; CAD billing",
     heroStats: [
       ["PIPEDA", "Built to its rules"],
@@ -376,8 +376,8 @@ export const locationsList: LocationDetail[] = [
     h1: "Enterprise Software & Mobile App Development Offshore Partner in USA",
     eyebrow: "USA Technology Partner",
     tagline: "High-velocity product engineering, custom SaaS, and mobile apps built for American startups and enterprises in New York, California, Texas, and across the nation.",
-    metaTitle: "Top Software & App Development Outsourcing Company for USA | Konsilience",
-    metaDescription: "Premier software and mobile app development partner for US companies. Senior engineering pods, SOC 2 and HIPAA compliance, 4-hour daily US overlap, and offshore cost efficiency.",
+    metaTitle: "Software & App Development Outsourcing Company for USA | Konsilience",
+    metaDescription: "Software and mobile app development partner for US companies. Senior engineering pods, SOC 2 and HIPAA compliance, 4-hour daily US overlap, and offshore cost efficiency.",
     complianceBadge: "Built to SOC 2 & HIPAA controls",
     heroStats: [
       ["SOC 2 & HIPAA", "Architecture Ready"],
@@ -490,7 +490,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "UK Technology Partner",
     tagline: "High-performance digital products, web platforms, and mobile apps engineered for British startups and enterprises in London, Manchester, and across the UK.",
     metaTitle: "Software & App Development Outsourcing Partner in UK | Konsilience",
-    metaDescription: "Top software and mobile app development partner for UK businesses. Senior engineering pods, UK GDPR compliance, 4.5h timezone synergy, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for UK businesses. Senior engineering pods, UK GDPR compliance, 4.5h timezone synergy, and offshore cost efficiency.",
     complianceBadge: "UK GDPR & FCA FinTech Ready",
     heroStats: [
       ["UK GDPR", "Built to its rules"],
@@ -597,11 +597,11 @@ export const locationsList: LocationDetail[] = [
     name: "Australia",
     country: "Australia",
     region: "Asia-Pacific",
-    h1: "Top Custom Software & App Development Partner in Australia",
+    h1: "Custom Software & App Development Partner in Australia",
     eyebrow: "Australia Technology Partner",
     tagline: "Scalable web applications, mobile platforms, and AI systems built for Australian startups and enterprises in Sydney, Melbourne, Brisbane, and Perth.",
     metaTitle: "Software & Mobile App Development Company for Australia | Konsilience",
-    metaDescription: "Premier software and mobile app development partner for Australian companies. Daytime timezone overlap, Privacy Act compliance, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for Australian companies. Daytime timezone overlap, Privacy Act compliance, and offshore cost efficiency.",
     complianceBadge: "Australian Privacy Principles (APPs) Ready",
     heroStats: [
       ["Privacy Act", "Built to its rules"],
@@ -712,7 +712,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Germany & DACH Technology Partner",
     tagline: "Industrial IoT platforms, enterprise cloud systems, and scalable mobile apps engineered for German, Austrian, and Swiss enterprises.",
     metaTitle: "Software & Mobile App Development Outsourcing in Germany | Konsilience",
-    metaDescription: "Premier software and app development partner for German businesses. GDPR & EU AI Act compliance, clean code, ISO 27001 standards, and a strong cost advantage.",
+    metaDescription: "Software and app development partner for German businesses. GDPR & EU AI Act compliance, clean code, ISO 27001 standards, and a strong cost advantage.",
     complianceBadge: "EU GDPR & EU AI Act Ready",
     heroStats: [
       ["EU GDPR", "Strict Compliance"],
@@ -824,7 +824,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Saudi Arabia & GCC Digital Studio",
     tagline: "Enterprise platforms, sovereign cloud systems, and native mobile apps powering Saudi Arabia's Vision 2030 digital transformation in Riyadh and Jeddah.",
     metaTitle: "Software & Mobile App Development Company in Saudi Arabia | Konsilience",
-    metaDescription: "Premier software and mobile app development partner in Saudi Arabia. ZATCA e-invoicing, Mada payments, Arabic RTL UX, and Vision 2030 digital solutions.",
+    metaDescription: "Software and mobile app development partner in Saudi Arabia. ZATCA e-invoicing, Mada payments, Arabic RTL UX, and Vision 2030 digital solutions.",
     complianceBadge: "ZATCA e-Invoicing & NDMO Ready",
     heroStats: [
       ["Vision 2030", "Digital Ready"],
