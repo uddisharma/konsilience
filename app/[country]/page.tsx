@@ -135,19 +135,15 @@ export default async function CountryHubPage({ params }: PageProps) {
               </div>
             </Reveal>
 
-            {/* Headline */}
-            <Reveal delay={60}>
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.15]">
-                {hub.heroHeadline}
-              </h1>
-            </Reveal>
+            {/* Headline — movement-only entrance (no opacity gate) so the LCP text paints immediately */}
+            <h1 className="anim-hero-text text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.15]">
+              {hub.heroHeadline}
+            </h1>
 
-            {/* Subhead */}
-            <Reveal delay={120}>
-              <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
-                {hub.heroSubheadline}
-              </p>
-            </Reveal>
+            {/* Subhead — LCP element on hub pages; keep it out of opacity:0 Reveal */}
+            <p className="anim-hero-text text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed" style={{ animationDelay: "80ms" }}>
+              {hub.heroSubheadline}
+            </p>
 
             {/* CTA */}
             <Reveal delay={180}>

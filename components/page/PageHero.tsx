@@ -65,7 +65,7 @@ export default function PageHero({
             ))}
           </h1>
           {text && (
-            <p className="anim-hero fs-base mt-6 max-w-2xl leading-relaxed font-medium text-white/80" style={{ animationDelay: "450ms" }}>
+            <p className="anim-hero-text fs-base mt-6 max-w-2xl leading-relaxed font-medium text-white/80" style={{ animationDelay: "120ms" }}>
               {text}
             </p>
           )}
