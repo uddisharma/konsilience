@@ -1,4 +1,3 @@
-import { siteConfig } from "@/site.config";
 // Structured data that drives the template pages (/services/[slug], /industries/[slug], ...).
 // PLACEHOLDER COPY: replace with Konsilience's real offerings, projects and people.
 
@@ -600,7 +599,7 @@ export const jobs: Job[] = [
     posted: "2026-09-29",
     title: "Backend Engineer (Golang)",
     team: "Engineering",
-    location: `${siteConfig.office.city}, ${siteConfig.office.region}`,
+    location: "Remote",
     type: "Full-time",
     exp: "3+ years",
     summary:
@@ -634,7 +633,7 @@ export const jobs: Job[] = [
     posted: "2026-09-29",
     title: "Motion Graphics Designer",
     team: "Design",
-    location: `${siteConfig.office.city}, ${siteConfig.office.region}`,
+    location: "Remote",
     type: "Full-time",
     exp: "2+ years",
     summary:
@@ -757,7 +756,6 @@ export const resourceTypes = [
     cta: "Read More",
     items: [
       { title: "Konsilience launches Trasys AI", text: "Our AI observability platform for teams running LLMs and agents in production.", meta: "Sep 2026" },
-      { title: "Konsilience moves into its new Mohali office", text: "A bigger home for our growing engineering, design and AI teams.", meta: "Jun 2026" },
       { title: "35+ projects done and counting", text: "A look back at the SaaS products, mobile apps and AI systems our team has shipped so far.", meta: "Mar 2026" },
     ],
   },

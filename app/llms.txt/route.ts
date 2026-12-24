@@ -6,7 +6,6 @@ import { isSet, registeredOfficeLine, siteConfig as c } from "@/site.config";
 // Contact details come from site.config.ts. Claims in this text are reviewed in Phase 2.
 export const dynamic = "force-static";
 
-const o = c.office;
 const u = c.siteUrl;
 const phones = [c.contact.inPhone, c.contact.usPhone]
   .filter(isSet)
@@ -29,8 +28,7 @@ const body = `# Konsilience
 - Website: ${c.siteUrl}
 - Email: ${c.contact.salesEmail}
 ${phones}
-- Team office: ${o.street}, ${o.city}, ${o.region} ${o.postalCode}, ${o.country}
-- Registered office: ${registeredOfficeLine}
+- Office: ${registeredOfficeLine}
 - Flagship Observability Product: ${c.trasys.name} (${c.trasys.siteUrl})
 
 ---

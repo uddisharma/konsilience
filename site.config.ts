@@ -39,14 +39,14 @@ export const siteConfig = {
     mapEmbedUrl: "https://maps.app.goo.gl/Q32z4k1Q3Q4Q3Q4Q7?g_st=ic", // optional: Google Maps "Embed a map" link for /contact
   },
 
-  // Operating office — where the team works (matches the Google Business Profile). Footer, /contact,
-  // ProfessionalService/LocalBusiness schema. The legal registered office (Jind) is separate, below.
+  // Office — the single company address (the registered office of Konsilience Private Limited in Jind).
+  // Footer, /contact, ProfessionalService/LocalBusiness/Organization schema.
   office: {
-    label: "Headquarters",
-    street: "Industrial Area, Sector 75, Sahibzada Ajit Singh Nagar",
-    city: "Mohali",
-    region: "Punjab",
-    postalCode: "160071",
+    label: "Registered Office",
+    street: "1034/25, Ground Floor, Bhatnagar Colony",
+    city: "Jind",
+    region: "Haryana",
+    postalCode: "126102",
     country: "India",
     countryCode: "IN",
     hours: "Mon – Fri, 9:30 AM – 6:30 PM IST",

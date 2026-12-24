@@ -112,7 +112,7 @@ export default function ContactPage() {
 
       <section id="office" className="sec scroll-mt-24 bg-black">
         <div className="wrap">
-          <SectionHead title={["Visit Our Office"]} text={`Our team works out of our ${office.city} headquarters.`} />
+          <SectionHead title={["Visit Our Office"]} text={"Our registered office is in " + office.city + ", " + office.region + "."} />
           <div className="mt-14 grid gap-3 lg:grid-cols-[1fr_1.6fr]">
             <Reveal variant="left">
               <OfficeDetails />

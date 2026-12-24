@@ -14,7 +14,7 @@ const toPostalAddress = (a: { street: string; city: string; region: string; post
   "addressCountry": a.countryCode,
 });
 
-// Operating office (Mohali): ProfessionalService, LocalBusiness, job location. Registered office (Jind) is below.
+// Company office (Jind): ProfessionalService, LocalBusiness, job location. Same address as the registered office below.
 const postalAddress = toPostalAddress(siteConfig.office);
 // Registered (legal) office (Jind): the Organization entity.
 const registeredAddress = toPostalAddress(siteConfig.registeredOffice);
@@ -413,6 +413,11 @@ ${job.niceToHave.map((n) => `• ${n}`).join("\n")}`,
       "jobLocation": {
         "@type": "Place",
         "address": postalAddress,
+      },
+      "jobLocationType": "TELECOMMUTE",
+      "applicantLocationRequirements": {
+        "@type": "Country",
+        "name": siteConfig.office.country,
       },
       "occupationalCategory": job.team,
       "experienceRequirements": job.exp,
