@@ -183,18 +183,16 @@ export default async function RegionalServicePage({ params }: PageProps) {
                   </p>
                 </div>
                 <ul className="space-y-3 text-xs text-white/60 pt-4 border-t border-line">
-                  <li className="flex items-center gap-2">
-                    <Icon name="x" className="w-4 h-4 text-red-400" />
-                    <span>$120K+ minimum project commitments</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Icon name="x" className="w-4 h-4 text-red-400" />
-                    <span>Subcontracted offshore execution</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Icon name="x" className="w-4 h-4 text-red-400" />
-                    <span>Slow 3-6 month delivery cycles</span>
-                  </li>
+                  {(data.rateComparison.localAgencyCons ?? [
+                    "High minimum project commitments",
+                    "Subcontracted offshore execution",
+                    "Slow 3-6 month delivery cycles",
+                  ]).map((con) => (
+                    <li key={con} className="flex items-center gap-2">
+                      <Icon name="x" className="w-4 h-4 text-red-400" />
+                      <span>{con}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
@@ -268,6 +266,24 @@ export default async function RegionalServicePage({ params }: PageProps) {
           </div>
         </Container>
       </Section>
+
+      {/* Country-specific context (optional, long-form) */}
+      {data.regionalContext && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6">
+                {data.regionalContext.title}
+              </h2>
+              <div className="space-y-4 text-sm md:text-base text-white/70 leading-relaxed">
+                {data.regionalContext.paragraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Why Choose Us */}
       <Section className="border-b border-line bg-surface/20">

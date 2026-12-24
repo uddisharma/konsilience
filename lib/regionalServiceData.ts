@@ -18,6 +18,9 @@ export type RegionalService = {
     konsilienceRate: string;
     savingsPct: string;
     turnaround: string;
+    // Optional per-country override for the "Boutique Local Agency" cons list.
+    // Falls back to a generic default so the other service pages render unchanged.
+    localAgencyCons?: string[];
   };
   whyChooseUsTitle: string;
   whyChooseUsPoints: { title: string; text: string }[];
@@ -35,6 +38,10 @@ export type RegionalService = {
     tags: string[];
   }[];
   faqs: { q: string; a: string }[];
+  // Optional long-form, country-specific prose rendered as an extra section. Used to add
+  // genuine local substance (employment law, data regulation, timezone) to otherwise
+  // template-heavy pages. Qualitative by design — no unverified figures.
+  regionalContext?: { title: string; paragraphs: string[] };
 };
 
 export type CountryHub = {
