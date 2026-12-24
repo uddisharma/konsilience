@@ -92,12 +92,8 @@ export function blogCover(slug: string): SiteImage | null {
 /* Real photos (not generated, so not in the registry), shown in the home Recognition section. Sizes are the files' pixels. */
 const ACIC_WIDTH = 1242;
 const ACIC_HEIGHT = 620;
-const AWARD_WIDTH = 979;
-const AWARD_HEIGHT = 786;
 export const recognitionImages: readonly SiteImage[] = [
-  { src: "/images/us/acic.jpg", alt: "Five people, two of them holding documents, at an ACIC RISE Association signing", width: ACIC_WIDTH, height: ACIC_HEIGHT },
-  { src: "/images/us/award.jpg", alt: "A plaque and medal being presented on stage at the Times Business Awards", width: AWARD_WIDTH, height: AWARD_HEIGHT },
-];
+  { src: "/images/us/acic.jpg", alt: "Five people, two of them holding documents, at an ACIC RISE Association signing", width: ACIC_WIDTH, height: ACIC_HEIGHT },];
 
 /* ---------- Share images (og:image / twitter:image), 1200×630 JPEG ---------- */
 
