@@ -97,6 +97,30 @@ const nextConfig: NextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           },
+          {
+            // Report-Only first: enforces nothing, just surfaces violations in the console.
+            // 'unsafe-inline' is required for Next.js inline hydration + theme-boot script.
+            // Once verified clean on home, /trasys (Calendly), /contact, office map and a
+            // blog video, rename the key to "Content-Security-Policy" to enforce.
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'none'",
+              "form-action 'self'",
+              "upgrade-insecure-requests",
+              "script-src 'self' 'unsafe-inline' https://assets.calendly.com",
+              "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
+              "img-src 'self' data: blob: https:",
+              "font-src 'self' data: https://assets.calendly.com",
+              "connect-src 'self' https://calendly.com https://assets.calendly.com https://*.cal.com",
+              "frame-src 'self' https://calendly.com https://*.cal.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com",
+              "worker-src 'self' blob:",
+              "manifest-src 'self'",
+              "media-src 'self'",
+            ].join("; "),
+          },
         ],
       },
     ];
