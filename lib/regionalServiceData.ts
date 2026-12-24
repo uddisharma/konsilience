@@ -67,7 +67,7 @@ export const countryHubs: Record<string, CountryHub> = {
     primaryCity: "Dubai",
     flag: "🇦🇪",
     currency: "AED",
-    heroHeadline: "Premier Mobile App & Custom Software Development in Dubai, UAE",
+    heroHeadline: "Mobile App & Custom Software Development in Dubai, UAE",
     heroSubheadline: "Engineered for UAE unicorns, government initiatives, and fast-growing GCC enterprises. 90-minute timezone overlap, UAE PASS integration, Arabic RTL mastery, and offshore cost efficiency.",
     metaTitle: "Mobile App & Software Development Company Dubai, UAE | Konsilience AE",
     metaDescription: "Software & mobile app development company for Dubai & UAE enterprises. Accelerate your digital roadmap with UAE PASS, Telr, and Dubai PDPL compliant offshore engineering.",
@@ -227,7 +227,7 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         slug: "mobile-app-development-company-usa",
         title: "Mobile App Development Company USA",
-        desc: "Award-winning iOS and Android applications designed for high consumer retention and enterprise mobility.",
+        desc: "iOS and Android applications designed for high consumer retention and enterprise mobility.",
         searchQuery: "Mobile App Development Company USA",
       },
       {
