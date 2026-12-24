@@ -455,6 +455,12 @@ export const countryHubs: Record<string, CountryHub> = {
         searchQuery: "Fintech App Development Company Saudi Arabia",
       },
       {
+        slug: "healthcare-app-development-saudi-arabia",
+        title: "Healthcare App Development Saudi Arabia",
+        desc: "Telemedicine, e-pharmacy and HMS built to MoH/SFDA rules and PDPL, with Nphies, Wasfaty and Nafath integration.",
+        searchQuery: "Healthcare App Development Company Saudi Arabia",
+      },
+      {
         slug: "mobile-app-development-company-saudi-arabia",
         title: "Mobile App Development Company Saudi Arabia",
         desc: "Arabic-first iOS, Android, and cross-platform apps built for Saudi consumer and enterprise markets.",
@@ -3280,6 +3286,144 @@ export const regionalServicesList: RegionalService[] = [
         body: [
           "Published market guides for KSA fintech builds commonly range from roughly SAR 150,000 for a focused MVP to SAR 500,000+ for an enterprise-grade platform — but those are market-typical figures, not a Konsilience quote, and vendor cost tables are often inconsistent. The honest answer is that cost is driven by specifics: the SAMA integration and reporting your licence class requires, PDPL data-residency, the Sharia-compliance layer, the number of payment rails, and Nafath/Yakeen verification volumes.",
           "We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts, rather than a headline number that changes once compliance is added. Share your product and target licence and we will map it to a realistic cost and timeline.",
+        ],
+      },
+    ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "healthcare-app",
+    serviceSlug: "healthcare-app-development-saudi-arabia",
+    h1: "Healthcare & Telemedicine App Development in Saudi Arabia",
+    metaTitle: "Healthcare App Development Saudi Arabia | Konsilience",
+    metaDescription: "Telemedicine & healthcare app development for Saudi Arabia — built to MoH and SFDA rules, PDPL-compliant, with Nphies, Wasfaty, Sehhaty and Nafath integration.",
+    eyebrow: "Saudi Arabia • MoH/SFDA-Aware Health Engineering",
+    tagline: "Telemedicine, e-pharmacy and hospital platforms engineered for Saudi Arabia — built to MoH and SFDA requirements, the PDPL, and the national health systems.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Built to", "MoH, SFDA & KSA PDPL"],
+      ["Nphies · Wasfaty", "· Sehhaty integration"],
+      ["Nafath", "patient onboarding"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "250 - 450 SAR/hr",
+      konsilienceRate: "90 - 140 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus compliance-integration premiums",
+        "MoH/SFDA/Nphies work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Saudi Hospitals, Clinics and Health Startups Partner with Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "We Build to MoH & SFDA Requirements, Not Around Them",
+        text: "Telemedicine entities in Saudi Arabia are licensed through the Telehealth Centre under Ministry of Health rules, and diagnostic software can fall under the SFDA's Software-as-a-Medical-Device regime. We design for both from day one rather than discovering them at review.",
+      },
+      {
+        title: "Honest on HIPAA vs KSA Reality",
+        text: "HIPAA is a US law, not the Saudi standard. We apply HIPAA-grade controls where useful, but engineer to what actually governs KSA health data: the PDPL, MoH, SFDA and the NCA — and we say so plainly instead of using HIPAA as a keyword.",
+      },
+      {
+        title: "Real National-System Integration",
+        text: "Nphies for eligibility, pre-authorisation and claims; Wasfaty for e-prescription; Sehhaty and Seha Virtual Hospital interoperability — integrated as working flows, not logos on a page.",
+      },
+      {
+        title: "PDPL-First Health Data with KSA Hosting",
+        text: "Health data is sensitive under the PDPL. We default to Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud) with consent, audit, and breach-notification controls, and SDAIA registration where required.",
+      },
+    ],
+    deliverablesTitle: "Saudi Healthcare Solutions We Build",
+    deliverables: [
+      { title: "Telemedicine / Doctor-on-Demand", desc: "Video consults, virtual waiting rooms and triage, built to the Telehealth Centre's licensing requirements.", icon: "video" },
+      { title: "E-Pharmacy & E-Prescription", desc: "Prescription fulfilment integrated with Wasfaty and pharmacy workflows.", icon: "layers" },
+      { title: "Hospital & Clinic Management (HMS)", desc: "Scheduling, EMR/EHR, billing and insurance claims via Nphies.", icon: "database" },
+      { title: "Remote Patient Monitoring & IoT", desc: "Wearable and device data pipelines for chronic-care and post-discharge monitoring.", icon: "eye" },
+      { title: "AI Symptom Checkers & Clinical Tools", desc: "AI features designed with SFDA Software-as-a-Medical-Device classification in mind where they influence diagnosis.", icon: "spark" },
+    ],
+    complianceBadge: "Built to MoH, SFDA & KSA PDPL",
+    complianceList: [
+      { title: "MoH Telehealth Licensing", desc: "Telemedicine built to the Ministry of Health's rules and the Telehealth Centre's licensing path for non-facility providers." },
+      { title: "SFDA Software-as-a-Medical-Device", desc: "Diagnostic and AI features assessed against SFDA MDS-G027 classification, with the licensing path factored into timeline and cost." },
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Sensitive-health-data handling, consent, residency, breach notification and SDAIA registration designed in." },
+      { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Security architecture aligned to the National Cybersecurity Authority's controls." },
+    ],
+    localIntegrations: [
+      { title: "Nphies", text: "National platform for insurance eligibility, pre-authorisation and claims exchange." },
+      { title: "Wasfaty", text: "National e-prescription programme for prescription fulfilment." },
+      { title: "Sehhaty & Seha Virtual Hospital", text: "Interoperability and positioning with the national patient apps and virtual-hospital services." },
+      { title: "Nafath & Absher", text: "National-identity SSO and verification for patient onboarding." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "Python", "PostgreSQL", "FHIR", "Kubernetes", "AWS (Riyadh)", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Is HIPAA required for a healthcare app in Saudi Arabia?",
+        a: "No. HIPAA is a United States law. In Saudi Arabia health data is governed by the Personal Data Protection Law (enforced by SDAIA) together with Ministry of Health, SFDA and NCA requirements. We can apply HIPAA-grade controls where they help, but we engineer to the KSA framework that actually applies.",
+      },
+      {
+        q: "Do I need SFDA approval for my health app?",
+        a: "It depends on what the app does. Software that performs a medical function such as diagnosis can fall under the SFDA's Software-as-a-Medical-Device rules (MDS-G027). We assess your features early, tell you honestly whether SFDA classification applies, and factor the path into timeline and cost.",
+      },
+      {
+        q: "How does Nphies integration work?",
+        a: "Nphies is Saudi Arabia's national platform for health-insurance exchange — eligibility checks, pre-authorisation and claims. We integrate your platform with it so eligibility and claims flow digitally rather than manually, which is essential for any app handling insured care.",
+      },
+      {
+        q: "Can you build an app like Sehhaty for the Saudi market?",
+        a: "Yes — a patient-facing telehealth or health-services app in the spirit of Sehhaty, with Nafath onboarding, Nphies/Wasfaty integration, Arabic-first UX, and an architecture built to MoH, SFDA and PDPL requirements. We scope and price each build to your feature set.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Healthcare Apps in Saudi Arabia: Compliance Is the Moat",
+      paragraphs: [
+        "Saudi Arabia's Vision 2030 Health Sector Transformation has made digital health a national priority, from the Seha Virtual Hospital — one of the world's largest — to the Sehhaty patient app and the Wasfaty e-prescription programme. For a hospital, clinic or health startup, the engineering is rarely the hard part; the hard part is building something that satisfies the Ministry of Health's telehealth rules, the SFDA's medical-device regime, and the PDPL for sensitive health data — and that genuinely talks to the national systems like Nphies.",
+        "That is exactly where a partner who designs the compliance and integration architecture up front saves the most time and rework. AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close clinical and regulatory collaboration these builds need. We engage under a service agreement with full IP assignment, billed in SAR or USD.",
+      ],
+    },
+    deepDive: [
+      {
+        heading: "The KSA Digital-Health Regulatory Map",
+        body: [
+          "Who regulates what matters more than any feature list. The Ministry of Health (MoH) governs telehealth and health-facility licensing, and a telemedicine provider that is not already a licensed health facility must be licensed through the Telehealth Centre. The SFDA regulates medical devices, including software that acts as one. SDAIA enforces the PDPL over patient data. The NCA sets cybersecurity controls. We map your specific app type to the approvals it actually needs — the clarity most competitor pages skip.",
+        ],
+      },
+      {
+        heading: "SFDA & Software as a Medical Device",
+        body: [
+          "The moment a feature influences diagnosis or treatment — an AI symptom checker, image analysis, a clinical decision tool — it can become a regulated Software-as-a-Medical-Device under the SFDA's guidance (MDS-G027), which may place it in categories similar to in-vitro diagnostic software. That changes the compliance path, documentation and timeline. We assess SaMD exposure at design time and tell you honestly whether it applies, rather than shipping a diagnostic feature that fails a later review.",
+        ],
+      },
+      {
+        heading: "PDPL for Health Data",
+        body: [
+          "Health data is among the most sensitive categories under Saudi Arabia's Personal Data Protection Law. That means explicit consent, data-residency and localisation decisions, breach-notification processes, strict access controls, and SDAIA registration where applicable. We build these in from the first sprint, defaulting to Saudi cloud regions and designing consent and audit at the data layer — a real posture you can show to a regulator, not a 'PDPL-ready' slogan.",
+        ],
+      },
+      {
+        heading: "Integrating the National Health Systems",
+        body: [
+          "A Saudi health app that cannot talk to the national systems is an island. We integrate Nphies for insurance eligibility, pre-authorisation and claims; Wasfaty for e-prescription fulfilment; and design for interoperability with Sehhaty and the Seha Virtual Hospital where relevant. We build these as working clinical and claims flows — using standards like FHIR where appropriate — not as names on a slide.",
+        ],
+      },
+      {
+        heading: "Patient Onboarding & Arabic-First UX",
+        body: [
+          "Patients onboard with national identity: we integrate Nafath single-sign-on and Absher-linked verification so a patient is identified against government records. And a Saudi health app has to feel Saudi — genuine right-to-left Arabic UX, the Hijri calendar, gender-preference options in doctor matching, and scheduling that is aware of prayer times and Ramadan. We treat this as product design, not translation.",
+        ],
+      },
+      {
+        heading: "What a Saudi Healthcare App Typically Costs",
+        body: [
+          "Published market guides for KSA healthcare builds commonly range from roughly SAR 100,000 for a focused telemedicine MVP to SAR 300,000+ for an enterprise hospital or e-pharmacy platform — but those are market-typical figures, not a Konsilience quote, and vendor cost tables are often inconsistent even within a single page. Real cost is driven by specifics: whether SFDA SaMD classification applies, the depth of Nphies and Wasfaty integration, PDPL data-residency, and the clinical scope.",
+          "We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts. Tell us what the app does clinically and we will map it to a realistic cost, timeline and regulatory path.",
         ],
       },
     ],
