@@ -10,7 +10,7 @@ import { facts } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Portfolio | SaaS, App & AI Case Studies",
   description: "Case studies of digital products, platforms and AI systems built by Konsilience.",
   alternates: { canonical: `${siteUrl}/portfolio` },
 };

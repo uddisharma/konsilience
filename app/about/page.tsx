@@ -13,7 +13,7 @@ import { brand, facts, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About Us | AI-First Engineering Studio",
   description: `${brand.name} is an AI-first product studio from ${office.city}: a senior team building SaaS platforms, apps and AI systems.`,
   alternates: { canonical: `${siteUrl}/about` },
   openGraph: { url: `${siteUrl}/about`, images: [ogImage("/about")!] },
