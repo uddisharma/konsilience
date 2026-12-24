@@ -56,6 +56,18 @@ export default function robots(): MetadataRoute.Robots {
         allow: ["/", "/api/media/"],
         disallow: ["/thank-you", "/admin", "/api/*"],
       },
+      // AI search crawlers (distinct from the training bots above): OpenAI's ChatGPT Search and
+      // Anthropic's Claude search. Named explicitly so they are not left to the "*" default.
+      {
+        userAgent: "OAI-SearchBot",
+        allow: ["/", "/api/media/"],
+        disallow: ["/thank-you", "/admin", "/api/*"],
+      },
+      {
+        userAgent: "Claude-SearchBot",
+        allow: ["/", "/api/media/"],
+        disallow: ["/thank-you", "/admin", "/api/*"],
+      },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
   };
