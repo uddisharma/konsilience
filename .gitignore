@@ -49,3 +49,4 @@ next-env.d.ts
 
 # image render sources (scripts/render-images.mjs)
 /.render-cache/
+.env*.local
