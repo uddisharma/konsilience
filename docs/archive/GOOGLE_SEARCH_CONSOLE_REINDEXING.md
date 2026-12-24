@@ -88,7 +88,7 @@ Submit these freshly deployed Digital Marketing pages immediately via the **GSC 
 | Priority | Page Title | Canonical URL | Schema Implemented |
 | :--- | :--- | :--- | :--- |
 | **P0** | **FAQ Page** | `https://www.konsilience.tech/faq` | `FAQPage` (all 11 global FAQs), `BreadcrumbList` |
-| **P0** | **Contact Us** | `https://www.konsilience.tech/contact` | `ContactPage`, `LocalBusiness` (Mohali address, tel, hours), `BreadcrumbList` |
+| **P0** | **Contact Us** | `https://www.konsilience.tech/contact` | `ContactPage`, `LocalBusiness` (Jind address, tel, hours), `BreadcrumbList` |
 | **P0** | **Homepage** | `https://www.konsilience.tech/` | `Organization`, `WebSite`, `ProfessionalService` |
 | **P1** | **Digital Marketing Hub** | `https://www.konsilience.tech/digital-marketing` | `ProfessionalService`, `OfferCatalog`, `FAQPage`, `BreadcrumbList` |
 | **P1** | **All Services** | `https://www.konsilience.tech/services` | `CollectionPage`, `Service` list, `BreadcrumbList` |

@@ -53,7 +53,7 @@ After deployment, submit `https://www.konsilience.tech/sitemap.xml` in Search Co
 | [ ] | `{{WHATSAPP}}` | WhatsApp business number | Digits only, no plus (for `wa.me`) | Floating WhatsApp button, /contact | |
 | [ ] | `{{SALES_EMAIL}}` | Sales email | `name@domain` | /contact, footer, form notifications, schema `email` | |
 | [ ] | `{{SUPPORT_EMAIL}}` | Support email | Same | Footer, Trasys support page | |
-| [ ] | `{{ADDRESS}}` | Real registered or office address (Mohali) | Street, city, state, postal code, country | Footer, /contact, LocalBusiness schema. Never add an address we do not have | |
+| [ ] | `{{ADDRESS}}` | Real registered or office address (Jind) | Street, city, state, postal code, country | Footer, /contact, LocalBusiness schema. Never add an address we do not have | |
 | [ ] | `{{MAP_EMBED_URL}}` (optional) | Google Maps embed link | Google Maps, Share, Embed a map | /contact page | |
 
 ---
