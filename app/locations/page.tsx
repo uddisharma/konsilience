@@ -14,6 +14,19 @@ import { locationsList } from "@/lib/locationData";
 import { countryHubs } from "@/lib/regionalServiceData";
 import { siteUrl } from "@/lib/routes";
 
+// Each /locations/<slug> now 301s to its /<country> hub (see next.config). The cards below link
+// straight to the hub so no internal link points at a redirecting URL. Mirrors the redirect rules.
+const LOCATION_HUB: Record<string, string> = {
+  usa: "us",
+  uae: "ae",
+  dubai: "ae",
+  canada: "ca",
+  uk: "uk",
+  australia: "au",
+  germany: "de",
+  "saudi-arabia": "sa",
+};
+
 export const metadata: Metadata = {
   title: "Global Software & Mobile App Development Hub | Offshore Locations",
   description: "Konsilience serves clients across Dubai, UAE, Canada, USA, UK, Australia, and Germany. Senior engineering pods from India, built to local compliance.",
@@ -92,7 +105,7 @@ export default function LocationsIndexPage() {
             {locationsList.map((loc, i) => (
               <Reveal key={loc.slug} delay={i * 80}>
                 <Link
-                  href={`/locations/${loc.slug}`}
+                  href={`/${LOCATION_HUB[loc.slug] ?? ""}`}
                   className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:border-primary"
                 >
                   <div className="absolute -top-24 -right-24 size-48 rounded-full bg-primary/0 blur-3xl transition-colors duration-700 group-hover:bg-primary/30" />

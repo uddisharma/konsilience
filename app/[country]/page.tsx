@@ -9,7 +9,21 @@ import {
   getAllCountryCodes,
   getServicesForCountry,
 } from "@/lib/regionalServiceData";
+import { locationsList } from "@/lib/locationData";
 import { buildCountryHubSchema } from "@/lib/schema";
+import FaqList from "@/components/FaqList";
+
+// Country hub code -> the matching location entry's slug. The hub page now renders that entry's rich
+// sections, so the former location overview pages 301 here (see next.config) without losing content.
+const HUB_LOCATION_SLUG: Record<string, string> = {
+  ae: "uae",
+  us: "usa",
+  uk: "uk",
+  ca: "canada",
+  au: "australia",
+  de: "germany",
+  sa: "saudi-arabia",
+};
 import JsonLd from "@/components/JsonLd";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
@@ -61,6 +75,29 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+type DetailItem = { title: string; text: string };
+
+// Titled card grids for a location entry's detail lists. Empty lists are skipped.
+function DetailGroups({ groups }: { readonly groups: readonly (readonly [string, readonly DetailItem[]])[] }) {
+  return groups.map(([heading, items]) =>
+    items.length ? (
+      <div key={heading} className="mb-14 last:mb-0">
+        <h3 className="text-xs uppercase tracking-widest text-primary font-mono font-semibold mb-6">{heading}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+          {items.map((item, idx) => (
+            <Reveal key={item.title} delay={idx * 50}>
+              <div className="p-7 rounded-2xl border border-line bg-surface/40 h-full">
+                <h4 className="text-base font-bold text-white mb-2">{item.title}</h4>
+                <p className="text-sm text-white/65 leading-relaxed">{item.text}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    ) : null,
+  );
+}
+
 export default async function CountryHubPage({ params }: PageProps) {
   const { country } = await params;
   const hub = getCountryHub(country);
@@ -68,6 +105,14 @@ export default async function CountryHubPage({ params }: PageProps) {
 
   const services = getServicesForCountry(hub.code);
   const schemas = buildCountryHubSchema(hub);
+  // Rich country content merged in from the former /locations/<slug> page.
+  const loc = locationsList.find((l) => l.slug === HUB_LOCATION_SLUG[hub.code]);
+  // /ae also absorbed the old Dubai page, so show its text and FAQs as a Dubai section too.
+  const dubai = hub.code === "ae" ? locationsList.find((l) => l.slug === "dubai") : undefined;
+  // FAQs carried over from the former location page(s); duplicate questions merged (case-insensitive).
+  const faqs = [...(loc?.faqs ?? []), ...(dubai?.faqs ?? [])].filter(
+    (f, i, arr) => arr.findIndex((x) => x.q.trim().toLowerCase() === f.q.trim().toLowerCase()) === i,
+  );
 
   return (
     <>
@@ -240,6 +285,57 @@ export default async function CountryHubPage({ params }: PageProps) {
           </div>
         </Container>
       </Section>
+
+      {/* Rich country content (merged from the former /locations/<slug> page) */}
+      {loc && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto mb-14">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">{loc.whyOutsourceTitle}</h2>
+              <p className="mt-5 text-base text-white/70 leading-relaxed">{loc.whyOutsourceText}</p>
+            </div>
+            <DetailGroups
+              groups={[
+                ["Why teams here outsource to Konsilience", loc.outsourcingPoints],
+                ["Local compliance we build to", loc.localCompliance],
+                ["Local integrations we ship", loc.localIntegrations],
+              ]}
+            />
+          </Container>
+        </Section>
+      )}
+
+      {/* Dubai section — /ae also absorbed the former Dubai overview page */}
+      {dubai && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto mb-14">
+              <span className="text-xs uppercase tracking-widest text-primary font-mono font-semibold">Dubai</span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">{dubai.whyOutsourceTitle}</h2>
+              <p className="mt-5 text-base text-white/70 leading-relaxed">{dubai.whyOutsourceText}</p>
+            </div>
+            <DetailGroups
+              groups={[
+                ["Why Dubai teams outsource to Konsilience", dubai.outsourcingPoints],
+                ["Dubai compliance we build to", dubai.localCompliance],
+                ["Dubai integrations we ship", dubai.localIntegrations],
+              ]}
+            />
+          </Container>
+        </Section>
+      )}
+
+      {/* FAQs carried over from the former location page(s) */}
+      {faqs.length > 0 && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-8">Frequently asked questions</h2>
+              <FaqList items={faqs} />
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Bottom Conversion CTA */}
       <Section className="relative overflow-hidden bg-gradient-to-t from-primary/15 via-surface/40 to-black py-20 md:py-28 text-center">

@@ -18,6 +18,9 @@ export const siteConfig = {
   company: {
     name: "Konsilience",
     legalName: "Konsilience Private Limited", // supplied 2026-11-17
+    // Aliases for Organization schema alternateName — helps search engines tell "Konsilience"
+    // (with a K) apart from the unrelated "Consilience" entities. Keep to names actually used.
+    alternateNames: ["Konsilience Tech", "Konsilience Private Limited"],
     // Team formed and first project shipped. Use as "our team since 2021", never "founded 2021".
     teamSince: TEAM_SINCE_YEAR,
     // Year Konsilience Private Limited was incorporated. Enables schema foundingDate when set.

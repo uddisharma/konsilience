@@ -1,6 +1,5 @@
 import { aiSolutions, industryList, jobs, posts, projects, serviceList } from "./catalog";
 import { brand } from "./content";
-import { locationsList } from "./locationData";
 import { countryHubs, regionalServicesList } from "./regionalServiceData";
 
 import { siteConfig } from "@/site.config";
@@ -36,10 +35,12 @@ export const routeGroups: { title: string; links: Route[] }[] = [
   { title: "AI", links: [{ label: brand.product.name, href: "/trasys" }, { label: "AI Solutions", href: "/ai" }, ...aiSolutions.map((a) => ({ label: a.name, href: `/ai/${a.slug}` }))] },
   { title: "Industries", links: [{ label: "All Industries", href: "/industries" }, ...industryList.map((i) => ({ label: i.name, href: `/industries/${i.slug}` }))] },
   {
+    // Per-country overviews moved into the /<code> hubs (regional consolidation, 2026-12-24); the
+    // /locations/<slug> pages now 301 to those hubs, so only the /locations index is linked here.
     title: "Markets we serve",
     links: [
       { label: "All Locations", href: "/locations" },
-      ...locationsList.map((l) => ({ label: `${l.name}`, href: `/locations/${l.slug}` })),
+      ...Object.values(countryHubs).map((c) => ({ label: c.name, href: `/${c.code}` })),
     ],
   },
   {

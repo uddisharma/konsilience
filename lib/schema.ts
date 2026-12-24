@@ -95,6 +95,7 @@ export function getGlobalSchema() {
         "@id": `${siteUrl}/#organization`,
         "name": brand.name,
         "legalName": siteConfig.company.legalName,
+        "alternateName": siteConfig.company.alternateNames,
         "url": siteUrl,
         "logo": {
           "@type": "ImageObject",
