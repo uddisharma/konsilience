@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     // Cap build workers (default is one per CPU core). 11 parallel workers exhausted memory on a
     // 16 GB Windows machine during page generation ("Fatal process out of memory").
     cpus: 4,
+    // simple-icons ships no ESM entry, so named imports can pull the whole icon index into the
+    // bundle; this rewrites them to per-icon imports (BrandIcon, Partners, WhatsAppIcon).
+    optimizePackageImports: ["simple-icons"],
   },
 
   // Every removed or renamed URL gets a 301 here (logged in docs/CHANGELOG.md).

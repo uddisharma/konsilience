@@ -8,7 +8,6 @@ import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import SiteChrome from "@/components/SiteChrome";
 import SmoothScroll from "@/components/SmoothScroll";
-import ThemePicker from "@/components/ThemePicker";
 import { brand, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 import { themeBootScript } from "@/lib/theme";
@@ -122,8 +121,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Footer />
               <BackToTop />
               <ConversionWidgets />
-              {/* Colour tester: remove once the brand colour is final */}
-              <ThemePicker />
             </>
           }
         >
