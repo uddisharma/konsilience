@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
     // Cap build workers (default is one per CPU core). 11 parallel workers exhausted memory on a
     // 16 GB Windows machine during page generation ("Fatal process out of memory").
     cpus: 4,
+    // simple-icons ships no ESM entry, so named imports can pull the whole icon index into the
+    // bundle; this rewrites them to per-icon imports (BrandIcon, Partners, WhatsAppIcon).
+    optimizePackageImports: ["simple-icons"],
   },
 
   // Every removed or renamed URL gets a 301 here (logged in docs/CHANGELOG.md).
@@ -96,6 +99,30 @@ const nextConfig: NextConfig = {
             // The site uses none of these; embeds (Tawk, Calendly, YouTube, Clutch, Maps) don't need them either.
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          },
+          {
+            // Report-Only first: enforces nothing, just surfaces violations in the console.
+            // 'unsafe-inline' is required for Next.js inline hydration + theme-boot script.
+            // Once verified clean on home, /trasys (Calendly), /contact, office map and a
+            // blog video, rename the key to "Content-Security-Policy" to enforce.
+            key: "Content-Security-Policy-Report-Only",
+            value: [
+              "default-src 'self'",
+              "base-uri 'self'",
+              "object-src 'none'",
+              "frame-ancestors 'none'",
+              "form-action 'self'",
+              "upgrade-insecure-requests",
+              "script-src 'self' 'unsafe-inline' https://assets.calendly.com",
+              "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
+              "img-src 'self' data: blob: https:",
+              "font-src 'self' data: https://assets.calendly.com",
+              "connect-src 'self' https://calendly.com https://assets.calendly.com https://*.cal.com",
+              "frame-src 'self' https://calendly.com https://*.cal.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com",
+              "worker-src 'self' blob:",
+              "manifest-src 'self'",
+              "media-src 'self'",
+            ].join("; "),
           },
         ],
       },

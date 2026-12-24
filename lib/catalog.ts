@@ -1,4 +1,3 @@
-import { siteConfig } from "@/site.config";
 // Structured data that drives the template pages (/services/[slug], /industries/[slug], ...).
 // PLACEHOLDER COPY: replace with Konsilience's real offerings, projects and people.
 
@@ -369,11 +368,11 @@ export const projects: Project[] = [
     category: "Telehealth platform",
     industry: "Healthcare",
     service: "Web & Mobile Apps",
-    text: "A HIPAA-compliant telemedicine platform where patients join video visits from a browser, with no download.",
+    text: "A telemedicine platform built to HIPAA requirements, where patients join video visits from a browser, with no download.",
     about: "A simple, secure virtual care platform for clinicians of every size: branded virtual waiting rooms, browser-based video and add-ons for consent, payments and file sharing.",
     challenge: "Telemedicine tools were expensive, complicated and hard for patients to join, while consumer video apps did not meet HIPAA and GDPR requirements, which kept smaller practices from offering remote care.",
-    solution: ["WebRTC video visits with no patient download", "Virtual waiting room with check-in and queue management", "Custom clinic branding and provider-to-provider transfer", "Add-ons for teleconsent, screen share, file transfer and payments", "HIPAA, GDPR and HITECH compliance built in", "Data-lean design that avoids storing patient health information"],
-    metrics: [["No app", "patients join from any browser"], ["HIPAA", "compliant by design"]],
+    solution: ["WebRTC video visits with no patient download", "Virtual waiting room with check-in and queue management", "Custom clinic branding and provider-to-provider transfer", "Add-ons for teleconsent, screen share, file transfer and payments", "Built to HIPAA, GDPR and HITECH requirements", "Data-lean design that avoids storing patient health information"],
+    metrics: [["No app", "patients join from any browser"], ["HIPAA", "built to its controls"]],
     platforms: ["Web"],
     tech: ["WebRTC", "TypeScript", "Node.js", "NestJS", "React", "Next.js", "PostgreSQL", "AWS", "Kubernetes", "Terraform"],
     tools: ["Vonage", "Twilio", "Stripe", "Segment", "Datadog"],
@@ -462,7 +461,7 @@ export const projects: Project[] = [
     text: "Booking, payments and business software for salons, spas and fitness studios, with a consumer marketplace.",
     about: "An all-in-one platform for beauty, wellness and fitness businesses plus a marketplace app where consumers discover and book services.",
     challenge: "Independent salons and studios juggled separate tools for appointments, payments, client records and marketing, adding admin work, causing missed bookings and making it hard to reach new clients online.",
-    solution: ["Online booking and calendar for appointments and classes", "Integrated payments and POS hardware", "Consumer marketplace and branded business apps", "Website builder, client forms and marketing tools", "Reporting on sales, rebooking and staff performance", "Pay-later options and HIPAA/PCI-compliant operations"],
+    solution: ["Online booking and calendar for appointments and classes", "Integrated payments and POS hardware", "Consumer marketplace and branded business apps", "Website builder, client forms and marketing tools", "Reporting on sales, rebooking and staff performance", "Pay-later options and operations built to HIPAA/PCI standards"],
     metrics: [["24/7", "online booking for clients"], ["All-in-one", "booking, POS and marketing"]],
     platforms: ["Web", "iOS", "Android"],
     tech: [".NET Core", "C#", "React", "Azure", "Cosmos DB", "SQL Server", "Redis", "Docker"],
@@ -600,7 +599,7 @@ export const jobs: Job[] = [
     posted: "2026-09-29",
     title: "Backend Engineer (Golang)",
     team: "Engineering",
-    location: `${siteConfig.office.city}, ${siteConfig.office.region}`,
+    location: "Remote",
     type: "Full-time",
     exp: "3+ years",
     summary:
@@ -634,7 +633,7 @@ export const jobs: Job[] = [
     posted: "2026-09-29",
     title: "Motion Graphics Designer",
     team: "Design",
-    location: `${siteConfig.office.city}, ${siteConfig.office.region}`,
+    location: "Remote",
     type: "Full-time",
     exp: "2+ years",
     summary:
@@ -757,7 +756,6 @@ export const resourceTypes = [
     cta: "Read More",
     items: [
       { title: "Konsilience launches Trasys AI", text: "Our AI observability platform for teams running LLMs and agents in production.", meta: "Sep 2026" },
-      { title: "Konsilience moves into its new Mohali office", text: "A bigger home for our growing engineering, design and AI teams.", meta: "Jun 2026" },
       { title: "35+ projects done and counting", text: "A look back at the SaaS products, mobile apps and AI systems our team has shipped so far.", meta: "Mar 2026" },
     ],
   },

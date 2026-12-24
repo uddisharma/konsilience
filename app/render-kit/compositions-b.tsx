@@ -220,29 +220,6 @@ function PressTrasys({ e, og }: P) {
 }
 
 // poster · right-weighted: the new address as the headline
-function PressOffice({ e, og }: P) {
-  const [, cream, ink] = e.palette;
-  return (
-    <Frame e={e} og={og} logo="bl">
-      <div className="absolute" style={{ right: "6%", top: "12%", width: "62%", textAlign: "right" }}>
-        <Label style={{ color: ink }}>Press release · Jun 2026</Label>
-        <h2 style={{ fontSize: u(8.4), fontWeight: 600, lineHeight: 0.96, letterSpacing: "-0.04em", marginTop: u(2.4), color: cream }}>
-          Sector 75,
-          <br />
-          Mohali
-        </h2>
-        <p style={{ fontSize: u(1.7), fontWeight: 500, lineHeight: 1.55, marginTop: u(3), color: tint(cream, 0.8) }}>
-          Industrial Area, Sector 75, Sahibzada Ajit Singh Nagar
-          <br />
-          Punjab 160071, India
-        </p>
-      </div>
-      <div className="absolute" style={{ left: "6%", top: "12%", bottom: "12%", width: "1px", background: tint(cream, 0.5) }} />
-      <span className="absolute" style={{ left: "8%", top: "12%", fontSize: u(1.5), fontWeight: 500, color: cream, writingMode: "vertical-rl" }}>New home for engineering, design and AI</span>
-    </Frame>
-  );
-}
-
 // mono · diagonal: 35 tally marks
 function Press35({ e, og }: P) {
   const [, black, sky] = e.palette;
@@ -388,7 +365,6 @@ export const otherCompositions: Record<string, (p: P) => ReactNode> = {
   "res-legacy-whitepaper": LegacyWhitepaper,
   "res-governance-whitepaper": GovernanceWhitepaper,
   "res-press-trasys": PressTrasys,
-  "res-press-office": PressOffice,
   "res-press-35": Press35,
   "res-webinar-rag": WebinarRag,
   "res-webinar-monolith": WebinarMonolith,

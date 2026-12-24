@@ -79,7 +79,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         title: "Central Bank (CBUAE) FinTech Standards",
-        text: "PCI-DSS Level 1 compliance, hosted tokenization gateways, and encrypted audit logs aligned with Central Bank of the UAE regulatory sandboxes.",
+        text: "Architecture built to PCI-DSS Level 1 requirements, hosted tokenization gateways, and encrypted audit logs aligned with Central Bank of the UAE regulatory sandboxes.",
       },
     ],
     localIntegrations: [
@@ -377,7 +377,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "USA Technology Partner",
     tagline: "High-velocity product engineering, custom SaaS, and mobile apps built for American startups and enterprises in New York, California, Texas, and across the nation.",
     metaTitle: "Software & App Development Outsourcing Company for USA | Konsilience",
-    metaDescription: "Software and mobile app development partner for US companies. Senior engineering pods, SOC 2 and HIPAA compliance, 4-hour daily US overlap, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for US companies. Senior pods with SOC 2 and HIPAA-aligned delivery and 4-hour daily US overlap.",
     complianceBadge: "Built to SOC 2 & HIPAA controls",
     heroStats: [
       ["SOC 2 & HIPAA", "Architecture Ready"],
@@ -402,7 +402,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         title: "Deep Expertise in US Regulated Stacks (HIPAA, SOC 2, FinTech)",
-        text: "We have architected healthcare platforms meeting strict HIPAA Business Associate standards, financial ledgers with PCI-DSS Level 1 compliance, and cloud systems with SOC 2 audit readiness.",
+        text: "We have architected healthcare platforms meeting strict HIPAA Business Associate standards, financial ledgers built to PCI-DSS Level 1 requirements, and cloud systems with SOC 2 audit readiness.",
       },
     ],
     localCompliance: [

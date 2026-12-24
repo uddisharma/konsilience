@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import LegalPage from "@/components/page/LegalPage";
 import { brand } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <LegalPage
+    <>
+      <BreadcrumbJsonLd trail={[{ name: "Privacy Policy", path: "/privacy-policy" }]} />
+      <LegalPage
       title="Privacy Policy"
       updated="November 17, 2026"
       sections={[
@@ -37,6 +40,7 @@ export default function PrivacyPage() {
         { h: "Security", p: ["We use technical and organisational measures, including encryption in transit and access controls, to protect personal information."] },
         { h: "Changes to This Policy", p: ["We may update this policy from time to time. The latest version will always be available on this page."] },
       ]}
-    />
+      />
+    </>
   );
 }

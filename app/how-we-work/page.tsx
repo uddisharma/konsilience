@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CardGrid, Chips, CtaBand, NumberedRows, ProcessSteps, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
 import Compliance from "@/components/sections/Compliance";
@@ -7,7 +8,7 @@ import { deliveryProcess, engagementModels, whyUs } from "@/lib/catalog";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "How We Work | Delivery Process & Engineering Standards",
+  title: "How We Work | Delivery Process & Standards",
   description: "Our delivery process, engagement models, communication cadence, and engineering quality standards at Konsilience.",
   alternates: { canonical: `${siteUrl}/how-we-work` },
 };
@@ -24,6 +25,7 @@ const quality = ["Code reviews on every PR", "80%+ automated test coverage", "CI
 export default function HowWeWorkPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "About", path: "/about" }, { name: "How We Work", path: "/how-we-work" }]} />
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "How We Work" }]}
         eyebrow="Our process"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
 import PageHero from "@/components/page/PageHero";
 import Reveal from "@/components/ui/Reveal";
@@ -6,13 +7,14 @@ import { routeGroups, siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Sitemap",
-  description: "Complete overview of pages and resources across Konsilience.",
+  description: "Browse every Konsilience page: services, AI solutions, portfolio case studies, country hubs, blog insights and company information, all in one place.",
   alternates: { canonical: `${siteUrl}/sitemap` },
 };
 
 export default function SitemapPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Sitemap", path: "/sitemap" }]} />
       <PageHero crumbs={[{ label: "Sitemap" }]} title={["Sitemap"]} text="Every page on our site, in one place." />
       <section className="sec bg-black pt-0">
         <div className="wrap columns-1 gap-10 sm:columns-2 lg:columns-4">

@@ -42,6 +42,17 @@ export async function startGa4(measurementId: string): Promise<void> {
   });
   window.gtag("js", new Date());
   window.gtag("config", measurementId);
+  // Warm the GA/GTM connections a moment before the script fetch. Done here (not in
+  // <head>) so no connection to Google opens until analytics consent is actually granted.
+  for (const origin of ["https://www.googletagmanager.com", "https://www.google-analytics.com"]) {
+    if (!document.head.querySelector(`link[rel="preconnect"][href="${origin}"]`)) {
+      const link = document.createElement("link");
+      link.rel = "preconnect";
+      link.href = origin;
+      link.crossOrigin = "anonymous";
+      document.head.appendChild(link);
+    }
+  }
   try {
     await loadScript("ga4", `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`);
   } catch {

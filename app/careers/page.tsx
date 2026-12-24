@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
 import { CardGrid, CtaBand, NumberedRows, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
@@ -12,7 +13,7 @@ import { brand, facts, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Careers",
+  title: "Careers | Software, AI & DevOps Jobs",
   description: "Join Konsilience and build products that matter with people who care about craft.",
   alternates: { canonical: `${siteUrl}/careers` },
   openGraph: { url: `${siteUrl}/careers`, images: [ogImage("/careers")!] },
@@ -39,6 +40,7 @@ const hiring = [
 export default function CareersPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Careers", path: "/careers" }]} />
       <PageHero
         crumbs={[{ label: "Careers" }]}
         eyebrow="We're hiring"

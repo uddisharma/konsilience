@@ -15,7 +15,7 @@ import { siteUrl } from "@/lib/routes";
 import { buildBreadcrumbSchema, buildCourseSchema, buildFaqSchema } from "@/lib/schema";
 import "./academy.css";
 
-const title = "Academy: Live Full-Stack & AI Developer Training";
+const title = "Live Full-Stack & AI Developer Training";
 const description =
   "Live online developer batches taught by Konsilience engineers. Weekly projects, GitHub code reviews, DSA practice, mock interviews and a deployed capstone.";
 

@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import LegalPage from "@/components/page/LegalPage";
 import { brand } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms and conditions for using Konsilience website and services.",
+  description: "Terms and conditions for using the Konsilience website and services, covering acceptable use, intellectual property, liability and governing law.",
   alternates: { canonical: `${siteUrl}/terms` },
 };
 
 export default function TermsPage() {
   return (
-    <LegalPage
+    <>
+      <BreadcrumbJsonLd trail={[{ name: "Terms & Conditions", path: "/terms" }]} />
+      <LegalPage
       title="Terms & Conditions"
       updated="September 1, 2026"
       sections={[
@@ -23,6 +26,7 @@ export default function TermsPage() {
         { h: "Limitation of Liability", p: ["To the maximum extent permitted by law, we are not liable for indirect or consequential losses arising from the use of this website."] },
         { h: "Governing Law", p: ["These terms are governed by the laws of the jurisdiction in which Konsilience is registered, unless otherwise agreed in writing."] },
       ]}
-    />
+      />
+    </>
   );
 }

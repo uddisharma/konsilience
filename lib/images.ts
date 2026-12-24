@@ -51,7 +51,6 @@ const RESOURCE_IMAGE: Record<string, string> = {
   "The State of Legacy Modernization": "res-legacy-whitepaper",
   "Responsible AI Governance Framework": "res-governance-whitepaper",
   "Konsilience launches Trasys AI": "res-press-trasys",
-  "Konsilience moves into its new Mohali office": "res-press-office",
   "35+ projects done and counting": "res-press-35",
   "Building Production RAG Systems": "res-webinar-rag",
   "From Monolith to Microservices": "res-webinar-monolith",

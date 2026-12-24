@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
 import { CardGrid, Chips, CtaBand, ProcessSteps, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
@@ -28,7 +29,7 @@ const LOCATION_HUB: Record<string, string> = {
 };
 
 export const metadata: Metadata = {
-  title: "Global Software & Mobile App Development Hub | Offshore Locations",
+  title: "Global Offshore Software & App Development",
   description: "Konsilience serves clients across Dubai, UAE, Canada, USA, UK, Australia, and Germany. Senior engineering pods from India, built to local compliance.",
   keywords: [
     "Outsource software development to India",
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
 export default function LocationsIndexPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Locations", path: "/locations" }]} />
       <PageHero
         crumbs={[{ label: "Locations" }]}
         eyebrow="Global Technology Delivery"

@@ -20,15 +20,15 @@ import "./trasys.css";
 const p = brand.product;
 
 export const metadata: Metadata = {
-  title: `${p.name} | AI Observability & LLM Tracing Platform`,
-  description: `${p.tagline} Monitor LLM token spend, trace agent loops, and catch incidents in real time with ${p.name}.`,
+  title: `${p.name} | AI Observability & LLM Tracing`,
+  description: `${p.tagline} Monitor and debug LLM apps in real time.`,
   keywords: ["Trasys AI", "AI Observability", "LLM Tracing", "Token Spend Analytics", "Agent Loop Detection", "Prompt Engineering"],
   alternates: { canonical: `${siteUrl}/trasys` },
   openGraph: {
     title: `${p.name} | AI Observability & LLM Tracing Platform`,
     description: p.tagline,
     url: `${siteUrl}/trasys`,
-    images: [{ url: `${siteUrl}/og-image.png`, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: `${p.name} | AI Observability & LLM Tracing Platform` }],
+    images: [{ url: `${siteUrl}/og-image.jpg`, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: `${p.name} | AI Observability & LLM Tracing Platform` }],
   },
 };
 

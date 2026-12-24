@@ -8,7 +8,6 @@ import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import SiteChrome from "@/components/SiteChrome";
 import SmoothScroll from "@/components/SmoothScroll";
-import ThemePicker from "@/components/ThemePicker";
 import { brand, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 import { themeBootScript } from "@/lib/theme";
@@ -81,7 +80,7 @@ export const metadata: Metadata = {
       "Build secure, scalable SaaS platforms, mobile apps, and custom agentic AI systems with senior engineers at Konsilience.",
     images: [
       {
-        url: `${siteUrl}/og-image.png`,
+        url: `${siteUrl}/og-image.jpg`,
         width: OG_IMAGE_WIDTH,
         height: OG_IMAGE_HEIGHT,
         alt: `${brand.name} - AI-First Digital Engineering & Product Studio`,
@@ -93,7 +92,7 @@ export const metadata: Metadata = {
     title: `${brand.name} | AI-First Digital Engineering Studio`,
     description:
       "Senior software and AI engineering studio building SaaS platforms, custom AI agents, and mobile applications.",
-    images: [`${siteUrl}/og-image.png`],
+    images: [`${siteUrl}/og-image.jpg`],
     ...(xHandle ? { creator: xHandle } : {}),
   },
   manifest: "/manifest.webmanifest",
@@ -122,8 +121,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Footer />
               <BackToTop />
               <ConversionWidgets />
-              {/* Colour tester: remove once the brand colour is final */}
-              <ThemePicker />
             </>
           }
         >

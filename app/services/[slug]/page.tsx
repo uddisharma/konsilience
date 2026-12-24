@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   if (!s) return {};
   const url = `${siteUrl}/services/${s.slug}`;
   return {
-    title: `${s.name} Services | ${s.category}`,
+    title: `${s.name} Services`,
     description: `${s.short} Delivered by the senior team at Konsilience.`,
     keywords: [s.name, `${s.name} Services`, s.category, ...s.offerings, ...s.tech],
     alternates: { canonical: url },

@@ -20,7 +20,7 @@ import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 const CONTACT_FAQ_COUNT = 6;
 
 export const metadata: Metadata = {
-  title: "Contact Us | Get a Free Project Estimate & Consultation",
+  title: "Contact Us | Free Project Estimate",
   description: `Contact ${brand.name} to discuss your SaaS, mobile app, or AI project. Speak directly with senior architects and get a detailed response within 24 hours.`,
   keywords: ["Contact Konsilience", "Software Consultation", "AI Project Estimate", "CTO Advisory", `${office.city} Tech Studio`],
   alternates: { canonical: `${siteUrl}/contact` },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Contact Konsilience | Digital Engineering & AI Studio",
     description: "Get a free 24-hour consultation and estimate for your software engineering or custom AI project.",
     url: `${siteUrl}/contact`,
-    images: [{ url: `${siteUrl}/og-image.png`, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: "Contact Konsilience | Digital Engineering & AI Studio" }],
+    images: [{ url: `${siteUrl}/og-image.jpg`, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: "Contact Konsilience | Digital Engineering & AI Studio" }],
   },
 };
 
@@ -112,7 +112,7 @@ export default function ContactPage() {
 
       <section id="office" className="sec scroll-mt-24 bg-black">
         <div className="wrap">
-          <SectionHead title={["Visit Our Office"]} text={`Our team works out of our ${office.city} headquarters.`} />
+          <SectionHead title={["Visit Our Office"]} text={"Our registered office is in " + office.city + ", " + office.region + "."} />
           <div className="mt-14 grid gap-3 lg:grid-cols-[1fr_1.6fr]">
             <Reveal variant="left">
               <OfficeDetails />

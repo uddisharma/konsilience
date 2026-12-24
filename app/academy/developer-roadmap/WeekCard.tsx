@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { runWhenIdle } from "@/lib/idle";
 import { weeks } from "./data";
 import { WEEK_EVENT } from "./Roadmap";
 
@@ -22,18 +23,25 @@ export default function WeekCard(): ReactNode {
   const w = weeks[n - 1];
 
   // One orchestrated moment: punch weeks 1 to 12, then stop on the 3-month milestone.
+  // Deferred to idle/first interaction so the decorative timer does not compete with hydration at load.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const t = window.setTimeout(() => setN(12), 0);
-      return () => window.clearTimeout(t);
+      setN(12);
+      return;
     }
-    let i = 1;
-    const t = window.setInterval(() => {
-      if (touched.current || i >= 12) return window.clearInterval(t);
-      i += 1;
-      setN(i);
-    }, 90);
-    return () => window.clearInterval(t);
+    let interval: number | undefined;
+    const cancelIdle = runWhenIdle(() => {
+      let i = 1;
+      interval = window.setInterval(() => {
+        if (touched.current || i >= 12) return window.clearInterval(interval);
+        i += 1;
+        setN(i);
+      }, 90);
+    });
+    return () => {
+      cancelIdle();
+      if (interval !== undefined) window.clearInterval(interval);
+    };
   }, []);
 
   const pick = (v: number): void => {

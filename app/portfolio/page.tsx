@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { CtaBand } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
 import PortfolioGrid from "@/components/page/PortfolioGrid";
@@ -10,7 +11,7 @@ import { facts } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Portfolio | SaaS, App & AI Case Studies",
   description: "Case studies of digital products, platforms and AI systems built by Konsilience.",
   alternates: { canonical: `${siteUrl}/portfolio` },
 };
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <>
+      <BreadcrumbJsonLd trail={[{ name: "Portfolio", path: "/portfolio" }]} />
       <PageHero
         crumbs={[{ label: "Portfolio" }]}
         eyebrow="Our work"
