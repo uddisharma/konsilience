@@ -3,7 +3,7 @@ export type RegionalService = {
   countryName: string;
   cityName?: string;
   region: string;
-  serviceType: "mobile-app" | "software" | "web" | "ai" | "dedicated-developers" | "digital-marketing" | "seo" | "ppc";
+  serviceType: "mobile-app" | "software" | "web" | "ai" | "dedicated-developers" | "digital-marketing" | "seo" | "ppc" | "fintech-app" | "healthcare-app";
   serviceSlug: string;
   h1: string;
   metaTitle: string;
@@ -42,6 +42,10 @@ export type RegionalService = {
   // genuine local substance (employment law, data regulation, timezone) to otherwise
   // template-heavy pages. Qualitative by design — no unverified figures.
   regionalContext?: { title: string; paragraphs: string[] };
+  // Optional deep-dive sections for high-value vertical pages (fintech, healthcare) that need
+  // article-level, regulator-specific depth. Each renders as its own H2 section. Facts here must
+  // be verified; capability claims must be true for Konsilience (no overclaiming).
+  deepDive?: { heading: string; body: string[] }[];
 };
 
 export type CountryHub = {
@@ -444,6 +448,12 @@ export const countryHubs: Record<string, CountryHub> = {
     costAdvantage: "a strong cost advantage over local Riyadh IT consultancies and European contractors",
     complianceNote: "KSA PDPL, NCA Essential Cybersecurity Controls (ECC), and Vision 2030 compliant",
     services: [
+      {
+        slug: "fintech-app-development-saudi-arabia",
+        title: "Fintech App Development Saudi Arabia",
+        desc: "SAMA-aware, Sharia-ready wallets, BNPL and open banking with mada, SADAD, sarie and Nafath integration.",
+        searchQuery: "Fintech App Development Company Saudi Arabia",
+      },
       {
         slug: "mobile-app-development-company-saudi-arabia",
         title: "Mobile App Development Company Saudi Arabia",
@@ -3130,6 +3140,147 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "Do you offer marketing services in German and English?",
         a: "Yes. We manage bilingual German and English campaigns to address both domestic German buyers and international European markets.",
+      },
+    ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "fintech-app",
+    serviceSlug: "fintech-app-development-saudi-arabia",
+    h1: "Fintech App Development Company in Saudi Arabia",
+    metaTitle: "Fintech App Development Company Saudi Arabia | Konsilience",
+    metaDescription: "SAMA-aware, Sharia-ready fintech app development for Saudi Arabia — wallets, BNPL and open banking built to the PDPL, with mada, SADAD, sarie and Nafath integration.",
+    eyebrow: "Saudi Arabia • SAMA-Aware Fintech Engineering",
+    tagline: "Digital wallets, BNPL, and open-banking platforms engineered for Saudi Arabia — built around SAMA's licensing path, the PDPL, and Sharia-compliant architecture.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Built to", "SAMA rules & KSA PDPL"],
+      ["Sharia-ready", "financial architecture"],
+      ["mada · SADAD · sarie", "· Nafath integration"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "250 - 450 SAR/hr",
+      konsilienceRate: "90 - 140 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus compliance-integration premiums",
+        "SAMA/PDPL work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Saudi Fintechs and Banks Partner with Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "We Build to SAMA's Requirements, Not Around Them",
+        text: "We engineer wallets, BNPL, and open-banking products to satisfy the Saudi Central Bank's rules and support your licensing or Regulatory Sandbox journey — the compliance architecture is designed in, not bolted on.",
+      },
+      {
+        title: "Sharia-Compliant Financial Architecture by Design",
+        text: "We structure lending and BNPL flows to avoid riba, using Murabaha/Tawarruq-style models and compliant late-fee handling, ready for your Sharia board's review.",
+      },
+      {
+        title: "Real KSA Payment-Rail & eKYC Integration",
+        text: "mada, SADAD, sarie instant payments, STC Pay, and gateways like HyperPay, Geidea and Moyasar — plus Nafath SSO and Yakeen identity verification wired into onboarding.",
+      },
+      {
+        title: "PDPL-First Data Engineering with KSA Hosting",
+        text: "Architectures designed for data residency in Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud) with consent, audit and breach-notification controls aligned to the PDPL.",
+      },
+    ],
+    deliverablesTitle: "Saudi Fintech Solutions We Build",
+    deliverables: [
+      { title: "Digital Wallets (STC Pay-style)", desc: "Stored-value wallets with mada/SADAD top-up, P2P transfer, and sarie instant settlement.", icon: "credit-card" },
+      { title: "BNPL & Consumer Finance (Tamara/Tabby-style)", desc: "Sharia-compliant instalment engines with eligibility, late-fee and settlement logic built to SAMA's BNPL rules.", icon: "layers" },
+      { title: "Digital Bank & Neobank Cores", desc: "Account, ledger, and payments cores with KYC onboarding and open-banking connectivity.", icon: "database" },
+      { title: "SME Lending & Remittance Apps", desc: "Underwriting workflows, disbursement, and cross-border remittance rails for Saudi businesses.", icon: "chart" },
+      { title: "Open-Banking Aggregation", desc: "Account-information and payment-initiation flows against SAMA's Open Banking Framework and the Open Banking Lab.", icon: "cloud" },
+    ],
+    complianceBadge: "Built to SAMA rules & KSA PDPL",
+    complianceList: [
+      { title: "SAMA Regulatory Alignment", desc: "Products engineered to the Saudi Central Bank's payment, finance and open-banking rules, with support through the Regulatory Sandbox and licensing path." },
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Data-residency, consent, breach-notification and SDAIA registration controls designed into the platform." },
+      { title: "Sharia Compliance", desc: "Riba-free product structures ready for your Sharia board's certification." },
+      { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Security architecture aligned to the National Cybersecurity Authority's controls." },
+    ],
+    localIntegrations: [
+      { title: "mada & SADAD", text: "National card scheme and bill-payment rails for cards, top-ups and biller onboarding." },
+      { title: "sarie Instant Payments", text: "Real-time transfers, including mobile-number-as-IBAN aliasing for wallets." },
+      { title: "STC Pay & Gateways", text: "Wallet interoperability plus HyperPay, Geidea and Moyasar payment gateways." },
+      { title: "Nafath & Yakeen eKYC", text: "National-identity SSO and identity verification wired into onboarding and AML checks." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "Go", "PostgreSQL", "Kafka", "Kubernetes", "AWS (Riyadh)", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do I need a SAMA licence to launch a fintech app in Saudi Arabia?",
+        a: "Usually yes — depending on the product. Payments, BNPL/consumer finance and open-banking services are licensed by the Saudi Central Bank (SAMA), and new entrants often start in SAMA's Regulatory Sandbox. We build your product to meet those requirements and support you through the sandbox and licensing process; the licence itself is held by you, the operator.",
+      },
+      {
+        q: "Does the PDPL require hosting data inside Saudi Arabia?",
+        a: "Saudi Arabia's Personal Data Protection Law sets data-residency, consent and cross-border-transfer rules, and financial data is treated sensitively. We default to Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud) and design consent, audit and breach-notification controls to the PDPL, with SDAIA registration where required.",
+      },
+      {
+        q: "How do you make a BNPL or lending app Sharia-compliant?",
+        a: "We avoid interest (riba) by structuring the product around compliant models such as Murabaha or Tawarruq, handle late fees without them becoming interest, and keep the flows ready for your Sharia board's review and certification.",
+      },
+      {
+        q: "Can you build an app like STC Pay or Tamara for the Saudi market?",
+        a: "Yes — a wallet like STC Pay or a BNPL product like Tamara/Tabby, with genuine KSA rails (mada, SADAD, sarie), Nafath onboarding, Sharia-compliant structure, and an architecture built to SAMA's rules. We scope and price each build to your feature set rather than a fixed template.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Fintech in Saudi Arabia: Regulation Is the Hard Part",
+      paragraphs: [
+        "Saudi Arabia's fintech sector has grown rapidly under the National Fintech Strategy within Vision 2030, with the Saudi Central Bank (SAMA) moving BNPL, payments and open banking from its Regulatory Sandbox into formal licensing. For a founder or bank, the engineering is rarely the blocker — the hard part is building a product that satisfies SAMA's rules, the PDPL, and Sharia requirements from day one, rather than retrofitting them after a failed review.",
+        "That is where an offshore partner who designs the compliance architecture in advance saves the most time. AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close collaboration a regulated build needs. We engage under a service agreement with full IP assignment, billed in SAR or USD.",
+      ],
+    },
+    deepDive: [
+      {
+        heading: "The SAMA Licensing & Sandbox Path",
+        body: [
+          "Which Saudi Central Bank track you need depends on the product. Payment services (wallets, acquiring) and consumer finance / BNPL each have their own SAMA licensing rules, while open-banking providers are licensed under SAMA's Open Banking Framework — formal licensing of which began in 2026, with Lean Technologies as the first Major Payment Institution licensee. Many new entrants start in SAMA's Regulatory Sandbox to test a live product under supervision before a full licence.",
+          "We build with that path in mind: the product is architected to the relevant rulebook, instrumented for the reporting SAMA expects, and documented so your licensing or sandbox application is straightforward. We are your engineering partner, not the licence holder — the authorisation sits with you as the operator.",
+        ],
+      },
+      {
+        heading: "PDPL Compliance for Fintech",
+        body: [
+          "Saudi Arabia's Personal Data Protection Law, enforced by SDAIA, governs how personal and financial data is collected, stored and transferred. For fintech that means data-residency and localisation decisions, explicit consent, breach-notification processes, controls on cross-border transfer, and SDAIA registration where applicable.",
+          "We design these in from the first sprint: data kept in Saudi cloud regions by default, consent and audit trails at the data layer, and a documented posture you can show to SAMA and SDAIA — not a 'PDPL-ready' label with nothing behind it.",
+        ],
+      },
+      {
+        heading: "Integrating Saudi Payment Rails",
+        body: [
+          "Naming mada and SADAD is easy; integrating them properly is the work. We handle card and top-up flows through mada, biller onboarding and bill payments through SADAD, and real-time transfers through sarie — including mobile-number-as-IBAN aliasing for wallet experiences. Where you need a gateway or wallet interoperability, we integrate STC Pay, HyperPay, Geidea or Moyasar.",
+          "Each rail has its own sandbox access, certification and settlement reality, which we plan for in the delivery timeline rather than discovering late.",
+        ],
+      },
+      {
+        heading: "Nafath & Yakeen Onboarding (eKYC)",
+        body: [
+          "Saudi fintech onboarding runs on national identity. We integrate Nafath single-sign-on for authentication and Yakeen for identity verification, wiring them into your KYC/AML onboarding so a user can be verified against government records rather than manual document checks. Per-verification costs are a real line item we help you plan for.",
+        ],
+      },
+      {
+        heading: "Sharia-Compliant Architecture",
+        body: [
+          "A compliant Saudi lending or BNPL product cannot charge interest (riba). We structure the financial logic around accepted models — Murabaha (cost-plus) or Tawarwuq-style arrangements — and handle late payments through compliant fee structures rather than interest. The product is built so your Sharia board can review the actual flows and certify them. Most generic development shops skip this entirely; for a KSA fintech it is central, not optional.",
+        ],
+      },
+      {
+        heading: "What a Saudi Fintech Build Typically Costs",
+        body: [
+          "Published market guides for KSA fintech builds commonly range from roughly SAR 150,000 for a focused MVP to SAR 500,000+ for an enterprise-grade platform — but those are market-typical figures, not a Konsilience quote, and vendor cost tables are often inconsistent. The honest answer is that cost is driven by specifics: the SAMA integration and reporting your licence class requires, PDPL data-residency, the Sharia-compliance layer, the number of payment rails, and Nafath/Yakeen verification volumes.",
+          "We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts, rather than a headline number that changes once compliance is added. Share your product and target licence and we will map it to a realistic cost and timeline.",
+        ],
       },
     ],
   },

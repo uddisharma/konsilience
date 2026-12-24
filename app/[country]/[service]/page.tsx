@@ -285,6 +285,26 @@ export default async function RegionalServicePage({ params }: PageProps) {
         </Section>
       )}
 
+      {/* Deep-dive sections (vertical pages: fintech, healthcare) */}
+      {data.deepDive && data.deepDive.length > 0 && (
+        <Section className="border-b border-line bg-surface/10">
+          <Container>
+            <div className="max-w-3xl mx-auto space-y-12">
+              {data.deepDive.map((sec, i) => (
+                <div key={i}>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white mb-5">{sec.heading}</h2>
+                  <div className="space-y-4 text-sm md:text-base text-white/70 leading-relaxed">
+                    {sec.body.map((para, j) => (
+                      <p key={j}>{para}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
+
       {/* Why Choose Us */}
       <Section className="border-b border-line bg-surface/20">
         <Container>
