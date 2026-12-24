@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!data) return {};
 
   const url = `${siteUrl}/${data.countryCode}/${data.serviceSlug}`;
-  const image = `${siteUrl}/og-image.png`;
+  const image = `${siteUrl}/og-image.jpg`;
 
   return {
     title: { absolute: data.metaTitle },

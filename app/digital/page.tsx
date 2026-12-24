@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "Digital Marketing & Performance Growth Agency | Konsilience",
     description: "Scale customer acquisition with engineering-grade digital marketing, technical SEO, and conversion rate optimization.",
     url: `${siteUrl}/digital`,
-    images: [{ url: `${siteUrl}/og-image.png`, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: "Digital Marketing & Performance Growth Agency | Konsilience" }],
+    images: [{ url: `${siteUrl}/og-image.jpg`, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: "Digital Marketing & Performance Growth Agency | Konsilience" }],
   },
   twitter: {
     card: "summary_large_image",

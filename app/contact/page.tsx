@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     title: "Contact Konsilience | Digital Engineering & AI Studio",
     description: "Get a free 24-hour consultation and estimate for your software engineering or custom AI project.",
     url: `${siteUrl}/contact`,
-    images: [{ url: `${siteUrl}/og-image.png`, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: "Contact Konsilience | Digital Engineering & AI Studio" }],
+    images: [{ url: `${siteUrl}/og-image.jpg`, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: "Contact Konsilience | Digital Engineering & AI Studio" }],
   },
 };
 

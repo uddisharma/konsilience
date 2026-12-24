@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!hub) return {};
 
   const url = `${siteUrl}/${hub.code}`;
-  const image = `${siteUrl}/og-image.png`;
+  const image = `${siteUrl}/og-image.jpg`;
 
   return {
     title: { absolute: hub.metaTitle },
