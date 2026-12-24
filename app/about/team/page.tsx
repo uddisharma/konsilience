@@ -9,7 +9,7 @@ import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Our Team",
-  description: `Meet the team behind ${brand.name}.`,
+  description: `Meet the senior engineers, designers and AI specialists behind ${brand.name}, the team building SaaS platforms, mobile apps and AI agents for clients.`,
   alternates: { canonical: `${siteUrl}/about/team` },
 };
 

@@ -5,7 +5,7 @@ import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms and conditions for using Konsilience website and services.",
+  description: "Terms and conditions for using the Konsilience website and services, covering acceptable use, intellectual property, liability and governing law.",
   alternates: { canonical: `${siteUrl}/terms` },
 };
 

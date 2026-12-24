@@ -21,7 +21,7 @@ const p = brand.product;
 
 export const metadata: Metadata = {
   title: `${p.name} | AI Observability & LLM Tracing`,
-  description: `${p.tagline} Monitor LLM token spend, trace agent loops, and catch incidents in real time with ${p.name}.`,
+  description: `${p.tagline} Monitor and debug LLM apps in real time.`,
   keywords: ["Trasys AI", "AI Observability", "LLM Tracing", "Token Spend Analytics", "Agent Loop Detection", "Prompt Engineering"],
   alternates: { canonical: `${siteUrl}/trasys` },
   openGraph: {

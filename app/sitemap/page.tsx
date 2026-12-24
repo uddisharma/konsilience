@@ -6,7 +6,7 @@ import { routeGroups, siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Sitemap",
-  description: "Complete overview of pages and resources across Konsilience.",
+  description: "Browse every Konsilience page: services, AI solutions, portfolio case studies, country hubs, blog insights and company information, all in one place.",
   alternates: { canonical: `${siteUrl}/sitemap` },
 };
 
