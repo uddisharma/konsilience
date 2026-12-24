@@ -7,7 +7,7 @@ import { deliveryProcess, engagementModels, whyUs } from "@/lib/catalog";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "How We Work | Delivery Process & Engineering Standards",
+  title: "How We Work | Delivery Process & Standards",
   description: "Our delivery process, engagement models, communication cadence, and engineering quality standards at Konsilience.",
   alternates: { canonical: `${siteUrl}/how-we-work` },
 };

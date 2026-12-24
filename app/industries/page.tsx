@@ -14,7 +14,7 @@ import { image, industryImage, ogImage } from "@/lib/images";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Industries We Serve | Domain-Specific Software Engineering",
+  title: "Industries We Serve | Software Engineering",
   description: "Domain-specific digital solutions for healthcare, finance, retail, logistics, education and 13 more industries.",
   alternates: { canonical: `${siteUrl}/industries` },
   openGraph: { url: `${siteUrl}/industries`, images: [ogImage("/industries")!] },

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
     alt: `${p.client} Case Study`,
   };
   return {
-    title: `${p.client} Case Study | ${p.category}`,
+    title: `${p.client} Case Study`,
     description: `${p.text} Engineered by Konsilience.`,
     keywords: [p.client, p.category, p.service, p.industry, ...p.tech, "Case Study", "Konsilience Portfolio"],
     alternates: { canonical: url },

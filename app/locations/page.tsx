@@ -28,7 +28,7 @@ const LOCATION_HUB: Record<string, string> = {
 };
 
 export const metadata: Metadata = {
-  title: "Global Software & Mobile App Development Hub | Offshore Locations",
+  title: "Global Offshore Software & App Development",
   description: "Konsilience serves clients across Dubai, UAE, Canada, USA, UK, Australia, and Germany. Senior engineering pods from India, built to local compliance.",
   keywords: [
     "Outsource software development to India",
