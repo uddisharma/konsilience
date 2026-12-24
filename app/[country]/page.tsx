@@ -12,8 +12,8 @@ import {
 import { locationsList } from "@/lib/locationData";
 import { buildCountryHubSchema } from "@/lib/schema";
 
-// Country hub code -> the matching /locations entry. The hub page now renders that entry's rich
-// sections (so /locations/<slug> can 301 here without losing content). /locations/dubai also -> /ae.
+// Country hub code -> the matching location entry's slug. The hub page now renders that entry's rich
+// sections, so the former location overview pages 301 here (see next.config) without losing content.
 const HUB_LOCATION_SLUG: Record<string, string> = {
   ae: "uae",
   us: "usa",
