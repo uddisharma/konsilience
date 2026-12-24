@@ -1484,7 +1484,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "mobile-app-development-company-usa",
     h1: "Mobile App Development Company in the USA",
     metaTitle: "Mobile App Development Company USA | Konsilience US",
-    metaDescription: "Mobile app development company for US businesses. Custom iOS, Android & Flutter apps with Apple Pay, Stripe, and SOC 2 security compliance.",
+    metaDescription: "Mobile app development company for US businesses. Custom iOS, Android & Flutter apps with Apple Pay, Stripe, and SOC 2-aligned security.",
     eyebrow: "United States • Mobile Innovation Studio",
     tagline: "High-retention consumer mobile apps and mission-critical enterprise mobility platforms engineered for US market leaders.",
     currency: "USD",

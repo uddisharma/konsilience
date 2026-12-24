@@ -55,8 +55,8 @@ ${services}
 ---
 
 ## Industries Served
-- [Healthcare](${u}/industries/healthcare): HIPAA-compliant telemedicine, EHR/EMR integrations, patient portals, and clinical imaging AI.
-- [Finance & FinTech](${u}/industries/finance): PCI-DSS compliant core banking, lending software, payment gateways, and automated fraud detection.
+- [Healthcare](${u}/industries/healthcare): telemedicine built to HIPAA requirements, EHR/EMR integrations, patient portals, and clinical imaging AI.
+- [Finance & FinTech](${u}/industries/finance): core banking built to PCI-DSS requirements, lending software, payment gateways, and automated fraud detection.
 - [Retail & Ecommerce](${u}/industries/retail-and-ecommerce): Headless commerce, omnichannel marketplaces, personalized recommendation engines, and inventory automation.
 - [Logistics & Fleet](${u}/industries/logistics): Real-time telematics, route optimization algorithms, fleet tracking, and warehouse dispatch software.
 - [Real Estate & PropTech](${u}/industries/real-estate): Property management SaaS, virtual tours, listing portals, and tenant screening systems.
