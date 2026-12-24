@@ -12,6 +12,7 @@ import { captureAttribution } from "@/lib/utm";
 import { isSet, siteConfig, whatsappUrl } from "@/site.config";
 import BookCallButton from "./BookCallButton";
 import CookieBanner from "./consent/CookieBanner";
+import OfferBar from "./OfferBar";
 import Icon from "./ui/Icon";
 import WhatsAppIcon from "./ui/WhatsAppIcon";
 
@@ -134,6 +135,9 @@ export default function ConversionWidgets(): ReactNode {
   return (
     <>
       <CookieBanner />
+
+      {/* Waits for the cookie banner, and makes way for the footer (where the mobile booking bar appears). */}
+      {!bannerOpen && <OfferBar hidden={atFooter} />}
 
       {!bannerOpen && (
         <div
