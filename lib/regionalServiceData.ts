@@ -3104,3 +3104,41 @@ export function getAllRegionalServiceParams(): { country: string; service: strin
     service: item.serviceSlug,
   }));
 }
+
+// --- Hreflang (international SEO) ---------------------------------------------
+// Each country hub targets a different COUNTRY in English, so hreflang uses
+// en-<ISO 3166-1 region>. Note: the /uk path maps to en-GB ("uk" is not a valid
+// region code). These meshes are identical across peer pages, so bidirectional
+// return tags and self-references are satisfied automatically.
+export const REGION_CODE: Record<string, string> = {
+  ae: "en-AE",
+  uk: "en-GB",
+  us: "en-US",
+  au: "en-AU",
+  ca: "en-CA",
+  de: "en-DE",
+  sa: "en-SA",
+};
+
+/** hreflang alternates for the country hubs: all 7 hubs + a global-English x-default. */
+export function hubHreflangLanguages(baseUrl: string): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const [code, region] of Object.entries(REGION_CODE)) {
+    map[region] = `${baseUrl}/${code}`;
+  }
+  map["x-default"] = baseUrl;
+  return map;
+}
+
+/** hreflang alternates for a country x service page: only the countries that offer the same serviceType. */
+export function serviceHreflangLanguages(serviceType: RegionalService["serviceType"], baseUrl: string): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const item of regionalServicesList) {
+    if (item.serviceType === serviceType) {
+      const region = REGION_CODE[item.countryCode.toLowerCase()];
+      if (region) map[region] = `${baseUrl}/${item.countryCode}/${item.serviceSlug}`;
+    }
+  }
+  map["x-default"] = `${baseUrl}/services`;
+  return map;
+}

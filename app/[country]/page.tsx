@@ -8,6 +8,7 @@ import {
   getCountryHub,
   getAllCountryCodes,
   getServicesForCountry,
+  hubHreflangLanguages,
 } from "@/lib/regionalServiceData";
 import { locationsList } from "@/lib/locationData";
 import { buildCountryHubSchema } from "@/lib/schema";
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `Hire software developers ${hub.name}`,
       "Konsilience",
     ],
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: hubHreflangLanguages(siteUrl) },
     openGraph: {
       title: hub.metaTitle,
       description: hub.metaDescription,
