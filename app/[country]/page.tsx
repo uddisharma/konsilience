@@ -9,7 +9,20 @@ import {
   getAllCountryCodes,
   getServicesForCountry,
 } from "@/lib/regionalServiceData";
+import { locationsList } from "@/lib/locationData";
 import { buildCountryHubSchema } from "@/lib/schema";
+
+// Country hub code -> the matching /locations entry. The hub page now renders that entry's rich
+// sections (so /locations/<slug> can 301 here without losing content). /locations/dubai also -> /ae.
+const HUB_LOCATION_SLUG: Record<string, string> = {
+  ae: "uae",
+  us: "usa",
+  uk: "uk",
+  ca: "canada",
+  au: "australia",
+  de: "germany",
+  sa: "saudi-arabia",
+};
 import JsonLd from "@/components/JsonLd";
 import Container from "@/components/ui/Container";
 import Section from "@/components/ui/Section";
@@ -68,6 +81,8 @@ export default async function CountryHubPage({ params }: PageProps) {
 
   const services = getServicesForCountry(hub.code);
   const schemas = buildCountryHubSchema(hub);
+  // Rich country content merged in from the former /locations/<slug> page.
+  const loc = locationsList.find((l) => l.slug === HUB_LOCATION_SLUG[hub.code]);
 
   return (
     <>
@@ -240,6 +255,39 @@ export default async function CountryHubPage({ params }: PageProps) {
           </div>
         </Container>
       </Section>
+
+      {/* Rich country content (merged from the former /locations/<slug> page) */}
+      {loc && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto mb-14">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">{loc.whyOutsourceTitle}</h2>
+              <p className="mt-5 text-base text-white/70 leading-relaxed">{loc.whyOutsourceText}</p>
+            </div>
+            {([
+              ["Why teams here outsource to Konsilience", loc.outsourcingPoints],
+              ["Local compliance we build to", loc.localCompliance],
+              ["Local integrations we ship", loc.localIntegrations],
+            ] as const).map(([heading, items]) =>
+              items.length ? (
+                <div key={heading} className="mb-14 last:mb-0">
+                  <h3 className="text-xs uppercase tracking-widest text-primary font-mono font-semibold mb-6">{heading}</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+                    {items.map((item, idx) => (
+                      <Reveal key={item.title} delay={idx * 50}>
+                        <div className="p-7 rounded-2xl border border-line bg-surface/40 h-full">
+                          <h4 className="text-base font-bold text-white mb-2">{item.title}</h4>
+                          <p className="text-sm text-white/65 leading-relaxed">{item.text}</p>
+                        </div>
+                      </Reveal>
+                    ))}
+                  </div>
+                </div>
+              ) : null,
+            )}
+          </Container>
+        </Section>
+      )}
 
       {/* Bottom Conversion CTA */}
       <Section className="relative overflow-hidden bg-gradient-to-t from-primary/15 via-surface/40 to-black py-20 md:py-28 text-center">

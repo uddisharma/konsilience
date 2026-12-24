@@ -18,6 +18,17 @@ const nextConfig: NextConfig = {
       // Matching is on the Host header, so it covers http and https; www and non-www are two rules.
       { source: "/:path*", has: [{ type: "host", value: "konsilience.net" }], destination: "https://www.konsilience.tech/:path*", statusCode: MOVED_PERMANENTLY },
       { source: "/:path*", has: [{ type: "host", value: "www.konsilience.net" }], destination: "https://www.konsilience.tech/:path*", statusCode: MOVED_PERMANENTLY },
+      // Regional consolidation (2026-12-24): the /locations/<country> overview pages duplicated the
+      // /<country> hubs for the same "software development <country>" intent. The hubs now render the
+      // former locations content, so each /locations/<slug> 301s to its hub. /locations (index) stays.
+      { source: "/locations/usa", destination: "/us", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/uae", destination: "/ae", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/dubai", destination: "/ae", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/canada", destination: "/ca", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/uk", destination: "/uk", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/australia", destination: "/au", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/germany", destination: "/de", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/saudi-arabia", destination: "/sa", statusCode: MOVED_PERMANENTLY },
       // Duplicate of /llms.txt under a non-standard name.
       { source: "/llm.txt", destination: "/llms.txt", statusCode: MOVED_PERMANENTLY },
       // Shorter slugs (2026-11-28): /trasys-ai → /trasys, /ai-solutions → /ai, /digital-marketing → /digital.
