@@ -528,6 +528,59 @@ export const countryHubs: Record<string, CountryHub> = {
       },
     ],
   },
+  qa: {
+    code: "qa",
+    name: "Qatar",
+    primaryCity: "Doha",
+    flag: "🇶🇦",
+    currency: "QAR",
+    heroHeadline: "Mobile App & Software Development Company in Qatar",
+    heroSubheadline: "Engineered for Doha's enterprises, government initiatives, and Qatar National Vision 2030 megaprojects, with Arabic-first design and offshore cost efficiency.",
+    metaTitle: "Software & Mobile App Development Qatar | Konsilience",
+    metaDescription: "Software & mobile app development company for Qatar. NAPS, Fawran, and Qatar PDPPL compliant engineering delivering at offshore cost efficiency.",
+    tagline: "Powering Qatar National Vision 2030 with senior offshore engineering talent.",
+    timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
+    costAdvantage: "a strong cost advantage over local Doha IT consultancies and European contractors",
+    complianceNote: "Qatar PDPPL (Law No. 13 of 2016) aligned engineering",
+    services: [
+      {
+        slug: "mobile-app-development-company-doha",
+        title: "Mobile App Development Company Doha",
+        desc: "Arabic-first iOS, Android, and cross-platform apps built for Qatar's consumer and enterprise markets.",
+        searchQuery: "Mobile App Development Company Doha Qatar",
+      },
+      {
+        slug: "software-development-company-qatar",
+        title: "Custom Software Development Qatar",
+        desc: "Enterprise ERPs, logistics systems, and cloud platforms built for Qatar's industrial and government scale.",
+        searchQuery: "Software Development Company Doha Qatar",
+      },
+      {
+        slug: "seo-company-qatar",
+        title: "SEO Company Qatar",
+        desc: "Native Arabic SEO, technical SEO, local search in Doha, and AI-search visibility (GEO).",
+        searchQuery: "SEO Company Doha Qatar",
+      },
+    ],
+    regionalHighlights: [
+      {
+        title: "NAPS & Fawran Payment Integration",
+        desc: "Native integration with Qatar's national card switch (NAPS) and the Qatar Central Bank's Fawran instant-payment service.",
+      },
+      {
+        title: "Qatar PDPPL Alignment",
+        desc: "Data handling designed to Law No. 13 of 2016, the Personal Data Privacy Protection Law, including lawful processing, retention and cross-border transfer controls.",
+      },
+      {
+        title: "Qatar National Vision 2030 Fit",
+        desc: "Engineering aligned to Qatar's digital-economy diversification goals under the National Vision 2030 and the Third Financial Sector Strategy.",
+      },
+      {
+        title: "Arabic First (RTL) Design Systems",
+        desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Doha market.",
+      },
+    ],
+  },
   de: {
     code: "de",
     name: "Germany & DACH",
@@ -3862,6 +3915,236 @@ export const regionalServicesList: RegionalService[] = [
       ],
     },
   },
+  {
+    countryCode: "qa",
+    countryName: "Qatar",
+    cityName: "Doha",
+    region: "Middle East / GCC",
+    serviceType: "mobile-app",
+    serviceSlug: "mobile-app-development-company-doha",
+    h1: "Mobile App Development Company in Doha, Qatar",
+    metaTitle: "Mobile App Development Company Doha | Konsilience",
+    metaDescription: "Mobile app development company for Doha and Qatar. Arabic-first iOS, Android & Flutter apps with NAPS/Fawran payments and PDPPL compliance.",
+    eyebrow: "Doha • Qatar Mobile Product Studio",
+    tagline: "Arabic-first consumer and enterprise mobile apps engineered for Doha's fast-growing digital economy under Qatar National Vision 2030.",
+    currency: "QAR",
+    currencySymbol: "QAR ",
+    heroStats: [
+      ["Built to", "Qatar PDPPL (Law 13/2016)"],
+      ["Lower cost", "vs Local Doha Agencies"],
+      ["2.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "230 - 400 QAR/hr",
+      konsilienceRate: "95 - 140 QAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus Doha office overhead",
+        "Payment and compliance work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Doha Businesses Partner with Konsilience for Mobile Apps",
+    whyChooseUsPoints: [
+      {
+        title: "Arabic-First Design for the Qatari Market",
+        text: "Right-to-left UI, Modern Standard and Gulf-dialect Arabic copy, and cultural details (Hijri calendar, prayer-time-aware scheduling) built in from the first sprint, not translated on afterward.",
+      },
+      {
+        title: "Real Qatar Payment & Identity Integration",
+        text: "NAPS card payments and the Qatar Central Bank's Fawran instant-payment service, wired into checkout and wallet flows rather than left as a logo on a slide.",
+      },
+    ],
+    deliverablesTitle: "Doha Mobile App Capabilities",
+    deliverables: [
+      { title: "Consumer & Enterprise Apps", desc: "Native iOS, Android and cross-platform apps for Qatari consumer brands and government-adjacent enterprises.", icon: "mobile" },
+      { title: "Arabic-First UX", desc: "RTL layouts, Gulf-dialect copy, and cultural scheduling details designed in from day one.", icon: "layers" },
+      { title: "Payments & Identity", desc: "NAPS and Fawran payment integration, with identity and KYC flows built to Qatar PDPPL requirements.", icon: "credit-card" },
+    ],
+    complianceBadge: "Built to Qatar PDPPL",
+    complianceList: [
+      { title: "Qatar Personal Data Privacy Protection Law", desc: "Lawful processing, data retention, and cross-border-transfer controls designed to Law No. 13 of 2016." },
+      { title: "NAPS & Fawran Payment Standards", desc: "Integration built to the Qatar Central Bank's national card and instant-payment rail requirements." },
+    ],
+    localIntegrations: [
+      { title: "NAPS & Fawran", text: "Qatar's national card switch and the Qatar Central Bank's instant-payment service, wired into checkout and wallet flows." },
+      { title: "Arabic & RTL Localization", text: "Right-to-left layouts and Gulf-dialect Arabic copy for the Doha consumer and enterprise market." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "PostgreSQL", "AWS", "Docker"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you build apps in Arabic for the Qatari market?",
+        a: "Yes. We design right-to-left layouts and write Gulf-dialect Arabic copy natively rather than translating English content, and account for cultural details like the Hijri calendar and prayer-time-aware scheduling.",
+      },
+      {
+        q: "Can you integrate NAPS and Fawran payments?",
+        a: "Yes. We integrate Qatar's national card switch (NAPS) and the Qatar Central Bank's Fawran instant-payment service into checkout, wallet and transfer flows.",
+      },
+      {
+        q: "Is the app built to Qatar's data protection law?",
+        a: "Yes. We design lawful processing, retention and cross-border-transfer controls to Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016).",
+      },
+    ],
+    regionalContext: {
+      title: "Building Mobile Apps for Qatar: Arabic and Payments Done Right",
+      paragraphs: [
+        "Qatar's digital economy is growing fast under the National Vision 2030, and Doha's consumer and enterprise app market increasingly expects Arabic-first design and local payment rails rather than a translated international app. Getting NAPS and Fawran integration right, and genuinely localising for Gulf Arabic rather than Modern Standard Arabic alone, is what separates a usable app from a generic template.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close collaboration a localized build needs. We engage under a service agreement with full IP assignment, billed in QAR or USD.",
+      ],
+    },
+  },
+  {
+    countryCode: "qa",
+    countryName: "Qatar",
+    cityName: "Doha",
+    region: "Middle East / GCC",
+    serviceType: "software",
+    serviceSlug: "software-development-company-qatar",
+    h1: "Custom Software Development Company in Qatar",
+    metaTitle: "Software Development Company Qatar | Konsilience",
+    metaDescription: "Custom software development company for Qatar. We engineer scalable ERPs, cloud platforms and SaaS architectures aligned to Qatar PDPPL.",
+    eyebrow: "Qatar • National Vision 2030 Enterprise Software",
+    tagline: "Enterprise software, cloud-native ERPs, and digital platforms engineered to support Qatar's National Vision 2030 and its diversifying economy.",
+    currency: "QAR",
+    currencySymbol: "QAR ",
+    heroStats: [
+      ["Built to", "Qatar PDPPL (Law 13/2016)"],
+      ["Lower cost", "vs Local IT Consultancies"],
+      ["2.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "230 - 400 QAR/hr",
+      konsilienceRate: "95 - 140 QAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+    },
+    whyChooseUsTitle: "Why Qatari Enterprises Partner with Konsilience for Custom Software",
+    whyChooseUsPoints: [
+      {
+        title: "Enterprise Rigor for Vision 2030 Diversification",
+        text: "We design resilient microservices and cloud-native backends for enterprises and government-adjacent entities pursuing Qatar's economic-diversification agenda.",
+      },
+      {
+        title: "Qatar PDPPL-Aligned Data Engineering",
+        text: "Lawful processing, retention and cross-border-transfer controls designed to Law No. 13 of 2016 from the first sprint.",
+      },
+    ],
+    deliverablesTitle: "Qatar Enterprise Software Capabilities",
+    deliverables: [
+      { title: "Custom Enterprise ERP & CRM", desc: "Tailored operational software replacing manual workflows with automated digital systems.", icon: "db" },
+      { title: "Multi-Tenant Cloud Platforms", desc: "Scalable SaaS platforms with role-based access, provisioning and billing.", icon: "cloud" },
+      { title: "PDPPL-Aligned Data Architecture", desc: "Data residency, consent and retention controls designed to Qatar's data protection law.", icon: "shield" },
+    ],
+    complianceBadge: "Built to Qatar PDPPL",
+    complianceList: [
+      { title: "Qatar Personal Data Privacy Protection Law", desc: "Lawful processing, retention and cross-border-transfer controls designed to Law No. 13 of 2016." },
+    ],
+    localIntegrations: [
+      { title: "NAPS & Fawran", text: "National card switch and the Qatar Central Bank's instant-payment service, for enterprise platforms that need billing or payments." },
+    ],
+    techStack: ["Node.js", "NestJS", "React", "PostgreSQL", "Redis", "Kubernetes", "AWS", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you build software aligned to Qatar's data protection law?",
+        a: "Yes. We design lawful processing, data retention and cross-border-transfer controls to Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016) from the first sprint.",
+      },
+      {
+        q: "Can you integrate Qatar's national payment rails?",
+        a: "Yes, where your platform needs payments or billing we integrate NAPS and the Qatar Central Bank's Fawran instant-payment service.",
+      },
+      {
+        q: "Do you work with Qatari government-adjacent entities?",
+        a: "Yes. We build enterprise software for private businesses and government-adjacent organisations pursuing Qatar's National Vision 2030 diversification goals.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Enterprise Software for Qatar's Vision 2030 Economy",
+      paragraphs: [
+        "Qatar's National Vision 2030 is driving economic diversification beyond hydrocarbons, and enterprises across finance, logistics and government-adjacent sectors increasingly need custom software rather than off-the-shelf tools that don't fit local workflows or compliance requirements. Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016) applies broadly to organisations operating in or targeting Qatar, so data handling has to be designed in, not bolted on.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for close collaboration. We engage under a service agreement with full IP assignment, billed in QAR or USD.",
+      ],
+    },
+  },
+  {
+    countryCode: "qa",
+    countryName: "Qatar",
+    cityName: "Doha",
+    region: "Middle East / GCC",
+    serviceType: "seo",
+    serviceSlug: "seo-company-qatar",
+    h1: "SEO Company in Qatar",
+    metaTitle: "SEO Company Qatar | Konsilience",
+    metaDescription: "SEO company for Qatar. Rank in Doha with native Arabic keyword research, technical SEO, local SEO, and AI-search (GEO) visibility.",
+    eyebrow: "Qatar • Arabic & English Organic Search",
+    tagline: "First-page organic rankings and AI-search visibility for Qatari brands — built on native Arabic keyword research, technical SEO, and local search in Doha.",
+    currency: "QAR",
+    currencySymbol: "QAR ",
+    heroStats: [
+      ["Arabic & EN", "Dual-Language Search Authority"],
+      ["Doha", "Local Map-Pack Focus"],
+      ["Technical-first", "Core Web Vitals & Crawl Health"],
+      ["GEO ready", "AI Overviews, ChatGPT & Perplexity"],
+    ],
+    rateComparison: {
+      localAgencyRate: "180 - 320 QAR/hr",
+      konsilienceRate: "75 - 120 QAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Monthly Milestone Deliverables",
+    },
+    whyChooseUsTitle: "Why Qatari Brands Trust Konsilience for SEO",
+    whyChooseUsPoints: [
+      {
+        title: "Native Arabic SEO, Not Translation",
+        text: "We research how Qatari users actually search in Gulf-dialect Arabic and build dual-language content and URL architecture around it, rather than translating an English keyword list.",
+      },
+      {
+        title: "Local SEO for Doha",
+        text: "Google Business Profile optimisation and local citations to compete in Doha's map pack.",
+      },
+    ],
+    deliverablesTitle: "SEO Deliverables for Qatari Brands",
+    deliverables: [
+      { title: "Arabic & English Keyword Mapping", desc: "Native Arabic keyword research clustered by intent, with dual-language targeting.", icon: "search" },
+      { title: "Technical SEO & Core Web Vitals", desc: "Crawlability, indexation, rendering, and page-speed fixes.", icon: "code" },
+      { title: "Local SEO & Google Business Profile", desc: "Map-pack optimisation and citations for Doha.", icon: "pin" },
+      { title: "AI-Search Optimisation (GEO)", desc: "Structured schema and entity signals for AI Overviews, ChatGPT, and Perplexity.", icon: "spark" },
+    ],
+    complianceBadge: "Built to Google Search guidelines",
+    complianceList: [
+      { title: "Google Search Essentials", desc: "Strictly white-hat: no PBNs, cloaking, or spam — algorithmic best practice only." },
+    ],
+    localIntegrations: [
+      { title: "Google Search Console", text: "Precision targeting for the Qatar regional index in Arabic and English." },
+    ],
+    techStack: ["Next.js", "Schema.org", "Semrush", "Ahrefs", "Screaming Frog", "Google Search Console"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you do SEO in Arabic for Qatar?",
+        a: "Yes. We conduct native Gulf-dialect Arabic keyword and intent research and build dual-language Arabic and English content and URL structures, rather than translating an English keyword list.",
+      },
+      {
+        q: "Can you help us rank locally in Doha?",
+        a: "Yes. We optimise Google Business Profiles and build local citations to compete in Doha's map pack.",
+      },
+      {
+        q: "How long does SEO take to show results in Qatar?",
+        a: "Technical fixes and early movement typically appear within 4 to 8 weeks. Competitive commercial terms and sustainable first-page rankings generally mature between months 3 and 6.",
+      },
+    ],
+    regionalContext: {
+      title: "Arabic SEO as a Distinct Discipline in Qatar",
+      paragraphs: [
+        "Ranking in Qatar is not the same as ranking in English. Arabic search depends on dialect, transliteration, and right-to-left layout, and Qatari users frequently mix Arabic and English in the same query. Agencies that merely translate an English keyword list miss how the market actually searches.",
+        "Konsilience treats Arabic SEO as a first-class discipline: native Arabic keyword and intent research, RTL-correct on-page content, and local optimisation for Doha — all built on sound technical SEO and extended to AI-search (GEO) visibility. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near full working-day overlap for reporting and collaboration.",
+      ],
+    },
+  },
 ];
 
 // Helper functions
@@ -3903,6 +4186,7 @@ export const REGION_CODE: Record<string, string> = {
   ca: "en-CA",
   de: "en-DE",
   sa: "en-SA",
+  qa: "en-QA",
 };
 
 /** hreflang alternates for the country hubs: all 7 hubs + a global-English x-default. */
