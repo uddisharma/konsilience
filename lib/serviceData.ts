@@ -16,6 +16,13 @@ export const serviceMeta: Record<string, { title: string; description: string }>
     description:
       "We build AI agents that automate multi-step work across your tools, with human-in-the-loop controls and audit trails. Scoped to your workflows by senior engineers.",
   },
+  // Separate from the Trasys AI product page (/trasys): that is our observability platform; this
+  // service page owns the done-for-you "AI reliability engineering" intent (instrumenting your AI).
+  "ai-reliability-and-observability": {
+    title: "AI Reliability Engineering Services",
+    description:
+      "Done-for-you tracing, evaluation, cost control and alerting for your production AI. Senior engineers instrument your stack, often on our Trasys AI platform.",
+  },
 };
 
 // Unique hero intro per service, keyed by slug. Replaces the single boilerplate sentence that

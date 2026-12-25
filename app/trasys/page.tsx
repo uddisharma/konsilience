@@ -77,7 +77,7 @@ const faqs = [
   { q: `What is ${p.name}?`, a: `${p.name} is an observability platform for AI applications, built by ${brand.name}. It traces LLM calls, tracks token spend, detects loops and routes incidents.` },
   { q: "Which languages and stacks are supported?", a: "SDKs for JavaScript, TypeScript, Python, Go and Node.js, with support for common databases, clouds and Kubernetes." },
   { q: "Is there a free plan?", a: `Yes. You can start on the free tier at ${siteConfig.trasys.signupUrl.replace("https://", "")}.` },
-  { q: "Can Konsilience help us instrument our AI app?", a: "Yes. Our team can set up tracing, dashboards and alerting as part of an AI engagement." },
+  { q: "Can Konsilience help us instrument our AI app?", a: "Yes. Our team can set up tracing, dashboards and alerting as part of our [AI reliability engineering service](/services/ai-reliability-and-observability)." },
 ];
 
 // Rendered images (lib/image-registry.ts) shown in the wide feature cards, in feature order.

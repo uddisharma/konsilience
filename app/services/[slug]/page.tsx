@@ -17,6 +17,13 @@ import { serviceData, serviceHeroStats, serviceIntros, serviceMeta } from "@/lib
 
 const find = (slug: string) => serviceList.find((s) => s.slug === slug);
 
+// Cross-links to an adjacent page that shares the service's keyword space, with a role-clarifying
+// anchor so the two read as complementary (cannibalization fix), not duplicates.
+const SERVICE_CROSS_LINK: Record<string, { href: string; label: string }> = {
+  "ai-agents-and-workflow-automation": { href: "/ai/agentic-ai", label: "Our agentic AI approach" },
+  "ai-reliability-and-observability": { href: "/trasys", label: "See Trasys AI, our platform" },
+};
+
 export function generateStaticParams() {
   return serviceList.map((s) => ({ slug: s.slug }));
 }
@@ -94,7 +101,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <SectionHead
             title={["What's Included"]}
             text={s.short}
-            action={s.slug === "ai-agents-and-workflow-automation" ? <Button variant="ghost" href="/ai/agentic-ai">Our agentic AI approach</Button> : undefined}
+            action={SERVICE_CROSS_LINK[s.slug] ? <Button variant="ghost" href={SERVICE_CROSS_LINK[s.slug].href}>{SERVICE_CROSS_LINK[s.slug].label}</Button> : undefined}
           />
           <div className="mt-14">
             <CardGrid
