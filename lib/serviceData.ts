@@ -7,6 +7,17 @@ export type ServiceDetailData = {
   deliverables?: { title: string; text: string }[];
 };
 
+// Per-service metadata overrides, keyed by slug. Used to separate a service page from an adjacent
+// /ai/* solution page that targets the same terms (cannibalization fix). The agentic-ai concept
+// lives at /ai/agentic-ai; this service page owns the "AI workflow automation" engagement intent.
+export const serviceMeta: Record<string, { title: string; description: string }> = {
+  "ai-agents-and-workflow-automation": {
+    title: "AI Workflow Automation Services",
+    description:
+      "We build AI agents that automate multi-step work across your tools, with human-in-the-loop controls and audit trails. Scoped to your workflows by senior engineers.",
+  },
+};
+
 // Unique hero intro per service, keyed by slug. Replaces the single boilerplate sentence that
 // used to render identically on every /services/* page (duplicate-content fix). Each keeps a
 // senior-team / measurable-outcome claim, phrased differently and grounded in that service's work.

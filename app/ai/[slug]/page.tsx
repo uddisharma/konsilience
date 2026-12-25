@@ -159,6 +159,7 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
           <>
             <Button>Book an AI Advisory Session</Button>
             <Button variant="outline" href="/ai">All AI Solutions</Button>
+            {a.slug === "agentic-ai" && <Button variant="ghost" href="/services/ai-agents-and-workflow-automation">AI workflow automation service</Button>}
           </>
         }
         aside={<SiteImg img={aiSolutionImage(a.slug)} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}

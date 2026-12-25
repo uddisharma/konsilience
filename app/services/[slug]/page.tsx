@@ -13,7 +13,7 @@ import JsonLd from "@/components/JsonLd";
 import { deliveryProcess, engagementModels, projects, serviceList, whyUs } from "@/lib/catalog";
 import { siteUrl } from "@/lib/routes";
 import { buildServicePageSchema } from "@/lib/schema";
-import { serviceData, serviceHeroStats, serviceIntros } from "@/lib/serviceData";
+import { serviceData, serviceHeroStats, serviceIntros, serviceMeta } from "@/lib/serviceData";
 
 const find = (slug: string) => serviceList.find((s) => s.slug === slug);
 
@@ -25,21 +25,24 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   const s = find((await params).slug);
   if (!s) return {};
   const url = `${siteUrl}/services/${s.slug}`;
+  const meta = serviceMeta[s.slug];
+  const title = meta?.title ?? `${s.name} Services`;
+  const description = meta?.description ?? `${s.short} Delivered by the senior team at Konsilience.`;
   return {
-    title: `${s.name} Services`,
-    description: `${s.short} Delivered by the senior team at Konsilience.`,
+    title,
+    description,
     keywords: [s.name, `${s.name} Services`, s.category, ...s.offerings, ...s.tech],
     alternates: { canonical: url },
     openGraph: {
-      title: `${s.name} Services | Konsilience`,
-      description: s.short,
+      title: `${title} | Konsilience`,
+      description,
       url,
       images: [serviceOgImage(s.category)],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${s.name} Services | Konsilience`,
-      description: s.short,
+      title: `${title} | Konsilience`,
+      description,
       images: [serviceOgImage(s.category).url],
     },
   };
@@ -88,7 +91,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <section id="offerings" className="sec scroll-mt-28 bg-black">
         <div className="wrap">
-          <SectionHead title={["What's Included"]} text={s.short} />
+          <SectionHead
+            title={["What's Included"]}
+            text={s.short}
+            action={s.slug === "ai-agents-and-workflow-automation" ? <Button variant="ghost" href="/ai/agentic-ai">Our agentic AI approach</Button> : undefined}
+          />
           <div className="mt-14">
             <CardGrid
               items={s.offerings.map((o) => ({
