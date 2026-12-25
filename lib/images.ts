@@ -88,7 +88,7 @@ export function blogCover(slug: string): SiteImage | null {
   return e ? toImage(e) : null;
 }
 
-/* Real photos (not generated, so not in the registry), shown in the home Recognition section. Sizes are the files' pixels. */
+/* Real photos (not generated, so not in the registry), shown in the About page's Recognition (Partnerships) section. Sizes are the files' pixels. */
 const ACIC_WIDTH = 1242;
 const ACIC_HEIGHT = 620;
 export const recognitionImages: readonly SiteImage[] = [
@@ -115,7 +115,7 @@ export function imagesByPage(): Record<string, SiteImage[]> {
     "/services": [image("services-overview")],
     "/ai": [image("ai-production-stack")],
     "/trasys": [image("trasys-llm-trace"), image("trasys-token-cost")],
-    "/about": [image("about")],
+    "/about": [image("about"), ...recognitionImages],
     "/careers": [image("careers")],
     "/security": [image("security")],
     "/academy": [image("training-hero"), image("training-capstone"), image("training-review")],
@@ -125,7 +125,7 @@ export function imagesByPage(): Record<string, SiteImage[]> {
   for (const t of resourceTypes) pages[`/resources/${t.slug}`] = t.items.map((it) => resourceCover(it.title));
   pages["/industries"] = [image("industries-overview"), ...industryList.map((i) => industryImage(i.slug))];
   for (const i of industryList) pages[`/industries/${i.slug}`] = [industryImage(i.slug)];
-  pages["/"] = [...recognitionImages, ...industryList.map((i) => industryImage(i.slug))]; // home Recognition and Industries sections
+  pages["/"] = industryList.map((i) => industryImage(i.slug)); // home Industries section
   // built-in posts; admin posts get theirs in app/sitemap.ts
   pages["/blog"] = posts.map((p) => blogCover(p.slug)).filter((x): x is SiteImage => Boolean(x));
   return pages;

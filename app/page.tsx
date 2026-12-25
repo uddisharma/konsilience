@@ -10,7 +10,6 @@ import GrowthCta from "@/components/sections/GrowthCta";
 import Hero from "@/components/sections/Hero";
 import Industries from "@/components/sections/Industries";
 import Partners from "@/components/sections/Partners";
-import Recognition from "@/components/sections/Recognition";
 import Services from "@/components/sections/Services";
 import Stats from "@/components/sections/Stats";
 import StrategyCta from "@/components/sections/StrategyCta";
@@ -32,7 +31,6 @@ export default function Home() {
       <AcademyBand />
       <GrowthCta />
       <Stats />
-      <Recognition />
       <FindUs />
       <AiSection />
       <Testimonials />

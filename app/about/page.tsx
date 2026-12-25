@@ -4,6 +4,7 @@ import { CardGrid, CtaBand, NumberedRows, SectionHead, Split } from "@/component
 import PageHero from "@/components/page/PageHero";
 import { RoleCard } from "@/components/page/People";
 import Clients from "@/components/sections/Clients";
+import Recognition from "@/components/sections/Recognition";
 import Stats from "@/components/sections/Stats";
 import SiteImg from "@/components/ui/SiteImg";
 import { image, ogImage } from "@/lib/images";
@@ -119,6 +120,7 @@ export default function AboutPage() {
       </section>
 
       <Stats />
+      <Recognition />
 
       <section className="sec bg-black">
         <div className="wrap">
