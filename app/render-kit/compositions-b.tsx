@@ -240,7 +240,7 @@ function Press35({ e, og }: P) {
       </svg>
       <div className="absolute" style={{ left: "6%", top: "10%", width: "44%" }}>
         <Label style={{ color: tint(black, 0.55) }}>Press release · Mar 2026</Label>
-        <h2 style={{ fontSize: u(5), fontWeight: 600, lineHeight: 1.02, letterSpacing: "-0.03em", marginTop: u(1.8) }}>35+ projects done and counting</h2>
+        <h2 style={{ fontSize: u(5), fontWeight: 600, lineHeight: 1.02, letterSpacing: "-0.03em", marginTop: u(1.8) }}>Projects done and counting</h2>
       </div>
     </Frame>
   );
