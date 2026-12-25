@@ -160,11 +160,11 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
         <section className="sec bg-black">
           <div className="wrap">
             <SectionHead title={["Inside the Platform"]} text="Architecture and concept screens from the build." />
-            <div className="mt-14 space-y-8">
+            <div className="mt-14 grid gap-8 md:grid-cols-2">
               {p.images.map((img) => (
                 <Reveal key={img.src}>
                   <div className="overflow-hidden rounded-3xl border border-line bg-card">
-                    <SiteImg img={img} className="h-auto w-full" sizes="(min-width: 1024px) 896px, 100vw" />
+                    <SiteImg img={img} className="h-auto w-full" />
                   </div>
                 </Reveal>
               ))}
