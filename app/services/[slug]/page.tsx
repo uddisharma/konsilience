@@ -21,6 +21,7 @@ const find = (slug: string) => serviceList.find((s) => s.slug === slug);
 // anchor so the two read as complementary (cannibalization fix), not duplicates.
 const SERVICE_CROSS_LINK: Record<string, { href: string; label: string }> = {
   "ai-agents-and-workflow-automation": { href: "/ai/agentic-ai", label: "Our agentic AI approach" },
+  "rag-and-knowledge-assistants": { href: "/ai/generative-ai", label: "Our generative AI approach" },
   "ai-reliability-and-observability": { href: "/trasys", label: "See Trasys AI, our platform" },
 };
 

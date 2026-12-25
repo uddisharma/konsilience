@@ -14,6 +14,18 @@ import { buildAiSolutionPageSchema } from "@/lib/schema";
 
 const find = (slug: string) => aiSolutions.find((a) => a.slug === slug);
 
+// Contextual cross-links from a solution to its best-matching service / industry pages, so the AI
+// cluster connects to the services and industries clusters (relevant links only, no forced ones).
+const AI_RELATED: Record<string, { href: string; label: string }[]> = {
+  "agentic-ai": [{ href: "/services/ai-agents-and-workflow-automation", label: "AI workflow automation service" }],
+  "generative-ai": [{ href: "/services/rag-and-knowledge-assistants", label: "RAG & knowledge assistants service" }],
+  "conversational-ai": [{ href: "/aiva", label: "AIVA, our AI voice agent" }],
+  "computer-vision": [
+    { href: "/industries/healthcare", label: "Healthcare AI" },
+    { href: "/industries/retail-and-ecommerce", label: "Retail & ecommerce AI" },
+  ],
+};
+
 export function generateStaticParams() {
   return aiSolutions.map((a) => ({ slug: a.slug }));
 }
@@ -161,7 +173,9 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
           <>
             <Button>Book an AI Advisory Session</Button>
             <Button variant="outline" href="/ai">All AI Solutions</Button>
-            {a.slug === "agentic-ai" && <Button variant="ghost" href="/services/ai-agents-and-workflow-automation">AI workflow automation service</Button>}
+            {(AI_RELATED[a.slug] ?? []).map((l) => (
+              <Button key={l.href} variant="ghost" href={l.href}>{l.label}</Button>
+            ))}
           </>
         }
         aside={<SiteImg img={aiSolutionImage(a.slug)} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}
