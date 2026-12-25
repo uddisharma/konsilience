@@ -7,6 +7,13 @@ import { SESSION_COOKIE, verifySession } from "@/lib/server/session";
  */
 export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
+
+  if (pathname.endsWith("/ar")) {
+    const res = NextResponse.next();
+    res.headers.set("x-pathname", pathname);
+    return res;
+  }
+
   if (pathname === "/admin/login") return NextResponse.next();
   const session = await verifySession(req.cookies.get(SESSION_COOKIE)?.value).catch(() => null);
   if (!session) {
@@ -18,5 +25,5 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*"],
+  matcher: ["/admin", "/admin/:path*", "/:country/:service/ar"],
 };
