@@ -13,7 +13,7 @@ import JsonLd from "@/components/JsonLd";
 import { deliveryProcess, engagementModels, projects, serviceList, whyUs } from "@/lib/catalog";
 import { siteUrl } from "@/lib/routes";
 import { buildServicePageSchema } from "@/lib/schema";
-import { serviceData } from "@/lib/serviceData";
+import { serviceData, serviceHeroStats, serviceIntros } from "@/lib/serviceData";
 
 const find = (slug: string) => serviceList.find((s) => s.slug === slug);
 
@@ -53,13 +53,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   const related = serviceList.filter((x) => x.category === s.category && x.slug !== s.slug).slice(0, 3);
   const work = [...projects.filter((p) => p.service === s.name), ...projects.filter((p) => p.service !== s.name)].slice(0, 3);
   const faqs = details?.faqs ?? [
-    { q: `What is included in your ${s.name} engagement?`, a: `It covers ${s.offerings.join(", ")}. We agree the exact scope with you before work starts.` },
-    { q: `How long does a typical ${s.name} engagement take?`, a: "It depends on scope. After a short discovery call we share a plan with milestones and dates, and report progress every week." },
-    { q: "Who owns the work you produce?", a: "You do. Code, configurations, reports and documents produced in the engagement belong to you." },
-    { q: "Can you work alongside our existing team?", a: "Yes. We work in your tools and channels, follow your processes and hand over with documentation." },
+    { q: `What is included in a ${s.name} engagement?`, a: `It covers ${s.offerings.join(", ")}. We agree the exact scope with you before work starts, then build with ${s.tech.slice(0, 3).join(", ")} and the rest of your stack.` },
+    { q: `How long does a ${s.name} engagement take?`, a: `It depends on scope. After a short discovery call we turn your ${s.name} goals into a plan with milestones and dates, and report progress every week.` },
+    { q: `Who owns the ${s.name} work you deliver?`, a: `You do. The source, configurations, reports and documentation produced during your ${s.name} engagement are yours, assigned on delivery.` },
+    { q: `Can you work alongside our in-house team on ${s.name}?`, a: `Yes. Our senior engineers work in your tools and channels, follow your processes, and hand over the ${s.name} work with documentation your team can run with.` },
   ];
 
-  const heroStats = details?.heroStats ?? [
+  const heroStats = details?.heroStats ?? serviceHeroStats[s.slug] ?? [
     ["Senior", "Specialists Only"],
     ["100%", "Yours to Keep"],
     ["Weekly", "Progress Updates"],
@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         crumbs={[{ label: "Services", href: "/services" }, { label: s.name }]}
         eyebrow={s.category}
         title={[s.name, <span key="s" className="text-primary">Services</span>]}
-        text={`${s.short} Our senior-led engineering teams combine domain strategy, human-centered UX and modern cloud architecture to deliver measurable outcomes.`}
+        text={serviceIntros[s.slug] ?? `${s.short} Our senior-led engineering teams combine domain strategy, human-centered UX and modern cloud architecture to deliver measurable outcomes.`}
         actions={
           <>
             <Button>Get a Free Quote</Button>
@@ -162,7 +162,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
         </section>
       )}
 
-      <CtaBand title={`Ready to start your ${s.name} project?`} text="Share your idea and get a detailed estimate within 48 hours." label="Get a Free Quote" />
+      <CtaBand title={`Ready to start your ${s.name} project?`} text={`Whether it's ${s.offerings[0]} or the full scope, tell us the goal and we'll send a detailed estimate within 48 hours.`} label="Get a Free Quote" />
       <Faq items={faqs} title={`${s.name} FAQs`} />
     </>
   );
