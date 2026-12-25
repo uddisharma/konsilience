@@ -54,7 +54,11 @@ export default function Footer() {
               <ul className="space-y-3">
                 {c.links.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="u-link fs-para font-medium text-white/85 hover:text-white">{l.label}</Link>
+                    {l.href.startsWith("http") ? (
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="u-link fs-para font-medium text-white/85 hover:text-white">{l.label}</a>
+                    ) : (
+                      <Link href={l.href} className="u-link fs-para font-medium text-white/85 hover:text-white">{l.label}</Link>
+                    )}
                   </li>
                 ))}
               </ul>

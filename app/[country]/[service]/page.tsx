@@ -10,6 +10,7 @@ import {
   getCountryHub,
   getServicesForCountry,
   serviceHreflangLanguages,
+  withOwnArabicAlternate,
 } from "@/lib/regionalServiceData";
 import { buildRegionalServiceSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `Hire dedicated developers ${data.cityName || data.countryName}`,
       "Konsilience",
     ],
-    alternates: { canonical: url, languages: serviceHreflangLanguages(data.serviceType, siteUrl) },
+    alternates: { canonical: url, languages: withOwnArabicAlternate(data, serviceHreflangLanguages(data.serviceType, siteUrl), siteUrl) },
     openGraph: {
       title: data.metaTitle,
       description: data.metaDescription,
@@ -95,6 +96,21 @@ export default async function RegionalServicePage({ params }: PageProps) {
                 <span className="text-white/60 font-mono">{data.complianceBadge}</span>
               </div>
             </Reveal>
+
+            {/* Arabic version switcher — real, crawlable link (not just hreflang metadata), so the
+                Arabic page is reachable from this page and not an orphan. */}
+            {data.arabic && (
+              <div className="mb-6">
+                <Link
+                  href={`/${data.countryCode}/${data.serviceSlug}/ar`}
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-primary bg-primary/15 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-white"
+                >
+                  <Icon name="globe" className="size-4" />
+                  <span>اقرأ هذه الصفحة بالعربية</span>
+                  <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">AR</span>
+                </Link>
+              </div>
+            )}
 
             {/* Main Page H1 */}
             <Reveal delay={60}>
@@ -280,6 +296,26 @@ export default async function RegionalServicePage({ params }: PageProps) {
                   <p key={i}>{para}</p>
                 ))}
               </div>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* Deep-dive sections (vertical pages: fintech, healthcare) */}
+      {data.deepDive && data.deepDive.length > 0 && (
+        <Section className="border-b border-line bg-surface/10">
+          <Container>
+            <div className="max-w-3xl mx-auto space-y-12">
+              {data.deepDive.map((sec, i) => (
+                <div key={i}>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white mb-5">{sec.heading}</h2>
+                  <div className="space-y-4 text-sm md:text-base text-white/70 leading-relaxed">
+                    {sec.body.map((para, j) => (
+                      <p key={j}>{para}</p>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           </Container>
         </Section>

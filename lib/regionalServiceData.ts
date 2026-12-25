@@ -3,7 +3,7 @@ export type RegionalService = {
   countryName: string;
   cityName?: string;
   region: string;
-  serviceType: "mobile-app" | "software" | "web" | "ai" | "dedicated-developers" | "digital-marketing" | "seo" | "ppc";
+  serviceType: "mobile-app" | "software" | "web" | "ai" | "dedicated-developers" | "digital-marketing" | "seo" | "ppc" | "fintech-app" | "healthcare-app" | "voice-ai" | "delivery-app";
   serviceSlug: string;
   h1: string;
   metaTitle: string;
@@ -42,6 +42,29 @@ export type RegionalService = {
   // genuine local substance (employment law, data regulation, timezone) to otherwise
   // template-heavy pages. Qualitative by design — no unverified figures.
   regionalContext?: { title: string; paragraphs: string[] };
+  // Optional deep-dive sections for high-value vertical pages (fintech, healthcare) that need
+  // article-level, regulator-specific depth. Each renders as its own H2 section. Facts here must
+  // be verified; capability claims must be true for Konsilience (no overclaiming).
+  deepDive?: { heading: string; body: string[] }[];
+  // Optional genuine Arabic version of this page (written natively, not machine-translated).
+  // Must stay factually identical to the English fields above (same rates, compliance items,
+  // FAQs) per hreflang content-parity guidance; only language and phrasing differ. Rendered at
+  // /{countryCode}/{serviceSlug}/ar, which also drives the ar-{REGION_CODE} hreflang entry.
+  arabic?: {
+    h1: string;
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    tagline: string;
+    heroStats: [string, string][];
+    whyChooseUsTitle: string;
+    whyChooseUsPoints: { title: string; text: string }[];
+    deliverablesTitle: string;
+    deliverables: { title: string; desc: string }[];
+    complianceBadge: string;
+    complianceList: { title: string; desc: string }[];
+    faqs: { q: string; a: string }[];
+  };
 };
 
 export type CountryHub = {
@@ -445,6 +468,36 @@ export const countryHubs: Record<string, CountryHub> = {
     complianceNote: "KSA PDPL, NCA Essential Cybersecurity Controls (ECC), and Vision 2030 compliant",
     services: [
       {
+        slug: "fintech-app-development-saudi-arabia",
+        title: "Fintech App Development Saudi Arabia",
+        desc: "SAMA-aware, Sharia-ready wallets, BNPL and open banking with mada, SADAD, sarie and Nafath integration.",
+        searchQuery: "Fintech App Development Company Saudi Arabia",
+      },
+      {
+        slug: "healthcare-app-development-saudi-arabia",
+        title: "Healthcare App Development Saudi Arabia",
+        desc: "Telemedicine, e-pharmacy and HMS built to MoH/SFDA rules and PDPL, with Nphies, Wasfaty and Nafath integration.",
+        searchQuery: "Healthcare App Development Company Saudi Arabia",
+      },
+      {
+        slug: "voice-ai-agent-development-saudi-arabia",
+        title: "AI Voice Agent Development Saudi Arabia",
+        desc: "Custom Arabic AI voice agents with Gulf/Khaleeji dialect tuning, telephony and CRM integration, PDPL residency and human handoff — backed by our platform, AIVA.",
+        searchQuery: "AI Voice Agent Development Company Saudi Arabia",
+      },
+      {
+        slug: "delivery-app-development-saudi-arabia",
+        title: "Delivery App Development Saudi Arabia",
+        desc: "Multi-vendor, q-commerce and last-mile courier apps with mada/STC Pay, live dispatch and tracking, built to the PDPL.",
+        searchQuery: "Delivery App Development Company Saudi Arabia",
+      },
+      {
+        slug: "seo-company-saudi-arabia",
+        title: "SEO Company Saudi Arabia",
+        desc: "Native Arabic SEO, technical SEO, local search in Riyadh & Jeddah, and AI-search visibility (GEO).",
+        searchQuery: "SEO Company Saudi Arabia Riyadh",
+      },
+      {
         slug: "mobile-app-development-company-saudi-arabia",
         title: "Mobile App Development Company Saudi Arabia",
         desc: "Arabic-first iOS, Android, and cross-platform apps built for Saudi consumer and enterprise markets.",
@@ -491,6 +544,176 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         title: "Arabic First (RTL) Design Systems",
         desc: "Culturally grounded UI/UX with perfect Arabic typography, icon alignment, and bilingual switching.",
+      },
+    ],
+  },
+  om: {
+    code: "om",
+    name: "Oman",
+    primaryCity: "Muscat",
+    flag: "🇴🇲",
+    currency: "OMR",
+    heroHeadline: "Custom Software Development Company in Oman",
+    heroSubheadline: "Enterprise ERPs and cloud platforms engineered for Muscat's businesses and Oman Vision 2040 digital initiatives, with offshore cost efficiency.",
+    metaTitle: "Software & ERP Development Company Oman | Konsilience",
+    metaDescription: "Offshore software and ERP development partner for Oman's enterprises. ERP and Odoo implementations, OmanNet/Thawani payments, built to Oman's PDPL.",
+    tagline: "Senior offshore engineering for Oman's enterprises and growing digital economy.",
+    timezoneNote: "GST (UTC+4) • 1.5-hour time difference with 90%+ overlapping workday with India",
+    costAdvantage: "a strong cost advantage over local Muscat IT consultancies",
+    complianceNote: "Built to Oman's Personal Data Protection Law (Royal Decree 6/2022)",
+    services: [
+      {
+        slug: "software-development-company-oman",
+        title: "Custom Software Development Oman",
+        desc: "Enterprise ERPs, Odoo implementations, and cloud platforms built for Omani businesses.",
+        searchQuery: "Software Development Company Muscat Oman",
+      },
+    ],
+    regionalHighlights: [
+      {
+        title: "ERP & Odoo Implementation",
+        desc: "Custom ERP builds and Odoo implementations for Omani businesses, reflecting the Kingdom's strong local demand for operational software.",
+      },
+      {
+        title: "Oman PDPL Alignment",
+        desc: "Data handling designed to the Personal Data Protection Law (Royal Decree 6/2022), now fully enforceable as of February 2026.",
+      },
+      {
+        title: "OmanNet & Thawani Payments",
+        desc: "Integration with OmanNet, Oman's national payment switch, and Thawani Pay for digital wallets and online payments.",
+      },
+    ],
+  },
+  bh: {
+    code: "bh",
+    name: "Bahrain",
+    primaryCity: "Manama",
+    flag: "🇧🇭",
+    currency: "BHD",
+    heroHeadline: "Mobile App Development Company in Bahrain",
+    heroSubheadline: "Arabic-first iOS, Android, and cross-platform apps engineered for Manama's financial-sector and consumer businesses, with offshore cost efficiency.",
+    metaTitle: "Software & Mobile App Development Bahrain | Konsilience",
+    metaDescription: "Software and mobile app development company for Bahrain's financial-sector and consumer businesses. BenefitPay integration, built to Bahrain's PDPL.",
+    tagline: "Senior offshore engineering for Bahrain's financial-sector and consumer app market.",
+    timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
+    costAdvantage: "a strong cost advantage over local Manama IT consultancies",
+    complianceNote: "Aligned to Bahrain's Personal Data Protection Law (Law No. 30 of 2018)",
+    services: [
+      {
+        slug: "mobile-app-development-company-bahrain",
+        title: "Mobile App Development Company Bahrain",
+        desc: "Arabic-first iOS, Android, and cross-platform apps built for Manama's consumer and financial-sector markets.",
+        searchQuery: "Mobile App Development Company Manama Bahrain",
+      },
+    ],
+    regionalHighlights: [
+      {
+        title: "BenefitPay Payment Integration",
+        desc: "Native integration with BenefitPay, Bahrain's national mobile payment service.",
+      },
+      {
+        title: "Bahrain PDPL Alignment",
+        desc: "Data handling designed to the Personal Data Protection Law (Law No. 30 of 2018), including its restrictions on transferring personal data outside Bahrain.",
+      },
+      {
+        title: "Arabic First (RTL) Design Systems",
+        desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Manama market.",
+      },
+    ],
+  },
+  kw: {
+    code: "kw",
+    name: "Kuwait",
+    primaryCity: "Kuwait City",
+    flag: "🇰🇼",
+    currency: "KWD",
+    heroHeadline: "Software Development Company in Kuwait",
+    heroSubheadline: "Engineered for Kuwait City's enterprises and government-adjacent organisations, with Arabic-first design and offshore cost efficiency.",
+    metaTitle: "Software Development & IT Services Kuwait | Konsilience",
+    metaDescription: "Offshore software development partner for Kuwait's enterprises and government-adjacent organisations. KNET integration, Arabic-first engineering.",
+    tagline: "Senior offshore engineering for Kuwait's enterprises and growing digital economy.",
+    timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
+    costAdvantage: "a strong cost advantage over local Kuwait City IT consultancies",
+    complianceNote: "Aligned to CITRA's data-privacy regulations and Kuwait's e-transactions and cybercrime laws",
+    services: [
+      {
+        slug: "software-development-company-kuwait",
+        title: "Custom Software Development Kuwait",
+        desc: "Enterprise ERPs, logistics systems, and cloud platforms built for Kuwaiti businesses.",
+        searchQuery: "Software Development Company Kuwait City",
+      },
+      {
+        slug: "seo-company-kuwait",
+        title: "SEO Company Kuwait",
+        desc: "Native Arabic SEO, technical SEO, and local search visibility for Kuwait City.",
+        searchQuery: "SEO Company Kuwait City",
+      },
+    ],
+    regionalHighlights: [
+      {
+        title: "KNET Payment Integration",
+        desc: "Native integration with KNET, Kuwait's national payment network for card transactions.",
+      },
+      {
+        title: "CITRA-Aligned Data Handling",
+        desc: "Kuwait has no single, comprehensive data-protection statute; we align data handling to CITRA's sector-specific Data Privacy Protection Regulations (for telecom/internet providers), the E-Transactions Law and the Cybercrime Law.",
+      },
+      {
+        title: "Arabic First (RTL) Design Systems",
+        desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Kuwait market.",
+      },
+    ],
+  },
+  qa: {
+    code: "qa",
+    name: "Qatar",
+    primaryCity: "Doha",
+    flag: "🇶🇦",
+    currency: "QAR",
+    heroHeadline: "Mobile App & Software Development Company in Qatar",
+    heroSubheadline: "Engineered for Doha's enterprises, government initiatives, and Qatar National Vision 2030 megaprojects, with Arabic-first design and offshore cost efficiency.",
+    metaTitle: "Software & Mobile App Development Qatar | Konsilience",
+    metaDescription: "Software & mobile app development company for Qatar. NAPS, Fawran, and Qatar PDPPL compliant engineering delivering at offshore cost efficiency.",
+    tagline: "Powering Qatar National Vision 2030 with senior offshore engineering talent.",
+    timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
+    costAdvantage: "a strong cost advantage over local Doha IT consultancies and European contractors",
+    complianceNote: "Qatar PDPPL (Law No. 13 of 2016) aligned engineering",
+    services: [
+      {
+        slug: "mobile-app-development-company-doha",
+        title: "Mobile App Development Company Doha",
+        desc: "Arabic-first iOS, Android, and cross-platform apps built for Qatar's consumer and enterprise markets.",
+        searchQuery: "Mobile App Development Company Doha Qatar",
+      },
+      {
+        slug: "software-development-company-qatar",
+        title: "Custom Software Development Qatar",
+        desc: "Enterprise ERPs, logistics systems, and cloud platforms built for Qatar's industrial and government scale.",
+        searchQuery: "Software Development Company Doha Qatar",
+      },
+      {
+        slug: "seo-company-qatar",
+        title: "SEO Company Qatar",
+        desc: "Native Arabic SEO, technical SEO, local search in Doha, and AI-search visibility (GEO).",
+        searchQuery: "SEO Company Doha Qatar",
+      },
+    ],
+    regionalHighlights: [
+      {
+        title: "NAPS & Fawran Payment Integration",
+        desc: "Native integration with Qatar's national card switch (NAPS) and the Qatar Central Bank's Fawran instant-payment service.",
+      },
+      {
+        title: "Qatar PDPPL Alignment",
+        desc: "Data handling designed to Law No. 13 of 2016, the Personal Data Privacy Protection Law, including lawful processing, retention and cross-border transfer controls.",
+      },
+      {
+        title: "Qatar National Vision 2030 Fit",
+        desc: "Engineering aligned to Qatar's digital-economy diversification goals under the National Vision 2030 and the Third Financial Sector Strategy.",
+      },
+      {
+        title: "Arabic First (RTL) Design Systems",
+        desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Doha market.",
       },
     ],
   },
@@ -704,6 +927,69 @@ export const regionalServicesList: RegionalService[] = [
         a: "You retain ownership of your source code, design files, databases, and intellectual property, assigned under a legally binding contract with standard NDA protections.",
       },
     ],
+    arabic: {
+      h1: "شركة تطوير تطبيقات الجوال في دبي، الإمارات العربية المتحدة",
+      metaTitle: "شركة تطوير تطبيقات الجوال في دبي، الإمارات | Konsilience",
+      metaDescription: "شركة تطوير تطبيقات الجوال في دبي، الإمارات العربية المتحدة. نبني تطبيقات iOS و Android و Flutter مخصّصة متوافقة مع UAE PASS و Telr وقانون حماية البيانات الشخصية في دبي.",
+      eyebrow: "دبي • استوديو تطوير تطبيقات الجوال في الإمارات",
+      tagline: "هندسة تطبيقات جوال استهلاكية ومؤسسية متطورة للشركات الناشئة الأسرع نموًا في دبي والجهات الحكومية.",
+      heroStats: [
+        ["متوافق مع", "قانون حماية البيانات في دبي"],
+        ["90 دقيقة", "فرق التوقيت (الإمارات مقابل الهند)"],
+        ["تكلفة أقل", "مقارنة بالوكالات المحلية"],
+        ["ملكية كاملة", "للكود المصدري والملكية الفكرية"],
+      ],
+      whyChooseUsTitle: "لماذا تختار الشركات في دبي Konsilience بدلًا من وكالات التقنية المحلية",
+      whyChooseUsPoints: [
+        {
+          title: "بدون تعاقد من الباطن — مهندسون كبار فقط",
+          text: "العديد من وكالات دبي تفرض أسعارًا مرتفعة (أكثر من 200 درهم بالساعة) وتُسند التنفيذ فعليًا لجهات خارجية. مع Konsilience، تعمل مباشرة مع مهندسي البرمجيات ومطوري تطبيقات الجوال كبار الخبرة (أكثر من 8 سنوات خبرة).",
+        },
+        {
+          title: "إتقان كامل للغة العربية من اليمين إلى اليسار (RTL) مع الإنجليزية",
+          text: "نصمم تطبيقات جوال عربية أصيلة ثقافيًا، مع ترتيب تنقل معكوس، وخطوط عربية مخصصة، وتبديل فوري بين اللغتين دون أي كسر في التصميم.",
+        },
+        {
+          title: "إتقان UAE PASS وبوابات الدفع الإقليمية",
+          text: "تكامل جاهز للإنتاج مع الهوية الرقمية البيومترية UAE PASS، وشركات الدفع Network International وTelr وPayTabs، ومنظومة الدفع الحكومية الذكية في دبي.",
+        },
+        {
+          title: "تزامن توقيت 90 دقيقة فقط (توقيت الخليج مقابل توقيت الهند)",
+          text: "الفارق الزمني بين دبي والهند لا يتجاوز 90 دقيقة، ما يمنح فريقكم في الإمارات ومهندسينا يوم عمل متطابق بنسبة 95% لاجتماعات Slack المباشرة، والمتابعات اليومية، وعروض السبرنت السريعة.",
+        },
+      ],
+      deliverablesTitle: "مخرجات هندسة تطبيقات الجوال الكاملة",
+      deliverables: [
+        { title: "تطوير تطبيقات iOS وAndroid الأصلية", desc: "تطبيقات عالية الأداء بلغتي Swift وKotlin، مبنية للاستفادة الكاملة من إمكانيات أجهزة Apple وGoogle." },
+        { title: "Flutter وReact Native متعددة المنصات", desc: "تطبيقات بقاعدة كود واحدة تقدّم أداءً أصليًا بمعدل 60 إطارًا في الثانية على iOS وAndroid، بتكلفة أقل بنسبة 40%." },
+        { title: "تكامل الهوية البيومترية UAE PASS", desc: "مصادقة سلسة للمواطنين والمقيمين باستخدام واجهة برمجة الهوية الرقمية الموحّدة UAE PASS الرسمية والتوقيع الرقمي." },
+        { title: "هندسة بوابات دفع آمنة", desc: "معالجة مدفوعات متوافقة مع معيار PCI-DSS لشركات Network International وTelr وApple Pay وGoogle Pay وPayBy." },
+      ],
+      complianceBadge: "متوافق مع قانون حماية البيانات في دبي وUAE PASS",
+      complianceList: [
+        { title: "قانون حماية البيانات الشخصية في الإمارات (PDPL)", desc: "الالتزام الصارم بالمرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن معالجة البيانات الشخصية، وتتبع الموافقات، والتشفير المحلي." },
+        { title: "مركز دبي للأمن الإلكتروني (DESC)", desc: "توافق معماري مع إرشادات لائحة أمن المعلومات في دبي (ISR) وبروتوكولات أمن الحوسبة السحابية." },
+        { title: "معالجة مدفوعات بمستوى PCI-DSS الأول", desc: "تدفقات معاملات مشفّرة بالكامل تضمن عدم وصول أي بيانات بطاقة ائتمان غير مشفّرة إلى خوادمكم." },
+      ],
+      faqs: [
+        {
+          q: "كم تبلغ تكلفة تطوير تطبيق جوال في دبي مع Konsilience؟",
+          a: "يتراوح سعر تطبيق جوال جاهز للإنتاج مع Konsilience عادةً بين 35,000 و95,000 درهم إماراتي (9,500 إلى 26,000 دولار أمريكي)، حسب تعقيد الميزات والتكاملات (مثل UAE PASS أو بوابات الدفع) والبنية التحتية الخلفية. تطلب الوكالات المحلية في دبي عادةً ما بين 90,000 و250,000 درهم لنفس النطاق بالضبط.",
+        },
+        {
+          q: "كيف يتم التنسيق مع فريقكم في دبي؟",
+          a: "الفارق الزمني بين دبي (توقيت الخليج UTC+4) ومركز التطوير لدينا في الهند (UTC+5:30) لا يتجاوز 90 دقيقة فقط. نتعاون معكم مباشرة طوال يوم العمل عبر قنوات Slack مخصّصة، ولوحات Jira، واجتماعات Google Meet اليومية. وللمحطات المعمارية المهمة، تزور قيادتنا دبي أيضًا.",
+        },
+        {
+          q: "هل يمكنكم تطبيق UAE PASS ودعم اللغة العربية من اليمين إلى اليسار (RTL)؟",
+          a: "نعم. جميع مشاريعنا في دبي والإمارات مصمَّمة منذ اليوم الأول بقدرات ثنائية اللغة (عربي/إنجليزي) ودعم أصيل لتخطيط RTL. كما نتولى التكامل التقني الكامل مع بيئتي UAE PASS التجريبية والإنتاجية.",
+        },
+        {
+          q: "من يملك الملكية الفكرية والكود المصدري؟",
+          a: "تحتفظون بملكية الكود المصدري، وملفات التصميم، وقواعد البيانات، والملكية الفكرية، المنصوص عليها في عقد ملزم قانونيًا مع حماية اتفاقية عدم إفصاح (NDA) قياسية.",
+        },
+      ],
+    },
   },
   {
     countryCode: "ae",
@@ -943,6 +1229,14 @@ export const regionalServicesList: RegionalService[] = [
         q: "Do you build bilingual English and Arabic websites?",
         a: "Yes. Bilingual engineering is one of our core competencies. We implement clean i18n architectures with automatic RTL (right-to-left) CSS mirroring and localized typography.",
       },
+      {
+        q: "How much does a website cost in Dubai?",
+        a: "Market-typical ranges for a Dubai web build commonly run from roughly AED 30,000 for a CMS-based site to AED 300,000+ for a custom, headless-architecture web application — these are market-typical figures, not a Konsilience quote. We scope and price each build to your actual requirements before work starts.",
+      },
+      {
+        q: "What support do you offer after the site launches?",
+        a: "We offer post-launch support with monitoring, bug fixes, and incremental improvements, so the site keeps working well after go-live rather than being left as a one-time deliverable.",
+      },
     ],
   },
   {
@@ -1042,6 +1336,14 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "How well do your AI models understand Arabic?",
         a: "We work directly with Arabic-optimized foundation models (including Jais and fine-tuned Falcon/Llama models) and apply specialized tokenization to accurately process both Modern Standard Arabic (MSA) and Gulf Arabic nuances.",
+      },
+      {
+        q: "Who maintains and fine-tunes the AI system after launch?",
+        a: "We offer ongoing support to monitor model performance and refine prompts, retrieval data, and fine-tuning as usage patterns shift, so the system doesn't drift or degrade after go-live.",
+      },
+      {
+        q: "How fast can you move from pilot to production deployment?",
+        a: "Timeline depends on integration complexity and your approval processes. We scope a realistic pilot-to-production timeline with you up front, with clear milestones, rather than quoting a generic figure that doesn't account for your specific systems.",
       },
     ],
   },
@@ -2154,7 +2456,61 @@ export const regionalServicesList: RegionalService[] = [
         q: "Can you integrate Nafath and Mada into our mobile app?",
         a: "Yes. We have direct experience integrating both Nafath for unified national identity verification and Mada (via Moyasar, PayTabs, or Checkout.com) for secure domestic card acquiring.",
       },
+      {
+        q: "How much does it cost to build a mobile app in Saudi Arabia?",
+        a: "Published market guides for KSA mobile app builds commonly range from roughly SAR 90,000 for a focused MVP to SAR 400,000+ for a complex, multi-integration enterprise app — but those are market-typical figures, not a Konsilience quote. We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts.",
+      },
+      {
+        q: "Can you host our app's backend in Saudi data centers?",
+        a: "Yes. Where data residency applies, we deploy to local Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud) rather than defaulting to a region outside the Kingdom.",
+      },
     ],
+    arabic: {
+      h1: "شركة تطوير تطبيقات الجوال في المملكة العربية السعودية",
+      metaTitle: "شركة تطوير تطبيقات الجوال في السعودية | Konsilience",
+      metaDescription: "شركة تطوير تطبيقات الجوال في المملكة العربية السعودية. نهندس تطبيقات iOS وAndroid وFlutter مخصّصة متوافقة مع مدى وSTC Pay ونفاذ وقانون حماية البيانات السعودي.",
+      eyebrow: "المملكة العربية السعودية • استوديو تطبيقات رؤية 2030",
+      tagline: "هندسة تطبيقات جوال استهلاكية ومؤسسية باللغة العربية أولًا، مبنية لدعم الاقتصاد الرقمي لرؤية المملكة 2030.",
+      heroStats: [
+        ["متوافق مع", "قانون حماية البيانات السعودي وضوابط الهيئة الوطنية للأمن السيبراني"],
+        ["2.5 ساعة", "فرق التوقيت مع الهند"],
+        ["تكلفة أقل", "مقارنة بالاستوديوهات المحلية"],
+        ["إتقان كامل", "للعربية RTL ونفاذ"],
+      ],
+      whyChooseUsTitle: "لماذا تختار الشركات السعودية Konsilience لتطبيقات الجوال",
+      whyChooseUsPoints: [
+        {
+          title: "إتقان أصيل للغة العربية من اليمين إلى اليسار (RTL)",
+          text: "نصمم تطبيقات جوال عربية أصيلة ثقافيًا، مع ترتيب تنقل معكوس، وخطوط عربية مخصصة، وتبديل فوري بين اللغتين دون أي كسر في التصميم.",
+        },
+        {
+          title: "تكامل مع مدى وSTC Pay وميسر ونفاذ",
+          text: "تكاملات جاهزة للإنتاج مع منصة الهوية الوطنية السعودية (نفاذ) وأبرز طرق الدفع بما فيها بطاقات مدى وSTC Pay.",
+        },
+        {
+          title: "فارق توقيت 2.5 ساعة فقط (توقيت السعودية مقابل الهند)",
+          text: "الفارق الزمني بين الرياض (توقيت السعودية) والهند لا يتجاوز 2.5 ساعة، ما يمنح فريقكم أكثر من 6 ساعات عمل مشترك مباشر يوميًا.",
+        },
+      ],
+      deliverablesTitle: "مخرجات منتجات الجوال السعودية",
+      deliverables: [
+        { title: "تطبيقات iOS (Swift) وAndroid (Kotlin) الأصلية", desc: "تطبيقات عالية الأداء مبنية لأجهزة Apple وGoogle." },
+        { title: "Flutter وReact Native متعددة المنصات", desc: "تطبيقات بقاعدة كود واحدة بأداء أصلي وتكاليف صيانة أقل بنسبة 40%." },
+        { title: "تكامل الهوية الرقمية نفاذ", desc: "مصادقة للمواطنين والمقيمين باستخدام الهوية الرقمية الوطنية السعودية." },
+        { title: "الدفع عبر مدى وSTC Pay", desc: "معالجة مدفوعات متوافقة مع معيار PCI لبطاقات مدى والمحافظ الرقمية." },
+      ],
+      complianceBadge: "متوافق مع قانون حماية البيانات السعودي وضوابط الهيئة الوطنية للأمن السيبراني",
+      complianceList: [
+        { title: "قانون حماية البيانات الشخصية السعودي (PDPL)", desc: "التزام كامل بأنظمة حماية البيانات الشخصية في المملكة والتشفير المحلي." },
+        { title: "ضوابط الأمن السيبراني الأساسية (ECC)", desc: "توافق معماري مع ضوابط الهيئة الوطنية للأمن السيبراني." },
+      ],
+      faqs: [
+        {
+          q: "هل يمكنكم دمج نفاذ ومدى في تطبيق الجوال الخاص بنا؟",
+          a: "نعم. لدينا خبرة مباشرة في دمج كل من نفاذ للتحقق الموحّد من الهوية الوطنية، ومدى (عبر Moyasar أو PayTabs أو Checkout.com) لقبول بطاقات الدفع المحلية بأمان.",
+        },
+      ],
+    },
   },
   {
     countryCode: "sa",
@@ -2222,6 +2578,14 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "Do you support ZATCA Phase 2 e-invoicing integration?",
         a: "Yes. We engineer compliant ZATCA Phase 2 e-invoicing workflows with cryptographic stamp generation, XML generation, and direct API clearance with the ZATCA portal.",
+      },
+      {
+        q: "How much does custom software development cost in Saudi Arabia?",
+        a: "Market-typical ranges for a KSA custom software build commonly run from roughly SAR 150,000 for a focused MVP to SAR 500,000+ for an enterprise platform — these are market-typical figures, not a Konsilience quote. We give you a transparent SAR estimate scoped to your actual requirements before work starts.",
+      },
+      {
+        q: "What ongoing support do you provide after launch?",
+        a: "We offer tiered post-launch support with monitoring, incident response, and continuous improvement, so the platform keeps working and evolving after go-live rather than being handed over and forgotten.",
       },
     ],
   },
@@ -2298,6 +2662,14 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "How does the contract and billing work for Saudi companies?",
         a: "We bill on a simple monthly invoice in SAR or USD. There are no recruitment fees or hidden charges, and you retain intellectual property ownership.",
+      },
+      {
+        q: "How do you vet developers before they join our project?",
+        a: "Every engineer goes through technical screening (coding assessment, system-design discussion) and a review of relevant project experience before being proposed to a client. You see their profile and can interview them directly before committing.",
+      },
+      {
+        q: "Can we interview developers first, and what if one isn't the right fit?",
+        a: "Yes, you interview and approve every developer before they start working on your project — nobody is assigned without your sign-off. If a fit issue comes up after the engagement begins, raise it with your point of contact and we work through a resolution with you.",
       },
     ],
   },
@@ -2536,6 +2908,14 @@ export const regionalServicesList: RegionalService[] = [
         q: "What ad channels perform best for consumer brands in Dubai?",
         a: "In the UAE, a multi-channel mix of Instagram/Meta, TikTok, and Snapchat paired with high-intent Google Search captures both spontaneous social discovery and active intent.",
       },
+      {
+        q: "How much does a digital marketing retainer cost in Dubai?",
+        a: "Market-typical monthly retainers in Dubai commonly range from roughly AED 10,000 to AED 50,000+ depending on channel mix and ad spend managed — these are market-typical figures, not a Konsilience quote. We scope a retainer to your goals and budget rather than a fixed package.",
+      },
+      {
+        q: "Who owns our ad accounts and data if we switch agencies?",
+        a: "You do. Ad accounts, pixels, and campaign data are set up under your ownership from day one, so you keep full control and portability if you ever change agencies.",
+      },
     ],
   },
   {
@@ -2619,6 +2999,14 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "Do you optimize for Arabic search keywords?",
         a: "Yes. We conduct extensive native Arabic search research to account for regional dialect nuances, Arabic search intent, and dual-language URL structures.",
+      },
+      {
+        q: "How much does SEO cost in Dubai?",
+        a: "Market-typical monthly SEO retainers in Dubai commonly range from roughly AED 5,000 to AED 20,000+ depending on competitiveness and scope — these are market-typical figures, not a Konsilience quote. We scope a plan to your specific keywords and market before quoting.",
+      },
+      {
+        q: "What happens in the first 90 days of an SEO engagement?",
+        a: "The first phase focuses on technical foundations — fixing crawlability, indexation, and on-page issues — and early content/keyword work. Competitive commercial terms and durable first-page rankings typically build over the following months as authority strengthens, not instantly.",
       },
     ],
   },
@@ -3046,6 +3434,14 @@ export const regionalServicesList: RegionalService[] = [
         q: "Do you write native Saudi Arabic copy?",
         a: "Yes. Our linguists and copywriters produce culturally resonant Saudi Arabic that reflects local idioms and consumer preferences.",
       },
+      {
+        q: "How much does a digital marketing retainer cost in Saudi Arabia?",
+        a: "Market-typical monthly retainers in Saudi Arabia commonly range from roughly SAR 10,000 to SAR 50,000+ depending on channel mix and ad spend managed — these are market-typical figures, not a Konsilience quote. We scope a retainer to your goals and budget rather than a fixed package.",
+      },
+      {
+        q: "Who owns our ad accounts and data if we switch agencies?",
+        a: "You do. Ad accounts, pixels, and campaign data are set up under your ownership from day one, so you keep full control and portability if you ever change agencies.",
+      },
     ],
   },
   // --- DE: DIGITAL MARKETING GERMANY ---
@@ -3133,6 +3529,1248 @@ export const regionalServicesList: RegionalService[] = [
       },
     ],
   },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "fintech-app",
+    serviceSlug: "fintech-app-development-saudi-arabia",
+    h1: "Fintech App Development Company in Saudi Arabia",
+    metaTitle: "Fintech App Development Company Saudi Arabia | Konsilience",
+    metaDescription: "SAMA-aware, Sharia-ready fintech app development for Saudi Arabia — wallets, BNPL and open banking built to the PDPL, with mada, SADAD, sarie and Nafath integration.",
+    eyebrow: "Saudi Arabia • SAMA-Aware Fintech Engineering",
+    tagline: "Digital wallets, BNPL, and open-banking platforms engineered for Saudi Arabia — built around SAMA's licensing path, the PDPL, and Sharia-compliant architecture.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Built to", "SAMA rules & KSA PDPL"],
+      ["Sharia-ready", "financial architecture"],
+      ["mada · SADAD · sarie", "· Nafath integration"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "250 - 450 SAR/hr",
+      konsilienceRate: "90 - 140 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus compliance-integration premiums",
+        "SAMA/PDPL work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Saudi Fintechs and Banks Partner with Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "We Build to SAMA's Requirements, Not Around Them",
+        text: "We engineer wallets, BNPL, and open-banking products to satisfy the Saudi Central Bank's rules and support your licensing or Regulatory Sandbox journey — the compliance architecture is designed in, not bolted on.",
+      },
+      {
+        title: "Sharia-Compliant Financial Architecture by Design",
+        text: "We structure lending and BNPL flows to avoid riba, using Murabaha/Tawarruq-style models and compliant late-fee handling, ready for your Sharia board's review.",
+      },
+      {
+        title: "Real KSA Payment-Rail & eKYC Integration",
+        text: "mada, SADAD, sarie instant payments, STC Pay, and gateways like HyperPay, Geidea and Moyasar — plus Nafath SSO and Yakeen identity verification wired into onboarding.",
+      },
+      {
+        title: "PDPL-First Data Engineering with KSA Hosting",
+        text: "Architectures designed for data residency in Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud) with consent, audit and breach-notification controls aligned to the PDPL.",
+      },
+    ],
+    deliverablesTitle: "Saudi Fintech Solutions We Build",
+    deliverables: [
+      { title: "Digital Wallets (STC Pay-style)", desc: "Stored-value wallets with mada/SADAD top-up, P2P transfer, and sarie instant settlement.", icon: "credit-card" },
+      { title: "BNPL & Consumer Finance (Tamara/Tabby-style)", desc: "Sharia-compliant instalment engines with eligibility, late-fee and settlement logic built to SAMA's BNPL rules.", icon: "layers" },
+      { title: "Digital Bank & Neobank Cores", desc: "Account, ledger, and payments cores with KYC onboarding and open-banking connectivity.", icon: "database" },
+      { title: "SME Lending & Remittance Apps", desc: "Underwriting workflows, disbursement, and cross-border remittance rails for Saudi businesses.", icon: "chart" },
+      { title: "Open-Banking Aggregation", desc: "Account-information and payment-initiation flows against SAMA's Open Banking Framework and the Open Banking Lab.", icon: "cloud" },
+    ],
+    complianceBadge: "Built to SAMA rules & KSA PDPL",
+    complianceList: [
+      { title: "SAMA Regulatory Alignment", desc: "Products engineered to the Saudi Central Bank's payment, finance and open-banking rules, with support through the Regulatory Sandbox and licensing path." },
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Data-residency, consent, breach-notification and SDAIA registration controls designed into the platform." },
+      { title: "Sharia Compliance", desc: "Riba-free product structures ready for your Sharia board's certification." },
+      { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Security architecture aligned to the National Cybersecurity Authority's controls." },
+    ],
+    localIntegrations: [
+      { title: "mada & SADAD", text: "National card scheme and bill-payment rails for cards, top-ups and biller onboarding." },
+      { title: "sarie Instant Payments", text: "Real-time transfers, including mobile-number-as-IBAN aliasing for wallets." },
+      { title: "STC Pay & Gateways", text: "Wallet interoperability plus HyperPay, Geidea and Moyasar payment gateways." },
+      { title: "Nafath & Yakeen eKYC", text: "National-identity SSO and identity verification wired into onboarding and AML checks." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "Go", "PostgreSQL", "Kafka", "Kubernetes", "AWS (Riyadh)", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do I need a SAMA licence to launch a fintech app in Saudi Arabia?",
+        a: "Usually yes — depending on the product. Payments, BNPL/consumer finance and open-banking services are licensed by the Saudi Central Bank (SAMA), and new entrants often start in SAMA's Regulatory Sandbox. We build your product to meet those requirements and support you through the sandbox and licensing process; the licence itself is held by you, the operator.",
+      },
+      {
+        q: "Does the PDPL require hosting data inside Saudi Arabia?",
+        a: "Saudi Arabia's Personal Data Protection Law sets data-residency, consent and cross-border-transfer rules, and financial data is treated sensitively. We default to Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud) and design consent, audit and breach-notification controls to the PDPL, with SDAIA registration where required.",
+      },
+      {
+        q: "How do you make a BNPL or lending app Sharia-compliant?",
+        a: "We avoid interest (riba) by structuring the product around compliant models such as Murabaha or Tawarruq, handle late fees without them becoming interest, and keep the flows ready for your Sharia board's review and certification.",
+      },
+      {
+        q: "Can you build an app like STC Pay or Tamara for the Saudi market?",
+        a: "Yes — a wallet like STC Pay or a BNPL product like Tamara/Tabby, with genuine KSA rails (mada, SADAD, sarie), Nafath onboarding, Sharia-compliant structure, and an architecture built to SAMA's rules. We scope and price each build to your feature set rather than a fixed template.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Fintech in Saudi Arabia: Regulation Is the Hard Part",
+      paragraphs: [
+        "Saudi Arabia's fintech sector has grown rapidly under the National Fintech Strategy within Vision 2030, with the Saudi Central Bank (SAMA) moving BNPL, payments and open banking from its Regulatory Sandbox into formal licensing. For a founder or bank, the engineering is rarely the blocker — the hard part is building a product that satisfies SAMA's rules, the PDPL, and Sharia requirements from day one, rather than retrofitting them after a failed review.",
+        "That is where an offshore partner who designs the compliance architecture in advance saves the most time. AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close collaboration a regulated build needs. We engage under a service agreement with full IP assignment, billed in SAR or USD.",
+      ],
+    },
+    deepDive: [
+      {
+        heading: "The SAMA Licensing & Sandbox Path",
+        body: [
+          "Which Saudi Central Bank track you need depends on the product. Payment services (wallets, acquiring) and consumer finance / BNPL each have their own SAMA licensing rules, while open-banking providers are licensed under SAMA's Open Banking Framework — formal licensing of which began in 2026, with Lean Technologies as the first Major Payment Institution licensee. Many new entrants start in SAMA's Regulatory Sandbox to test a live product under supervision before a full licence.",
+          "We build with that path in mind: the product is architected to the relevant rulebook, instrumented for the reporting SAMA expects, and documented so your licensing or sandbox application is straightforward. We are your engineering partner, not the licence holder — the authorisation sits with you as the operator.",
+        ],
+      },
+      {
+        heading: "PDPL Compliance for Fintech",
+        body: [
+          "Saudi Arabia's Personal Data Protection Law, enforced by SDAIA, governs how personal and financial data is collected, stored and transferred. For fintech that means data-residency and localisation decisions, explicit consent, breach-notification processes, controls on cross-border transfer, and SDAIA registration where applicable.",
+          "We design these in from the first sprint: data kept in Saudi cloud regions by default, consent and audit trails at the data layer, and a documented posture you can show to SAMA and SDAIA — not a 'PDPL-ready' label with nothing behind it.",
+        ],
+      },
+      {
+        heading: "Integrating Saudi Payment Rails",
+        body: [
+          "Naming mada and SADAD is easy; integrating them properly is the work. We handle card and top-up flows through mada, biller onboarding and bill payments through SADAD, and real-time transfers through sarie — including mobile-number-as-IBAN aliasing for wallet experiences. Where you need a gateway or wallet interoperability, we integrate STC Pay, HyperPay, Geidea or Moyasar.",
+          "Each rail has its own sandbox access, certification and settlement reality, which we plan for in the delivery timeline rather than discovering late.",
+        ],
+      },
+      {
+        heading: "Nafath & Yakeen Onboarding (eKYC)",
+        body: [
+          "Saudi fintech onboarding runs on national identity. We integrate Nafath single-sign-on for authentication and Yakeen for identity verification, wiring them into your KYC/AML onboarding so a user can be verified against government records rather than manual document checks. Per-verification costs are a real line item we help you plan for.",
+        ],
+      },
+      {
+        heading: "Sharia-Compliant Architecture",
+        body: [
+          "A compliant Saudi lending or BNPL product cannot charge interest (riba). We structure the financial logic around accepted models — Murabaha (cost-plus) or Tawarwuq-style arrangements — and handle late payments through compliant fee structures rather than interest. The product is built so your Sharia board can review the actual flows and certify them. Most generic development shops skip this entirely; for a KSA fintech it is central, not optional.",
+        ],
+      },
+      {
+        heading: "What a Saudi Fintech Build Typically Costs",
+        body: [
+          "Published market guides for KSA fintech builds commonly range from roughly SAR 150,000 for a focused MVP to SAR 500,000+ for an enterprise-grade platform — but those are market-typical figures, not a Konsilience quote, and vendor cost tables are often inconsistent. The honest answer is that cost is driven by specifics: the SAMA integration and reporting your licence class requires, PDPL data-residency, the Sharia-compliance layer, the number of payment rails, and Nafath/Yakeen verification volumes.",
+          "We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts, rather than a headline number that changes once compliance is added. Share your product and target licence and we will map it to a realistic cost and timeline.",
+        ],
+      },
+    ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "healthcare-app",
+    serviceSlug: "healthcare-app-development-saudi-arabia",
+    h1: "Healthcare & Telemedicine App Development in Saudi Arabia",
+    metaTitle: "Healthcare App Development Saudi Arabia | Konsilience",
+    metaDescription: "Telemedicine & healthcare app development for Saudi Arabia — built to MoH and SFDA rules, PDPL-compliant, with Nphies, Wasfaty, Sehhaty and Nafath integration.",
+    eyebrow: "Saudi Arabia • MoH/SFDA-Aware Health Engineering",
+    tagline: "Telemedicine, e-pharmacy and hospital platforms engineered for Saudi Arabia — built to MoH and SFDA requirements, the PDPL, and the national health systems.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Built to", "MoH, SFDA & KSA PDPL"],
+      ["Nphies · Wasfaty", "· Sehhaty integration"],
+      ["Nafath", "patient onboarding"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "250 - 450 SAR/hr",
+      konsilienceRate: "90 - 140 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus compliance-integration premiums",
+        "MoH/SFDA/Nphies work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Saudi Hospitals, Clinics and Health Startups Partner with Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "We Build to MoH & SFDA Requirements, Not Around Them",
+        text: "Telemedicine entities in Saudi Arabia are licensed through the Telehealth Centre under Ministry of Health rules, and diagnostic software can fall under the SFDA's Software-as-a-Medical-Device regime. We design for both from day one rather than discovering them at review.",
+      },
+      {
+        title: "Honest on HIPAA vs KSA Reality",
+        text: "HIPAA is a US law, not the Saudi standard. We apply HIPAA-grade controls where useful, but engineer to what actually governs KSA health data: the PDPL, MoH, SFDA and the NCA — and we say so plainly instead of using HIPAA as a keyword.",
+      },
+      {
+        title: "Real National-System Integration",
+        text: "Nphies for eligibility, pre-authorisation and claims; Wasfaty for e-prescription; Sehhaty and Seha Virtual Hospital interoperability — integrated as working flows, not logos on a page.",
+      },
+      {
+        title: "PDPL-First Health Data with KSA Hosting",
+        text: "Health data is sensitive under the PDPL. We default to Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud) with consent, audit, and breach-notification controls, and SDAIA registration where required.",
+      },
+    ],
+    deliverablesTitle: "Saudi Healthcare Solutions We Build",
+    deliverables: [
+      { title: "Telemedicine / Doctor-on-Demand", desc: "Video consults, virtual waiting rooms and triage, built to the Telehealth Centre's licensing requirements.", icon: "video" },
+      { title: "E-Pharmacy & E-Prescription", desc: "Prescription fulfilment integrated with Wasfaty and pharmacy workflows.", icon: "layers" },
+      { title: "Hospital & Clinic Management (HMS)", desc: "Scheduling, EMR/EHR, billing and insurance claims via Nphies.", icon: "database" },
+      { title: "Remote Patient Monitoring & IoT", desc: "Wearable and device data pipelines for chronic-care and post-discharge monitoring.", icon: "eye" },
+      { title: "AI Symptom Checkers & Clinical Tools", desc: "AI features designed with SFDA Software-as-a-Medical-Device classification in mind where they influence diagnosis.", icon: "spark" },
+    ],
+    complianceBadge: "Built to MoH, SFDA & KSA PDPL",
+    complianceList: [
+      { title: "MoH Telehealth Licensing", desc: "Telemedicine built to the Ministry of Health's rules and the Telehealth Centre's licensing path for non-facility providers." },
+      { title: "SFDA Software-as-a-Medical-Device", desc: "Diagnostic and AI features assessed against SFDA MDS-G027 classification, with the licensing path factored into timeline and cost." },
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Sensitive-health-data handling, consent, residency, breach notification and SDAIA registration designed in." },
+      { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Security architecture aligned to the National Cybersecurity Authority's controls." },
+    ],
+    localIntegrations: [
+      { title: "Nphies", text: "National platform for insurance eligibility, pre-authorisation and claims exchange." },
+      { title: "Wasfaty", text: "National e-prescription programme for prescription fulfilment." },
+      { title: "Sehhaty & Seha Virtual Hospital", text: "Interoperability and positioning with the national patient apps and virtual-hospital services." },
+      { title: "Nafath & Absher", text: "National-identity SSO and verification for patient onboarding." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "Python", "PostgreSQL", "FHIR", "Kubernetes", "AWS (Riyadh)", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Is HIPAA required for a healthcare app in Saudi Arabia?",
+        a: "No. HIPAA is a United States law. In Saudi Arabia health data is governed by the Personal Data Protection Law (enforced by SDAIA) together with Ministry of Health, SFDA and NCA requirements. We can apply HIPAA-grade controls where they help, but we engineer to the KSA framework that actually applies.",
+      },
+      {
+        q: "Do I need SFDA approval for my health app?",
+        a: "It depends on what the app does. Software that performs a medical function such as diagnosis can fall under the SFDA's Software-as-a-Medical-Device rules (MDS-G027). We assess your features early, tell you honestly whether SFDA classification applies, and factor the path into timeline and cost.",
+      },
+      {
+        q: "How does Nphies integration work?",
+        a: "Nphies is Saudi Arabia's national platform for health-insurance exchange — eligibility checks, pre-authorisation and claims. We integrate your platform with it so eligibility and claims flow digitally rather than manually, which is essential for any app handling insured care.",
+      },
+      {
+        q: "Can you build an app like Sehhaty for the Saudi market?",
+        a: "Yes — a patient-facing telehealth or health-services app in the spirit of Sehhaty, with Nafath onboarding, Nphies/Wasfaty integration, Arabic-first UX, and an architecture built to MoH, SFDA and PDPL requirements. We scope and price each build to your feature set.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Healthcare Apps in Saudi Arabia: Compliance Is the Moat",
+      paragraphs: [
+        "Saudi Arabia's Vision 2030 Health Sector Transformation has made digital health a national priority, from the Seha Virtual Hospital — one of the world's largest — to the Sehhaty patient app and the Wasfaty e-prescription programme. For a hospital, clinic or health startup, the engineering is rarely the hard part; the hard part is building something that satisfies the Ministry of Health's telehealth rules, the SFDA's medical-device regime, and the PDPL for sensitive health data — and that genuinely talks to the national systems like Nphies.",
+        "That is exactly where a partner who designs the compliance and integration architecture up front saves the most time and rework. AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close clinical and regulatory collaboration these builds need. We engage under a service agreement with full IP assignment, billed in SAR or USD.",
+      ],
+    },
+    deepDive: [
+      {
+        heading: "The KSA Digital-Health Regulatory Map",
+        body: [
+          "Who regulates what matters more than any feature list. The Ministry of Health (MoH) governs telehealth and health-facility licensing, and a telemedicine provider that is not already a licensed health facility must be licensed through the Telehealth Centre. The SFDA regulates medical devices, including software that acts as one. SDAIA enforces the PDPL over patient data. The NCA sets cybersecurity controls. We map your specific app type to the approvals it actually needs — the clarity most competitor pages skip.",
+        ],
+      },
+      {
+        heading: "SFDA & Software as a Medical Device",
+        body: [
+          "The moment a feature influences diagnosis or treatment — an AI symptom checker, image analysis, a clinical decision tool — it can become a regulated Software-as-a-Medical-Device under the SFDA's guidance (MDS-G027), which may place it in categories similar to in-vitro diagnostic software. That changes the compliance path, documentation and timeline. We assess SaMD exposure at design time and tell you honestly whether it applies, rather than shipping a diagnostic feature that fails a later review.",
+        ],
+      },
+      {
+        heading: "PDPL for Health Data",
+        body: [
+          "Health data is among the most sensitive categories under Saudi Arabia's Personal Data Protection Law. That means explicit consent, data-residency and localisation decisions, breach-notification processes, strict access controls, and SDAIA registration where applicable. We build these in from the first sprint, defaulting to Saudi cloud regions and designing consent and audit at the data layer — a real posture you can show to a regulator, not a 'PDPL-ready' slogan.",
+        ],
+      },
+      {
+        heading: "Integrating the National Health Systems",
+        body: [
+          "A Saudi health app that cannot talk to the national systems is an island. We integrate Nphies for insurance eligibility, pre-authorisation and claims; Wasfaty for e-prescription fulfilment; and design for interoperability with Sehhaty and the Seha Virtual Hospital where relevant. We build these as working clinical and claims flows — using standards like FHIR where appropriate — not as names on a slide.",
+        ],
+      },
+      {
+        heading: "Patient Onboarding & Arabic-First UX",
+        body: [
+          "Patients onboard with national identity: we integrate Nafath single-sign-on and Absher-linked verification so a patient is identified against government records. And a Saudi health app has to feel Saudi — genuine right-to-left Arabic UX, the Hijri calendar, gender-preference options in doctor matching, and scheduling that is aware of prayer times and Ramadan. We treat this as product design, not translation.",
+        ],
+      },
+      {
+        heading: "What a Saudi Healthcare App Typically Costs",
+        body: [
+          "Published market guides for KSA healthcare builds commonly range from roughly SAR 100,000 for a focused telemedicine MVP to SAR 300,000+ for an enterprise hospital or e-pharmacy platform — but those are market-typical figures, not a Konsilience quote, and vendor cost tables are often inconsistent even within a single page. Real cost is driven by specifics: whether SFDA SaMD classification applies, the depth of Nphies and Wasfaty integration, PDPL data-residency, and the clinical scope.",
+          "We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts. Tell us what the app does clinically and we will map it to a realistic cost, timeline and regulatory path.",
+        ],
+      },
+    ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "voice-ai",
+    serviceSlug: "voice-ai-agent-development-saudi-arabia",
+    h1: "AI Voice Agent Development in Saudi Arabia",
+    metaTitle: "AI Voice Agent Development Saudi Arabia | Konsilience",
+    metaDescription: "Custom Arabic AI voice agent development for Saudi Arabia — Gulf/Khaleeji dialect tuning, telephony and CRM integration, PDPL-aligned KSA data residency and human handoff.",
+    eyebrow: "Saudi Arabia • Arabic Voice-AI Engineering",
+    tagline: "Custom Arabic AI voice agents engineered for Saudi Arabia — tuned for Gulf/Khaleeji dialect and code-switching, integrated with your telephony and CRM, PDPL-aligned with KSA data residency and human handoff. Backed by our own production voice platform, AIVA.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Tuned for", "Gulf / Khaleeji Arabic"],
+      ["Phone · IVR · WhatsApp", "voice channels"],
+      ["PDPL-aligned", "KSA data residency"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "250 - 450 SAR/hr",
+      konsilienceRate: "90 - 140 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus per-minute platform lock-in",
+        "Dialect tuning and speech-model work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Saudi Businesses Partner with Konsilience for Voice AI",
+    whyChooseUsPoints: [
+      {
+        title: "Backed by Our Own Production Voice Platform, AIVA",
+        text: "We are not reselling someone else's bot. We run AIVA (aiva.konsilience.tech), our own AI voice agent that answers calls in under a second, books appointments, takes orders, answers from a business knowledge base without inventing prices, hands off to staff, and produces post-call summaries, sentiment and analytics. Your KSA build is engineered by the team that operates a live voice product.",
+      },
+      {
+        title: "We Tune for Gulf / Khaleeji Arabic & Code-Switching",
+        text: "Spoken Arabic is not one language — Gulf, Egyptian and Levantine differ in vocabulary, phonology and rhythm, and Saudi callers routinely mix Arabic and English mid-sentence. We integrate and tune the best available regional Arabic speech models for your dialect and domain rather than shipping a generic Modern Standard Arabic bot that mishears real callers.",
+      },
+      {
+        title: "Custom Build + Integration, Not a Locked Platform",
+        text: "We build an end-to-end agent — speech recognition, language model and text-to-speech — and wire it into your actual telephony/CCaaS, CRM and helpdesk, so you own the source code and are not trapped in a per-minute SaaS you cannot extend.",
+      },
+      {
+        title: "PDPL-First with KSA Data Residency & Human Handoff",
+        text: "Voice recordings are personal data under Saudi Arabia's PDPL. We default to Saudi cloud regions, design consent, retention and audit into the pipeline, align to NCA controls and SDAIA registration where required, and always build a clean escalation path to a human agent.",
+      },
+    ],
+    deliverablesTitle: "Saudi Voice-AI Solutions We Build",
+    deliverables: [
+      { title: "Inbound Call-Centre Agent", desc: "An Arabic-speaking agent that answers 24/7, triages intent, resolves routine queries and routes the rest — built to your telephony and knowledge base.", icon: "phone" },
+      { title: "Outbound Calls & Reminders", desc: "Automated appointment reminders, confirmations, collections and follow-up campaigns with compliant opt-out handling.", icon: "bolt" },
+      { title: "Conversational IVR Automation", desc: "Replacing press-1 menus with natural Gulf-Arabic speech that understands what the caller wants and acts on it.", icon: "agent" },
+      { title: "WhatsApp & Voice Bots", desc: "Voice and messaging agents for WhatsApp Business and voice channels, so customers reach you where they already are.", icon: "chat" },
+      { title: "Customer-Support & Booking Bots", desc: "Support, booking and order-taking agents that check live availability, confirm details and send SMS confirmations.", icon: "calendar" },
+    ],
+    complianceBadge: "Built to KSA PDPL, NCA & SDAIA",
+    complianceList: [
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Voice recordings and transcripts treated as personal data, with consent, retention, residency and breach-notification controls designed in — not bolted on." },
+      { title: "KSA Data Residency", desc: "Speech, model and recording data defaulted to Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud), with in-Kingdom or on-prem options where residency is mandatory." },
+      { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Security architecture aligned to the National Cybersecurity Authority's controls for voice data and integrations." },
+      { title: "SDAIA Registration & Governance", desc: "SDAIA registration where applicable and alignment with national AI governance expectations for automated interactions." },
+    ],
+    localIntegrations: [
+      { title: "Telephony & CCaaS", text: "SIP trunks and cloud telephony/CCaaS (e.g. Twilio, Genesys, Avaya) connected so the agent answers and places real calls." },
+      { title: "CRM & Helpdesk", text: "Salesforce, HubSpot, Zendesk, Freshdesk and custom CRMs wired in so the agent reads and writes real customer context." },
+      { title: "Arabic ASR & TTS Models", text: "We integrate and tune leading Arabic speech-to-text and text-to-speech models for Gulf dialect and natural KSA voices — models we integrate, not a proprietary model we claim to own." },
+      { title: "Human-Agent Handoff", text: "Warm transfer to live staff with full call context, plus callback logging when a person is needed." },
+    ],
+    techStack: ["Python", "Node.js", "NestJS", "WebRTC", "SIP / Twilio", "LiveKit", "FastAPI", "PostgreSQL", "Redis", "Kubernetes", "AWS (Riyadh)", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Can it handle Gulf / Khaleeji dialect and Arabic-English code-switching?",
+        a: "That is the core of the work. Spoken Arabic varies widely by region, and Saudi callers mix Arabic and English mid-sentence, which generic Modern Standard Arabic models mishear. We integrate and tune the best available regional Arabic speech models for your dialect and domain vocabulary, and test against real call recordings before go-live.",
+      },
+      {
+        q: "Where is the data hosted, and is it PDPL-compliant?",
+        a: "Voice recordings and transcripts are personal data under Saudi Arabia's PDPL, which SDAIA enforces. We default to Saudi cloud regions, with in-Kingdom or on-prem deployment where residency is mandatory, and design consent, retention, access controls and breach notification into the pipeline, plus SDAIA registration where required.",
+      },
+      {
+        q: "Is this a platform I rent, or a custom build I own?",
+        a: "A custom build you own. Unlike the Arabic voice SaaS products on the market, we build the agent end-to-end and integrate it with your own telephony, CRM and systems, and you keep the source code and IP. We do operate our own voice product, AIVA, but your KSA deployment is engineered and owned by you, not locked to a per-minute platform.",
+      },
+      {
+        q: "Can the agent hand off to a human?",
+        a: "Yes. A clean escalation path is part of every build: the agent recognises when a query needs a person and performs a warm transfer with full call context to your live staff, or logs a callback request when no one is available. The AI handles volume; your team handles the cases that need judgement.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Voice AI in Saudi Arabia: Dialect Is the Hard Part",
+      paragraphs: [
+        "Saudi Arabia's Vision 2030 and the push toward AI (SDAIA, the National Strategy for Data & AI) have made Arabic voice automation a fast-growing market, with homegrown products like Lucidya, Maqsam, Ziwo, Wittify and the Hamsa/OmniOps stack all competing on Arabic dialect coverage and in-Kingdom hosting. For a contact centre, clinic, bank or retailer, the technology to answer a call is not the blocker — the hard part is an agent that actually understands Gulf/Khaleeji speech and code-switching, keeps voice data inside PDPL boundaries, and hands cleanly to a human when it should.",
+        "That is where a partner who builds and integrates the full stack — rather than renting you a generic bot — saves the most rework. We build on our own production voice platform, AIVA, so you work with a team that already operates a live voice agent. AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close iteration dialect tuning needs. We engage under a service agreement with full IP assignment, billed in SAR or USD.",
+      ],
+    },
+    deepDive: [
+      {
+        heading: "The Arabic / Khaleeji Dialect Challenge Is the Moat",
+        body: [
+          "Arabic is not one spoken language. Gulf, Egyptian, Levantine and Maghrebi varieties differ in vocabulary, phonology and rhythm — a gap often compared to Portuguese versus Spanish. On top of that sits diglossia: most training data is formal Modern Standard Arabic, which almost no one speaks in a real phone call, so a model trained on broadcast MSA starts dropping words and particles the moment a conversation turns colloquial. And Saudi callers code-switch — naming a product, drug or term in English and finishing the sentence in Arabic.",
+          "This is exactly why most generic voice bots fail in the Kingdom and why the credible competitors compete on dialect coverage. We treat dialect as the design problem, not an afterthought: we integrate and tune regional Arabic speech models for your specific dialect and domain vocabulary, and validate against your real call recordings. We tune and integrate these models — we do not claim to have trained a proprietary Arabic speech model of our own.",
+        ],
+      },
+      {
+        heading: "How We Build a Voice Agent: the ASR → LLM → TTS Pipeline",
+        body: [
+          "A voice agent is a real-time loop: speech-to-text (ASR) transcribes the caller, a language model decides what to say and which action to take, and text-to-speech (TTS) speaks the reply — all fast enough to feel like a conversation. The engineering difficulty is latency and turn-taking: every hop adds delay, and a human notices a gap of even a second, so we optimise streaming recognition, model response time and barge-in (letting the caller interrupt) to keep it natural.",
+          "We connect that loop to real telephony — SIP trunks or a CCaaS such as Twilio — so the agent answers and places genuine calls, and we ground it in your knowledge base so it answers from your real services and prices rather than inventing them. Our own product, AIVA, answers in under a second with no hold music; we bring that same real-time engineering to your KSA build.",
+        ],
+      },
+      {
+        heading: "PDPL & KSA Data Residency for Voice",
+        body: [
+          "A voice recording is personal data, and often sensitive — think a patient describing symptoms or a customer reading a card number. Saudi Arabia's Personal Data Protection Law, enforced by SDAIA, governs how that data is captured, stored, retained and transferred, and cross-border processing triggers extra obligations. Those constraints push serious deployments toward in-Kingdom or on-prem processing.",
+          "We design to that reality: speech, recordings and model data default to Saudi cloud regions, with on-prem or in-Kingdom options where residency is mandatory; consent and retention are handled at capture; and access, audit and breach-notification controls align to the PDPL and NCA, with SDAIA registration where it applies — a posture you can show a regulator, not a 'PDPL-ready' label.",
+        ],
+      },
+      {
+        heading: "Human-in-the-Loop & Escalation",
+        body: [
+          "An honest voice agent knows its limits. We build every agent with a clean escalation path: it detects low confidence, sensitive intents or an explicit request for a person, and performs a warm transfer with the full call context to your live staff — or logs a structured callback request when no one is available. Callbacks and follow-ups become a task queue your team can work, and each call produces a summary, caller sentiment and action items, so supervisors see what the AI handled and what needs a human. The goal is deflecting volume, not pretending there is no human behind it.",
+        ],
+      },
+      {
+        heading: "What Voice Agents We Build",
+        body: [
+          "We build inbound call-centre agents that answer 24/7, triage intent and resolve routine queries; outbound agents for reminders, confirmations, collections and follow-up; conversational IVR that replaces press-1 menus with natural Gulf-Arabic speech; WhatsApp and voice bots that meet customers on the channels they use; and customer-support, booking and order-taking agents that check live availability and send confirmations. Common verticals are contact centres, clinics and hospitals, restaurants and hospitality, retail and banking support — the first customer-facing functions where Arabic voice automation pays off. Each is scoped to your call volume, systems and dialect rather than a fixed template.",
+        ],
+      },
+      {
+        heading: "Honest Cost Drivers for a Saudi Voice Agent",
+        body: [
+          "Market-typical budgets for a production Arabic voice agent commonly run from roughly SAR 90,000 for a focused single-use-case pilot to SAR 400,000+ for a multi-channel, multi-integration deployment — but those are market-typical ranges, not a Konsilience quote, and vendor figures vary widely. Real cost is driven by specifics: the depth of dialect and domain tuning, call volume and concurrency, how many telephony/CRM systems we integrate, whether PDPL residency forces in-Kingdom or on-prem hosting, and ongoing per-minute speech-model and telephony usage, which is a running cost separate from the build.",
+          "We scope and price each build to your actual use case and give you a transparent SAR estimate, separating one-time engineering from ongoing usage, before work starts. Tell us the use case, call volume and dialect and we will map it to a realistic cost, timeline and residency plan.",
+        ],
+      },
+    ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "delivery-app",
+    serviceSlug: "delivery-app-development-saudi-arabia",
+    h1: "Delivery App Development Company in Saudi Arabia",
+    metaTitle: "Delivery App Development Saudi Arabia | Konsilience",
+    metaDescription: "Delivery, q-commerce and courier app development for Saudi Arabia — multi-vendor marketplaces, dark-store grocery and last-mile dispatch, built to the PDPL with mada, STC Pay and National Address integration.",
+    eyebrow: "Saudi Arabia • Courier, Q-Commerce & Multi-Vendor Delivery",
+    tagline: "Multi-vendor marketplaces, dark-store q-commerce and last-mile courier platforms engineered for Saudi Arabia — with real mada/STC Pay rails, National Address geocoding, live driver dispatch, and PDPL-first data handling.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Built to", "KSA PDPL & logistics rules"],
+      ["mada · STC Pay · Urpay", "· BNPL integration"],
+      ["Live dispatch", "routing & tracking"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "250 - 450 SAR/hr",
+      konsilienceRate: "90 - 140 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus logistics-integration premiums",
+        "Payment, maps and dispatch work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Saudi Retailers, Marketplaces and Logistics Startups Partner with Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "We Build the Hard Part — Dispatch and Last-Mile, Not Just a Menu",
+        text: "Anyone can clone a restaurant list. We engineer the logistics core: automated driver allocation, zone and geofence logic, live tracking, route optimization and real settlement — the parts that make a delivery business actually run.",
+      },
+      {
+        title: "Courier & Q-Commerce Positioning, Not Just Food",
+        text: "The food-delivery clone market is crowded with Jahez and HungerStation incumbents. We help you build where there is still room — multi-vendor marketplaces, dark-store quick-commerce, grocery and pharmacy, and peer-to-peer courier — while still supporting a food build when that is your play.",
+      },
+      {
+        title: "Real KSA Payment-Rail & Identity Integration",
+        text: "mada and Mada Pay, STC Pay, Urpay, Apple Pay and SAMA-regulated gateways, plus Tabby/Tamara BNPL and cash-on-delivery — with Nafath SSO and Iqama/Absher-based driver verification wired into onboarding.",
+      },
+      {
+        title: "PDPL-First Data Engineering with KSA Hosting",
+        text: "Customer, location and payment data designed for data residency in Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud), with consent, audit and breach-notification controls aligned to the PDPL and NCA ECC.",
+      },
+    ],
+    deliverablesTitle: "Saudi Delivery Solutions We Build",
+    deliverables: [
+      { title: "Food & Restaurant Delivery", desc: "Menu, basket and ordering with VAT-correct invoicing, restaurant onboarding and courier hand-off.", icon: "food" },
+      { title: "Grocery & Q-Commerce (Dark Store)", desc: "Dark-store inventory, batch picking, slot/instant delivery and fast fulfilment logic.", icon: "cart" },
+      { title: "Courier & Last-Mile Delivery", desc: "Peer-to-peer parcels, concierge and personal-shopping flows with proof-of-delivery.", icon: "truck" },
+      { title: "Multi-Vendor Delivery Marketplace", desc: "Many stores sharing one courier fleet — vendor dashboards, commissions, payouts and catalog management.", icon: "cloud" },
+      { title: "Driver App + Dispatch & Live Tracking", desc: "Automated driver allocation, turn-by-turn navigation, geofenced zones, surge pricing and real-time map tracking.", icon: "pin" },
+    ],
+    complianceBadge: "Built to KSA PDPL & NCA ECC",
+    complianceList: [
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Customer, location and payment data with residency, consent, breach-notification and SDAIA registration controls designed in." },
+      { title: "SAMA-Regulated Payments & PCI-DSS", desc: "Payment handled through SAMA-regulated gateways with card tokenization and PCI-DSS-aligned architecture." },
+      { title: "Saudi National Address Formatting", desc: "Deliveries built around the Saudi national addressing format and accurate geocoding, not just a map pin." },
+      { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Security architecture aligned to the National Cybersecurity Authority's controls." },
+    ],
+    localIntegrations: [
+      { title: "mada, STC Pay & BNPL", text: "mada/Mada Pay cards, STC Pay and Urpay wallets, Apple Pay, SAMA-regulated gateways, plus Tabby/Tamara BNPL and cash-on-delivery." },
+      { title: "Maps, Geocoding & National Address", text: "Google Maps or Mapbox routing and geofencing, aligned to the Saudi National Address format for reliable last-mile delivery." },
+      { title: "SMS & WhatsApp Notifications", text: "Order, dispatch and ETA updates over SMS and WhatsApp Business, with Arabic-first message templates." },
+      { title: "Driver App & Dispatch Engine", text: "Automated allocation, route optimization, live location and status milestones, with Iqama/Absher-based driver verification." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "Go", "PostgreSQL", "PostGIS", "Redis", "Kafka", "Kubernetes", "AWS (Riyadh)", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "How much does it cost to build a delivery app in Saudi Arabia?",
+        a: "Published market guides for KSA delivery builds commonly run from roughly SAR 75,000 for a focused MVP to SAR 400,000+ for an enterprise multi-vendor or q-commerce platform with live dispatch — but those are market-typical figures, not a Konsilience quote, and vendor cost tables vary widely. Real cost is driven by scope: number of apps, logistics complexity, payment rails and real-time tracking. We scope and price each build to your feature set and give you a transparent SAR estimate before work starts.",
+      },
+      {
+        q: "Do you build the driver, customer, admin and dispatch apps together?",
+        a: "Yes. A delivery business is usually four parts: a customer app, a driver/courier app, an admin and vendor dashboard, and a dispatch engine that matches orders to nearby drivers in real time. We build them as one connected system — the dispatch, routing and live-tracking layer is the part that most generic app shops under-build, and it is where we focus.",
+      },
+      {
+        q: "Can the app work offline or on a poor signal?",
+        a: "Driver apps have to survive patchy coverage. We design the courier app to queue status updates and GPS pings locally and sync when the connection returns, so a dropped signal does not lose an order or a proof-of-delivery. We treat intermittent connectivity as a design requirement, not an edge case.",
+      },
+      {
+        q: "Which payment rails and methods do you integrate?",
+        a: "The real Saudi mix: mada and Mada Pay, STC Pay and Urpay wallets, Apple Pay, SAMA-regulated gateways, BNPL via Tabby and Tamara, and cash-on-delivery where your segment still needs it — with card tokenization and a PCI-DSS-aligned architecture.",
+      },
+    ],
+    regionalContext: {
+      title: "Building a Delivery App in Saudi Arabia: Logistics Is the Moat, Not the Menu",
+      paragraphs: [
+        "Saudi Arabia has one of the world's most active on-demand delivery markets, with Jahez, HungerStation, Mrsool, Talabat, ToYou and newer entrants competing hard on speed and fees. For a new entrant, cloning a restaurant list is the easy part; the defensible business is in the logistics — dispatch, last-mile routing, dark-store q-commerce and multi-vendor operations — and in getting Saudi payments, addressing and driver onboarding genuinely right.",
+        "That is where an offshore partner who designs the dispatch and integration architecture up front saves the most time and rework. AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close collaboration a real-time logistics build needs. We engage under a service agreement with full IP assignment, billed in SAR or USD.",
+      ],
+    },
+    deepDive: [
+      {
+        heading: "The KSA Delivery Market & Where the Opportunity Is",
+        body: [
+          "Food delivery in Saudi Arabia is saturated — Jahez, HungerStation, Talabat, Mrsool and ToYou compete on razor-thin margins, and a plain 'food app like Jahez' walks into that fight on day one. The room to build is adjacent: quick-commerce from dark stores, multi-vendor marketplaces that let many stores share one courier fleet, and peer-to-peer courier in the Mrsool mould are all less crowded and lean on logistics strength rather than brand spend.",
+          "We help you pick the angle and build the operations core behind it — while still supporting a food build if that is genuinely your market.",
+        ],
+      },
+      {
+        heading: "Multi-Vendor & Q-Commerce vs Plain Food Delivery",
+        body: [
+          "A single-restaurant food app and a multi-vendor q-commerce platform are different engineering problems. Multi-vendor means vendor onboarding, per-store catalogs and pricing, commission and payout logic, and splitting a basket across stores. Q-commerce adds dark-store inventory, batch picking, slot and instant-delivery windows, and fast fulfilment SLAs that put real pressure on your dispatch layer. We build these as first-class capabilities, not a food template with a grocery skin.",
+        ],
+      },
+      {
+        heading: "Payments & Saudi Addressing Integration",
+        body: [
+          "Naming mada is easy; wiring the real Saudi payment mix is the work. We integrate mada and Mada Pay, STC Pay and Urpay wallets, Apple Pay, BNPL via Tabby and Tamara, and cash-on-delivery, through SAMA-regulated gateways with card tokenization and a PCI-DSS-aligned flow.",
+          "Last-mile reliability depends on addressing, and a map pin is not an address in Saudi Arabia. We build around the Saudi national addressing format and accurate geocoding so couriers reach the right door, paired with geofenced delivery zones and surge rules.",
+        ],
+      },
+      {
+        heading: "Driver/Dispatch, Routing & Live Tracking",
+        body: [
+          "The dispatch engine is the heart of a delivery platform. We build automated driver allocation that matches a confirmed order to the nearest available courier, geofenced zones with surge pricing, route optimization and ETA prediction, and a live map that follows an order from vendor to customer with turn-by-turn navigation.",
+          "The driver app is engineered for the road: document-based onboarding, glanceable high-contrast screens, and offline-tolerant status and GPS syncing so a dropped signal never loses an order or a proof-of-delivery.",
+        ],
+      },
+      {
+        heading: "What We Build",
+        body: [
+          "A complete delivery platform is four connected parts, and we build all of them: a customer app, a driver/courier app, an admin and vendor dashboard, and the real-time dispatch engine that ties them together. On top of that we layer the Saudi essentials — genuine right-to-left Arabic UX, local payment rails, national addressing, Nafath and Iqama/Absher verification, and PDPL-compliant data handling in Saudi cloud regions. Logistics licensing where it applies sits with you as the operator; we build the platform to fit it.",
+        ],
+      },
+      {
+        heading: "Honest Cost Drivers (Market-Typical, Not a Quote)",
+        body: [
+          "Published KSA delivery-app guides commonly range from roughly SAR 75,000 for a focused MVP to SAR 400,000+ for an enterprise multi-vendor or q-commerce platform — but those are market-typical figures, not a Konsilience quote, and vendor cost tables are often inconsistent even within a single page.",
+          "The honest drivers of cost are specifics: how many apps you need, the depth of your dispatch and routing logic, real-time tracking, the number of payment rails and BNPL providers, multi-vendor or dark-store inventory complexity, and Arabic/RTL localization. We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts.",
+        ],
+      },
+    ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "ai",
+    serviceSlug: "ai-development-company-saudi-arabia",
+    h1: "AI Development Company in Saudi Arabia",
+    metaTitle: "AI Development Company Saudi Arabia | Konsilience",
+    metaDescription: "AI development company for Saudi enterprises. We build agentic AI, generative AI/RAG, computer vision & Arabic conversational AI aligned to SDAIA and PDPL.",
+    eyebrow: "Saudi Arabia • Vision 2030 Applied AI",
+    tagline: "Custom agentic and generative AI systems engineered for Saudi enterprises — Arabic-fluent, data-resident, and aligned to SDAIA's national AI agenda under Vision 2030.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Arabic-first", "MSA & Gulf Dialect Models"],
+      ["Built to", "PDPL (SDAIA) & NCA Controls"],
+      ["Data resident", "Local KSA Cloud Regions"],
+      ["Yours", "Models, Weights & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "220 - 380 SAR/hr",
+      konsilienceRate: "90 - 130 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "PoC in 2-3 Weeks",
+    },
+    whyChooseUsTitle: "Why Saudi Enterprises Partner with Konsilience for AI Development",
+    whyChooseUsPoints: [
+      { title: "Aligned to SDAIA & Vision 2030 AI Priorities", text: "We engineer applied AI for Saudi organisations pursuing the Kingdom's national AI agenda — document intelligence, automation, and Arabic language systems that fit Vision 2030 digital-transformation mandates." },
+      { title: "Arabic Language AI Done Properly", text: "We build on Arabic-capable foundation models with specialised tokenisation for Modern Standard Arabic and Gulf dialect, so chatbots and copilots read naturally to Saudi users." },
+      { title: "Data Residency & Private Deployment", text: "Your corporate data never trains public models. We deploy inside your private VPC in local Saudi cloud regions, or via zero-retention enterprise endpoints, aligned to the PDPL and NCA cybersecurity controls." },
+      { title: "Agentic Systems, Not Just Chatbots", text: "We build autonomous agents that take real actions — querying ERPs, parsing documents, and triggering downstream workflows — beyond single-turn question answering." },
+    ],
+    deliverablesTitle: "Saudi Enterprise AI Capabilities",
+    deliverables: [
+      { title: "Agentic AI Workflows", desc: "Multi-step autonomous agents that plan, execute, and verify enterprise tasks across your systems.", icon: "bolt" },
+      { title: "Generative AI & Enterprise RAG", desc: "Retrieval-augmented generation over corporate documents, policies, and contracts using hybrid vector-keyword search.", icon: "spark" },
+      { title: "Arabic Conversational AI", desc: "Customer-facing and internal copilots fluent in Modern Standard Arabic and Gulf dialect, for text and voice channels.", icon: "chat" },
+      { title: "Computer Vision & Document OCR", desc: "Automated extraction and classification of national IDs, commercial registrations, invoices, and contracts in Arabic and English.", icon: "eye" },
+      { title: "Custom Machine Learning Models", desc: "Forecasting, classification, and recommendation models trained on your operational data and deployed to your cloud.", icon: "chart" },
+    ],
+    complianceBadge: "Built to KSA PDPL (SDAIA) & NCA Controls",
+    complianceList: [
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Data handling aligned to the PDPL enforced by SDAIA, with local tokenisation and zero-retention model endpoints." },
+      { title: "NCA Essential Cybersecurity Controls", desc: "Cybersecurity baseline controls embedded across model-serving, data pipelines, and deployment." },
+      { title: "Data Residency in KSA", desc: "Models and sensitive data kept in local Saudi cloud regions where residency is required." },
+    ],
+    localIntegrations: [
+      { title: "Arabic Foundation Models", text: "Work with Arabic-optimised open-weight and commercial foundation models for Modern Standard Arabic and Gulf dialect." },
+      { title: "Saudi Cloud Regions", text: "Deployment to AWS and Microsoft Azure Saudi Arabia regions for national data residency." },
+    ],
+    techStack: ["Python", "LangChain", "LangGraph", "Llama 3", "Anthropic", "OpenAI", "Qdrant", "PostgreSQL pgvector", "FastAPI", "Docker"],
+    caseStudies: [],
+    faqs: [
+      { q: "Will our data be used to train public AI models?", a: "Never. We deploy models inside your private VPC in Saudi cloud regions, or via zero-data-retention enterprise endpoints with end-to-end encryption, so corporate data stays under your control." },
+      { q: "How well do your AI systems handle Arabic?", a: "We build on Arabic-capable foundation models and apply specialised tokenisation to handle both Modern Standard Arabic and Gulf dialect accurately." },
+      { q: "Can you keep AI systems compliant with Saudi data regulations?", a: "Yes. We align data handling to the PDPL enforced by SDAIA and to NCA Essential Cybersecurity Controls, and keep sensitive data in local Saudi cloud regions where residency is required." },
+      { q: "Do you build agentic AI or only chatbots?", a: "Both. Beyond conversational copilots, we build autonomous agents that take real actions — querying ERP databases, extracting data from documents, and triggering downstream business workflows." },
+    ],
+    regionalContext: {
+      title: "Building Applied AI for Saudi Arabia's Vision 2030",
+      paragraphs: [
+        "Saudi Arabia has made AI a national priority through SDAIA, the Saudi Data and AI Authority, which both regulates data under the PDPL and has driven Arabic model development. For Saudi enterprises this means two practical requirements on every AI project: genuine Arabic language quality — Modern Standard Arabic and Gulf dialect, not translated English — and data handling that satisfies PDPL and NCA cybersecurity expectations.",
+        "Konsilience delivers full custom AI systems against those requirements: agentic and generative AI, enterprise RAG, computer vision, and Arabic conversational AI built on Arabic-capable foundation models. Deployments run in local Saudi cloud regions or your own private VPC where data residency applies, with zero-retention endpoints so corporate data is never used to train public models. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near end-to-end working-day overlap.",
+      ],
+    },
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "seo",
+    serviceSlug: "seo-company-saudi-arabia",
+    h1: "SEO Company in Saudi Arabia",
+    metaTitle: "SEO Company Saudi Arabia | Konsilience KSA",
+    metaDescription: "SEO company for Saudi Arabia. Rank on Google.com.sa with native Arabic keyword research, technical SEO, local SEO in Riyadh & Jeddah, and AI-search (GEO).",
+    eyebrow: "Saudi Arabia • Arabic & English Organic Search",
+    tagline: "First-page organic rankings and AI-search visibility for Saudi brands — built on native Arabic keyword research, technical SEO, and local search across Riyadh and Jeddah.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Arabic & EN", "Dual-Language Search Authority"],
+      ["Riyadh & Jeddah", "Local Map-Pack Focus"],
+      ["Technical-first", "Core Web Vitals & Crawl Health"],
+      ["GEO ready", "AI Overviews, ChatGPT & Perplexity"],
+    ],
+    rateComparison: {
+      localAgencyRate: "180 - 320 SAR/hr",
+      konsilienceRate: "75 - 120 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Monthly Milestone Deliverables",
+    },
+    whyChooseUsTitle: "Why Saudi Brands Trust Konsilience for SEO",
+    whyChooseUsPoints: [
+      { title: "Native Arabic SEO, Not Translation", text: "Arabic search depends on dialect, transliteration, and local intent — not a translated English keyword list. We research how Saudi users actually search in Arabic and build dual-language URL and content architecture around it." },
+      { title: "Technical SEO That Survives Core Updates", text: "We fix crawl bloat, indexability, JavaScript rendering, and Core Web Vitals so rankings are earned through genuine site health rather than short-lived tactics." },
+      { title: "Local SEO for Riyadh, Jeddah & Beyond", text: "Google Business Profile optimisation, local citations, and city-level landing pages to compete in the Saudi map pack across major cities." },
+      { title: "Generative Engine Optimisation (GEO)", text: "We structure entities and schema so AI search surfaces — Google AI Overviews, ChatGPT, and Perplexity — cite your brand as an authority, in both Arabic and English." },
+    ],
+    deliverablesTitle: "SEO Deliverables for Saudi Brands",
+    deliverables: [
+      { title: "Arabic & English Keyword Mapping", desc: "Native Arabic keyword and content research clustered by intent, with dual-language targeting for Google.com.sa.", icon: "search" },
+      { title: "Technical SEO & Core Web Vitals", desc: "Crawlability, indexation, rendering, and page-speed fixes that build lasting algorithmic trust.", icon: "code" },
+      { title: "Local SEO & Google Business Profile", desc: "Map-pack optimisation, citations, and city pages for Riyadh, Jeddah, and other Saudi markets.", icon: "pin" },
+      { title: "Arabic Content & On-Page SEO", desc: "Culturally grounded, RTL-correct Arabic content and metadata engineered to rank and convert.", icon: "doc" },
+      { title: "High-Authority Link Building", desc: "White-hat editorial placements and regional digital PR across reputable Gulf and global publications.", icon: "award" },
+      { title: "AI-Search Optimisation (GEO)", desc: "Structured schema and entity signals for visibility in AI Overviews, ChatGPT, and Perplexity answers.", icon: "spark" },
+    ],
+    complianceBadge: "Built to Google Search guidelines",
+    complianceList: [
+      { title: "Google Search Essentials", desc: "Strictly white-hat: no PBNs, cloaking, or spam — algorithmic best practice only." },
+      { title: "WCAG 2.2 Accessibility", desc: "Accessible heading structure, RTL layout, and contrast supporting inclusive Arabic and English experiences." },
+    ],
+    localIntegrations: [
+      { title: "Google Search Console (Google.com.sa)", text: "Precision targeting for the Saudi Arabia regional index in Arabic and English." },
+      { title: "Semrush & Ahrefs Gulf Data", text: "Localised Arabic and English search-volume tracking across Riyadh, Jeddah, and the Kingdom." },
+    ],
+    techStack: ["Next.js", "Schema.org", "Semrush", "Ahrefs", "Screaming Frog", "Google Search Console"],
+    caseStudies: [],
+    faqs: [
+      { q: "Do you do SEO in Arabic?", a: "Yes. We conduct native Arabic keyword and intent research — accounting for dialect, transliteration, and local search behaviour — and build dual-language Arabic and English content and URL structures, rather than translating an English keyword list." },
+      { q: "Can you help us rank locally in Riyadh and Jeddah?", a: "Yes. We optimise Google Business Profiles, build local citations, and create city-level landing pages to compete in the Saudi map pack across Riyadh, Jeddah, and other major cities." },
+      { q: "How long does SEO take to show results in Saudi Arabia?", a: "Technical fixes and early movement typically appear within 4 to 8 weeks. Competitive commercial terms and sustainable first-page rankings generally mature between months 3 and 6." },
+      { q: "Do you optimise for AI search like ChatGPT and AI Overviews?", a: "Yes. Through Generative Engine Optimisation we structure entities and schema so AI search surfaces — Google AI Overviews, ChatGPT, and Perplexity — can cite your brand, in both Arabic and English." },
+    ],
+    regionalContext: {
+      title: "Arabic SEO as a Distinct Discipline in Saudi Arabia",
+      paragraphs: [
+        "Ranking in Saudi Arabia is not the same as ranking in English. Arabic search depends on dialect, multiple valid transliterations of the same term, diacritics, and right-to-left layout, and Saudi users frequently mix Arabic and English in the same query. Agencies that merely translate an English keyword list miss how the market actually searches.",
+        "Konsilience treats Arabic SEO as a first-class discipline: native Arabic keyword and intent research, RTL-correct on-page content, dual-language architecture for Google.com.sa, and local optimisation for Riyadh and Jeddah — all built on sound technical SEO and extended to AI-search (GEO) visibility. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near full working-day overlap for reporting and collaboration.",
+      ],
+    },
+  },
+  {
+    countryCode: "qa",
+    countryName: "Qatar",
+    cityName: "Doha",
+    region: "Middle East / GCC",
+    serviceType: "mobile-app",
+    serviceSlug: "mobile-app-development-company-doha",
+    h1: "Mobile App Development Company in Doha, Qatar",
+    metaTitle: "Mobile App Development Company Doha | Konsilience",
+    metaDescription: "Mobile app development company for Doha and Qatar. Arabic-first iOS, Android & Flutter apps with NAPS/Fawran payments and PDPPL compliance.",
+    eyebrow: "Doha • Qatar Mobile Product Studio",
+    tagline: "Arabic-first consumer and enterprise mobile apps engineered for Doha's fast-growing digital economy under Qatar National Vision 2030.",
+    currency: "QAR",
+    currencySymbol: "QAR ",
+    heroStats: [
+      ["Built to", "Qatar PDPPL (Law 13/2016)"],
+      ["Lower cost", "vs Local Doha Agencies"],
+      ["2.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "230 - 400 QAR/hr",
+      konsilienceRate: "95 - 140 QAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus Doha office overhead",
+        "Payment and compliance work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Doha Businesses Partner with Konsilience for Mobile Apps",
+    whyChooseUsPoints: [
+      {
+        title: "Arabic-First Design for the Qatari Market",
+        text: "Right-to-left UI, Modern Standard and Gulf-dialect Arabic copy, and cultural details (Hijri calendar, prayer-time-aware scheduling) built in from the first sprint, not translated on afterward.",
+      },
+      {
+        title: "Real Qatar Payment & Identity Integration",
+        text: "NAPS card payments and the Qatar Central Bank's Fawran instant-payment service, wired into checkout and wallet flows rather than left as a logo on a slide.",
+      },
+    ],
+    deliverablesTitle: "Doha Mobile App Capabilities",
+    deliverables: [
+      { title: "Consumer & Enterprise Apps", desc: "Native iOS, Android and cross-platform apps for Qatari consumer brands and government-adjacent enterprises.", icon: "mobile" },
+      { title: "Arabic-First UX", desc: "RTL layouts, Gulf-dialect copy, and cultural scheduling details designed in from day one.", icon: "layers" },
+      { title: "Payments & Identity", desc: "NAPS and Fawran payment integration, with identity and KYC flows built to Qatar PDPPL requirements.", icon: "credit-card" },
+    ],
+    complianceBadge: "Built to Qatar PDPPL",
+    complianceList: [
+      { title: "Qatar Personal Data Privacy Protection Law", desc: "Lawful processing, data retention, and cross-border-transfer controls designed to Law No. 13 of 2016." },
+      { title: "NAPS & Fawran Payment Standards", desc: "Integration built to the Qatar Central Bank's national card and instant-payment rail requirements." },
+    ],
+    localIntegrations: [
+      { title: "NAPS & Fawran", text: "Qatar's national card switch and the Qatar Central Bank's instant-payment service, wired into checkout and wallet flows." },
+      { title: "Arabic & RTL Localization", text: "Right-to-left layouts and Gulf-dialect Arabic copy for the Doha consumer and enterprise market." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "PostgreSQL", "AWS", "Docker"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you build apps in Arabic for the Qatari market?",
+        a: "Yes. We design right-to-left layouts and write Gulf-dialect Arabic copy natively rather than translating English content, and account for cultural details like the Hijri calendar and prayer-time-aware scheduling.",
+      },
+      {
+        q: "Can you integrate NAPS and Fawran payments?",
+        a: "Yes. We integrate Qatar's national card switch (NAPS) and the Qatar Central Bank's Fawran instant-payment service into checkout, wallet and transfer flows.",
+      },
+      {
+        q: "Is the app built to Qatar's data protection law?",
+        a: "Yes. We design lawful processing, retention and cross-border-transfer controls to Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016).",
+      },
+    ],
+    regionalContext: {
+      title: "Building Mobile Apps for Qatar: Arabic and Payments Done Right",
+      paragraphs: [
+        "Qatar's digital economy is growing fast under the National Vision 2030, and Doha's consumer and enterprise app market increasingly expects Arabic-first design and local payment rails rather than a translated international app. Getting NAPS and Fawran integration right, and genuinely localising for Gulf Arabic rather than Modern Standard Arabic alone, is what separates a usable app from a generic template.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close collaboration a localized build needs. We engage under a service agreement with full IP assignment, billed in QAR or USD.",
+      ],
+    },
+  },
+  {
+    countryCode: "qa",
+    countryName: "Qatar",
+    cityName: "Doha",
+    region: "Middle East / GCC",
+    serviceType: "software",
+    serviceSlug: "software-development-company-qatar",
+    h1: "Custom Software Development Company in Qatar",
+    metaTitle: "Software Development Company Qatar | Konsilience",
+    metaDescription: "Custom software development company for Qatar. We engineer scalable ERPs, cloud platforms and SaaS architectures aligned to Qatar PDPPL.",
+    eyebrow: "Qatar • National Vision 2030 Enterprise Software",
+    tagline: "Enterprise software, cloud-native ERPs, and digital platforms engineered to support Qatar's National Vision 2030 and its diversifying economy.",
+    currency: "QAR",
+    currencySymbol: "QAR ",
+    heroStats: [
+      ["Built to", "Qatar PDPPL (Law 13/2016)"],
+      ["Lower cost", "vs Local IT Consultancies"],
+      ["2.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "230 - 400 QAR/hr",
+      konsilienceRate: "95 - 140 QAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+    },
+    whyChooseUsTitle: "Why Qatari Enterprises Partner with Konsilience for Custom Software",
+    whyChooseUsPoints: [
+      {
+        title: "Enterprise Rigor for Vision 2030 Diversification",
+        text: "We design resilient microservices and cloud-native backends for enterprises and government-adjacent entities pursuing Qatar's economic-diversification agenda.",
+      },
+      {
+        title: "Qatar PDPPL-Aligned Data Engineering",
+        text: "Lawful processing, retention and cross-border-transfer controls designed to Law No. 13 of 2016 from the first sprint.",
+      },
+    ],
+    deliverablesTitle: "Qatar Enterprise Software Capabilities",
+    deliverables: [
+      { title: "Custom Enterprise ERP & CRM", desc: "Tailored operational software replacing manual workflows with automated digital systems.", icon: "db" },
+      { title: "Multi-Tenant Cloud Platforms", desc: "Scalable SaaS platforms with role-based access, provisioning and billing.", icon: "cloud" },
+      { title: "PDPPL-Aligned Data Architecture", desc: "Data residency, consent and retention controls designed to Qatar's data protection law.", icon: "shield" },
+    ],
+    complianceBadge: "Built to Qatar PDPPL",
+    complianceList: [
+      { title: "Qatar Personal Data Privacy Protection Law", desc: "Lawful processing, retention and cross-border-transfer controls designed to Law No. 13 of 2016." },
+    ],
+    localIntegrations: [
+      { title: "NAPS & Fawran", text: "National card switch and the Qatar Central Bank's instant-payment service, for enterprise platforms that need billing or payments." },
+    ],
+    techStack: ["Node.js", "NestJS", "React", "PostgreSQL", "Redis", "Kubernetes", "AWS", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you build software aligned to Qatar's data protection law?",
+        a: "Yes. We design lawful processing, data retention and cross-border-transfer controls to Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016) from the first sprint.",
+      },
+      {
+        q: "Can you integrate Qatar's national payment rails?",
+        a: "Yes, where your platform needs payments or billing we integrate NAPS and the Qatar Central Bank's Fawran instant-payment service.",
+      },
+      {
+        q: "Do you work with Qatari government-adjacent entities?",
+        a: "Yes. We build enterprise software for private businesses and government-adjacent organisations pursuing Qatar's National Vision 2030 diversification goals.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Enterprise Software for Qatar's Vision 2030 Economy",
+      paragraphs: [
+        "Qatar's National Vision 2030 is driving economic diversification beyond hydrocarbons, and enterprises across finance, logistics and government-adjacent sectors increasingly need custom software rather than off-the-shelf tools that don't fit local workflows or compliance requirements. Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016) applies broadly to organisations operating in or targeting Qatar, so data handling has to be designed in, not bolted on.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for close collaboration. We engage under a service agreement with full IP assignment, billed in QAR or USD.",
+      ],
+    },
+  },
+  {
+    countryCode: "qa",
+    countryName: "Qatar",
+    cityName: "Doha",
+    region: "Middle East / GCC",
+    serviceType: "seo",
+    serviceSlug: "seo-company-qatar",
+    h1: "SEO Company in Qatar",
+    metaTitle: "SEO Company Qatar | Konsilience",
+    metaDescription: "SEO company for Qatar. Rank in Doha with native Arabic keyword research, technical SEO, local SEO, and AI-search (GEO) visibility.",
+    eyebrow: "Qatar • Arabic & English Organic Search",
+    tagline: "First-page organic rankings and AI-search visibility for Qatari brands — built on native Arabic keyword research, technical SEO, and local search in Doha.",
+    currency: "QAR",
+    currencySymbol: "QAR ",
+    heroStats: [
+      ["Arabic & EN", "Dual-Language Search Authority"],
+      ["Doha", "Local Map-Pack Focus"],
+      ["Technical-first", "Core Web Vitals & Crawl Health"],
+      ["GEO ready", "AI Overviews, ChatGPT & Perplexity"],
+    ],
+    rateComparison: {
+      localAgencyRate: "180 - 320 QAR/hr",
+      konsilienceRate: "75 - 120 QAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Monthly Milestone Deliverables",
+    },
+    whyChooseUsTitle: "Why Qatari Brands Trust Konsilience for SEO",
+    whyChooseUsPoints: [
+      {
+        title: "Native Arabic SEO, Not Translation",
+        text: "We research how Qatari users actually search in Gulf-dialect Arabic and build dual-language content and URL architecture around it, rather than translating an English keyword list.",
+      },
+      {
+        title: "Local SEO for Doha",
+        text: "Google Business Profile optimisation and local citations to compete in Doha's map pack.",
+      },
+    ],
+    deliverablesTitle: "SEO Deliverables for Qatari Brands",
+    deliverables: [
+      { title: "Arabic & English Keyword Mapping", desc: "Native Arabic keyword research clustered by intent, with dual-language targeting.", icon: "search" },
+      { title: "Technical SEO & Core Web Vitals", desc: "Crawlability, indexation, rendering, and page-speed fixes.", icon: "code" },
+      { title: "Local SEO & Google Business Profile", desc: "Map-pack optimisation and citations for Doha.", icon: "pin" },
+      { title: "AI-Search Optimisation (GEO)", desc: "Structured schema and entity signals for AI Overviews, ChatGPT, and Perplexity.", icon: "spark" },
+    ],
+    complianceBadge: "Built to Google Search guidelines",
+    complianceList: [
+      { title: "Google Search Essentials", desc: "Strictly white-hat: no PBNs, cloaking, or spam — algorithmic best practice only." },
+    ],
+    localIntegrations: [
+      { title: "Google Search Console", text: "Precision targeting for the Qatar regional index in Arabic and English." },
+    ],
+    techStack: ["Next.js", "Schema.org", "Semrush", "Ahrefs", "Screaming Frog", "Google Search Console"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you do SEO in Arabic for Qatar?",
+        a: "Yes. We conduct native Gulf-dialect Arabic keyword and intent research and build dual-language Arabic and English content and URL structures, rather than translating an English keyword list.",
+      },
+      {
+        q: "Can you help us rank locally in Doha?",
+        a: "Yes. We optimise Google Business Profiles and build local citations to compete in Doha's map pack.",
+      },
+      {
+        q: "How long does SEO take to show results in Qatar?",
+        a: "Technical fixes and early movement typically appear within 4 to 8 weeks. Competitive commercial terms and sustainable first-page rankings generally mature between months 3 and 6.",
+      },
+    ],
+    regionalContext: {
+      title: "Arabic SEO as a Distinct Discipline in Qatar",
+      paragraphs: [
+        "Ranking in Qatar is not the same as ranking in English. Arabic search depends on dialect, transliteration, and right-to-left layout, and Qatari users frequently mix Arabic and English in the same query. Agencies that merely translate an English keyword list miss how the market actually searches.",
+        "Konsilience treats Arabic SEO as a first-class discipline: native Arabic keyword and intent research, RTL-correct on-page content, and local optimisation for Doha — all built on sound technical SEO and extended to AI-search (GEO) visibility. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near full working-day overlap for reporting and collaboration.",
+      ],
+    },
+  },
+  {
+    countryCode: "kw",
+    countryName: "Kuwait",
+    cityName: "Kuwait City",
+    region: "Middle East / GCC",
+    serviceType: "software",
+    serviceSlug: "software-development-company-kuwait",
+    h1: "Custom Software Development Company in Kuwait",
+    metaTitle: "Software Development Company Kuwait | Konsilience",
+    metaDescription: "Custom software development company for Kuwait. We engineer scalable ERPs, cloud platforms and SaaS architectures with KNET payment integration.",
+    eyebrow: "Kuwait • Enterprise Software Engineering",
+    tagline: "Enterprise software, cloud-native ERPs, and digital platforms engineered for Kuwait's growing business and government-adjacent sectors.",
+    currency: "KWD",
+    currencySymbol: "KWD ",
+    heroStats: [
+      ["KNET", "Payment Integration"],
+      ["Lower cost", "vs Local IT Consultancies"],
+      ["2.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "230 - 400 KWD/hr",
+      konsilienceRate: "35 - 55 KWD/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus Kuwait City office overhead",
+        "Payment and compliance work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Kuwaiti Enterprises Partner with Konsilience for Custom Software",
+    whyChooseUsPoints: [
+      {
+        title: "Enterprise Rigor for Kuwait's Growing Digital Economy",
+        text: "We design resilient microservices and cloud-native backends for Kuwaiti enterprises and government-adjacent organisations digitising manual processes.",
+      },
+      {
+        title: "Honest, Correct Compliance Framing",
+        text: "Kuwait has no single comprehensive data-protection statute. We align data handling to CITRA's sector-specific Data Privacy Protection Regulations, the E-Transactions Law and the Cybercrime Law — the actual legal hooks that apply — rather than claiming a 'Kuwait PDPL' that does not exist.",
+      },
+    ],
+    deliverablesTitle: "Kuwait Enterprise Software Capabilities",
+    deliverables: [
+      { title: "Custom Enterprise ERP & CRM", desc: "Tailored operational software replacing manual workflows with automated digital systems.", icon: "db" },
+      { title: "Multi-Tenant Cloud Platforms", desc: "Scalable SaaS platforms with role-based access, provisioning and billing.", icon: "cloud" },
+      { title: "KNET Payment Integration", desc: "Card payment flows integrated with KNET, Kuwait's national payment network.", icon: "credit-card" },
+    ],
+    complianceBadge: "Aligned to CITRA & Kuwait E-Transactions Law",
+    complianceList: [
+      { title: "CITRA Data Privacy Protection Regulations", desc: "Kuwait has no comprehensive data-protection law; we align handling to CITRA's sector-specific regulation for telecom/internet-adjacent services where it applies." },
+      { title: "Kuwait E-Transactions & Cybercrime Law", desc: "Data handling and security practices aligned to Law No. 20 of 2014 and Law No. 63 of 2015." },
+    ],
+    localIntegrations: [
+      { title: "KNET", text: "Kuwait's national payment network for card transactions, integrated into checkout and billing flows." },
+    ],
+    techStack: ["Node.js", "NestJS", "React", "PostgreSQL", "Redis", "Kubernetes", "AWS", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Does Kuwait have a data protection law like PDPL?",
+        a: "Not a single comprehensive one. Kuwait's main instrument is a sector-specific regulation from CITRA (the telecom regulator) covering telecom and internet-adjacent providers, alongside the E-Transactions Law and the Cybercrime Law. We align data handling to whichever of these actually applies to your platform, rather than claiming a blanket 'Kuwait PDPL'.",
+      },
+      {
+        q: "Can you integrate KNET payments?",
+        a: "Yes. We integrate KNET, Kuwait's national payment network, into checkout, billing and subscription flows.",
+      },
+      {
+        q: "Do you build software for Kuwaiti government-adjacent organisations?",
+        a: "Yes, alongside private enterprises. We design to the data-handling and security expectations that apply to the sector in question.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Enterprise Software for Kuwait: Honest Compliance Framing Matters",
+      paragraphs: [
+        "Kuwait's digital economy is growing, and enterprises increasingly need custom software rather than off-the-shelf tools that don't fit local workflows. Unlike Saudi Arabia, the UAE or Qatar, Kuwait does not yet have a single, comprehensive data-protection law — its CITRA Data Privacy Protection Regulations apply specifically to telecom and internet-adjacent providers, with the E-Transactions Law and Cybercrime Law as the broader legal hooks. We design to whichever of these genuinely applies to your platform, rather than marketing a 'Kuwait PDPL' that doesn't exist.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for close collaboration. We engage under a service agreement with full IP assignment, billed in KWD or USD.",
+      ],
+    },
+  },
+  {
+    countryCode: "kw",
+    countryName: "Kuwait",
+    cityName: "Kuwait City",
+    region: "Middle East / GCC",
+    serviceType: "seo",
+    serviceSlug: "seo-company-kuwait",
+    h1: "SEO Company in Kuwait",
+    metaTitle: "SEO Company Kuwait | Konsilience",
+    metaDescription: "SEO company for Kuwait. Rank in Kuwait City with native Arabic keyword research, technical SEO, local SEO, and AI-search (GEO) visibility.",
+    eyebrow: "Kuwait • Arabic & English Organic Search",
+    tagline: "First-page organic rankings and AI-search visibility for Kuwaiti brands — built on native Arabic keyword research, technical SEO, and local search in Kuwait City.",
+    currency: "KWD",
+    currencySymbol: "KWD ",
+    heroStats: [
+      ["Arabic & EN", "Dual-Language Search Authority"],
+      ["Kuwait City", "Local Map-Pack Focus"],
+      ["Technical-first", "Core Web Vitals & Crawl Health"],
+      ["GEO ready", "AI Overviews, ChatGPT & Perplexity"],
+    ],
+    rateComparison: {
+      localAgencyRate: "180 - 320 KWD/hr",
+      konsilienceRate: "28 - 45 KWD/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Monthly Milestone Deliverables",
+    },
+    whyChooseUsTitle: "Why Kuwaiti Brands Trust Konsilience for SEO",
+    whyChooseUsPoints: [
+      {
+        title: "Native Arabic SEO, Not Translation",
+        text: "We research how Kuwaiti users actually search in Gulf-dialect Arabic and build dual-language content and URL architecture around it, rather than translating an English keyword list.",
+      },
+      {
+        title: "Local SEO for Kuwait City",
+        text: "Google Business Profile optimisation and local citations to compete in Kuwait City's map pack.",
+      },
+    ],
+    deliverablesTitle: "SEO Deliverables for Kuwaiti Brands",
+    deliverables: [
+      { title: "Arabic & English Keyword Mapping", desc: "Native Arabic keyword research clustered by intent, with dual-language targeting.", icon: "search" },
+      { title: "Technical SEO & Core Web Vitals", desc: "Crawlability, indexation, rendering, and page-speed fixes.", icon: "code" },
+      { title: "Local SEO & Google Business Profile", desc: "Map-pack optimisation and citations for Kuwait City.", icon: "pin" },
+      { title: "AI-Search Optimisation (GEO)", desc: "Structured schema and entity signals for AI Overviews, ChatGPT, and Perplexity.", icon: "spark" },
+    ],
+    complianceBadge: "Built to Google Search guidelines",
+    complianceList: [
+      { title: "Google Search Essentials", desc: "Strictly white-hat: no PBNs, cloaking, or spam — algorithmic best practice only." },
+    ],
+    localIntegrations: [
+      { title: "Google Search Console", text: "Precision targeting for the Kuwait regional index in Arabic and English." },
+    ],
+    techStack: ["Next.js", "Schema.org", "Semrush", "Ahrefs", "Screaming Frog", "Google Search Console"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you do SEO in Arabic for Kuwait?",
+        a: "Yes. We conduct native Gulf-dialect Arabic keyword and intent research and build dual-language Arabic and English content and URL structures, rather than translating an English keyword list.",
+      },
+      {
+        q: "Can you help us rank locally in Kuwait City?",
+        a: "Yes. We optimise Google Business Profiles and build local citations to compete in Kuwait City's map pack.",
+      },
+      {
+        q: "How long does SEO take to show results in Kuwait?",
+        a: "Technical fixes and early movement typically appear within 4 to 8 weeks. Competitive commercial terms and sustainable first-page rankings generally mature between months 3 and 6.",
+      },
+    ],
+    regionalContext: {
+      title: "Arabic SEO as a Distinct Discipline in Kuwait",
+      paragraphs: [
+        "Ranking in Kuwait is not the same as ranking in English. Arabic search depends on dialect, transliteration, and right-to-left layout, and Kuwaiti users frequently mix Arabic and English in the same query. Agencies that merely translate an English keyword list miss how the market actually searches.",
+        "Konsilience treats Arabic SEO as a first-class discipline: native Arabic keyword and intent research, RTL-correct on-page content, and local optimisation for Kuwait City — all built on sound technical SEO and extended to AI-search (GEO) visibility. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near full working-day overlap for reporting and collaboration.",
+      ],
+    },
+  },
+  {
+    countryCode: "bh",
+    countryName: "Bahrain",
+    cityName: "Manama",
+    region: "Middle East / GCC",
+    serviceType: "mobile-app",
+    serviceSlug: "mobile-app-development-company-bahrain",
+    h1: "Mobile App Development Company in Manama, Bahrain",
+    metaTitle: "Mobile App Development Company Bahrain | Konsilience",
+    metaDescription: "Mobile app development company for Bahrain. Arabic-first iOS, Android & Flutter apps with BenefitPay integration and Bahrain PDPL-aligned engineering.",
+    eyebrow: "Manama • Bahrain Mobile Product Studio",
+    tagline: "Arabic-first consumer and financial-sector mobile apps engineered for Manama, built to Bahrain's data protection law.",
+    currency: "BHD",
+    currencySymbol: "BHD ",
+    heroStats: [
+      ["Built to", "Bahrain PDPL (Law 30/2018)"],
+      ["BenefitPay", "Payment Integration"],
+      ["2.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "230 - 400 BHD/hr",
+      konsilienceRate: "35 - 55 BHD/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus Manama office overhead",
+        "Payment and compliance work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Bahraini Businesses Partner with Konsilience for Mobile Apps",
+    whyChooseUsPoints: [
+      {
+        title: "Arabic-First Design for the Bahraini Market",
+        text: "Right-to-left UI, Gulf-dialect Arabic copy, and cultural details built in from the first sprint, not translated on afterward.",
+      },
+      {
+        title: "Bahrain PDPL-Aware Data Engineering",
+        text: "Bahrain's Personal Data Protection Law (Law No. 30 of 2018) restricts transferring personal data outside the Kingdom unless the destination is on an approved list. We design data flows and hosting with that restriction in mind from day one.",
+      },
+      {
+        title: "Real BenefitPay Integration",
+        text: "BenefitPay, Bahrain's national mobile payment service, wired into checkout and wallet flows rather than left as a logo on a slide.",
+      },
+    ],
+    deliverablesTitle: "Manama Mobile App Capabilities",
+    deliverables: [
+      { title: "Consumer & Financial-Sector Apps", desc: "Native iOS, Android and cross-platform apps for Bahraini consumer brands and financial-sector businesses.", icon: "mobile" },
+      { title: "Arabic-First UX", desc: "RTL layouts and Gulf-dialect copy designed in from day one.", icon: "layers" },
+      { title: "BenefitPay & Identity", desc: "BenefitPay payment integration and identity flows designed around Bahrain's PDPL data-transfer restrictions.", icon: "credit-card" },
+    ],
+    complianceBadge: "Built to Bahrain PDPL (Law 30/2018)",
+    complianceList: [
+      { title: "Bahrain Personal Data Protection Law", desc: "Data handling, consent and cross-border-transfer controls designed to Law No. 30 of 2018, including its approved-country list for transfers outside Bahrain." },
+    ],
+    localIntegrations: [
+      { title: "BenefitPay", text: "Bahrain's national mobile payment service, integrated into checkout and wallet flows." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "PostgreSQL", "AWS", "Docker"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you build apps in Arabic for the Bahraini market?",
+        a: "Yes. We design right-to-left layouts and write Gulf-dialect Arabic copy natively rather than translating English content.",
+      },
+      {
+        q: "Can you integrate BenefitPay?",
+        a: "Yes. We integrate BenefitPay, Bahrain's national mobile payment service, into checkout and wallet flows.",
+      },
+      {
+        q: "Is the app built to Bahrain's data protection law?",
+        a: "Yes. We design consent and data-handling controls to Bahrain's Personal Data Protection Law (Law No. 30 of 2018), and account for its restriction on transferring personal data outside Bahrain to destinations not on its approved list.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Mobile Apps for Bahrain: Data Transfer Rules Matter Early",
+      paragraphs: [
+        "Bahrain's Personal Data Protection Law (Law No. 30 of 2018) took effect in August 2019 and applies broadly to businesses operating in the Kingdom. One detail that trips up offshore builds: the PDPL restricts transferring personal data outside Bahrain unless the destination is on the regulator's approved-country list, so hosting and data-flow decisions need to account for that from day one rather than being retrofitted.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for close collaboration. We engage under a service agreement with full IP assignment, billed in BHD or USD.",
+      ],
+    },
+  },
+  {
+    countryCode: "om",
+    countryName: "Oman",
+    cityName: "Muscat",
+    region: "Middle East / GCC",
+    serviceType: "software",
+    serviceSlug: "software-development-company-oman",
+    h1: "Custom Software Development Company in Oman",
+    metaTitle: "Software Development Company Oman | Konsilience",
+    metaDescription: "Custom software development company for Oman. ERP and Odoo implementations, cloud platforms, and OmanNet/Thawani payment integration, built to Oman's PDPL.",
+    eyebrow: "Oman • ERP & Enterprise Software",
+    tagline: "Enterprise ERPs, Odoo implementations, and cloud platforms engineered for Muscat's businesses, built to Oman's data protection law.",
+    currency: "OMR",
+    currencySymbol: "OMR ",
+    heroStats: [
+      ["Built to", "Oman PDPL (Royal Decree 6/2022)"],
+      ["OmanNet · Thawani", "Payment Integration"],
+      ["1.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "220 - 380 OMR/hr",
+      konsilienceRate: "35 - 55 OMR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus Muscat office overhead",
+        "ERP and payment-integration work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Omani Businesses Partner with Konsilience for Custom Software",
+    whyChooseUsPoints: [
+      {
+        title: "ERP & Odoo Specialists",
+        text: "Omani businesses show strong demand for ERP and Odoo implementations over generic custom builds. We specialise in both, tailoring workflows to how your business actually operates rather than forcing a template.",
+      },
+      {
+        title: "Built to Oman's PDPL, Now Fully Enforceable",
+        text: "Oman's Personal Data Protection Law (Royal Decree 6/2022) entered its full enforcement phase in February 2026. We design data residency, consent and retention controls to the law and its executive regulations from the first sprint.",
+      },
+    ],
+    deliverablesTitle: "Oman Enterprise Software Capabilities",
+    deliverables: [
+      { title: "Custom ERP & Odoo Implementation", desc: "Tailored ERP builds and Odoo implementations replacing manual workflows with automated digital systems.", icon: "db" },
+      { title: "Multi-Tenant Cloud Platforms", desc: "Scalable SaaS platforms with role-based access, provisioning and billing.", icon: "cloud" },
+      { title: "OmanNet & Thawani Payment Integration", desc: "Payment flows integrated with OmanNet, Oman's national payment switch, and Thawani Pay digital wallets.", icon: "credit-card" },
+    ],
+    complianceBadge: "Built to Oman PDPL (Royal Decree 6/2022)",
+    complianceList: [
+      { title: "Oman Personal Data Protection Law", desc: "Data residency, consent and retention controls designed to Royal Decree 6/2022 and its 2024 executive regulations, now in full enforcement as of February 2026." },
+    ],
+    localIntegrations: [
+      { title: "OmanNet & Thawani", text: "Oman's national payment switch and the Thawani Pay digital wallet, integrated into checkout and billing flows." },
+    ],
+    techStack: ["Node.js", "NestJS", "React", "PostgreSQL", "Odoo", "Python", "AWS", "Docker"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you build or customise ERP and Odoo systems for Omani businesses?",
+        a: "Yes, this is a core focus for Oman. We implement and customise Odoo, and build bespoke ERPs where an off-the-shelf system doesn't fit your workflows.",
+      },
+      {
+        q: "Is the software built to Oman's data protection law?",
+        a: "Yes. Oman's Personal Data Protection Law (Royal Decree 6/2022) is now in full enforcement as of February 2026. We design data residency, consent and retention controls to the law and its executive regulations from the first sprint.",
+      },
+      {
+        q: "Can you integrate Oman's payment systems?",
+        a: "Yes. We integrate OmanNet, Oman's national payment switch, and Thawani Pay for digital wallet and online payment flows.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Enterprise Software for Oman: ERP Is the Real Demand",
+      paragraphs: [
+        "Oman's software market leans heavily toward ERP and Odoo implementation rather than fully bespoke builds — local businesses are digitising operations and increasingly choosing Odoo for its flexibility and lower total cost. Oman's Personal Data Protection Law (Royal Decree 6/2022) entered its original transition period in February 2023 and reached full enforcement in February 2026, so data residency and consent now need to be designed in rather than treated as optional.",
+        "On timezone, Oman runs GST (UTC+4), only 1.5 hours behind our India engineering centre — the tightest overlap of any GCC market we serve. We engage under a service agreement with full IP assignment, billed in OMR or USD.",
+      ],
+    },
+  },
 ];
 
 // Helper functions
@@ -3174,6 +4812,10 @@ export const REGION_CODE: Record<string, string> = {
   ca: "en-CA",
   de: "en-DE",
   sa: "en-SA",
+  qa: "en-QA",
+  kw: "en-KW",
+  bh: "en-BH",
+  om: "en-OM",
 };
 
 /** hreflang alternates for the country hubs: all 7 hubs + a global-English x-default. */
@@ -3195,6 +4837,31 @@ export function serviceHreflangLanguages(serviceType: RegionalService["serviceTy
       if (region) map[region] = `${baseUrl}/${item.countryCode}/${item.serviceSlug}`;
     }
   }
+  map["x-default"] = `${baseUrl}/services`;
+  return map;
+}
+
+/**
+ * Adds this ONE page's own ar-<REGION> entry to an already-built hreflang map, when it has a
+ * genuine Arabic version. Deliberately not inside serviceHreflangLanguages: that function
+ * returns one shared map reused identically by every country offering the same serviceType, so
+ * inserting ar-AE there would leak onto the Canada/US/UK/AU pages too, which don't declare a
+ * return tag back to it — exactly the "missing return tag" bug this is meant to avoid.
+ */
+export function withOwnArabicAlternate(service: RegionalService, languages: Record<string, string>, baseUrl: string): Record<string, string> {
+  if (!service.arabic) return languages;
+  const region = REGION_CODE[service.countryCode.toLowerCase()]?.split("-")[1];
+  if (!region) return languages;
+  return { ...languages, [`ar-${region}`]: `${baseUrl}/${service.countryCode}/${service.serviceSlug}/ar` };
+}
+
+/** hreflang alternates for a genuine Arabic page: itself, a return tag to its English parent, and x-default. */
+export function arabicServiceHreflangLanguages(service: RegionalService, baseUrl: string): Record<string, string> {
+  const region = REGION_CODE[service.countryCode.toLowerCase()]?.split("-")[1];
+  const map: Record<string, string> = {};
+  if (region) map[`ar-${region}`] = `${baseUrl}/${service.countryCode}/${service.serviceSlug}/ar`;
+  const enRegion = REGION_CODE[service.countryCode.toLowerCase()];
+  if (enRegion) map[enRegion] = `${baseUrl}/${service.countryCode}/${service.serviceSlug}`;
   map["x-default"] = `${baseUrl}/services`;
   return map;
 }

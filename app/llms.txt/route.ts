@@ -30,11 +30,13 @@ const body = `# Konsilience
 ${phones}
 - Office: ${registeredOfficeLine}
 - Flagship Observability Product: ${c.trasys.name} (${c.trasys.siteUrl})
+- Flagship Voice-AI Product: ${c.aiva.name} (${c.aiva.siteUrl})
 
 ---
 
 ## Flagship Products
 - [Trasys AI](${u}/trasys): Full-stack LLM observability, distributed tracing, token spend tracking, loop detection, and incident routing for production AI applications.
+- [AIVA](${c.aiva.siteUrl}): AI voice agent and 24/7 AI receptionist for phone lines. Answers calls, books appointments, takes orders, and answers FAQs in ${c.aiva.languages.length} languages (${c.aiva.languages.join(", ")}), with human handoff and call analytics. Built for clinics, salons, restaurants and hotels.
 
 ---
 
