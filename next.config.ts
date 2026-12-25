@@ -111,11 +111,11 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           },
           {
-            // Report-Only first: enforces nothing, just surfaces violations in the console.
-            // 'unsafe-inline' is required for Next.js inline hydration + theme-boot script.
-            // Once verified clean on home, /trasys (Calendly), /contact, office map and a
-            // blog video, rename the key to "Content-Security-Policy" to enforce.
-            key: "Content-Security-Policy-Report-Only",
+            // Enforced: 'unsafe-inline' is required for Next.js inline hydration + the theme-boot
+            // script. Covers every third-party origin actually loaded site-wide: Calendly (/trasys),
+            // tawk.to chat (ConversionWidgets), GA4 (lib/analytics.ts), the office map (Office.tsx),
+            // and blog video embeds (YouTube-nocookie, Vimeo, Loom — lib/blog/utils.ts).
+            key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
               "base-uri 'self'",
@@ -123,12 +123,12 @@ const nextConfig: NextConfig = {
               "frame-ancestors 'none'",
               "form-action 'self'",
               "upgrade-insecure-requests",
-              "script-src 'self' 'unsafe-inline' https://assets.calendly.com",
+              "script-src 'self' 'unsafe-inline' https://assets.calendly.com https://embed.tawk.to https://www.googletagmanager.com https://widget.clutch.co https://challenges.cloudflare.com",
               "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
               "img-src 'self' data: blob: https:",
-              "font-src 'self' data: https://assets.calendly.com",
-              "connect-src 'self' https://calendly.com https://assets.calendly.com https://*.cal.com",
-              "frame-src 'self' https://calendly.com https://*.cal.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com",
+              "font-src 'self' data: https://assets.calendly.com https://*.tawk.to",
+              "connect-src 'self' https://calendly.com https://assets.calendly.com https://*.cal.com https://*.tawk.to https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://widget.clutch.co https://challenges.cloudflare.com",
+              "frame-src 'self' https://calendly.com https://*.cal.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://*.tawk.to https://player.vimeo.com https://www.loom.com https://challenges.cloudflare.com https://widget.clutch.co",
               "worker-src 'self' blob:",
               "manifest-src 'self'",
               "media-src 'self'",
