@@ -4,6 +4,7 @@ import Link from "next/link";
 import { siteUrl } from "@/lib/routes";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 import { brand } from "@/lib/content";
+import { CONTENT_UPDATED } from "@/site.config";
 import {
   getCountryHub,
   getAllCountryCodes,
@@ -141,8 +142,13 @@ export default async function CountryHubPage({ params }: PageProps) {
             </h1>
 
             {/* Subhead — LCP element on hub pages; keep it out of opacity:0 Reveal */}
-            <p className="anim-hero-text text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed" style={{ animationDelay: "80ms" }}>
+            <p className="anim-hero-text text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-6 leading-relaxed" style={{ animationDelay: "80ms" }}>
               {hub.heroSubheadline}
+            </p>
+
+            {/* Byline: written/maintained-by + last-updated, for human trust and AI-citation signals */}
+            <p className="anim-hero-text text-xs text-white/45 mb-10" style={{ animationDelay: "100ms" }}>
+              Written by the {brand.name} Engineering Team · Last updated {CONTENT_UPDATED}
             </p>
 
             {/* CTA */}
