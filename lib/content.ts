@@ -23,8 +23,8 @@ export const brand = {
 
 import { industryList, projects, serviceCategories, serviceList, slugify, type Project } from "./catalog";
 
-// NEEDS_CONFIRMATION (Phase 2/4): claimed count; the catalog currently holds 16 project records.
-const CLAIMED_PROJECT_COUNT = 35;
+// Project count shown across the site: the real number of case studies in the catalog (no inflated claim).
+const CLAIMED_PROJECT_COUNT = projects.length;
 
 export const facts = {
   platforms: `${CLAIMED_PROJECT_COUNT}+`,

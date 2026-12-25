@@ -116,7 +116,7 @@ const regionalHubs = [
   },
   {
     city: "London & UK",
-    service: "UK GDPR-Compliant PPC & Growth Engineering",
+    service: "PPC & Growth Engineering built to UK GDPR",
     href: "/uk/digital-marketing-agency-london",
     savings: "Strong Cost Advantage",
     highlight: "4.5h Overlapping London Sync",
@@ -126,7 +126,7 @@ const regionalHubs = [
     service: "Bilingual English/French Digital Marketing",
     href: "/ca/digital-marketing-agency-canada",
     savings: "Strong Cost Advantage",
-    highlight: "PIPEDA & CASL Compliant",
+    highlight: "Built to PIPEDA & CASL",
   },
   {
     city: "Australia (Sydney)",

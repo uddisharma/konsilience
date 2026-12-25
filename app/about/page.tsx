@@ -37,7 +37,7 @@ const timeline = [
   { year: String(brand.teamSince), title: "Team formed, first project shipped", text: "Started with one goal: build products the right way." },
   { year: "Step 2", title: "First platform shipped", text: "Delivered our first SaaS build end to end, from discovery to launch." },
   { year: "Step 3", title: `${brand.product.name} launched`, text: "Our own AI observability platform for teams running LLMs in production." },
-  { year: String(new Date().getFullYear()), title: "35+ projects done", text: `Support, legal, HR, real estate, healthcare and more, across ${facts.industries} industries.` },
+  { year: String(new Date().getFullYear()), title: `${facts.projectsDone} projects done`, text: `Support, legal, HR, real estate, healthcare and more, across ${facts.industries} industries.` },
   { year: "Next", title: "What's next", text: "Growing the team carefully and partnering with ambitious companies." },
 ];
 
@@ -56,7 +56,7 @@ export default function AboutPage() {
             <Button variant="outline" href="/careers">Join Our Team</Button>
           </>
         }
-        stats={[[String(brand.teamSince), "Team since"], ["35+", "Projects done"], [String(facts.industries), "Industries served"], [String(facts.technologies) + "+", "Technologies"]]}
+        stats={[[String(brand.teamSince), "Team since"], [facts.projectsDone, "Projects done"], [String(facts.industries), "Industries served"], [String(facts.technologies) + "+", "Technologies"]]}
       />
 
       <section className="sec bg-black">
@@ -71,7 +71,7 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={100}>
               <p className="fs-base font-medium text-muted">
-                We started in {brand.teamSince} and have grown into a team of {teamSize} engineers, designers and AI specialists that has shipped 35+ projects across{" "}
+                We started in {brand.teamSince} and have grown into a team of {teamSize} engineers, designers and AI specialists that has shipped {facts.projectsDone} projects across{" "}
                 {facts.industries} industries. We work with startups and growing businesses that want senior talent, AI-first delivery and
                 direct access to the people building their product.
               </p>

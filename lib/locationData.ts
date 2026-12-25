@@ -1,3 +1,5 @@
+import { projects } from "./catalog";
+
 export type LocationFaq = {
   q: string;
   a: string;
@@ -53,7 +55,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         title: "Tier-1 Senior Engineers, No Junior Handoffs",
-        text: "Local Dubai tech agencies charge premium rates ($120–$200/hr) and frequently subcontract delivery behind the scenes. At Konsilience, you work directly with senior architects and full-stack engineers with 8+ years experience.",
+        text: "At Konsilience, you work directly with senior architects and full-stack engineers with 8+ years experience.",
       },
       {
         title: "Enterprise UAE Compliance & Arabic RTL Mastery",
@@ -160,7 +162,7 @@ export const locationsList: LocationDetail[] = [
       ["100%", "UAE Sovereign Cloud Ready"],
       ["1.5h", "Timezone Alignment"],
       ["Tier-1", "Senior Engineering Talent"],
-      ["35+", "Digital Platforms Delivered"],
+      [`${projects.length}+`, "Digital Platforms Delivered"],
     ],
     whyOutsourceTitle: "Why UAE Companies Outsource Digital Engineering to Konsilience India",
     whyOutsourceText: "As the UAE advances its Vision 2031 digital economy, enterprises require scalable cloud architectures and custom AI systems delivered without local recruitment overheads. Konsilience provides specialized dedicated pods from India that seamlessly embed with your in-house teams.",
@@ -179,7 +181,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         title: "Predictable Agile Sprints & Budget Transparency",
-        text: "Fixed-rate dedicated pods eliminate agency markups and unexpected staffing overages, delivering 2.5x more engineering velocity for your technology budget.",
+        text: "Fixed-rate dedicated pods remove staffing overages and give you predictable, senior-led engineering capacity for your technology budget.",
       },
     ],
     localCompliance: [
@@ -360,7 +362,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "Are your platforms compliant with Canadian PIPEDA regulations?",
-        a: "Yes. We engineer strict PIPEDA-compliant data privacy protections, including encryption at rest and in transit, user data access controls, and data residency configurations on AWS Canada Central.",
+        a: "Yes. We engineer strict data privacy protections built to PIPEDA, including encryption at rest and in transit, user data access controls, and data residency configurations on AWS Canada Central.",
       },
       {
         q: "Can you build Canadian French and English bilingual platforms?",
@@ -465,7 +467,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "How does Konsilience compare to hiring full-time US engineers or domestic agencies?",
-        a: "A senior US software engineer earns $160,000–$220,000+ base salary plus 30% in taxes, healthcare, and equity. US development agencies bill $175–$250/hour. Konsilience delivers senior-led engineering pods for $35–$60/hour with zero employment liabilities, allowing US companies to stretch their venture runway by 2.5x to 3x.",
+        a: "Konsilience delivers senior-led engineering pods at offshore rates with no employment liabilities, so US companies can extend their runway while keeping senior engineering capacity.",
       },
       {
         q: "How do you manage communications across US timezones?",
@@ -476,7 +478,7 @@ export const locationsList: LocationDetail[] = [
         a: "You own the intellectual property, source code, commits, and assets from day one. All deliverables are governed by enforceable US non-disclosure agreements (NDAs) and IP assignment contracts.",
       },
       {
-        q: "Do you have experience building HIPAA and SOC 2 compliant software?",
+        q: "Do you have experience building software to HIPAA and SOC 2 requirements?",
         a: "Yes. We have built telehealth platforms, clinical communications tools, and financial ledgers to HIPAA, SOC 2 and PCI-DSS controls.",
       },
     ],
@@ -855,7 +857,7 @@ export const locationsList: LocationDetail[] = [
     localCompliance: [
       {
         title: "Saudi Personal Data Protection Law (PDPL)",
-        text: "National Data Management Office (NDMO) and Saudi PDPL compliant data architectures with strict local residency controls.",
+        text: "Data architectures built to the National Data Management Office (NDMO) and Saudi PDPL standards, with strict local residency controls.",
       },
       {
         title: "ZATCA e-Invoicing Integration",

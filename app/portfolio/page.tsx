@@ -43,7 +43,7 @@ export default function PortfolioPage() {
         title={["A portfolio of", <span key="e" className="text-primary">products we&rsquo;ve shipped</span>]}
         text="Every entry here is a product we designed and engineered end to end: SaaS platforms, web and mobile apps, and production AI systems. Each case study is modelled on a proven product category, so you can see the kind of build we'd run for you."
         actions={<Button>Start Your Project</Button>}
-        stats={[["35+", "Projects done"], [String(facts.industries), "Industries served"], [String(facts.technologies) + "+", "Technologies"], ["100%", "IP ownership"]]}
+        stats={[[facts.projectsDone, "Projects done"], [String(facts.industries), "Industries served"], [String(facts.technologies) + "+", "Technologies"], ["100%", "IP ownership"]]}
       />
       <section className="sec bg-black">
         <div className="wrap max-w-3xl">

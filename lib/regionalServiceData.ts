@@ -105,7 +105,7 @@ export const countryHubs: Record<string, CountryHub> = {
     heroHeadline: "Mobile App & Custom Software Development in Dubai, UAE",
     heroSubheadline: "Engineered for UAE unicorns, government initiatives, and fast-growing GCC enterprises. 90-minute timezone overlap, UAE PASS integration, Arabic RTL mastery, and offshore cost efficiency.",
     metaTitle: "Software & Mobile App Development Dubai, UAE | Konsilience",
-    metaDescription: "Software & mobile app development company for Dubai & UAE enterprises. UAE PASS, Telr, and Dubai PDPL compliant offshore engineering.",
+    metaDescription: "Software & mobile app development company for Dubai & UAE enterprises. UAE PASS, Telr, and offshore engineering built to Dubai PDPL.",
     tagline: "Connecting Dubai's D33 vision with India's senior engineering powerhouse.",
     timezoneNote: "GST (UTC+4) • 90-minute timezone difference with our IST engineering center",
     costAdvantage: "major cost savings compared to boutique Dubai & Abu Dhabi tech agencies",
@@ -324,7 +324,7 @@ export const countryHubs: Record<string, CountryHub> = {
     heroHeadline: "Custom Software & Mobile App Development Company in the UK",
     heroSubheadline: "Engineering resilient digital platforms, FinTech products, and enterprise applications for London, Manchester, and UK-wide industry innovators.",
     metaTitle: "Software & Mobile App Development UK & London | Konsilience",
-    metaDescription: "Custom software and mobile app development company for UK businesses. UK GDPR and FCA compliant architecture with Open Banking integration.",
+    metaDescription: "Custom software and mobile app development company for UK businesses. architecture built to UK GDPR and FCA requirements, with Open Banking integration.",
     tagline: "Connecting UK commercial vision with world-class offshore development teams.",
     timezoneNote: "GMT / BST • 4.5-hour time difference allowing over 4 hours of live joint working time daily",
     costAdvantage: "Lower cost than London and South East UK software consultancies",
@@ -370,7 +370,7 @@ export const countryHubs: Record<string, CountryHub> = {
     regionalHighlights: [
       {
         title: "UK Open Banking & Faster Payments",
-        desc: "Deep experience with UK Open Banking APIs, Faster Payments Service, and FCA-compliant financial architectures.",
+        desc: "Deep experience with UK Open Banking APIs, Faster Payments Service, and financial architectures built to FCA requirements.",
       },
       {
         title: "UK GDPR & DPA 2018 Strict Adherence",
@@ -466,7 +466,7 @@ export const countryHubs: Record<string, CountryHub> = {
     heroHeadline: "Mobile App & Software Development Company in Saudi Arabia",
     heroSubheadline: "Empowering Saudi enterprises, government entities, and Vision 2030 megaprojects in Riyadh and Jeddah with enterprise-grade mobile, cloud, and AI engineering.",
     metaTitle: "Software & Mobile App Development Saudi Arabia | Konsilience",
-    metaDescription: "Software and mobile app development company for Saudi Arabia. Mada, STC Pay, Nafath, and KSA PDPL compliant engineering delivering at offshore cost efficiency.",
+    metaDescription: "Software and mobile app development company for Saudi Arabia. Mada, STC Pay, Nafath, and engineering built to KSA PDPL, delivering at offshore cost efficiency.",
     tagline: "Accelerating Saudi Arabia's Vision 2030 through world-class engineering execution.",
     timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
     costAdvantage: "a strong cost advantage over local Riyadh IT consultancies and European contractors",
@@ -894,7 +894,7 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         slug: "digital-marketing-agency-germany",
         title: "Digital Marketing & SEO Agency Germany",
-        desc: "GDPR-compliant B2B lead generation, search marketing, and conversion optimization for German enterprises.",
+        desc: "B2B lead generation, search marketing and conversion optimization built to GDPR, for German enterprises.",
         searchQuery: "Digital Marketing Agency Germany",
       },
     ],
@@ -952,7 +952,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "Zero Subcontracting — Senior Engineers Only",
-        text: "Many Dubai agencies charge premium rates (200+ AED/hr) and secretly outsource execution to third parties. With Konsilience, you work directly with our senior full-stack architects and mobile engineers with 8+ years experience.",
+        text: "With Konsilience, you work directly with our senior full-stack architects and mobile engineers with 8+ years experience.",
       },
       {
         title: "Flawless Arabic RTL & English Dual-Localization",
@@ -1053,7 +1053,7 @@ export const regionalServicesList: RegionalService[] = [
     faqs: [
       {
         q: "How much does it cost to develop a mobile app in Dubai with Konsilience?",
-        a: "A production-grade mobile app with Konsilience typically ranges between 35,000 AED and 95,000 AED ($9,500 – $26,000 USD), depending on feature complexity, integrations (like UAE PASS or payment gateways), and backend infrastructure. Equivalent local Dubai agencies routinely quote 90,000 AED to 250,000 AED for the exact same scope.",
+        a: "A production-grade mobile app with Konsilience typically ranges between 35,000 AED and 95,000 AED ($9,500 – $26,000 USD), depending on feature complexity, integrations (like UAE PASS or payment gateways), and backend infrastructure.",
       },
       {
         q: "How do you coordinate with our team in Dubai?",
@@ -1259,7 +1259,7 @@ export const regionalServicesList: RegionalService[] = [
     faqs: [
       {
         q: "Why outsource custom software development from Dubai to Konsilience India?",
-        a: "Offshoring to Konsilience gives Dubai organizations the exact same senior architectural talent and code quality as top European or local agencies, but at lower cost, backed by a 90-minute timezone overlap for real-time collaboration.",
+        a: "Offshoring to Konsilience gives Dubai organizations senior architectural talent and clean code at offshore cost, backed by a 90-minute timezone overlap for real-time collaboration.",
       },
       {
         q: "Can you host our application in UAE data centers?",
@@ -1731,7 +1731,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "Enterprise-Standard Engineering at Offshore Rates",
-        text: "Canadian mobile studios routinely charge $150K–$300K CAD for complex apps. We deliver the exact same architecture, 60 FPS animations, and clean code for under $40K–$70K CAD.",
+        text: "We deliver production-grade architecture, 60 FPS animations and clean code for complex apps, from under $40K–$70K CAD.",
       },
       {
         title: "Seamless Interac & Moneris Mobile Checkout",
@@ -1894,7 +1894,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         title: "Follow-the-Sun Engineering Velocity",
-        text: "Accelerate your product roadmap by 2x. Your US team reviews pull requests in the morning that were engineered and tested overnight by our senior engineering team in India.",
+        text: "Keep your product roadmap moving around the clock: your US team reviews pull requests in the morning that were engineered and tested overnight by our senior engineering team in India.",
       },
       {
         title: "Rigorous SOC 2 & HIPAA Security Compliance",
@@ -1969,7 +1969,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "Premium Mobile Architecture at Offshore Rates",
-        text: "Building an iOS/Android app with a boutique US agency typically costs $120,000 to $300,000 USD. We deliver the exact same code quality, design fidelity, and speed for $30,000 to $65,000 USD.",
+        text: "We build iOS/Android apps with production-grade code quality, design fidelity and speed, from $30,000 to $65,000 USD.",
       },
       {
         title: "Apple Pay, Biometrics & US Payment Rails",
@@ -2189,7 +2189,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "Shoreditch Studio Quality at lower cost",
-        text: "London design and development studios quote £80,000 to £200,000 for standard apps. Konsilience delivers the exact same polished product for £22,000 to £50,000.",
+        text: "Konsilience delivers a polished, production-grade app from £22,000 to £50,000.",
       },
       {
         title: "Apple Pay, Open Banking & 3D Secure 2.0",
@@ -2408,7 +2408,7 @@ export const regionalServicesList: RegionalService[] = [
     whyChooseUsPoints: [
       {
         title: "Sydney Agency Polish at lower cost",
-        text: "Australian mobile studios charge $100K to $250K AUD for native apps. Konsilience delivers the exact same UI polish, 60 FPS fluidity, and clean architecture for $30K to $65K AUD.",
+        text: "Konsilience delivers native apps with strong UI polish, 60 FPS fluidity and clean architecture, from $30K to $65K AUD.",
       },
       {
         title: "Apple Pay, PayID & Biometric Mobile Checkout",
@@ -4188,7 +4188,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "healthcare-app-development-saudi-arabia",
     h1: "Healthcare & Telemedicine App Development in Saudi Arabia",
     metaTitle: "Healthcare App Development Saudi Arabia | Konsilience",
-    metaDescription: "Telemedicine & healthcare app development for Saudi Arabia — built to MoH and SFDA rules, PDPL-compliant, with Nphies, Wasfaty, Sehhaty and Nafath integration.",
+    metaDescription: "Telemedicine & healthcare app development for Saudi Arabia — built to MoH, SFDA and PDPL rules, with Nphies, Wasfaty, Sehhaty and Nafath integration.",
     eyebrow: "Saudi Arabia • MoH/SFDA-Aware Health Engineering",
     tagline: "Telemedicine, e-pharmacy and hospital platforms engineered for Saudi Arabia — built to MoH and SFDA requirements, the PDPL, and the national health systems.",
     currency: "SAR",
@@ -4396,7 +4396,7 @@ export const regionalServicesList: RegionalService[] = [
         a: "That is the core of the work. Spoken Arabic varies widely by region, and Saudi callers mix Arabic and English mid-sentence, which generic Modern Standard Arabic models mishear. We integrate and tune the best available regional Arabic speech models for your dialect and domain vocabulary, and test against real call recordings before go-live.",
       },
       {
-        q: "Where is the data hosted, and is it PDPL-compliant?",
+        q: "Where is the data hosted, and is it built to PDPL?",
         a: "Voice recordings and transcripts are personal data under Saudi Arabia's PDPL, which SDAIA enforces. We default to Saudi cloud regions, with in-Kingdom or on-prem deployment where residency is mandatory, and design consent, retention, access controls and breach notification into the pipeline, plus SDAIA registration where required.",
       },
       {
@@ -4587,7 +4587,7 @@ export const regionalServicesList: RegionalService[] = [
       {
         heading: "What We Build",
         body: [
-          "A complete delivery platform is four connected parts, and we build all of them: a customer app, a driver/courier app, an admin and vendor dashboard, and the real-time dispatch engine that ties them together. On top of that we layer the Saudi essentials — genuine right-to-left Arabic UX, local payment rails, national addressing, Nafath and Iqama/Absher verification, and PDPL-compliant data handling in Saudi cloud regions. Logistics licensing where it applies sits with you as the operator; we build the platform to fit it.",
+          "A complete delivery platform is four connected parts, and we build all of them: a customer app, a driver/courier app, an admin and vendor dashboard, and the real-time dispatch engine that ties them together. On top of that we layer the Saudi essentials — genuine right-to-left Arabic UX, local payment rails, national addressing, Nafath and Iqama/Absher verification, and data handling built to PDPL in Saudi cloud regions. Logistics licensing where it applies sits with you as the operator; we build the platform to fit it.",
         ],
       },
       {

@@ -31,7 +31,7 @@ export default function TeamPage() {
         title={["Small Team.", <span key="b" className="text-primary">Big Output.</span>]}
         text={`${brand.name} is an AI-first team of ${teamSize} engineers, designers and product people based in ${office.city}, ${office.region}.`}
         actions={<Button href="/careers">Join the Team</Button>}
-        stats={[[String(brand.teamSince), "Team since"], ["35+", "Projects done"], [String(facts.industries), "Industries served"], [String(teamSize), "Team members"]]}
+        stats={[[String(brand.teamSince), "Team since"], [facts.projectsDone, "Projects done"], [String(facts.industries), "Industries served"], [String(teamSize), "Team members"]]}
       />
       <section className="sec bg-black">
         <div className="wrap">
