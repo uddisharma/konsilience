@@ -673,7 +673,7 @@ export const countryHubs: Record<string, CountryHub> = {
     heroHeadline: "Mobile App & Software Development Company in Qatar",
     heroSubheadline: "Engineered for Doha's enterprises, government initiatives, and Qatar National Vision 2030 megaprojects, with Arabic-first design and offshore cost efficiency.",
     metaTitle: "Software & Mobile App Development Qatar | Konsilience",
-    metaDescription: "Software & mobile app development company for Qatar. NAPS, Fawran, and Qatar PDPPL compliant engineering delivering at offshore cost efficiency.",
+    metaDescription: "Software & mobile app development company for Qatar. NAPS, Fawran integration, engineering built to Qatar PDPPL, delivering at offshore cost efficiency.",
     tagline: "Powering Qatar National Vision 2030 with senior offshore engineering talent.",
     timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
     costAdvantage: "a strong cost advantage over local Doha IT consultancies and European contractors",
@@ -845,7 +845,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         title: "Secure Payment Gateway Engineering",
-        desc: "PCI-DSS compliant payment processing for Network International, Telr, Apple Pay, Google Pay, and PayBy.",
+        desc: "Payment processing built to PCI-DSS controls for Network International, Telr, Apple Pay, Google Pay, and PayBy.",
         icon: "credit-card",
       },
       {
@@ -1202,7 +1202,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         title: "Cookie Consent & PDPL Privacy",
-        desc: "GDPR and UAE PDPL compliant user consent banners with granular cookie tracking management.",
+        desc: "User consent banners built to GDPR and UAE PDPL, with granular cookie tracking management.",
       },
     ],
     localIntegrations: [
@@ -1622,7 +1622,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     localIntegrations: [
       { title: "Apple Pay & Google Pay (CAD)", text: "One-touch native mobile checkout in Canadian Dollars." },
-      { title: "Moneris Mobile SDK", text: "PCI-compliant in-app credit and debit card processing." },
+      { title: "Moneris Mobile SDK", text: "In-app credit and debit card processing built to PCI controls." },
     ],
     techStack: ["Swift", "Kotlin", "Flutter", "React Native", "TypeScript", "Node.js", "PostgreSQL", "Firebase"],
     caseStudies: [
@@ -2429,7 +2429,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Native iOS (Swift) & Android (Kotlin)", desc: "High-performance applications built for Apple and Google devices.", icon: "smartphone" },
       { title: "Cross-Platform Flutter & React Native", desc: "Single codebase apps with native performance and 40% reduced maintenance costs.", icon: "layers" },
       { title: "Nafath Digital Identity Integration", desc: "Citizen and resident authentication using Saudi Arabia's national digital identity.", icon: "shield-check" },
-      { title: "Mada & STC Pay Checkout", desc: "PCI-compliant payment processing for Mada debit cards and digital wallets.", icon: "credit-card" },
+      { title: "Mada & STC Pay Checkout", desc: "Payment processing built to PCI controls for Mada debit cards and digital wallets.", icon: "credit-card" },
     ],
     complianceBadge: "Built to KSA PDPL & NCA ECC",
     complianceList: [
@@ -3106,7 +3106,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "digital-marketing-agency-london",
     h1: "Digital Marketing & Performance Agency in London, UK",
     metaTitle: "Digital Marketing Agency London, UK | Konsilience UK",
-    metaDescription: "Digital marketing and performance agency for London & UK businesses. Data-led SEO, multi-channel PPC, CRO, and UK GDPR-compliant marketing.",
+    metaDescription: "Digital marketing and performance agency for London & UK businesses. Data-led SEO, multi-channel PPC, CRO, and marketing built to UK GDPR.",
     eyebrow: "London • UK Growth & Performance Agency",
     tagline: "Connecting UK commercial ambition with high-impact, data-driven digital marketing and revenue engineering.",
     currency: "GBP",
@@ -3454,7 +3454,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "digital-marketing-agency-germany",
     h1: "Digital Marketing & B2B SEO Agency in Germany",
     metaTitle: "Digital Marketing Agency Germany | Konsilience DE",
-    metaDescription: "GDPR-compliant digital marketing agency for German enterprises. Technical SEO, Google Ads, LinkedIn B2B lead generation, and conversion engineering.",
+    metaDescription: "Digital marketing agency for German enterprises, built to GDPR. Technical SEO, Google Ads, LinkedIn B2B lead generation, and conversion engineering.",
     eyebrow: "Germany • B2B Demand Generation Studio",
     tagline: "German data privacy rigor paired with agile, high-impact digital marketing and conversion optimization.",
     currency: "EUR",

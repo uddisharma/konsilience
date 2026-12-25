@@ -166,7 +166,7 @@ const faqs = [
   },
   {
     q: "How do you handle privacy regulations like GDPR, CCPA, and UAE PDPL?",
-    a: "We architect marketing analytics with privacy by design: implementing Google Consent Mode v2, server-side data anonymization, and opt-out workflows that comply strictly with EU GDPR, UK DPA, California CCPA, and UAE PDPL mandates.",
+    a: "We architect marketing analytics with privacy by design: implementing Google Consent Mode v2, server-side data anonymization, and opt-out workflows built to EU GDPR, UK DPA, California CCPA, and UAE PDPL mandates.",
   },
   {
     q: "What is included in your Free Digital Marketing & SEO Audit?",
