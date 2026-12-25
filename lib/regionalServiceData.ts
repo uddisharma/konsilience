@@ -528,6 +528,49 @@ export const countryHubs: Record<string, CountryHub> = {
       },
     ],
   },
+  kw: {
+    code: "kw",
+    name: "Kuwait",
+    primaryCity: "Kuwait City",
+    flag: "🇰🇼",
+    currency: "KWD",
+    heroHeadline: "Software Development Company in Kuwait",
+    heroSubheadline: "Engineered for Kuwait City's enterprises and government-adjacent organisations, with Arabic-first design and offshore cost efficiency.",
+    metaTitle: "Software Development Company Kuwait | Konsilience",
+    metaDescription: "Software development company for Kuwait. KNET payment integration and engineering aligned to Kuwait's telecom data-privacy regulations.",
+    tagline: "Senior offshore engineering for Kuwait's enterprises and growing digital economy.",
+    timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
+    costAdvantage: "a strong cost advantage over local Kuwait City IT consultancies",
+    complianceNote: "Aligned to CITRA's data-privacy regulations and Kuwait's e-transactions and cybercrime laws",
+    services: [
+      {
+        slug: "software-development-company-kuwait",
+        title: "Custom Software Development Kuwait",
+        desc: "Enterprise ERPs, logistics systems, and cloud platforms built for Kuwaiti businesses.",
+        searchQuery: "Software Development Company Kuwait City",
+      },
+      {
+        slug: "seo-company-kuwait",
+        title: "SEO Company Kuwait",
+        desc: "Native Arabic SEO, technical SEO, and local search visibility for Kuwait City.",
+        searchQuery: "SEO Company Kuwait City",
+      },
+    ],
+    regionalHighlights: [
+      {
+        title: "KNET Payment Integration",
+        desc: "Native integration with KNET, Kuwait's national payment network for card transactions.",
+      },
+      {
+        title: "CITRA-Aligned Data Handling",
+        desc: "Kuwait has no single, comprehensive data-protection statute; we align data handling to CITRA's sector-specific Data Privacy Protection Regulations (for telecom/internet providers), the E-Transactions Law and the Cybercrime Law.",
+      },
+      {
+        title: "Arabic First (RTL) Design Systems",
+        desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Kuwait market.",
+      },
+    ],
+  },
   qa: {
     code: "qa",
     name: "Qatar",
@@ -4145,6 +4188,161 @@ export const regionalServicesList: RegionalService[] = [
       ],
     },
   },
+  {
+    countryCode: "kw",
+    countryName: "Kuwait",
+    cityName: "Kuwait City",
+    region: "Middle East / GCC",
+    serviceType: "software",
+    serviceSlug: "software-development-company-kuwait",
+    h1: "Custom Software Development Company in Kuwait",
+    metaTitle: "Software Development Company Kuwait | Konsilience",
+    metaDescription: "Custom software development company for Kuwait. We engineer scalable ERPs, cloud platforms and SaaS architectures with KNET payment integration.",
+    eyebrow: "Kuwait • Enterprise Software Engineering",
+    tagline: "Enterprise software, cloud-native ERPs, and digital platforms engineered for Kuwait's growing business and government-adjacent sectors.",
+    currency: "KWD",
+    currencySymbol: "KWD ",
+    heroStats: [
+      ["KNET", "Payment Integration"],
+      ["Lower cost", "vs Local IT Consultancies"],
+      ["2.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "230 - 400 KWD/hr",
+      konsilienceRate: "35 - 55 KWD/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus Kuwait City office overhead",
+        "Payment and compliance work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Kuwaiti Enterprises Partner with Konsilience for Custom Software",
+    whyChooseUsPoints: [
+      {
+        title: "Enterprise Rigor for Kuwait's Growing Digital Economy",
+        text: "We design resilient microservices and cloud-native backends for Kuwaiti enterprises and government-adjacent organisations digitising manual processes.",
+      },
+      {
+        title: "Honest, Correct Compliance Framing",
+        text: "Kuwait has no single comprehensive data-protection statute. We align data handling to CITRA's sector-specific Data Privacy Protection Regulations, the E-Transactions Law and the Cybercrime Law — the actual legal hooks that apply — rather than claiming a 'Kuwait PDPL' that does not exist.",
+      },
+    ],
+    deliverablesTitle: "Kuwait Enterprise Software Capabilities",
+    deliverables: [
+      { title: "Custom Enterprise ERP & CRM", desc: "Tailored operational software replacing manual workflows with automated digital systems.", icon: "db" },
+      { title: "Multi-Tenant Cloud Platforms", desc: "Scalable SaaS platforms with role-based access, provisioning and billing.", icon: "cloud" },
+      { title: "KNET Payment Integration", desc: "Card payment flows integrated with KNET, Kuwait's national payment network.", icon: "credit-card" },
+    ],
+    complianceBadge: "Aligned to CITRA & Kuwait E-Transactions Law",
+    complianceList: [
+      { title: "CITRA Data Privacy Protection Regulations", desc: "Kuwait has no comprehensive data-protection law; we align handling to CITRA's sector-specific regulation for telecom/internet-adjacent services where it applies." },
+      { title: "Kuwait E-Transactions & Cybercrime Law", desc: "Data handling and security practices aligned to Law No. 20 of 2014 and Law No. 63 of 2015." },
+    ],
+    localIntegrations: [
+      { title: "KNET", text: "Kuwait's national payment network for card transactions, integrated into checkout and billing flows." },
+    ],
+    techStack: ["Node.js", "NestJS", "React", "PostgreSQL", "Redis", "Kubernetes", "AWS", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Does Kuwait have a data protection law like PDPL?",
+        a: "Not a single comprehensive one. Kuwait's main instrument is a sector-specific regulation from CITRA (the telecom regulator) covering telecom and internet-adjacent providers, alongside the E-Transactions Law and the Cybercrime Law. We align data handling to whichever of these actually applies to your platform, rather than claiming a blanket 'Kuwait PDPL'.",
+      },
+      {
+        q: "Can you integrate KNET payments?",
+        a: "Yes. We integrate KNET, Kuwait's national payment network, into checkout, billing and subscription flows.",
+      },
+      {
+        q: "Do you build software for Kuwaiti government-adjacent organisations?",
+        a: "Yes, alongside private enterprises. We design to the data-handling and security expectations that apply to the sector in question.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Enterprise Software for Kuwait: Honest Compliance Framing Matters",
+      paragraphs: [
+        "Kuwait's digital economy is growing, and enterprises increasingly need custom software rather than off-the-shelf tools that don't fit local workflows. Unlike Saudi Arabia, the UAE or Qatar, Kuwait does not yet have a single, comprehensive data-protection law — its CITRA Data Privacy Protection Regulations apply specifically to telecom and internet-adjacent providers, with the E-Transactions Law and Cybercrime Law as the broader legal hooks. We design to whichever of these genuinely applies to your platform, rather than marketing a 'Kuwait PDPL' that doesn't exist.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for close collaboration. We engage under a service agreement with full IP assignment, billed in KWD or USD.",
+      ],
+    },
+  },
+  {
+    countryCode: "kw",
+    countryName: "Kuwait",
+    cityName: "Kuwait City",
+    region: "Middle East / GCC",
+    serviceType: "seo",
+    serviceSlug: "seo-company-kuwait",
+    h1: "SEO Company in Kuwait",
+    metaTitle: "SEO Company Kuwait | Konsilience",
+    metaDescription: "SEO company for Kuwait. Rank in Kuwait City with native Arabic keyword research, technical SEO, local SEO, and AI-search (GEO) visibility.",
+    eyebrow: "Kuwait • Arabic & English Organic Search",
+    tagline: "First-page organic rankings and AI-search visibility for Kuwaiti brands — built on native Arabic keyword research, technical SEO, and local search in Kuwait City.",
+    currency: "KWD",
+    currencySymbol: "KWD ",
+    heroStats: [
+      ["Arabic & EN", "Dual-Language Search Authority"],
+      ["Kuwait City", "Local Map-Pack Focus"],
+      ["Technical-first", "Core Web Vitals & Crawl Health"],
+      ["GEO ready", "AI Overviews, ChatGPT & Perplexity"],
+    ],
+    rateComparison: {
+      localAgencyRate: "180 - 320 KWD/hr",
+      konsilienceRate: "28 - 45 KWD/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Monthly Milestone Deliverables",
+    },
+    whyChooseUsTitle: "Why Kuwaiti Brands Trust Konsilience for SEO",
+    whyChooseUsPoints: [
+      {
+        title: "Native Arabic SEO, Not Translation",
+        text: "We research how Kuwaiti users actually search in Gulf-dialect Arabic and build dual-language content and URL architecture around it, rather than translating an English keyword list.",
+      },
+      {
+        title: "Local SEO for Kuwait City",
+        text: "Google Business Profile optimisation and local citations to compete in Kuwait City's map pack.",
+      },
+    ],
+    deliverablesTitle: "SEO Deliverables for Kuwaiti Brands",
+    deliverables: [
+      { title: "Arabic & English Keyword Mapping", desc: "Native Arabic keyword research clustered by intent, with dual-language targeting.", icon: "search" },
+      { title: "Technical SEO & Core Web Vitals", desc: "Crawlability, indexation, rendering, and page-speed fixes.", icon: "code" },
+      { title: "Local SEO & Google Business Profile", desc: "Map-pack optimisation and citations for Kuwait City.", icon: "pin" },
+      { title: "AI-Search Optimisation (GEO)", desc: "Structured schema and entity signals for AI Overviews, ChatGPT, and Perplexity.", icon: "spark" },
+    ],
+    complianceBadge: "Built to Google Search guidelines",
+    complianceList: [
+      { title: "Google Search Essentials", desc: "Strictly white-hat: no PBNs, cloaking, or spam — algorithmic best practice only." },
+    ],
+    localIntegrations: [
+      { title: "Google Search Console", text: "Precision targeting for the Kuwait regional index in Arabic and English." },
+    ],
+    techStack: ["Next.js", "Schema.org", "Semrush", "Ahrefs", "Screaming Frog", "Google Search Console"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you do SEO in Arabic for Kuwait?",
+        a: "Yes. We conduct native Gulf-dialect Arabic keyword and intent research and build dual-language Arabic and English content and URL structures, rather than translating an English keyword list.",
+      },
+      {
+        q: "Can you help us rank locally in Kuwait City?",
+        a: "Yes. We optimise Google Business Profiles and build local citations to compete in Kuwait City's map pack.",
+      },
+      {
+        q: "How long does SEO take to show results in Kuwait?",
+        a: "Technical fixes and early movement typically appear within 4 to 8 weeks. Competitive commercial terms and sustainable first-page rankings generally mature between months 3 and 6.",
+      },
+    ],
+    regionalContext: {
+      title: "Arabic SEO as a Distinct Discipline in Kuwait",
+      paragraphs: [
+        "Ranking in Kuwait is not the same as ranking in English. Arabic search depends on dialect, transliteration, and right-to-left layout, and Kuwaiti users frequently mix Arabic and English in the same query. Agencies that merely translate an English keyword list miss how the market actually searches.",
+        "Konsilience treats Arabic SEO as a first-class discipline: native Arabic keyword and intent research, RTL-correct on-page content, and local optimisation for Kuwait City — all built on sound technical SEO and extended to AI-search (GEO) visibility. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near full working-day overlap for reporting and collaboration.",
+      ],
+    },
+  },
 ];
 
 // Helper functions
@@ -4187,6 +4385,7 @@ export const REGION_CODE: Record<string, string> = {
   de: "en-DE",
   sa: "en-SA",
   qa: "en-QA",
+  kw: "en-KW",
 };
 
 /** hreflang alternates for the country hubs: all 7 hubs + a global-English x-default. */
