@@ -484,10 +484,10 @@ export default async function RegionalServicePage({ params }: PageProps) {
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
               <div>
                 <span className="text-xs uppercase tracking-widest text-primary font-mono font-semibold">
-                  Proven Execution
+                  How We Work
                 </span>
                 <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">
-                  Featured Case Studies
+                  Representative Builds
                 </h2>
               </div>
               <Link

@@ -60,7 +60,7 @@ const growthSteps = [
   },
   {
     title: "Attribution & Server-Side CAPI",
-    text: "We deploy server-side tracking pipelines (Meta CAPI, Google Enhanced Conversions) that bypass ad blockers and restore 98%+ attribution accuracy.",
+    text: "We deploy server-side tracking pipelines (Meta CAPI, Google Enhanced Conversions) that bypass ad blockers and recover attribution lost to them.",
   },
   {
     title: "Creative Sprints & Multi-Channel Launch",
@@ -83,7 +83,7 @@ const differentiators = [
   },
   {
     title: "First-Party Attribution & Server-Side CAPI",
-    text: "Client-side pixels lose over 30% of conversion data to iOS privacy and ad blockers. We build server-side CAPI pipelines (Google Enhanced Conversions, Meta CAPI) ensuring 98%+ tracking accuracy.",
+    text: "Client-side pixels lose over 30% of conversion data to iOS privacy and ad blockers. We build server-side CAPI pipelines (Google Enhanced Conversions, Meta CAPI) recovering conversion data otherwise lost to them.",
   },
   {
     title: "Hypothesis-Driven CRO & Code-Level Split Testing",
@@ -188,9 +188,9 @@ const platforms = [
 // Headline numbers shown in the cream band under the hero.
 const stats: [string, string][] = [
   ["ROAS-led", "Paid campaigns"],
-  ["$25M+", "Ad spend managed"],
-  ["240%+", "Organic search lift"],
-  ["60%", "Cost advantage"],
+  ["ROI-led", "Paid media management"],
+  ["SEO + GEO", "Organic search growth"],
+  ["Offshore", "Cost advantage"],
 ];
 
 // Short reassurances under the hero buttons; each is explained further down the page.

@@ -264,8 +264,8 @@ export const serviceData: Record<string, ServiceDetailData> = {
   },
   "seo-and-local-seo": {
     heroStats: [
-      ["Top 3", "Target Keyword SERPs"],
-      ["240%+", "Avg Organic Traffic Lift"],
+      ["Organic growth", "Target-keyword SERPs"],
+      ["SEO + GEO", "Organic & AI-search visibility"],
       ["100%", "White-Hat Schema Architecture"],
       ["GEO Ready", "AI & Perplexity Ingestion"],
     ],
@@ -297,7 +297,7 @@ export const serviceData: Record<string, ServiceDetailData> = {
   "performance-marketing": {
     heroStats: [
       ["ROAS-led", "Paid campaigns"],
-      ["$25M+", "Ad Spend Engineered"],
+      ["ROI-led", "Paid media management"],
       ["Lower", "CPA & CAC focus"],
       ["Omnichannel", "Google, Meta & LinkedIn"],
     ],
@@ -314,7 +314,7 @@ export const serviceData: Record<string, ServiceDetailData> = {
       },
       {
         q: "How do you solve conversion tracking degradation caused by iOS privacy updates?",
-        a: "We implement server-side conversion tracking using Meta Conversions API (CAPI), Google Enhanced Conversions, and first-party data pipelines to ensure 98%+ attribution accuracy.",
+        a: "We implement server-side conversion tracking using Meta Conversions API (CAPI), Google Enhanced Conversions, and first-party data pipelines to recover attribution lost to iOS privacy updates and ad blockers.",
       },
       {
         q: "What is your methodology for testing new creative assets?",
