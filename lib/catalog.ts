@@ -232,7 +232,7 @@ export type Project = {
   slug: string;
   client: string; // display name of the platform
   style: string; // reference product, e.g. "Freshdesk"
-  url: string; // website link shown on the case study
+  url?: string; // website link shown on the case study; left out when there is no public site to link to
   live?: boolean; // true = `url` is the platform WE built and run (button says "Visit Live Platform"); default = reference product
   category: string;
   industry: string;
@@ -573,8 +573,7 @@ export const projects: Project[] = [
   }),
   proj({
     client: "Field Registration Platform",
-    style: "Ecanvasser",
-    url: "https://www.ecanvasser.com",
+    style: "Field Registration Platform",
     live: true,
     category: "Civic / field-operations platform",
     industry: "Civic & Political Organising",
@@ -721,6 +720,9 @@ export const team = [
   { role: "Product Designer", count: 1, icon: "eye", text: "Research, UX flows, UI design and design systems." },
   { role: "QA & DevOps Engineer", count: 1, icon: "shield", text: "Test automation, CI/CD, monitoring and releases." },
 ];
+
+// Headcount shown on the About and Team pages (12, confirmed 2026-12-25): the sum of the roles above.
+export const teamSize = team.reduce((n, t) => n + t.count, 0);
 
 /* ---------------- Shared delivery content ---------------- */
 

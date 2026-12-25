@@ -4,7 +4,7 @@ import { CtaBand, NumberedRows, SectionHead, Split } from "@/components/page/Blo
 import PageHero from "@/components/page/PageHero";
 import { RoleCard } from "@/components/page/People";
 import Button from "@/components/ui/Button";
-import { team } from "@/lib/catalog";
+import { team, teamSize } from "@/lib/catalog";
 import { brand, facts, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
@@ -29,9 +29,9 @@ export default function TeamPage() {
         crumbs={[{ label: "About", href: "/about" }, { label: "Our Team" }]}
         eyebrow="Our people"
         title={["Small Team.", <span key="b" className="text-primary">Big Output.</span>]}
-        text={`${brand.name} is an AI-first team of engineers, designers and product people based in ${office.city}, ${office.region}.`}
+        text={`${brand.name} is an AI-first team of ${teamSize} engineers, designers and product people based in ${office.city}, ${office.region}.`}
         actions={<Button href="/careers">Join the Team</Button>}
-        stats={[[String(brand.teamSince), "Team since"], ["35+", "Projects done"], [String(facts.industries), "Industries served"], [String(team.length), "Disciplines"]]}
+        stats={[[String(brand.teamSince), "Team since"], ["35+", "Projects done"], [String(facts.industries), "Industries served"], [String(teamSize), "Team members"]]}
       />
       <section className="sec bg-black">
         <div className="wrap">

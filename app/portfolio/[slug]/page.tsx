@@ -62,7 +62,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
   const service = serviceList.find((s) => s.name === p.service);
   const industry = industryList.find((i) => i.name.toLowerCase() === p.industry.toLowerCase());
   const linkLabel = p.live ? "Visit Live Platform" : `Visit ${p.style}`;
-  const host = new URL(p.url).hostname.replace(/^www./, "");
+  const host = p.url && new URL(p.url).hostname.replace(/^www./, "");
   const schema = buildCaseStudySchema(p);
 
   return (
@@ -80,7 +80,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
         actions={
           <>
             <Button href="/contact">Build a Platform Like This</Button>
-            <Button variant="outline" href={p.url}>{linkLabel}</Button>
+            {p.url && <Button variant="outline" href={p.url}>{linkLabel}</Button>}
             <span className="flex items-center gap-2 self-center rounded-full border border-line bg-card px-4 py-2.5 text-sm text-white/80">
               <Icon name="layers" className="size-4 text-primary" /> {p.live ? `Our own product` : `${p.style}-style platform`}
             </span>
@@ -111,6 +111,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
                   ["Industry", p.industry],
                   ["Category", p.category],
                   [p.live ? "Product" : "Comparable to", p.style],
+                  ...(p.url ? [] : [["Platforms", p.platforms.join(", ")]]),
                 ].map(([k, v]) => (
                   <div key={k} className="bg-card p-6">
                     <dt className="text-xs font-semibold tracking-[.2em] text-muted uppercase">{k}</dt>
@@ -125,14 +126,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
                     </dd>
                   </div>
                 ))}
-                <div className="bg-card p-6">
-                  <dt className="text-xs font-semibold tracking-[.2em] text-muted uppercase">Website</dt>
-                  <dd className="subtitle mt-2">
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="u-link inline-flex items-center gap-2 text-primary">
-                      {host} <Icon name="upRight" className="size-4" strokeWidth={2} />
-                    </a>
-                  </dd>
-                </div>
+                {p.url && (
+                  <div className="bg-card p-6">
+                    <dt className="text-xs font-semibold tracking-[.2em] text-muted uppercase">Website</dt>
+                    <dd className="subtitle mt-2">
+                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="u-link inline-flex items-center gap-2 text-primary">
+                        {host} <Icon name="upRight" className="size-4" strokeWidth={2} />
+                      </a>
+                    </dd>
+                  </div>
+                )}
               </dl>
             </Reveal>
           </div>
