@@ -2664,6 +2664,13 @@ export const regionalServicesList: RegionalService[] = [
     metaTitle: "Software Development Company Saudi Arabia | Konsilience KSA",
     metaDescription: "Custom software development company for Saudi enterprises. We engineer scalable ERPs, cloud platforms & SaaS architectures with KSA PDPL compliance.",
     eyebrow: "Saudi Arabia • Vision 2030 Enterprise Software",
+    regionalContext: {
+      title: "Engineering Software for Saudi Arabia's Vision 2030",
+      paragraphs: [
+        "Saudi software projects are shaped by a fast-moving national agenda. Under Vision 2030 and the government's digital-government drive, enterprises are expected to honour local data-residency rules under the Personal Data Protection Law (overseen by SDAIA) and to integrate with national platforms such as Nafath for identity. We design for those requirements from day one rather than retrofitting them later.",
+        "In practice that means Arabic-first, RTL-correct interfaces, data architectures built to KSA PDPL with residency in Saudi cloud regions where required, and a resilient, event-driven approach for ERPs, multi-tenant SaaS and high-concurrency platforms — with a staged modernisation path that keeps existing operations running. AST (UTC+3) is only 2.5 hours behind our India team, so standups and releases line up with your day in Riyadh and Jeddah, and your source code and IP remain yours in full.",
+      ],
+    },
     tagline: "Enterprise software, cloud-native ERPs, and digital platforms engineered to power Saudi Arabia's industrial and commercial megaprojects.",
     currency: "SAR",
     currencySymbol: "SAR ",
@@ -4956,10 +4963,10 @@ export const regionalServicesList: RegionalService[] = [
       },
     ],
     regionalContext: {
-      title: "Arabic SEO as a Distinct Discipline in Qatar",
+      title: "What Ranking in Qatar Actually Takes",
       paragraphs: [
-        "Ranking in Qatar is not the same as ranking in English. Arabic search depends on dialect, transliteration, and right-to-left layout, and Qatari users frequently mix Arabic and English in the same query. Agencies that merely translate an English keyword list miss how the market actually searches.",
-        "Konsilience treats Arabic SEO as a first-class discipline: native Arabic keyword and intent research, RTL-correct on-page content, and local optimisation for Doha — all built on sound technical SEO and extended to AI-search (GEO) visibility. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near full working-day overlap for reporting and collaboration.",
+        "Qatar is a small, affluent and highly connected market with one of the world's highest smartphone and internet penetration rates and a large expatriate population. Search splits across two audiences at once — Qatari nationals searching in Arabic and expat residents and businesses searching in English — so a site that ranks here has to answer both intents, not pick one.",
+        "We run native Arabic keyword and intent research rather than translated English lists, RTL-correct on-page content, and entity and brand-authority work so Google.com.qa and AI answer engines treat your business as the local reference — mapped to the sectors that drive Qatar's economy, from government services and energy to real estate, hospitality and retail. AST (UTC+3) sits just 2.5 hours behind our India team, so reporting and sign-off happen inside your working day, on a sound technical-SEO and GEO foundation.",
       ],
     },
   },
@@ -5111,10 +5118,10 @@ export const regionalServicesList: RegionalService[] = [
       },
     ],
     regionalContext: {
-      title: "Arabic SEO as a Distinct Discipline in Kuwait",
+      title: "What Ranking in Kuwait Actually Takes",
       paragraphs: [
-        "Ranking in Kuwait is not the same as ranking in English. Arabic search depends on dialect, transliteration, and right-to-left layout, and Kuwaiti users frequently mix Arabic and English in the same query. Agencies that merely translate an English keyword list miss how the market actually searches.",
-        "Konsilience treats Arabic SEO as a first-class discipline: native Arabic keyword and intent research, RTL-correct on-page content, and local optimisation for Kuwait City — all built on sound technical SEO and extended to AI-search (GEO) visibility. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near full working-day overlap for reporting and collaboration.",
+        "Kuwait's buyers live on their phones and on social platforms: discovery often starts on Instagram or Snapchat and finishes on Google, and shoppers routinely switch between Arabic and English mid-search. Ranking here means being found at both ends — the social-led discovery Kuwaiti audiences favour and the search that confirms the decision.",
+        "We treat Arabic as a first-class language, with native keyword and intent research in the Kuwaiti dialect, RTL-correct content, and local optimisation for Kuwait City — tuned for the sectors that dominate local search such as retail, food delivery, automotive and real estate, and aligned with the digital-economy goals of Kuwait Vision 2035. AST (UTC+3) is only 2.5 hours behind our India team, giving near full working-day overlap for reporting and collaboration on a solid technical-SEO base.",
       ],
     },
   },
