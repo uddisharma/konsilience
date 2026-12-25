@@ -37,38 +37,37 @@ technique + layout + palette; images on the same page never share a technique, l
 | 24 | `resources/whitepapers/state-of-legacy-modernization-cover.webp` | /resources/whitepapers | Card | Halftone / grain texture | Split | #FFFFFF / #3E3E3D / #1A69FD | cover |
 | 25 | `resources/whitepapers/responsible-ai-governance-framework-cover.webp` | /resources/whitepapers | Card | Isometric diagram | Asymmetric | #031432 / #F8F7F4 / #1A69FD | cover |
 | 26 | `resources/press-releases/konsilience-launches-trasys-ai.webp` | /resources/press-releases | Card | UI-fragment close-up | Edge-cropped | #000000 / #CECECE / #1A69FD | cover + share |
-| 27 | `resources/press-releases/konsilience-new-mohali-office.webp` | /resources/press-releases | Card | Editorial typographic poster | Right-weighted | #0C4FCB / #F8F7F4 / #020615 | cover |
-| 28 | `resources/press-releases/35-projects-done.webp` | /resources/press-releases | Card | Mono-colour with one accent | Diagonal | #FFFFFF / #000000 / #5E96FE | cover |
-| 29 | `resources/webinars/building-production-rag-systems.webp` | /resources/webinars | Card | UI-fragment close-up | Split | #191918 / #FFFFFF / #5E96FE | cover + share |
-| 30 | `resources/webinars/from-monolith-to-microservices.webp` | /resources/webinars | Card | Halftone / grain texture | Left-weighted | #1A69FD / #020615 / #F8F7F4 | cover |
-| 31 | `resources/webinars/ai-copilots-for-sales-teams.webp` | /resources/webinars | Card | Duotone | Right-weighted | #0B2F86 / #FFFFFF / #000000 | cover |
-| 32 | `industries/industries-we-serve.webp` | /industries | Hero | Editorial typographic poster | Typographic | #000000 / #F8F7F4 / #1A69FD | hero + share |
-| 33 | `industries/healthcare-software-development.webp` | /industries/[healthcare] | Hero | Flat geometric shapes | Asymmetric | #FFFFFF / #031432 / #1A69FD | hero + share |
-| 34 | `industries/finance-software-development.webp` | /industries/[finance] | Hero | Line-art / blueprint | Grid | #020615 / #FFFFFF / #5E96FE | hero + share |
-| 35 | `industries/retail-and-ecommerce-software-development.webp` | /industries/[retail-and-ecommerce] | Hero | Duotone | Split | #1A69FD / #F8F7F4 / #031432 | hero + share |
-| 36 | `industries/logistics-software-development.webp` | /industries/[logistics] | Hero | Halftone / grain texture | Diagonal | #F8F7F4 / #191918 / #1A69FD | hero + share |
-| 37 | `industries/education-software-development.webp` | /industries/[education] | Hero | Editorial typographic poster | Edge-cropped | #031432 / #FFFFFF / #5E96FE | hero + share |
-| 38 | `industries/real-estate-software-development.webp` | /industries/[real-estate] | Hero | Isometric diagram | Left-weighted | #F8F7F4 / #031432 / #0C4FCB | hero + share |
-| 39 | `industries/emobility-software-development.webp` | /industries/[emobility] | Hero | UI-fragment close-up | Right-weighted | #000000 / #5E96FE / #FFFFFF | hero + share |
-| 40 | `industries/wearables-app-development.webp` | /industries/[wearables] | Hero | Paper-cut layers | Typographic | #0B2F86 / #5E96FE / #FFFFFF | hero + share |
-| 41 | `industries/energy-software-development.webp` | /industries/[energy] | Hero | Mono-colour with one accent | Asymmetric | #FFFFFF / #191918 / #0C4FCB | hero + share |
-| 42 | `industries/agriculture-software-development.webp` | /industries/[agriculture] | Hero | Flat geometric shapes | Grid | #CECECE / #020615 / #1A69FD | hero + share |
-| 43 | `industries/gaming-software-development.webp` | /industries/[gaming] | Hero | Line-art / blueprint | Split | #020615 / #5E96FE / #F8F7F4 | hero + share |
-| 44 | `industries/ott-and-media-software-development.webp` | /industries/[ott-and-media] | Hero | Duotone | Diagonal | #191918 / #FFFFFF / #1A69FD | hero + share |
-| 45 | `industries/on-demand-app-development.webp` | /industries/[on-demand] | Hero | Halftone / grain texture | Edge-cropped | #5E96FE / #031432 / #FFFFFF | hero + share |
-| 46 | `industries/food-delivery-app-development.webp` | /industries/[food-delivery] | Hero | Editorial typographic poster | Left-weighted | #F8F7F4 / #1A69FD / #020615 | hero + share |
-| 47 | `industries/travel-software-development.webp` | /industries/[travel] | Hero | Isometric diagram | Right-weighted | #0C4FCB / #FFFFFF / #031432 | hero + share |
-| 48 | `industries/aviation-software-development.webp` | /industries/[aviation] | Hero | UI-fragment close-up | Typographic | #FFFFFF / #0C4FCB / #020615 | hero + share |
-| 49 | `industries/telecom-software-development.webp` | /industries/[telecom] | Hero | Paper-cut layers | Asymmetric | #031432 / #CECECE / #1A69FD | hero + share |
-| 50 | `industries/startup-product-development.webp` | /industries/[startups] | Hero | Mono-colour with one accent | Grid | #3E3E3D / #FFFFFF / #5E96FE | hero + share |
-| 51 | `blog/agentic-ai-enterprise-playbook.webp` | /blog | Card | Mono-colour with one accent | Right-weighted | #020615 / #F8F7F4 / #1A69FD | cover + share |
-| 52 | `blog/modernize-legacy-without-downtime.webp` | /blog | Card | Line-art / blueprint | Split | #FFFFFF / #191918 / #1A69FD | cover + share |
-| 53 | `blog/design-systems-that-scale.webp` | /blog | Card | Flat geometric shapes | Grid | #CECECE / #0B2F86 / #1A69FD | cover + share |
-| 54 | `blog/cloud-cost-optimization-guide.webp` | /blog | Card | Halftone / grain texture | Diagonal | #1A69FD / #FFFFFF / #0B2F86 | cover + share |
-| 55 | `blog/app-development-cost-2026.webp` | /blog | Card | Editorial typographic poster | Left-weighted | #F8F7F4 / #020615 / #0C4FCB | cover + share |
-| 56 | `blog/rag-architecture-patterns.webp` | /blog | Card | Isometric diagram | Asymmetric | #191918 / #CECECE / #5E96FE | cover + share |
-| 57 | `blog/devops-observability-consulting.webp` | /blog | Card | UI-fragment close-up | Edge-cropped | #000000 / #CECECE / #5E96FE | cover + share |
-| 58 | `portfolio/trasys-ai-observability-platform.webp` | /portfolio/trasys-ai | Share image | UI-fragment close-up | Right-weighted | #191918 / #F8F7F4 / #1A69FD | case + share |
-| 59 | `training/ai-skills-training-for-students.webp` | /training | Hero | Editorial typographic poster | Split | #000000 / #FFFFFF / #5E96FE | hero + share |
-| 60 | `training/ai-agent-capstone-project.webp` | /training | How it works | Isometric diagram | Right-weighted | #FFFFFF / #020615 / #5E96FE | wide |
-| 61 | `training/mentor-code-review.webp` | /training | Why learn with us | UI-fragment close-up | Edge-cropped | #031432 / #FFFFFF / #1A69FD | wide |
+| 27 | `resources/press-releases/35-projects-done.webp` | /resources/press-releases | Card | Mono-colour with one accent | Diagonal | #FFFFFF / #000000 / #5E96FE | cover |
+| 28 | `resources/webinars/building-production-rag-systems.webp` | /resources/webinars | Card | UI-fragment close-up | Split | #191918 / #FFFFFF / #5E96FE | cover + share |
+| 29 | `resources/webinars/from-monolith-to-microservices.webp` | /resources/webinars | Card | Halftone / grain texture | Left-weighted | #1A69FD / #020615 / #F8F7F4 | cover |
+| 30 | `resources/webinars/ai-copilots-for-sales-teams.webp` | /resources/webinars | Card | Duotone | Right-weighted | #0B2F86 / #FFFFFF / #000000 | cover |
+| 31 | `industries/industries-we-serve.webp` | /industries | Hero | Editorial typographic poster | Typographic | #000000 / #F8F7F4 / #1A69FD | hero + share |
+| 32 | `industries/healthcare-software-development.webp` | /industries/[healthcare] | Hero | Flat geometric shapes | Asymmetric | #FFFFFF / #031432 / #1A69FD | hero + share |
+| 33 | `industries/finance-software-development.webp` | /industries/[finance] | Hero | Line-art / blueprint | Grid | #020615 / #FFFFFF / #5E96FE | hero + share |
+| 34 | `industries/retail-and-ecommerce-software-development.webp` | /industries/[retail-and-ecommerce] | Hero | Duotone | Split | #1A69FD / #F8F7F4 / #031432 | hero + share |
+| 35 | `industries/logistics-software-development.webp` | /industries/[logistics] | Hero | Halftone / grain texture | Diagonal | #F8F7F4 / #191918 / #1A69FD | hero + share |
+| 36 | `industries/education-software-development.webp` | /industries/[education] | Hero | Editorial typographic poster | Edge-cropped | #031432 / #FFFFFF / #5E96FE | hero + share |
+| 37 | `industries/real-estate-software-development.webp` | /industries/[real-estate] | Hero | Isometric diagram | Left-weighted | #F8F7F4 / #031432 / #0C4FCB | hero + share |
+| 38 | `industries/emobility-software-development.webp` | /industries/[emobility] | Hero | UI-fragment close-up | Right-weighted | #000000 / #5E96FE / #FFFFFF | hero + share |
+| 39 | `industries/wearables-app-development.webp` | /industries/[wearables] | Hero | Paper-cut layers | Typographic | #0B2F86 / #5E96FE / #FFFFFF | hero + share |
+| 40 | `industries/energy-software-development.webp` | /industries/[energy] | Hero | Mono-colour with one accent | Asymmetric | #FFFFFF / #191918 / #0C4FCB | hero + share |
+| 41 | `industries/agriculture-software-development.webp` | /industries/[agriculture] | Hero | Flat geometric shapes | Grid | #CECECE / #020615 / #1A69FD | hero + share |
+| 42 | `industries/gaming-software-development.webp` | /industries/[gaming] | Hero | Line-art / blueprint | Split | #020615 / #5E96FE / #F8F7F4 | hero + share |
+| 43 | `industries/ott-and-media-software-development.webp` | /industries/[ott-and-media] | Hero | Duotone | Diagonal | #191918 / #FFFFFF / #1A69FD | hero + share |
+| 44 | `industries/on-demand-app-development.webp` | /industries/[on-demand] | Hero | Halftone / grain texture | Edge-cropped | #5E96FE / #031432 / #FFFFFF | hero + share |
+| 45 | `industries/food-delivery-app-development.webp` | /industries/[food-delivery] | Hero | Editorial typographic poster | Left-weighted | #F8F7F4 / #1A69FD / #020615 | hero + share |
+| 46 | `industries/travel-software-development.webp` | /industries/[travel] | Hero | Isometric diagram | Right-weighted | #0C4FCB / #FFFFFF / #031432 | hero + share |
+| 47 | `industries/aviation-software-development.webp` | /industries/[aviation] | Hero | UI-fragment close-up | Typographic | #FFFFFF / #0C4FCB / #020615 | hero + share |
+| 48 | `industries/telecom-software-development.webp` | /industries/[telecom] | Hero | Paper-cut layers | Asymmetric | #031432 / #CECECE / #1A69FD | hero + share |
+| 49 | `industries/startup-product-development.webp` | /industries/[startups] | Hero | Mono-colour with one accent | Grid | #3E3E3D / #FFFFFF / #5E96FE | hero + share |
+| 50 | `blog/agentic-ai-enterprise-playbook.webp` | /blog | Card | Mono-colour with one accent | Right-weighted | #020615 / #F8F7F4 / #1A69FD | cover + share |
+| 51 | `blog/modernize-legacy-without-downtime.webp` | /blog | Card | Line-art / blueprint | Split | #FFFFFF / #191918 / #1A69FD | cover + share |
+| 52 | `blog/design-systems-that-scale.webp` | /blog | Card | Flat geometric shapes | Grid | #CECECE / #0B2F86 / #1A69FD | cover + share |
+| 53 | `blog/cloud-cost-optimization-guide.webp` | /blog | Card | Halftone / grain texture | Diagonal | #1A69FD / #FFFFFF / #0B2F86 | cover + share |
+| 54 | `blog/app-development-cost-2026.webp` | /blog | Card | Editorial typographic poster | Left-weighted | #F8F7F4 / #020615 / #0C4FCB | cover + share |
+| 55 | `blog/rag-architecture-patterns.webp` | /blog | Card | Isometric diagram | Asymmetric | #191918 / #CECECE / #5E96FE | cover + share |
+| 56 | `blog/devops-observability-consulting.webp` | /blog | Card | UI-fragment close-up | Edge-cropped | #000000 / #CECECE / #5E96FE | cover + share |
+| 57 | `portfolio/trasys-ai-observability-platform.webp` | /portfolio/trasys-ai | Share image | UI-fragment close-up | Right-weighted | #191918 / #F8F7F4 / #1A69FD | case + share |
+| 58 | `training/ai-skills-training-for-students.webp` | /academy | Hero | Editorial typographic poster | Split | #000000 / #FFFFFF / #5E96FE | hero + share |
+| 59 | `training/ai-agent-capstone-project.webp` | /academy | How it works | Isometric diagram | Right-weighted | #FFFFFF / #020615 / #5E96FE | wide |
+| 60 | `training/mentor-code-review.webp` | /academy | Why learn with us | UI-fragment close-up | Edge-cropped | #031432 / #FFFFFF / #1A69FD | wide |

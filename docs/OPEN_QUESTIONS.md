@@ -52,10 +52,10 @@ The portfolio and project work will be done later, including the real project li
 ## Live values to confirm
 
 - [ ] Sales email `sales@konsilience.tech` and phone `+91 82838 81336`: correct, and OK to show on every page?
-- [x] Team office: Industrial Area, Sector 75, Sahibzada Ajit Singh Nagar, Mohali, Punjab 160071 (confirmed 2026-11-17).
+- [x] Team office: none separate. The registered office below is the only company address (changed 2026-12-25).
 - [x] Registered office: 1034/25, Ground Floor, Bhatnagar Colony, Jind, Haryana 126102 (confirmed 2026-11-17).
 - [x] Legal name: Konsilience Private Limited (footer, legal pages, Organization schema).
-- [ ] Office hours "Mon – Fri, 9:30 AM – 6:30 PM IST": correct? Can visitors come to the Mohali office? (That decides whether LocalBusiness schema is appropriate.)
+- [ ] Office hours "Mon – Fri, 9:30 AM – 6:30 PM IST": correct? Can visitors come to the Jind office? (That decides whether LocalBusiness schema is appropriate.)
 - [ ] LinkedIn `linkedin.com/company/konsilience`: is this our company page?
 - [x] "Since 2021" = the team formed and shipped its first project (confirmed 2026-11-17). It is not the company incorporation year.
 - [ ] Year Konsilience Private Limited was incorporated (`{{INCORPORATION_YEAR}}`, optional). Until set, schema `foundingDate` is omitted.

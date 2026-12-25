@@ -30,9 +30,9 @@ Every page, section, claim or URL that is removed or changed is logged here with
 - `GOOGLE_SEARCH_CONSOLE_REINDEXING.md` → `docs/archive/`. Its URL list is out of date once pages are merged or removed in later phases.
 - `README.md`: create-next-app boilerplate replaced with a short project README.
 - `site.config.ts`: placeholder names now match `konsilience_links_reference.md`. Added the support email, map embed, founder Calendly, GTM, Clarity, Turnstile, notify email, Trasys GitHub/npm/Discord, GitHub, directory profiles and team LinkedIn placeholders. Dropped the Facebook and X-handle fields (not in the reference; the X handle is now derived from `{{X_URL}}`).
-- Organization schema `address` now uses the **registered office (Jind)**. ProfessionalService, LocalBusiness and JobPosting keep the Mohali team office.
+- Organization schema `address` now uses the **registered office (Jind)**. ProfessionalService, LocalBusiness and JobPosting keep the team office.
 - Footer bottom line and legal pages now show "Registered office: …".
-- `/llms.txt`: "Headquarters" line split into "Team office" (Mohali) and "Registered office" (Jind).
+- `/llms.txt`: "Headquarters" line split into "Team office" and "Registered office" (Jind).
 
 ### Removed
 | What | Reason |
@@ -209,3 +209,15 @@ From `KONSILIENCE_SEO_ISSUE_REGISTER.md` (audit of 2026-11-24). IDs in brackets.
 - `/academy` and `/academy/developer-roadmap` now share one stylesheet, `app/academy/academy.css`, scoped under `.kc`, the same way `/ai`, `/digital` and `/trasys` each have one file and prefix. It replaces `training.css` and `developer-roadmap/roadmap.css`.
 - Fixed a class-name clash: the Academy used `.kt`, which belongs to `/trasys`, so Trasys card headings changed font and size after a visit to the Academy.
 - Section heading, FAQ and closing banner are shared by both Academy pages (`app/academy/Sections.tsx`); the FAQ now uses the site's `FaqList`.
+
+## Single office address: Jind (2026-12-25)
+
+### Changed
+- The registered office (1034/25, Ground Floor, Bhatnagar Colony, Jind, Haryana 126102) is now the only company address: `/contact`, footer, `/llms.txt`, ProfessionalService, LocalBusiness and JobPosting schema. The separate team office is gone.
+- Backend Engineer (Golang) and Motion Graphics Designer jobs are Remote, with `TELECOMMUTE` in the JobPosting schema.
+- Docs updated to match.
+
+### Removed
+| What | Where | Reason |
+| --- | --- | --- |
+| New-office press release, its image and artwork | `/resources/press-releases` | It announced the old team office. |

@@ -168,7 +168,7 @@ Services (IT Solutions, Digital Marketing, Trasys) | Projects | Packages | Blog 
 - [ ] **/free-seo-audit:** short form (name, work email, website URL, main goal), explains what they get and when, thank-you page with the Calendly audit embed.
 - [ ] **/it-solutions:** MVP with a fixed timeline (keep "8-14 weeks" only if confirmed), dedicated developers, discovery sprint, "from" prices once confirmed, link to the matching projects.
 - [ ] **/trasys:** hero "Free for everyone while we are in early access", what it does (LLM tracing, cost tracking), how to start (`{{TRASYS_SIGNUP_URL}}`), docs link, demo video, design-partner application form. No other pricing shown. Remove any per-GB wording.
-- [ ] **/about:** founders and team with real photos, bios, LinkedIn links, how we work, location (Mohali), and what "AI-first" actually means in our process (what AI does, where humans stay accountable).
+- [ ] **/about:** founders and team with real photos, bios, LinkedIn links, how we work, location (Jind), and what "AI-first" actually means in our process (what AI does, where humans stay accountable).
 - [ ] **/industries:** keep only the niches that match real projects. Merge or remove the rest.
 - [ ] **/blog:** index, post template with author, date, reading time, related posts, CTA. Outlines go in `content/drafts/` (see `konsilience_blog_clusters.md`).
 - [ ] **/contact:** form, Calendly inline embed, phone, WhatsApp, email, address.
@@ -218,7 +218,7 @@ Services (IT Solutions, Digital Marketing, Trasys) | Projects | Packages | Blog 
 - [ ] Clean, lowercase, hyphenated URLs, a canonical on every page, 301 redirects for every removed or renamed URL, no redirect chains.
 - [ ] `sitemap.xml` (indexable URLs only) and `robots.txt`. Staging and preview URLs `noindex`.
 - [ ] Open Graph and Twitter card tags with a proper image per page.
-- [ ] **Structured data (JSON-LD), only for true things:** Organization and WebSite (home, with `sameAs` from the social and directory links), Service, FAQPage (visible FAQs only), BlogPosting with author, BreadcrumbList, SoftwareApplication (Trasys), LocalBusiness or ProfessionalService for Mohali only with a real address and phone. Validate with Google's Rich Results Test.
+- [ ] **Structured data (JSON-LD), only for true things:** Organization and WebSite (home, with `sameAs` from the social and directory links), Service, FAQPage (visible FAQs only), BlogPosting with author, BreadcrumbList, SoftwareApplication (Trasys), LocalBusiness or ProfessionalService for Jind only with a real address and phone. Validate with Google's Rich Results Test.
 - [ ] Internal links: service pages link to matching projects, case studies and blog posts, and back. Blog posts link to the service page and the audit page.
 - [ ] Images: WebP or AVIF, correct sizes, `width` and `height`, lazy-load below the fold, descriptive alt text.
 - [ ] Custom 404 page with useful links.
