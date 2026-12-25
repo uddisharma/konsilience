@@ -159,7 +159,7 @@ export default async function CountryHubPage({ params }: PageProps) {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base shadow-lg shadow-primary/25 hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-all"
                 >
                   <span>Book a Consultation for {hub.name}</span>
-                  <Icon name="arrow-right" className="w-4 h-4" />
+                  <Icon name="arrow" className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/locations"
@@ -258,7 +258,7 @@ export default async function CountryHubPage({ params }: PageProps) {
 
                     <div className="flex items-center justify-between pt-4 border-t border-line text-sm font-semibold text-primary group-hover:text-white transition-colors">
                       <span>View Full Service Details</span>
-                      <Icon name="arrow-right" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <Icon name="arrow" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
                   </Link>
@@ -393,7 +393,7 @@ export default async function CountryHubPage({ params }: PageProps) {
               Ready to Build for {hub.name}?
             </h2>
             <p className="text-base md:text-lg text-white/70 max-w-xl mx-auto mb-10 leading-relaxed">
-              Schedule a confidential discovery session with our senior solutions team. Get a detailed architectural roadmap within 48 hours.
+              Book a confidential discovery session with our senior solutions team for your {hub.name} project, covering {hub.primaryCity} delivery, local compliance and timezone overlap. You get a detailed architectural roadmap within 48 hours.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
@@ -401,7 +401,7 @@ export default async function CountryHubPage({ params }: PageProps) {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all"
               >
                 <span>Schedule Discovery Call</span>
-                <Icon name="arrow-right" className="w-4 h-4" />
+                <Icon name="arrow" className="w-4 h-4" />
               </Link>
               <Link
                 href="/locations"

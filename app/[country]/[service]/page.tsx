@@ -142,7 +142,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base shadow-lg shadow-primary/25 hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-all"
                 >
                   <span>Book a Regional Discovery Call</span>
-                  <Icon name="arrow-right" className="w-4 h-4" />
+                  <Icon name="arrow" className="w-4 h-4" />
                 </Link>
                 <Link
                   href={`/${data.countryCode}`}
@@ -495,7 +495,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
                 className="mt-4 md:mt-0 text-sm text-primary hover:text-white transition-colors inline-flex items-center gap-1.5 font-medium"
               >
                 <span>View Full Enterprise Portfolio</span>
-                <Icon name="arrow-right" className="w-4 h-4" />
+                <Icon name="arrow" className="w-4 h-4" />
               </Link>
             </div>
 
@@ -532,7 +532,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
                       className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-white transition-colors"
                     >
                       <span>Read Case Study</span>
-                      <Icon name="arrow-right" className="w-4 h-4" />
+                      <Icon name="arrow" className="w-4 h-4" />
                     </Link>
                   </div>
                 </div>
@@ -575,7 +575,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
                   </div>
                   <div className="mt-6 pt-4 border-t border-line flex items-center justify-between text-xs font-medium text-white/60 group-hover:text-white">
                     <span>Learn More</span>
-                    <Icon name="arrow-right" className="w-3.5 h-3.5 text-primary group-hover:translate-x-1 transition-transform" />
+                    <Icon name="arrow" className="w-3.5 h-3.5 text-primary group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>
               ))}
@@ -621,7 +621,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all"
               >
                 <span>Schedule Discovery Call</span>
-                <Icon name="arrow-right" className="w-4 h-4" />
+                <Icon name="arrow" className="w-4 h-4" />
               </Link>
               <Link
                 href={`/${data.countryCode}`}
