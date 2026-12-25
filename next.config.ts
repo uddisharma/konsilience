@@ -123,7 +123,7 @@ const nextConfig: NextConfig = {
               "frame-ancestors 'none'",
               "form-action 'self'",
               "upgrade-insecure-requests",
-              "script-src 'self' 'unsafe-inline' https://assets.calendly.com https://embed.tawk.to https://www.googletagmanager.com https://widget.clutch.co https://challenges.cloudflare.com",
+              "script-src 'self' 'unsafe-inline' https://assets.calendly.com https://embed.tawk.to https://cdn.jsdelivr.net/emojione/2.2.7/ https://www.googletagmanager.com https://widget.clutch.co https://challenges.cloudflare.com",
               "style-src 'self' 'unsafe-inline' https://assets.calendly.com https://embed.tawk.to",
               "img-src 'self' data: blob: https:",
               "font-src 'self' data: https://assets.calendly.com https://*.tawk.to",
