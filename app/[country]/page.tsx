@@ -215,14 +215,25 @@ export default async function CountryHubPage({ params }: PageProps) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((svc, idx) => (
               <Reveal key={svc.serviceSlug} delay={idx * 60}>
-                <Link
-                  href={`/${svc.countryCode}/${svc.serviceSlug}`}
-                  className="p-8 rounded-2xl border border-line bg-surface/30 hover:border-primary/50 hover:bg-surface/70 transition-all group flex flex-col justify-between h-full"
-                >
-                  <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-line text-xs font-mono text-primary mb-5">
-                      <span>{svc.serviceType.toUpperCase()}</span>
-                    </div>
+                <div className="relative">
+                  {svc.arabic && (
+                    <Link
+                      href={`/${svc.countryCode}/${svc.serviceSlug}/ar`}
+                      className="absolute top-4 right-4 z-10 inline-flex items-center gap-1 rounded-full border-2 border-primary bg-primary px-3 py-1 text-xs font-bold text-white shadow-lg hover:bg-primary/80"
+                      title="اقرأ هذه الصفحة بالعربية"
+                    >
+                      <Icon name="globe" className="size-3" />
+                      AR
+                    </Link>
+                  )}
+                  <Link
+                    href={`/${svc.countryCode}/${svc.serviceSlug}`}
+                    className="p-8 rounded-2xl border border-line bg-surface/30 hover:border-primary/50 hover:bg-surface/70 transition-all group flex flex-col justify-between h-full"
+                  >
+                    <div>
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-line text-xs font-mono text-primary mb-5">
+                        <span>{svc.serviceType.toUpperCase()}</span>
+                      </div>
                     <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-3">
                       {svc.h1}
                     </h3>
@@ -244,7 +255,8 @@ export default async function CountryHubPage({ params }: PageProps) {
                       <Icon name="arrow-right" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
-                </Link>
+                  </Link>
+                </div>
               </Reveal>
             ))}
           </div>
