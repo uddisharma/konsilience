@@ -203,7 +203,13 @@ export default function AivaPage() {
               <p className="kt-eyebrow">What it does on a call</p>
               <LineReveal className="kt-title kt-h2 mt-5 text-white" lines={["More than a", <span key="l2">voicemail that <span className="kt-grad">takes a message</span></span>]} />
             </div>
-            <p className="max-w-sm text-base leading-relaxed text-white/65">AIVA finishes the job on the call: booking, ordering, answering and, when it should, handing over to a person.</p>
+            <p className="max-w-sm text-base leading-relaxed text-white/65">
+              AIVA finishes the job on the call: booking, ordering, answering and, when it should, handing over to a person. It&rsquo;s one of our{" "}
+              <Link href="/ai/conversational-ai" className="text-[var(--kt-sky)] underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">
+                conversational AI
+              </Link>{" "}
+              builds.
+            </p>
           </div>
           <div className="mt-12 grid gap-4 sm:mt-16 md:grid-cols-2 lg:grid-cols-12">
             {features.map((f, i) => {
@@ -355,7 +361,12 @@ export default function AivaPage() {
             <div>
               <p className="kt-eyebrow">Hear it for yourself</p>
               <LineReveal className="kt-title kt-h2 mt-5 text-white" lines={["Try the demo,", "then book a call"]} />
-              <p className="mt-6 max-w-sm text-base leading-relaxed text-white/65">Call the live demo and hear {a.name} answer, book and switch languages. Then book a call with the team that builds it.</p>
+              <p className="mt-6 max-w-sm text-base leading-relaxed text-white/65">
+                Call the live demo and hear {a.name} answer, book and switch languages. Then book a call with the team that builds it, or{" "}
+                <Link href="/contact" className="text-[var(--kt-sky)] underline decoration-white/25 underline-offset-4 transition-colors hover:text-white">
+                  talk to our team
+                </Link>.
+              </p>
               <div className="mt-8">
                 <Button href={a.demoUrl}>Try the live demo</Button>
               </div>
