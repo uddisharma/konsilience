@@ -43,7 +43,7 @@ export default function ServicesPage() {
           </>
         }
         aside={<SiteImg img={image("services-overview")} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}
-        stats={[[`${serviceList.length}`, "Specialized services"], ["35+", "Projects done"], [String(facts.industries), "Industries served"], ["24h", "Response time"]]}
+        stats={[[`${serviceList.length}`, "Specialized services"], [facts.projectsDone, "Projects done"], [String(facts.industries), "Industries served"], ["24h", "Response time"]]}
       />
 
       {serviceCategories.map((c, i) => (

@@ -48,7 +48,7 @@ export default function CareersPage() {
         text={`Join a small, senior, AI-first team building SaaS platforms, apps and AI systems from ${office.city}.`}
         actions={<Button href="#openings">View Open Roles</Button>}
         aside={<SiteImg img={image("careers")} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}
-        stats={[["35+", "Projects done"], [String(facts.industries), "Industries served"], ["AI-first", "Tooling"], ["HQ", `${office.city}, ${office.region}`]]}
+        stats={[[facts.projectsDone, "Projects done"], [String(facts.industries), "Industries served"], ["AI-first", "Tooling"], ["HQ", `${office.city}, ${office.region}`]]}
       />
 
       <section className="sec bg-black">

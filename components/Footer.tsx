@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-10">
             <div className="text-center">
-              <p className="font-condensed text-4xl font-semibold">35+</p>
+              <p className="font-condensed text-4xl font-semibold">{facts.projectsDone}</p>
               <p className="mt-1 text-xs text-muted">Projects done</p>
             </div>
             <span className="h-14 w-px bg-line" />

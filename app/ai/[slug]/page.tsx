@@ -8,10 +8,23 @@ import { aiSolutionImage, ogImage } from "@/lib/images";
 import Button from "@/components/ui/Button";
 import JsonLd from "@/components/JsonLd";
 import { aiProcess, aiSolutions, aiStack, industryList, responsibleAi } from "@/lib/catalog";
+import { aiSolutionDetails } from "@/lib/aiSolutionData";
 import { siteUrl } from "@/lib/routes";
 import { buildAiSolutionPageSchema } from "@/lib/schema";
 
 const find = (slug: string) => aiSolutions.find((a) => a.slug === slug);
+
+// Contextual cross-links from a solution to its best-matching service / industry pages, so the AI
+// cluster connects to the services and industries clusters (relevant links only, no forced ones).
+const AI_RELATED: Record<string, { href: string; label: string }[]> = {
+  "agentic-ai": [{ href: "/services/ai-agents-and-workflow-automation", label: "AI workflow automation service" }],
+  "generative-ai": [{ href: "/services/rag-and-knowledge-assistants", label: "RAG & knowledge assistants service" }],
+  "conversational-ai": [{ href: "/aiva", label: "AIVA, our AI voice agent" }],
+  "computer-vision": [
+    { href: "/industries/healthcare", label: "Healthcare AI" },
+    { href: "/industries/retail-and-ecommerce", label: "Retail & ecommerce AI" },
+  ],
+};
 
 export function generateStaticParams() {
   return aiSolutions.map((a) => ({ slug: a.slug }));
@@ -138,6 +151,7 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
   const a = find((await params).slug);
   if (!a) notFound();
   const n = a.name;
+  const detail = aiSolutionDetails[a.slug];
   const faqs = aiFaqs[a.slug] ?? [
     { q: `How long does a ${n} project take?`, a: "A proof of concept typically takes 4–6 weeks; a production rollout 3–6 months depending on integrations." },
     { q: "Do we need proprietary training data?", a: "Not always. Many solutions work with your existing documents and systems through retrieval, without training a model from scratch." },
@@ -154,19 +168,22 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
         crumbs={[{ label: "AI Solutions", href: "/ai" }, { label: a.name }]}
         eyebrow="AI Solutions"
         title={[a.name, <span key="d" className="text-primary">Development</span>]}
-        text={`${a.short} Built on your data, integrated with your systems and governed for enterprise use.`}
+        text={`${a.short} ${detail?.intro ?? "Built on your data, integrated with your systems and governed for enterprise use."}`}
         actions={
           <>
             <Button>Book an AI Advisory Session</Button>
             <Button variant="outline" href="/ai">All AI Solutions</Button>
+            {(AI_RELATED[a.slug] ?? []).map((l) => (
+              <Button key={l.href} variant="ghost" href={l.href}>{l.label}</Button>
+            ))}
           </>
         }
         aside={<SiteImg img={aiSolutionImage(a.slug)} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}
       />
 
       <section className="sec bg-black">
-        <Split title={["Use Cases"]} text={`Where ${n} creates measurable operational ROI today.`}>
-          <NumberedRows items={a.useCases.map((u) => ({ title: u, text: `Production-ready ${u.toLowerCase()} engineered with strict latency, safety, and evaluation benchmarks.` }))} />
+        <Split title={["Use Cases"]} text={detail?.useCaseLead ?? `Where ${n} creates measurable operational ROI today.`}>
+          <NumberedRows items={a.useCases.map((u, i) => ({ title: u, text: detail?.useCaseText?.[i] ?? `Production-ready ${u.toLowerCase()} engineered with strict latency, safety, and evaluation benchmarks.` }))} />
         </Split>
       </section>
 
@@ -175,7 +192,7 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
           <SectionHead title={["What We Deliver"]} />
           <div className="mt-14">
             <CardGrid
-              items={[
+              items={detail?.deliver ?? [
                 { icon: "compass", title: "Strategy & roadmap", text: `Use-case discovery, ROI modelling and a phased ${n.toLowerCase()} delivery roadmap.` },
                 { icon: "db", title: "Data foundation", text: "Secure ingestion pipelines, vector indices and metadata governance so models get clean context." },
                 { icon: "code", title: "Build & integrate", text: "Production model orchestration, custom agents and REST/gRPC APIs integrated with your core workflows." },
@@ -227,7 +244,7 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
         </div>
       </section>
 
-      <CtaBand title={`Start your ${n} journey.`} text="Get a working prototype in as little as 6 weeks." label="Talk to an AI Expert" />
+      <CtaBand title={`Start your ${n} journey.`} text={detail?.ctaText ?? "Get a working prototype in as little as 6 weeks."} label="Talk to an AI Expert" />
       <Faq
         title={`${a.name} FAQs`}
         items={faqs}

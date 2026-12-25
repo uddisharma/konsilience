@@ -74,7 +74,7 @@ export default function LocationsIndexPage() {
         }
         stats={[
           ["8+", "Global Target Regions"],
-          ["60%+", "Average Cost Advantage"],
+          ["Offshore", "Cost advantage"],
           ["100%", "Source Code & IP Ownership"],
           ["24/7", "Continuous Delivery Cycles"],
         ]}

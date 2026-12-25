@@ -32,20 +32,24 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
     height: 630,
     alt: `${p.client} Case Study`,
   };
+  // Short client names (e.g. "AIVA Case Study", 15 chars) make a thin title; append the category
+  // for those so the title carries the extra keyword, while long client names stay as-is.
+  const baseTitle = `${p.client} Case Study`;
+  const pageTitle = baseTitle.length < 24 ? `${baseTitle}: ${p.category}` : baseTitle;
   return {
-    title: `${p.client} Case Study`,
+    title: pageTitle,
     description: `${p.text} Engineered by Konsilience.`,
     keywords: [p.client, p.category, p.service, p.industry, ...p.tech, "Case Study", "Konsilience Portfolio"],
     alternates: { canonical: url },
     openGraph: {
-      title: `${p.client} Case Study | Konsilience`,
+      title: `${pageTitle} | Konsilience`,
       description: p.text,
       url,
       images: [share],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${p.client} Case Study | Konsilience`,
+      title: `${pageTitle} | Konsilience`,
       description: p.text,
       images: [share.url],
     },
@@ -80,6 +84,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
         actions={
           <>
             <Button href="/contact">Build a Platform Like This</Button>
+            {p.slug === "aiva" && <Button variant="outline" href="/aiva">See the AIVA product page</Button>}
             {p.url && <Button variant="outline" href={p.url}>{linkLabel}</Button>}
             <span className="flex items-center gap-2 self-center rounded-full border border-line bg-card px-4 py-2.5 text-sm text-white/80">
               <Icon name="layers" className="size-4 text-primary" /> {p.live ? `Our own product` : `${p.style}-style platform`}

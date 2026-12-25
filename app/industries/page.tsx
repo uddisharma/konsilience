@@ -33,7 +33,7 @@ export default function IndustriesPage() {
         text="We've built platforms for support, legal, HR, real estate, healthcare, construction and more, and we bring those lessons to every new domain."
         actions={<Button>Discuss Your Industry</Button>}
         aside={<SiteImg img={image("industries-overview")} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}
-        stats={[[String(facts.industries), "Industries served"], ["35+", "Projects done"], [String(facts.technologies) + "+", "Technologies"], ["AI-first", "Delivery"]]}
+        stats={[[String(facts.industries), "Industries served"], [facts.projectsDone, "Projects done"], [String(facts.technologies) + "+", "Technologies"], ["AI-first", "Delivery"]]}
       />
 
       <section className="sec bg-black">

@@ -214,7 +214,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         <div className="wrap">
           <SectionHead
             title={["Featured Production", "Platforms Delivered"]}
-            text="Explore digital platforms we have engineered from concept to high-volume production scale."
+            text="Explore digital platforms we have engineered from concept to production."
             action={<Button variant="ghost" href="/portfolio">All Case Studies</Button>}
           />
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

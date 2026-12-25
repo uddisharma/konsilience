@@ -1,3 +1,5 @@
+import { projects } from "./catalog";
+
 export type LocationFaq = {
   q: string;
   a: string;
@@ -36,7 +38,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Dubai & UAE Digital Engineering",
     tagline: "Custom iOS, Android, and AI-driven enterprise platforms built for Dubai's ambitious startups and visionary enterprises.",
     metaTitle: "Mobile App & Software Development Company in Dubai, UAE | Konsilience",
-    metaDescription: "Mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS, Arabic RTL, and Dubai PDPL compliance.",
+    metaDescription: "Mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS and Arabic RTL, built to Dubai PDPL.",
     complianceBadge: "Dubai PDPL & UAE PASS Ready",
     heroStats: [
       ["Built to", "Dubai PDPL"],
@@ -53,7 +55,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         title: "Tier-1 Senior Engineers, No Junior Handoffs",
-        text: "Local Dubai tech agencies charge premium rates ($120–$200/hr) and frequently subcontract delivery behind the scenes. At Konsilience, you work directly with senior architects and full-stack engineers with 8+ years experience.",
+        text: "At Konsilience, you work directly with senior architects and full-stack engineers with 8+ years experience.",
       },
       {
         title: "Enterprise UAE Compliance & Arabic RTL Mastery",
@@ -121,7 +123,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "How much does custom mobile app development cost in Dubai, UAE?",
-        a: "A production mobile app in Dubai typically ranges from AED 45,000 to AED 180,000 ($12,000 to $50,000 USD) depending on complexity, third-party integrations (UAE PASS, payment gateways), and whether native iOS/Android or cross-platform Flutter is chosen. Outsourcing to Konsilience typically delivers major savings compared to local Dubai boutique agencies while delivering enterprise code quality.",
+        a: "A production mobile app in Dubai typically ranges from AED 35,000 to AED 95,000 ($9,500 to $26,000 USD) depending on complexity, third-party integrations (UAE PASS, payment gateways), and whether native iOS/Android or cross-platform Flutter is chosen. Outsourcing to Konsilience typically delivers major savings compared to local Dubai boutique agencies while delivering enterprise code quality.",
       },
       {
         q: "How do you handle the timezone difference between Dubai and India?",
@@ -160,7 +162,7 @@ export const locationsList: LocationDetail[] = [
       ["100%", "UAE Sovereign Cloud Ready"],
       ["1.5h", "Timezone Alignment"],
       ["Tier-1", "Senior Engineering Talent"],
-      ["35+", "Digital Platforms Delivered"],
+      [`${projects.length}+`, "Digital Platforms Delivered"],
     ],
     whyOutsourceTitle: "Why UAE Companies Outsource Digital Engineering to Konsilience India",
     whyOutsourceText: "As the UAE advances its Vision 2031 digital economy, enterprises require scalable cloud architectures and custom AI systems delivered without local recruitment overheads. Konsilience provides specialized dedicated pods from India that seamlessly embed with your in-house teams.",
@@ -179,7 +181,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         title: "Predictable Agile Sprints & Budget Transparency",
-        text: "Fixed-rate dedicated pods eliminate agency markups and unexpected staffing overages, delivering 2.5x more engineering velocity for your technology budget.",
+        text: "Fixed-rate dedicated pods remove staffing overages and give you predictable, senior-led engineering capacity for your technology budget.",
       },
     ],
     localCompliance: [
@@ -266,7 +268,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Canadian Technology Partner",
     tagline: "Scalable SaaS platforms, mobile applications, and AI systems engineered for Canadian startups and enterprises in Toronto, Vancouver, and Montreal.",
     metaTitle: "Software & Mobile App Development Company for Canada | Konsilience",
-    metaDescription: "Software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, PIPEDA compliance, and a strong cost advantage.",
+    metaDescription: "Software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, data handling built to PIPEDA, and a strong cost advantage.",
     complianceBadge: "Built to PIPEDA; CAD billing",
     heroStats: [
       ["PIPEDA", "Built to its rules"],
@@ -360,7 +362,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "Are your platforms compliant with Canadian PIPEDA regulations?",
-        a: "Yes. We engineer strict PIPEDA-compliant data privacy protections, including encryption at rest and in transit, user data access controls, and data residency configurations on AWS Canada Central.",
+        a: "Yes. We engineer strict data privacy protections built to PIPEDA, including encryption at rest and in transit, user data access controls, and data residency configurations on AWS Canada Central.",
       },
       {
         q: "Can you build Canadian French and English bilingual platforms?",
@@ -465,7 +467,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "How does Konsilience compare to hiring full-time US engineers or domestic agencies?",
-        a: "A senior US software engineer earns $160,000–$220,000+ base salary plus 30% in taxes, healthcare, and equity. US development agencies bill $175–$250/hour. Konsilience delivers senior-led engineering pods for $35–$60/hour with zero employment liabilities, allowing US companies to stretch their venture runway by 2.5x to 3x.",
+        a: "Konsilience delivers senior-led engineering pods at offshore rates with no employment liabilities, so US companies can extend their runway while keeping senior engineering capacity.",
       },
       {
         q: "How do you manage communications across US timezones?",
@@ -476,7 +478,7 @@ export const locationsList: LocationDetail[] = [
         a: "You own the intellectual property, source code, commits, and assets from day one. All deliverables are governed by enforceable US non-disclosure agreements (NDAs) and IP assignment contracts.",
       },
       {
-        q: "Do you have experience building HIPAA and SOC 2 compliant software?",
+        q: "Do you have experience building software to HIPAA and SOC 2 requirements?",
         a: "Yes. We have built telehealth platforms, clinical communications tools, and financial ledgers to HIPAA, SOC 2 and PCI-DSS controls.",
       },
     ],
@@ -490,7 +492,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "UK Technology Partner",
     tagline: "High-performance digital products, web platforms, and mobile apps engineered for British startups and enterprises in London, Manchester, and across the UK.",
     metaTitle: "Software & App Development Outsourcing Partner in UK | Konsilience",
-    metaDescription: "Software and mobile app development partner for UK businesses. Senior engineering pods, UK GDPR compliance, 4.5h timezone synergy, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for UK businesses. Senior engineering pods, delivery built to UK GDPR, 4.5h timezone synergy, and offshore cost efficiency.",
     complianceBadge: "UK GDPR & FCA FinTech Ready",
     heroStats: [
       ["UK GDPR", "Built to its rules"],
@@ -584,7 +586,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "Are your applications compliant with UK GDPR regulations?",
-        a: "Yes. We engineer comprehensive UK GDPR compliance into every build, including automated data redaction, secure data encryption at rest and in transit, and hosting on AWS London (eu-west-2).",
+        a: "Yes. We engineer every build to UK GDPR requirements, including automated data redaction, secure data encryption at rest and in transit, and hosting on AWS London (eu-west-2).",
       },
       {
         q: "Can we contract in British Pounds (GBP)?",
@@ -601,7 +603,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Australia Technology Partner",
     tagline: "Scalable web applications, mobile platforms, and AI systems built for Australian startups and enterprises in Sydney, Melbourne, Brisbane, and Perth.",
     metaTitle: "Software & Mobile App Development Company for Australia | Konsilience",
-    metaDescription: "Software and mobile app development partner for Australian companies. Daytime timezone overlap, Privacy Act compliance, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for Australian companies. Daytime timezone overlap, delivery built to the Privacy Act, and offshore cost efficiency.",
     complianceBadge: "Australian Privacy Principles (APPs) Ready",
     heroStats: [
       ["Privacy Act", "Built to its rules"],
@@ -802,7 +804,7 @@ export const locationsList: LocationDetail[] = [
         a: "Germany faces a structural deficit of over 100,000 IT specialists, with local agency rates averaging €90–€150/hour. Partnering with Konsilience gives German companies access to senior software architects and full-stack engineers at major cost savings, with shared European timezone working hours and high English fluency.",
       },
       {
-        q: "How do you guarantee EU GDPR compliance?",
+        q: "How do you build to EU GDPR requirements?",
         a: "We implement privacy-by-design architecture, including encrypted data at rest and in transit, strict access control, and complete deployment on AWS Frankfurt (eu-central-1). All client contracts include comprehensive EU Standard Contractual Clauses (SCCs).",
       },
       {
@@ -855,7 +857,7 @@ export const locationsList: LocationDetail[] = [
     localCompliance: [
       {
         title: "Saudi Personal Data Protection Law (PDPL)",
-        text: "National Data Management Office (NDMO) and Saudi PDPL compliant data architectures with strict local residency controls.",
+        text: "Data architectures built to the National Data Management Office (NDMO) and Saudi PDPL standards, with strict local residency controls.",
       },
       {
         title: "ZATCA e-Invoicing Integration",

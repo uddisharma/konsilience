@@ -138,9 +138,9 @@ export const registry: Entry[] = [
   { id: "res-press-trasys", file: "resources/press-releases/konsilience-launches-trasys-ai", page: "/resources/press-releases", section: "Card", purpose: "Trasys AI launch",
     technique: "fragment", layout: "edge", palette: ["#000000", "#CECECE", "#1A69FD"], size: "cover", og: "/resources/press-releases",
     alt: "Konsilience launches Trasys AI, shown with a crop of the Trasys AI website" },
-  { id: "res-press-35", file: "resources/press-releases/35-projects-done", page: "/resources/press-releases", section: "Card", purpose: "35+ projects milestone",
+  { id: "res-press-35", file: "resources/press-releases/35-projects-done", page: "/resources/press-releases", section: "Card", purpose: "Projects milestone",
     technique: "mono", layout: "diagonal", palette: ["#FFFFFF", "#000000", "#5E96FE"], size: "cover",
-    alt: "Thirty-five marks on a diagonal for the 35+ projects the Konsilience team has shipped" },
+    alt: "Hand-drawn tally marks on a diagonal for the projects the Konsilience team has shipped" },
 
   /* ---------- Resources: webinars ---------- */
   { id: "res-webinar-rag", file: "resources/webinars/building-production-rag-systems", page: "/resources/webinars", section: "Card", purpose: "RAG webinar",
