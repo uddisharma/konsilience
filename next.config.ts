@@ -32,6 +32,16 @@ const nextConfig: NextConfig = {
       { source: "/locations/australia", destination: "/au", statusCode: MOVED_PERMANENTLY },
       { source: "/locations/germany", destination: "/de", statusCode: MOVED_PERMANENTLY },
       { source: "/locations/saudi-arabia", destination: "/sa", statusCode: MOVED_PERMANENTLY },
+      // Defensive only: these country/city slugs never existed under /locations (GCC expansion
+      // 2026-12), but someone may still guess or link a /locations/<slug> URL for them.
+      { source: "/locations/qatar", destination: "/qa", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/doha", destination: "/qa", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/oman", destination: "/om", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/muscat", destination: "/om", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/bahrain", destination: "/bh", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/manama", destination: "/bh", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/kuwait", destination: "/kw", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/kuwait-city", destination: "/kw", statusCode: MOVED_PERMANENTLY },
       // Duplicate of /llms.txt under a non-standard name.
       { source: "/llm.txt", destination: "/llms.txt", statusCode: MOVED_PERMANENTLY },
       // Shorter slugs (2026-11-28): /trasys-ai → /trasys, /ai-solutions → /ai, /digital-marketing → /digital.
