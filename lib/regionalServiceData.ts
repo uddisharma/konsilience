@@ -528,6 +528,43 @@ export const countryHubs: Record<string, CountryHub> = {
       },
     ],
   },
+  bh: {
+    code: "bh",
+    name: "Bahrain",
+    primaryCity: "Manama",
+    flag: "🇧🇭",
+    currency: "BHD",
+    heroHeadline: "Mobile App Development Company in Bahrain",
+    heroSubheadline: "Arabic-first iOS, Android, and cross-platform apps engineered for Manama's financial-sector and consumer businesses, with offshore cost efficiency.",
+    metaTitle: "Mobile App Development Company Bahrain | Konsilience",
+    metaDescription: "Mobile app development company for Bahrain. Arabic-first iOS, Android & Flutter apps with BenefitPay integration and Bahrain PDPL-aligned engineering.",
+    tagline: "Senior offshore engineering for Bahrain's financial-sector and consumer app market.",
+    timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
+    costAdvantage: "a strong cost advantage over local Manama IT consultancies",
+    complianceNote: "Aligned to Bahrain's Personal Data Protection Law (Law No. 30 of 2018)",
+    services: [
+      {
+        slug: "mobile-app-development-company-bahrain",
+        title: "Mobile App Development Company Bahrain",
+        desc: "Arabic-first iOS, Android, and cross-platform apps built for Manama's consumer and financial-sector markets.",
+        searchQuery: "Mobile App Development Company Manama Bahrain",
+      },
+    ],
+    regionalHighlights: [
+      {
+        title: "BenefitPay Payment Integration",
+        desc: "Native integration with BenefitPay, Bahrain's national mobile payment service.",
+      },
+      {
+        title: "Bahrain PDPL Alignment",
+        desc: "Data handling designed to the Personal Data Protection Law (Law No. 30 of 2018), including its restrictions on transferring personal data outside Bahrain.",
+      },
+      {
+        title: "Arabic First (RTL) Design Systems",
+        desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Manama market.",
+      },
+    ],
+  },
   kw: {
     code: "kw",
     name: "Kuwait",
@@ -4343,6 +4380,89 @@ export const regionalServicesList: RegionalService[] = [
       ],
     },
   },
+  {
+    countryCode: "bh",
+    countryName: "Bahrain",
+    cityName: "Manama",
+    region: "Middle East / GCC",
+    serviceType: "mobile-app",
+    serviceSlug: "mobile-app-development-company-bahrain",
+    h1: "Mobile App Development Company in Manama, Bahrain",
+    metaTitle: "Mobile App Development Company Bahrain | Konsilience",
+    metaDescription: "Mobile app development company for Bahrain. Arabic-first iOS, Android & Flutter apps with BenefitPay integration and Bahrain PDPL-aligned engineering.",
+    eyebrow: "Manama • Bahrain Mobile Product Studio",
+    tagline: "Arabic-first consumer and financial-sector mobile apps engineered for Manama, built to Bahrain's data protection law.",
+    currency: "BHD",
+    currencySymbol: "BHD ",
+    heroStats: [
+      ["Built to", "Bahrain PDPL (Law 30/2018)"],
+      ["BenefitPay", "Payment Integration"],
+      ["2.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "230 - 400 BHD/hr",
+      konsilienceRate: "35 - 55 BHD/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus Manama office overhead",
+        "Payment and compliance work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Bahraini Businesses Partner with Konsilience for Mobile Apps",
+    whyChooseUsPoints: [
+      {
+        title: "Arabic-First Design for the Bahraini Market",
+        text: "Right-to-left UI, Gulf-dialect Arabic copy, and cultural details built in from the first sprint, not translated on afterward.",
+      },
+      {
+        title: "Bahrain PDPL-Aware Data Engineering",
+        text: "Bahrain's Personal Data Protection Law (Law No. 30 of 2018) restricts transferring personal data outside the Kingdom unless the destination is on an approved list. We design data flows and hosting with that restriction in mind from day one.",
+      },
+      {
+        title: "Real BenefitPay Integration",
+        text: "BenefitPay, Bahrain's national mobile payment service, wired into checkout and wallet flows rather than left as a logo on a slide.",
+      },
+    ],
+    deliverablesTitle: "Manama Mobile App Capabilities",
+    deliverables: [
+      { title: "Consumer & Financial-Sector Apps", desc: "Native iOS, Android and cross-platform apps for Bahraini consumer brands and financial-sector businesses.", icon: "mobile" },
+      { title: "Arabic-First UX", desc: "RTL layouts and Gulf-dialect copy designed in from day one.", icon: "layers" },
+      { title: "BenefitPay & Identity", desc: "BenefitPay payment integration and identity flows designed around Bahrain's PDPL data-transfer restrictions.", icon: "credit-card" },
+    ],
+    complianceBadge: "Built to Bahrain PDPL (Law 30/2018)",
+    complianceList: [
+      { title: "Bahrain Personal Data Protection Law", desc: "Data handling, consent and cross-border-transfer controls designed to Law No. 30 of 2018, including its approved-country list for transfers outside Bahrain." },
+    ],
+    localIntegrations: [
+      { title: "BenefitPay", text: "Bahrain's national mobile payment service, integrated into checkout and wallet flows." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "PostgreSQL", "AWS", "Docker"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you build apps in Arabic for the Bahraini market?",
+        a: "Yes. We design right-to-left layouts and write Gulf-dialect Arabic copy natively rather than translating English content.",
+      },
+      {
+        q: "Can you integrate BenefitPay?",
+        a: "Yes. We integrate BenefitPay, Bahrain's national mobile payment service, into checkout and wallet flows.",
+      },
+      {
+        q: "Is the app built to Bahrain's data protection law?",
+        a: "Yes. We design consent and data-handling controls to Bahrain's Personal Data Protection Law (Law No. 30 of 2018), and account for its restriction on transferring personal data outside Bahrain to destinations not on its approved list.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Mobile Apps for Bahrain: Data Transfer Rules Matter Early",
+      paragraphs: [
+        "Bahrain's Personal Data Protection Law (Law No. 30 of 2018) took effect in August 2019 and applies broadly to businesses operating in the Kingdom. One detail that trips up offshore builds: the PDPL restricts transferring personal data outside Bahrain unless the destination is on the regulator's approved-country list, so hosting and data-flow decisions need to account for that from day one rather than being retrofitted.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for close collaboration. We engage under a service agreement with full IP assignment, billed in BHD or USD.",
+      ],
+    },
+  },
 ];
 
 // Helper functions
@@ -4386,6 +4506,7 @@ export const REGION_CODE: Record<string, string> = {
   sa: "en-SA",
   qa: "en-QA",
   kw: "en-KW",
+  bh: "en-BH",
 };
 
 /** hreflang alternates for the country hubs: all 7 hubs + a global-English x-default. */
