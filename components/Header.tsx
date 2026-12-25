@@ -192,7 +192,11 @@ export default function Header() {
           <span className="hidden rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase sm:inline">New</span>
           <Link href="/blog/agentic-ai-enterprise-playbook" className="truncate hover:underline">The Enterprise AI Playbook 2026 is live. Get your free copy</Link>
           <Icon name="arrow" className="hidden size-4 sm:block" />
-          <button onClick={() => setStrip(false)} aria-label="Dismiss" className="absolute right-3 opacity-80 hover:opacity-100">
+          <button
+            onClick={() => setStrip(false)}
+            aria-label="Dismiss"
+            className="absolute inset-y-0 right-1 flex w-9 shrink-0 items-center justify-center opacity-80 hover:opacity-100"
+          >
             <Icon name="close" className="size-4" />
           </button>
         </div>
