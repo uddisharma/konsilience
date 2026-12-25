@@ -236,9 +236,14 @@ export default function AiPage() {
               <p className="mt-6 max-w-lg text-base leading-relaxed text-white/65">
                 {brand.product.name} is our own {brand.product.short}. {brand.product.tagline}
               </p>
-              <Link href="/trasys" className="ka-btn ka-btn-ghost mt-9">
-                See {brand.product.name} <Arrow />
-              </Link>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Link href="/trasys" className="ka-btn ka-btn-ghost">
+                  See {brand.product.name} <Arrow />
+                </Link>
+                <Link href="/aiva" className="ka-btn ka-btn-ghost">
+                  See AIVA, our AI voice agent <Arrow />
+                </Link>
+              </div>
             </div>
             <Reveal variant="fade" className="ka-mono rounded-2xl border border-white/10 bg-[var(--ka-bg)] p-5 text-xs sm:p-6">
               <div className="mb-5 flex items-center justify-between text-white/50">

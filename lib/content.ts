@@ -117,10 +117,10 @@ export const nav: NavItem[] = [
 ];
 
 // Our own products: plain header links (no dropdown), shown just before the division buttons.
-// AIVA lives on its own subdomain, so its link leaves this site.
+// Both link to their product page on this site; the AIVA app itself lives on its own subdomain.
 export const navProducts = [
   { label: brand.product.name, href: "/trasys" },
-  { label: siteConfig.aiva.name, href: siteConfig.aiva.siteUrl },
+  { label: siteConfig.aiva.name, href: "/aiva" },
 ];
 
 // Dedicated header buttons for the two practice areas, shown after the nav links.
