@@ -10,6 +10,7 @@ import {
   getCountryHub,
   getServicesForCountry,
   serviceHreflangLanguages,
+  withOwnArabicAlternate,
 } from "@/lib/regionalServiceData";
 import { buildRegionalServiceSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `Hire dedicated developers ${data.cityName || data.countryName}`,
       "Konsilience",
     ],
-    alternates: { canonical: url, languages: serviceHreflangLanguages(data.serviceType, siteUrl) },
+    alternates: { canonical: url, languages: withOwnArabicAlternate(data, serviceHreflangLanguages(data.serviceType, siteUrl), siteUrl) },
     openGraph: {
       title: data.metaTitle,
       description: data.metaDescription,

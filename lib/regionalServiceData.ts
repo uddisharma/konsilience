@@ -46,6 +46,25 @@ export type RegionalService = {
   // article-level, regulator-specific depth. Each renders as its own H2 section. Facts here must
   // be verified; capability claims must be true for Konsilience (no overclaiming).
   deepDive?: { heading: string; body: string[] }[];
+  // Optional genuine Arabic version of this page (written natively, not machine-translated).
+  // Must stay factually identical to the English fields above (same rates, compliance items,
+  // FAQs) per hreflang content-parity guidance; only language and phrasing differ. Rendered at
+  // /{countryCode}/{serviceSlug}/ar, which also drives the ar-{REGION_CODE} hreflang entry.
+  arabic?: {
+    h1: string;
+    metaTitle: string;
+    metaDescription: string;
+    eyebrow: string;
+    tagline: string;
+    heroStats: [string, string][];
+    whyChooseUsTitle: string;
+    whyChooseUsPoints: { title: string; text: string }[];
+    deliverablesTitle: string;
+    deliverables: { title: string; desc: string }[];
+    complianceBadge: string;
+    complianceList: { title: string; desc: string }[];
+    faqs: { q: string; a: string }[];
+  };
 };
 
 export type CountryHub = {
@@ -908,6 +927,69 @@ export const regionalServicesList: RegionalService[] = [
         a: "You retain ownership of your source code, design files, databases, and intellectual property, assigned under a legally binding contract with standard NDA protections.",
       },
     ],
+    arabic: {
+      h1: "شركة تطوير تطبيقات الجوال في دبي، الإمارات العربية المتحدة",
+      metaTitle: "شركة تطوير تطبيقات الجوال في دبي، الإمارات | Konsilience",
+      metaDescription: "شركة تطوير تطبيقات الجوال في دبي، الإمارات العربية المتحدة. نبني تطبيقات iOS و Android و Flutter مخصّصة متوافقة مع UAE PASS و Telr وقانون حماية البيانات الشخصية في دبي.",
+      eyebrow: "دبي • استوديو تطوير تطبيقات الجوال في الإمارات",
+      tagline: "هندسة تطبيقات جوال استهلاكية ومؤسسية متطورة للشركات الناشئة الأسرع نموًا في دبي والجهات الحكومية.",
+      heroStats: [
+        ["متوافق مع", "قانون حماية البيانات في دبي"],
+        ["90 دقيقة", "فرق التوقيت (الإمارات مقابل الهند)"],
+        ["تكلفة أقل", "مقارنة بالوكالات المحلية"],
+        ["ملكية كاملة", "للكود المصدري والملكية الفكرية"],
+      ],
+      whyChooseUsTitle: "لماذا تختار الشركات في دبي Konsilience بدلًا من وكالات التقنية المحلية",
+      whyChooseUsPoints: [
+        {
+          title: "بدون تعاقد من الباطن — مهندسون كبار فقط",
+          text: "العديد من وكالات دبي تفرض أسعارًا مرتفعة (أكثر من 200 درهم بالساعة) وتُسند التنفيذ فعليًا لجهات خارجية. مع Konsilience، تعمل مباشرة مع مهندسي البرمجيات ومطوري تطبيقات الجوال كبار الخبرة (أكثر من 8 سنوات خبرة).",
+        },
+        {
+          title: "إتقان كامل للغة العربية من اليمين إلى اليسار (RTL) مع الإنجليزية",
+          text: "نصمم تطبيقات جوال عربية أصيلة ثقافيًا، مع ترتيب تنقل معكوس، وخطوط عربية مخصصة، وتبديل فوري بين اللغتين دون أي كسر في التصميم.",
+        },
+        {
+          title: "إتقان UAE PASS وبوابات الدفع الإقليمية",
+          text: "تكامل جاهز للإنتاج مع الهوية الرقمية البيومترية UAE PASS، وشركات الدفع Network International وTelr وPayTabs، ومنظومة الدفع الحكومية الذكية في دبي.",
+        },
+        {
+          title: "تزامن توقيت 90 دقيقة فقط (توقيت الخليج مقابل توقيت الهند)",
+          text: "الفارق الزمني بين دبي والهند لا يتجاوز 90 دقيقة، ما يمنح فريقكم في الإمارات ومهندسينا يوم عمل متطابق بنسبة 95% لاجتماعات Slack المباشرة، والمتابعات اليومية، وعروض السبرنت السريعة.",
+        },
+      ],
+      deliverablesTitle: "مخرجات هندسة تطبيقات الجوال الكاملة",
+      deliverables: [
+        { title: "تطوير تطبيقات iOS وAndroid الأصلية", desc: "تطبيقات عالية الأداء بلغتي Swift وKotlin، مبنية للاستفادة الكاملة من إمكانيات أجهزة Apple وGoogle." },
+        { title: "Flutter وReact Native متعددة المنصات", desc: "تطبيقات بقاعدة كود واحدة تقدّم أداءً أصليًا بمعدل 60 إطارًا في الثانية على iOS وAndroid، بتكلفة أقل بنسبة 40%." },
+        { title: "تكامل الهوية البيومترية UAE PASS", desc: "مصادقة سلسة للمواطنين والمقيمين باستخدام واجهة برمجة الهوية الرقمية الموحّدة UAE PASS الرسمية والتوقيع الرقمي." },
+        { title: "هندسة بوابات دفع آمنة", desc: "معالجة مدفوعات متوافقة مع معيار PCI-DSS لشركات Network International وTelr وApple Pay وGoogle Pay وPayBy." },
+      ],
+      complianceBadge: "متوافق مع قانون حماية البيانات في دبي وUAE PASS",
+      complianceList: [
+        { title: "قانون حماية البيانات الشخصية في الإمارات (PDPL)", desc: "الالتزام الصارم بالمرسوم بقانون اتحادي رقم 45 لسنة 2021 بشأن معالجة البيانات الشخصية، وتتبع الموافقات، والتشفير المحلي." },
+        { title: "مركز دبي للأمن الإلكتروني (DESC)", desc: "توافق معماري مع إرشادات لائحة أمن المعلومات في دبي (ISR) وبروتوكولات أمن الحوسبة السحابية." },
+        { title: "معالجة مدفوعات بمستوى PCI-DSS الأول", desc: "تدفقات معاملات مشفّرة بالكامل تضمن عدم وصول أي بيانات بطاقة ائتمان غير مشفّرة إلى خوادمكم." },
+      ],
+      faqs: [
+        {
+          q: "كم تبلغ تكلفة تطوير تطبيق جوال في دبي مع Konsilience؟",
+          a: "يتراوح سعر تطبيق جوال جاهز للإنتاج مع Konsilience عادةً بين 35,000 و95,000 درهم إماراتي (9,500 إلى 26,000 دولار أمريكي)، حسب تعقيد الميزات والتكاملات (مثل UAE PASS أو بوابات الدفع) والبنية التحتية الخلفية. تطلب الوكالات المحلية في دبي عادةً ما بين 90,000 و250,000 درهم لنفس النطاق بالضبط.",
+        },
+        {
+          q: "كيف يتم التنسيق مع فريقكم في دبي؟",
+          a: "الفارق الزمني بين دبي (توقيت الخليج UTC+4) ومركز التطوير لدينا في الهند (UTC+5:30) لا يتجاوز 90 دقيقة فقط. نتعاون معكم مباشرة طوال يوم العمل عبر قنوات Slack مخصّصة، ولوحات Jira، واجتماعات Google Meet اليومية. وللمحطات المعمارية المهمة، تزور قيادتنا دبي أيضًا.",
+        },
+        {
+          q: "هل يمكنكم تطبيق UAE PASS ودعم اللغة العربية من اليمين إلى اليسار (RTL)؟",
+          a: "نعم. جميع مشاريعنا في دبي والإمارات مصمَّمة منذ اليوم الأول بقدرات ثنائية اللغة (عربي/إنجليزي) ودعم أصيل لتخطيط RTL. كما نتولى التكامل التقني الكامل مع بيئتي UAE PASS التجريبية والإنتاجية.",
+        },
+        {
+          q: "من يملك الملكية الفكرية والكود المصدري؟",
+          a: "تحتفظون بملكية الكود المصدري، وملفات التصميم، وقواعد البيانات، والملكية الفكرية، المنصوص عليها في عقد ملزم قانونيًا مع حماية اتفاقية عدم إفصاح (NDA) قياسية.",
+        },
+      ],
+    },
   },
   {
     countryCode: "ae",
@@ -2359,6 +2441,52 @@ export const regionalServicesList: RegionalService[] = [
         a: "Yes. We have direct experience integrating both Nafath for unified national identity verification and Mada (via Moyasar, PayTabs, or Checkout.com) for secure domestic card acquiring.",
       },
     ],
+    arabic: {
+      h1: "شركة تطوير تطبيقات الجوال في المملكة العربية السعودية",
+      metaTitle: "شركة تطوير تطبيقات الجوال في السعودية | Konsilience",
+      metaDescription: "شركة تطوير تطبيقات الجوال في المملكة العربية السعودية. نهندس تطبيقات iOS وAndroid وFlutter مخصّصة متوافقة مع مدى وSTC Pay ونفاذ وقانون حماية البيانات السعودي.",
+      eyebrow: "المملكة العربية السعودية • استوديو تطبيقات رؤية 2030",
+      tagline: "هندسة تطبيقات جوال استهلاكية ومؤسسية باللغة العربية أولًا، مبنية لدعم الاقتصاد الرقمي لرؤية المملكة 2030.",
+      heroStats: [
+        ["متوافق مع", "قانون حماية البيانات السعودي وضوابط الهيئة الوطنية للأمن السيبراني"],
+        ["2.5 ساعة", "فرق التوقيت مع الهند"],
+        ["تكلفة أقل", "مقارنة بالاستوديوهات المحلية"],
+        ["إتقان كامل", "للعربية RTL ونفاذ"],
+      ],
+      whyChooseUsTitle: "لماذا تختار الشركات السعودية Konsilience لتطبيقات الجوال",
+      whyChooseUsPoints: [
+        {
+          title: "إتقان أصيل للغة العربية من اليمين إلى اليسار (RTL)",
+          text: "نصمم تطبيقات جوال عربية أصيلة ثقافيًا، مع ترتيب تنقل معكوس، وخطوط عربية مخصصة، وتبديل فوري بين اللغتين دون أي كسر في التصميم.",
+        },
+        {
+          title: "تكامل مع مدى وSTC Pay وميسر ونفاذ",
+          text: "تكاملات جاهزة للإنتاج مع منصة الهوية الوطنية السعودية (نفاذ) وأبرز طرق الدفع بما فيها بطاقات مدى وSTC Pay.",
+        },
+        {
+          title: "فارق توقيت 2.5 ساعة فقط (توقيت السعودية مقابل الهند)",
+          text: "الفارق الزمني بين الرياض (توقيت السعودية) والهند لا يتجاوز 2.5 ساعة، ما يمنح فريقكم أكثر من 6 ساعات عمل مشترك مباشر يوميًا.",
+        },
+      ],
+      deliverablesTitle: "مخرجات منتجات الجوال السعودية",
+      deliverables: [
+        { title: "تطبيقات iOS (Swift) وAndroid (Kotlin) الأصلية", desc: "تطبيقات عالية الأداء مبنية لأجهزة Apple وGoogle." },
+        { title: "Flutter وReact Native متعددة المنصات", desc: "تطبيقات بقاعدة كود واحدة بأداء أصلي وتكاليف صيانة أقل بنسبة 40%." },
+        { title: "تكامل الهوية الرقمية نفاذ", desc: "مصادقة للمواطنين والمقيمين باستخدام الهوية الرقمية الوطنية السعودية." },
+        { title: "الدفع عبر مدى وSTC Pay", desc: "معالجة مدفوعات متوافقة مع معيار PCI لبطاقات مدى والمحافظ الرقمية." },
+      ],
+      complianceBadge: "متوافق مع قانون حماية البيانات السعودي وضوابط الهيئة الوطنية للأمن السيبراني",
+      complianceList: [
+        { title: "قانون حماية البيانات الشخصية السعودي (PDPL)", desc: "التزام كامل بأنظمة حماية البيانات الشخصية في المملكة والتشفير المحلي." },
+        { title: "ضوابط الأمن السيبراني الأساسية (ECC)", desc: "توافق معماري مع ضوابط الهيئة الوطنية للأمن السيبراني." },
+      ],
+      faqs: [
+        {
+          q: "هل يمكنكم دمج نفاذ ومدى في تطبيق الجوال الخاص بنا؟",
+          a: "نعم. لدينا خبرة مباشرة في دمج كل من نفاذ للتحقق الموحّد من الهوية الوطنية، ومدى (عبر Moyasar أو PayTabs أو Checkout.com) لقبول بطاقات الدفع المحلية بأمان.",
+        },
+      ],
+    },
   },
   {
     countryCode: "sa",
@@ -4645,6 +4773,31 @@ export function serviceHreflangLanguages(serviceType: RegionalService["serviceTy
       if (region) map[region] = `${baseUrl}/${item.countryCode}/${item.serviceSlug}`;
     }
   }
+  map["x-default"] = `${baseUrl}/services`;
+  return map;
+}
+
+/**
+ * Adds this ONE page's own ar-<REGION> entry to an already-built hreflang map, when it has a
+ * genuine Arabic version. Deliberately not inside serviceHreflangLanguages: that function
+ * returns one shared map reused identically by every country offering the same serviceType, so
+ * inserting ar-AE there would leak onto the Canada/US/UK/AU pages too, which don't declare a
+ * return tag back to it — exactly the "missing return tag" bug this is meant to avoid.
+ */
+export function withOwnArabicAlternate(service: RegionalService, languages: Record<string, string>, baseUrl: string): Record<string, string> {
+  if (!service.arabic) return languages;
+  const region = REGION_CODE[service.countryCode.toLowerCase()]?.split("-")[1];
+  if (!region) return languages;
+  return { ...languages, [`ar-${region}`]: `${baseUrl}/${service.countryCode}/${service.serviceSlug}/ar` };
+}
+
+/** hreflang alternates for a genuine Arabic page: itself, a return tag to its English parent, and x-default. */
+export function arabicServiceHreflangLanguages(service: RegionalService, baseUrl: string): Record<string, string> {
+  const region = REGION_CODE[service.countryCode.toLowerCase()]?.split("-")[1];
+  const map: Record<string, string> = {};
+  if (region) map[`ar-${region}`] = `${baseUrl}/${service.countryCode}/${service.serviceSlug}/ar`;
+  const enRegion = REGION_CODE[service.countryCode.toLowerCase()];
+  if (enRegion) map[enRegion] = `${baseUrl}/${service.countryCode}/${service.serviceSlug}`;
   map["x-default"] = `${baseUrl}/services`;
   return map;
 }
