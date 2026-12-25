@@ -38,7 +38,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Dubai & UAE Digital Engineering",
     tagline: "Custom iOS, Android, and AI-driven enterprise platforms built for Dubai's ambitious startups and visionary enterprises.",
     metaTitle: "Mobile App & Software Development Company in Dubai, UAE | Konsilience",
-    metaDescription: "Mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS, Arabic RTL, and Dubai PDPL compliance.",
+    metaDescription: "Mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS and Arabic RTL, built to Dubai PDPL.",
     complianceBadge: "Dubai PDPL & UAE PASS Ready",
     heroStats: [
       ["Built to", "Dubai PDPL"],
@@ -268,7 +268,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Canadian Technology Partner",
     tagline: "Scalable SaaS platforms, mobile applications, and AI systems engineered for Canadian startups and enterprises in Toronto, Vancouver, and Montreal.",
     metaTitle: "Software & Mobile App Development Company for Canada | Konsilience",
-    metaDescription: "Software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, PIPEDA compliance, and a strong cost advantage.",
+    metaDescription: "Software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, data handling built to PIPEDA, and a strong cost advantage.",
     complianceBadge: "Built to PIPEDA; CAD billing",
     heroStats: [
       ["PIPEDA", "Built to its rules"],
@@ -492,7 +492,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "UK Technology Partner",
     tagline: "High-performance digital products, web platforms, and mobile apps engineered for British startups and enterprises in London, Manchester, and across the UK.",
     metaTitle: "Software & App Development Outsourcing Partner in UK | Konsilience",
-    metaDescription: "Software and mobile app development partner for UK businesses. Senior engineering pods, UK GDPR compliance, 4.5h timezone synergy, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for UK businesses. Senior engineering pods, delivery built to UK GDPR, 4.5h timezone synergy, and offshore cost efficiency.",
     complianceBadge: "UK GDPR & FCA FinTech Ready",
     heroStats: [
       ["UK GDPR", "Built to its rules"],
@@ -586,7 +586,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "Are your applications compliant with UK GDPR regulations?",
-        a: "Yes. We engineer comprehensive UK GDPR compliance into every build, including automated data redaction, secure data encryption at rest and in transit, and hosting on AWS London (eu-west-2).",
+        a: "Yes. We engineer every build to UK GDPR requirements, including automated data redaction, secure data encryption at rest and in transit, and hosting on AWS London (eu-west-2).",
       },
       {
         q: "Can we contract in British Pounds (GBP)?",
@@ -603,7 +603,7 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Australia Technology Partner",
     tagline: "Scalable web applications, mobile platforms, and AI systems built for Australian startups and enterprises in Sydney, Melbourne, Brisbane, and Perth.",
     metaTitle: "Software & Mobile App Development Company for Australia | Konsilience",
-    metaDescription: "Software and mobile app development partner for Australian companies. Daytime timezone overlap, Privacy Act compliance, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for Australian companies. Daytime timezone overlap, delivery built to the Privacy Act, and offshore cost efficiency.",
     complianceBadge: "Australian Privacy Principles (APPs) Ready",
     heroStats: [
       ["Privacy Act", "Built to its rules"],
@@ -804,7 +804,7 @@ export const locationsList: LocationDetail[] = [
         a: "Germany faces a structural deficit of over 100,000 IT specialists, with local agency rates averaging €90–€150/hour. Partnering with Konsilience gives German companies access to senior software architects and full-stack engineers at major cost savings, with shared European timezone working hours and high English fluency.",
       },
       {
-        q: "How do you guarantee EU GDPR compliance?",
+        q: "How do you build to EU GDPR requirements?",
         a: "We implement privacy-by-design architecture, including encrypted data at rest and in transit, strict access control, and complete deployment on AWS Frankfurt (eu-central-1). All client contracts include comprehensive EU Standard Contractual Clauses (SCCs).",
       },
       {
