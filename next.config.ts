@@ -128,7 +128,7 @@ const nextConfig: NextConfig = {
               "img-src 'self' data: blob: https:",
               "font-src 'self' data: https://assets.calendly.com https://*.tawk.to",
               "connect-src 'self' https://calendly.com https://assets.calendly.com https://*.cal.com https://*.tawk.to https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://widget.clutch.co https://challenges.cloudflare.com",
-              "frame-src 'self' https://calendly.com https://*.cal.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://*.tawk.to https://player.vimeo.com https://www.loom.com https://challenges.cloudflare.com https://widget.clutch.co",
+              "frame-src 'self' https://calendly.com https://cal.com https://*.cal.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://*.tawk.to https://player.vimeo.com https://www.loom.com https://challenges.cloudflare.com https://widget.clutch.co",
               "worker-src 'self' blob:",
               "manifest-src 'self'",
               "media-src 'self'",
