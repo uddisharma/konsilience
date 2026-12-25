@@ -2880,13 +2880,15 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
     ],
     techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Swift", "Kotlin", "Flutter", "PostgreSQL", "AWS"],
-    caseStudies: [
+    // No case study: there is no verified client result for this market yet.
+    caseStudies: [],
+    deepDive: [
       {
-        slug: "enterprise-hrms",
-        title: "Dedicated Engineering Pod for GCC Venture",
-        client: "GCC HR Tech Venture",
-        outcome: "Scaled engineering capacity from 2 to 7 engineers in 3 weeks, shipping their v2 platform 2 months ahead of schedule.",
-        tags: ["Staff Augmentation", "Next.js", "Node.js", "AWS"],
+        heading: "How a Qatar Engagement Typically Starts",
+        body: [
+          "You do not need a full squad on day one. You can begin with one or two engineers, see how they work inside your own repositories during the two-week evaluation, and add people only when your roadmap calls for it.",
+          "The aim of the first weeks is simple: get the engineer into your standups, agree on how code is reviewed, and ship something small enough for your Doha team to judge the quality for itself.",
+        ],
       },
     ],
     faqs: [
@@ -2970,13 +2972,15 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
     ],
     techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Odoo", "PostgreSQL", "AWS"],
-    caseStudies: [
+    // No case study: there is no verified client result for this market yet.
+    caseStudies: [],
+    deepDive: [
       {
-        slug: "enterprise-hrms",
-        title: "Dedicated Engineering Pod for GCC Venture",
-        client: "GCC HR Tech Venture",
-        outcome: "Scaled engineering capacity from 2 to 7 engineers in 3 weeks, shipping their v2 platform 2 months ahead of schedule.",
-        tags: ["Staff Augmentation", "Next.js", "Node.js", "AWS"],
+        heading: "Growing Your Muscat Team Step by Step",
+        body: [
+          "Start with the role that is holding your project up, whether that is a full-stack developer, an Odoo specialist, or a DevOps engineer. You interview the candidate and make the final decision before any work begins.",
+          "If the fit is right after the two-week evaluation, further roles can be added around the same workflow. The goal is a team that grows with your backlog, not a fixed headcount decided before the work is understood.",
+        ],
       },
     ],
     faqs: [
@@ -3060,13 +3064,15 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
     ],
     techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Swift", "Kotlin", "Flutter", "PostgreSQL", "AWS"],
-    caseStudies: [
+    // No case study: there is no verified client result for this market yet.
+    caseStudies: [],
+    deepDive: [
       {
-        slug: "enterprise-hrms",
-        title: "Dedicated Engineering Pod for GCC Venture",
-        client: "GCC HR Tech Venture",
-        outcome: "Scaled engineering capacity from 2 to 7 engineers in 3 weeks, shipping their v2 platform 2 months ahead of schedule.",
-        tags: ["Staff Augmentation", "Next.js", "Node.js", "AWS"],
+        heading: "What to Expect in the First Weeks in Bahrain",
+        body: [
+          "An engagement usually opens with access and working agreements: NDA signed, repositories and Jira boards shared, and any limits on moving personal data outside Bahrain agreed before development starts.",
+          "From there, the engineer joins your Manama team's standups and takes tickets from your sprint. The two-week evaluation gives you real pull requests to review before you decide whether to continue or expand the team.",
+        ],
       },
     ],
     faqs: [
@@ -3150,13 +3156,15 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
     ],
     techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "PostgreSQL", "AWS"],
-    caseStudies: [
+    // No case study: there is no verified client result for this market yet.
+    caseStudies: [],
+    deepDive: [
       {
-        slug: "enterprise-hrms",
-        title: "Dedicated Engineering Pod for GCC Venture",
-        client: "GCC HR Tech Venture",
-        outcome: "Scaled engineering capacity from 2 to 7 engineers in 3 weeks, shipping their v2 platform 2 months ahead of schedule.",
-        tags: ["Staff Augmentation", "Next.js", "Node.js", "AWS"],
+        heading: "Planning a Development Team for Kuwait",
+        body: [
+          "The right team size depends on your scope, so we begin by going through your backlog with you. A focused product may need a single senior engineer; an ERP or logistics platform may need backend, frontend, and DevOps skills together.",
+          "You can start small, review the work during the two-week evaluation, and scale from there. Timelines are agreed with you once the scope is clear, not promised in advance.",
+        ],
       },
     ],
     faqs: [
