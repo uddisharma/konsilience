@@ -47,7 +47,7 @@ export type NavItem = {
 };
 
 // Case studies featured in the Portfolio mega menu, in display order.
-const NAV_CASE_STUDIES = ["trasys-ai", "omnichannel-helpdesk", "legal-practice-suite", "enterprise-hrms", "browser-telehealth", "ai-hair-intelligence-platform"];
+const NAV_CASE_STUDIES = ["trasys-ai", "aiva", "omnichannel-helpdesk", "legal-practice-suite", "enterprise-hrms", "browser-telehealth"];
 
 export const nav: NavItem[] = [
   {
@@ -116,8 +116,12 @@ export const nav: NavItem[] = [
   { label: "Academy", href: "/academy", groups: [], plain: true },
 ];
 
-// Our own product: a plain header link (no dropdown), shown just before the division buttons.
-export const navProduct = { label: brand.product.name, href: "/trasys" };
+// Our own products: plain header links (no dropdown), shown just before the division buttons.
+// AIVA lives on its own subdomain, so its link leaves this site.
+export const navProducts = [
+  { label: brand.product.name, href: "/trasys" },
+  { label: siteConfig.aiva.name, href: siteConfig.aiva.siteUrl },
+];
 
 // Dedicated header buttons for the two practice areas, shown after the nav links.
 export const navDivisions = [

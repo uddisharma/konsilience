@@ -32,6 +32,16 @@ const nextConfig: NextConfig = {
       { source: "/locations/australia", destination: "/au", statusCode: MOVED_PERMANENTLY },
       { source: "/locations/germany", destination: "/de", statusCode: MOVED_PERMANENTLY },
       { source: "/locations/saudi-arabia", destination: "/sa", statusCode: MOVED_PERMANENTLY },
+      // Defensive only: these country/city slugs never existed under /locations (GCC expansion
+      // 2026-12), but someone may still guess or link a /locations/<slug> URL for them.
+      { source: "/locations/qatar", destination: "/qa", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/doha", destination: "/qa", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/oman", destination: "/om", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/muscat", destination: "/om", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/bahrain", destination: "/bh", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/manama", destination: "/bh", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/kuwait", destination: "/kw", statusCode: MOVED_PERMANENTLY },
+      { source: "/locations/kuwait-city", destination: "/kw", statusCode: MOVED_PERMANENTLY },
       // Duplicate of /llms.txt under a non-standard name.
       { source: "/llm.txt", destination: "/llms.txt", statusCode: MOVED_PERMANENTLY },
       // Shorter slugs (2026-11-28): /trasys-ai → /trasys, /ai-solutions → /ai, /digital-marketing → /digital.
@@ -101,11 +111,11 @@ const nextConfig: NextConfig = {
             value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
           },
           {
-            // Report-Only first: enforces nothing, just surfaces violations in the console.
-            // 'unsafe-inline' is required for Next.js inline hydration + theme-boot script.
-            // Once verified clean on home, /trasys (Calendly), /contact, office map and a
-            // blog video, rename the key to "Content-Security-Policy" to enforce.
-            key: "Content-Security-Policy-Report-Only",
+            // Enforced: 'unsafe-inline' is required for Next.js inline hydration + the theme-boot
+            // script. Covers every third-party origin actually loaded site-wide: Calendly (/trasys),
+            // tawk.to chat (ConversionWidgets), GA4 (lib/analytics.ts), the office map (Office.tsx),
+            // and blog video embeds (YouTube-nocookie, Vimeo, Loom — lib/blog/utils.ts).
+            key: "Content-Security-Policy",
             value: [
               "default-src 'self'",
               "base-uri 'self'",
@@ -113,12 +123,12 @@ const nextConfig: NextConfig = {
               "frame-ancestors 'none'",
               "form-action 'self'",
               "upgrade-insecure-requests",
-              "script-src 'self' 'unsafe-inline' https://assets.calendly.com",
+              "script-src 'self' 'unsafe-inline' https://assets.calendly.com https://embed.tawk.to https://www.googletagmanager.com https://widget.clutch.co https://challenges.cloudflare.com",
               "style-src 'self' 'unsafe-inline' https://assets.calendly.com",
               "img-src 'self' data: blob: https:",
-              "font-src 'self' data: https://assets.calendly.com",
-              "connect-src 'self' https://calendly.com https://assets.calendly.com https://*.cal.com",
-              "frame-src 'self' https://calendly.com https://*.cal.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com",
+              "font-src 'self' data: https://assets.calendly.com https://*.tawk.to",
+              "connect-src 'self' https://calendly.com https://assets.calendly.com https://*.cal.com https://*.tawk.to https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://widget.clutch.co https://challenges.cloudflare.com",
+              "frame-src 'self' https://calendly.com https://cal.com https://*.cal.com https://maps.google.com https://www.google.com https://www.youtube-nocookie.com https://*.tawk.to https://player.vimeo.com https://www.loom.com https://challenges.cloudflare.com https://widget.clutch.co",
               "worker-src 'self' blob:",
               "manifest-src 'self'",
               "media-src 'self'",

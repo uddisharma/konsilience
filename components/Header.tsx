@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { projects } from "@/lib/catalog";
-import { brand, nav, navDivisions, navProduct, type NavItem } from "@/lib/content";
+import { brand, nav, navDivisions, navProducts, type NavItem } from "@/lib/content";
 import BookCallButton, { BOOK_CALL_LABEL } from "./BookCallButton";
 import Button from "./ui/Button";
 import Icon from "./ui/Icon";
@@ -192,7 +192,11 @@ export default function Header() {
           <span className="hidden rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase sm:inline">New</span>
           <Link href="/blog/agentic-ai-enterprise-playbook" className="truncate hover:underline">The Enterprise AI Playbook 2026 is live. Get your free copy</Link>
           <Icon name="arrow" className="hidden size-4 sm:block" />
-          <button onClick={() => setStrip(false)} aria-label="Dismiss" className="absolute right-3 opacity-80 hover:opacity-100">
+          <button
+            onClick={() => setStrip(false)}
+            aria-label="Dismiss"
+            className="absolute inset-y-0 right-1 flex w-9 shrink-0 items-center justify-center opacity-80 hover:opacity-100"
+          >
             <Icon name="close" className="size-4" />
           </button>
         </div>
@@ -219,14 +223,17 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
-            <Link
-              href={navProduct.href}
-              onMouseEnter={() => setOpen(null)}
-              className={`group relative hidden h-full items-center text-[15px] font-medium whitespace-nowrap transition-colors lg:flex ${pathname.startsWith(navProduct.href) ? "text-white" : "text-white/80 hover:text-white"}`}
-            >
-              {navProduct.label}
-              <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 group-hover:scale-x-100 ${pathname.startsWith(navProduct.href) ? "scale-x-100" : "scale-x-0"}`} />
-            </Link>
+            {navProducts.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                onMouseEnter={() => setOpen(null)}
+                className={`group relative hidden h-full items-center text-[15px] font-medium whitespace-nowrap transition-colors lg:flex ${pathname.startsWith(p.href) ? "text-white" : "text-white/80 hover:text-white"}`}
+              >
+                {p.label}
+                <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 group-hover:scale-x-100 ${pathname.startsWith(p.href) ? "scale-x-100" : "scale-x-0"}`} />
+              </Link>
+            ))}
             {navDivisions.map((d) => (
               <Link
                 key={d.href}
@@ -338,10 +345,12 @@ export default function Header() {
               </div>
               ),
             )}
-            <Link href={navProduct.href} className="flex items-center justify-between border-b border-line py-5 text-lg font-semibold">
-              {navProduct.label}
-              <Icon name="upRight" className="size-5" />
-            </Link>
+            {navProducts.map((p) => (
+              <Link key={p.href} href={p.href} className="flex items-center justify-between border-b border-line py-5 text-lg font-semibold">
+                {p.label}
+                <Icon name="upRight" className="size-5" />
+              </Link>
+            ))}
           </div>
           <div className="wrap flex flex-col items-center gap-3 py-5">
             <div className="grid w-full grid-cols-2 gap-3">

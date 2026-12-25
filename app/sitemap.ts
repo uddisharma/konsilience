@@ -12,7 +12,7 @@ const PRIORITY_CONTENT = 0.8;
 const PRIORITY_DEFAULT = 0.7;
 
 // Country hub paths start with one of these codes, for example "/uk" or "/uk/seo-agency".
-const COUNTRY_CODES: readonly string[] = ["ae", "ca", "us", "uk", "au", "sa", "de"];
+const COUNTRY_CODES: readonly string[] = ["ae", "ca", "us", "uk", "au", "sa", "de", "qa", "om", "bh", "kw"];
 
 type Rank = { readonly priority: number; readonly changeFrequency: "weekly" | "monthly" };
 

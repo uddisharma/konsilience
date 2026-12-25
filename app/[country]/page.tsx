@@ -4,6 +4,7 @@ import Link from "next/link";
 import { siteUrl } from "@/lib/routes";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 import { brand } from "@/lib/content";
+import { CONTENT_UPDATED } from "@/site.config";
 import {
   getCountryHub,
   getAllCountryCodes,
@@ -141,8 +142,13 @@ export default async function CountryHubPage({ params }: PageProps) {
             </h1>
 
             {/* Subhead — LCP element on hub pages; keep it out of opacity:0 Reveal */}
-            <p className="anim-hero-text text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed" style={{ animationDelay: "80ms" }}>
+            <p className="anim-hero-text text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-6 leading-relaxed" style={{ animationDelay: "80ms" }}>
               {hub.heroSubheadline}
+            </p>
+
+            {/* Byline: written/maintained-by + last-updated, for human trust and AI-citation signals */}
+            <p className="anim-hero-text text-xs text-white/45 mb-10" style={{ animationDelay: "100ms" }}>
+              Written by the {brand.name} Engineering Team · Last updated {CONTENT_UPDATED}
             </p>
 
             {/* CTA */}
@@ -294,6 +300,36 @@ export default async function CountryHubPage({ params }: PageProps) {
           </div>
         </Container>
       </Section>
+
+      {/* Country-specific context for hubs with no legacy /locations entry (optional, long-form) */}
+      {hub.regionalContext && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6">
+                {hub.regionalContext.title}
+              </h2>
+              <div className="space-y-4 text-sm md:text-base text-white/70 leading-relaxed">
+                {hub.regionalContext.paragraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* FAQs for hubs with no legacy /locations entry */}
+      {hub.faqs && hub.faqs.length > 0 && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-8">Frequently asked questions</h2>
+              <FaqList items={hub.faqs} />
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Rich country content (merged from the former /locations/<slug> page) */}
       {loc && (

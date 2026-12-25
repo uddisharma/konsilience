@@ -1141,7 +1141,45 @@ const hairAi: Pair = {
   toast: { icon: "spark", title: "HairID™ generated", sub: "94% Match · 3 Custom Products" },
 };
 
+// Sample data only. Features shown are the ones listed on aiva.konsilience.tech.
+const aiva: Pair = {
+  front: (t) => (
+    <>
+      <Body>
+        <Header t={t} title="Live call" sub="Front desk · sample call" right={<Pill bg={alpha(GREEN, 0.14)} fg={GREEN}>● On call</Pill>} />
+        <Card t={t} className="flex items-center gap-[.6em]" style={{ background: t.soft }}>
+          <IconTile name="phone" c={t.a} />
+          <div><Txt s={0.74} w={750} c={t.tx}>AIVA is answering</Txt><Txt s={0.58} c={t.mu}>English · switched to Español</Txt></div>
+        </Card>
+        <div className="mt-[.8em] flex flex-col gap-[.45em]">
+          <Bubble t={t}>Hi, can I book a haircut for tomorrow?</Bubble>
+          <Bubble t={t} me>Of course. 3:00 PM and 4:30 PM are free.</Bubble>
+          <Bubble t={t}>A las tres, por favor.</Bubble>
+          <Bubble t={t} me>Perfecto, reservado para las 15:00.</Bubble>
+        </div>
+      </Body>
+      <TabBar t={t} icons={["phone", "calendar", "chart", "menu"]} />
+    </>
+  ),
+  back: (t) => (
+    <Body>
+      <Header t={t} title="Call summary" sub="Just now" back right={<Pill bg={alpha(GREEN, 0.14)} fg={GREEN}>Positive</Pill>} />
+      <Card t={t}>
+        <Txt s={0.56} w={700} c={t.a} className="uppercase tracking-wider">Booked</Txt>
+        <Txt s={0.9} w={800} c={t.tx} className="mt-[.2em]">Tomorrow, 15:00</Txt>
+        <Txt s={0.6} c={t.mu} className="mt-[.15em]">Haircut · new caller</Txt>
+      </Card>
+      {[["SMS confirmation", "Sent to caller", "mail"], ["Follow-up", "Reminder the day before", "calendar"], ["Staff handover", "Not needed", "users"]].map(([a, b, ic], i) => (
+        <Row key={a} t={t} lead={<IconTile name={ic} c={t.a} />} title={a} sub={b} last={i === 2} />
+      ))}
+      <div className="mt-[.8em]"><Btn t={t}>Open dashboard</Btn></div>
+    </Body>
+  ),
+  toast: { icon: "calendar", title: "Appointment booked", sub: "SMS confirmation sent" },
+};
+
 export const phoneScreens: Record<string, Pair> = {
+  aiva,
   "omnichannel-helpdesk": helpdesk,
   "legal-practice-suite": legal,
   "enterprise-hrms": hrms,

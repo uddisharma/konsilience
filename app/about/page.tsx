@@ -9,7 +9,7 @@ import SiteImg from "@/components/ui/SiteImg";
 import { image, ogImage } from "@/lib/images";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
-import { team } from "@/lib/catalog";
+import { team, teamSize } from "@/lib/catalog";
 import { brand, facts, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
@@ -71,7 +71,7 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={100}>
               <p className="fs-base font-medium text-muted">
-                We started in {brand.teamSince} and have grown into a team of engineers, designers and AI specialists that has shipped 35+ projects across{" "}
+                We started in {brand.teamSince} and have grown into a team of {teamSize} engineers, designers and AI specialists that has shipped 35+ projects across{" "}
                 {facts.industries} industries. We work with startups and growing businesses that want senior talent, AI-first delivery and
                 direct access to the people building their product.
               </p>

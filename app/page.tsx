@@ -19,9 +19,12 @@ import ContactModal from "@/components/ContactModal";
 import { industryList } from "@/lib/catalog";
 import { industryImage } from "@/lib/images";
 import { siteUrl } from "@/lib/routes";
+import { hubHreflangLanguages } from "@/lib/regionalServiceData";
 
 // Set here, not in the root layout, so other routes don't inherit the homepage canonical.
-export const metadata: Metadata = { alternates: { canonical: siteUrl } };
+// languages mirrors each hub's own hreflang block (which already points its x-default back here),
+// so the homepage <-> /ae, /us, /sa, etc. reciprocal links are complete in both directions.
+export const metadata: Metadata = { alternates: { canonical: siteUrl, languages: hubHreflangLanguages(siteUrl) } };
 
 export default function Home() {
   return (

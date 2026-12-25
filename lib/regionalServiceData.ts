@@ -88,6 +88,11 @@ export type CountryHub = {
     searchQuery: string;
   }[];
   regionalHighlights: { title: string; desc: string }[];
+  // Optional, for hubs with no matching entry in lib/locationData.ts's legacy locationsList:
+  // genuine market/compliance prose and FAQs so the hub page isn't just a thin services grid.
+  // Facts only — same rule as RegionalService.regionalContext.
+  regionalContext?: { title: string; paragraphs: string[] };
+  faqs?: { q: string; a: string }[];
 };
 
 export const countryHubs: Record<string, CountryHub> = {
@@ -553,7 +558,7 @@ export const countryHubs: Record<string, CountryHub> = {
     primaryCity: "Muscat",
     flag: "🇴🇲",
     currency: "OMR",
-    heroHeadline: "Custom Software Development Company in Oman",
+    heroHeadline: "Software & ERP Development Partner for Oman",
     heroSubheadline: "Enterprise ERPs and cloud platforms engineered for Muscat's businesses and Oman Vision 2040 digital initiatives, with offshore cost efficiency.",
     metaTitle: "Software & ERP Development Company Oman | Konsilience",
     metaDescription: "Offshore software and ERP development partner for Oman's enterprises. ERP and Odoo implementations, OmanNet/Thawani payments, built to Oman's PDPL.",
@@ -568,6 +573,12 @@ export const countryHubs: Record<string, CountryHub> = {
         desc: "Enterprise ERPs, Odoo implementations, and cloud platforms built for Omani businesses.",
         searchQuery: "Software Development Company Muscat Oman",
       },
+      {
+        slug: "hire-dedicated-developers",
+        title: "Hire Dedicated Developers for Oman",
+        desc: "Pre-vetted senior software engineers working on your timezone with transparent monthly billing.",
+        searchQuery: "Hire Dedicated Developers Muscat Oman",
+      },
     ],
     regionalHighlights: [
       {
@@ -581,6 +592,35 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         title: "OmanNet & Thawani Payments",
         desc: "Integration with OmanNet, Oman's national payment switch, and Thawani Pay for digital wallets and online payments.",
+      },
+      {
+        title: "Oman Vision 2040 Digital Economy",
+        desc: "Engineering aligned to Oman's push to diversify beyond hydrocarbons under Vision 2040, where logistics, tourism, and SME digitization are priority sectors for custom software.",
+      },
+      {
+        title: "GST (UTC+4) Overlap with India",
+        desc: "Muscat and our Indian engineering centers share the same time zone band with only a 1.5-hour offset, so stand-ups, reviews, and support windows overlap almost the entire workday.",
+      },
+    ],
+    regionalContext: {
+      title: "Why Omani Businesses Outsource to Konsilience",
+      paragraphs: [
+        "Oman's IT services market is still dominated by a small number of large regional systems integrators and a handful of boutique Muscat agencies, both pricing projects at Gulf consultancy rates. For a mid-sized Omani business or a government-adjacent entity rolling out an ERP, a customer portal, or a mobile service, that pricing model makes a dedicated offshore engineering partner a straightforward cost decision rather than a trade-off on quality.",
+        "Oman's Personal Data Protection Law (Royal Decree 6/2022) became fully enforceable in February 2026, so any new software built for an Omani business now needs data handling, consent, and breach-notification processes designed to it from day one — not retrofitted later. We build every Oman engagement to this standard, and to OmanNet and Thawani Pay for payments, from the first sprint.",
+      ],
+    },
+    faqs: [
+      {
+        q: "How much does custom software development cost in Oman?",
+        a: "Local Muscat IT consultancies and regional systems integrators typically price custom ERP or platform work at Gulf consultancy rates. Konsilience's offshore engineering model, run from India on the same GST (UTC+4) time zone band as Oman, delivers the same scope at a meaningfully lower cost — ask for a project-specific quote on your first call.",
+      },
+      {
+        q: "Can you build to Oman's Personal Data Protection Law?",
+        a: "Yes. Royal Decree 6/2022 became fully enforceable in February 2026. We design data handling, consent flows, and breach-notification processes to this law from the start of the project, and keep sensitive data in appropriate cloud regions where residency requirements apply.",
+      },
+      {
+        q: "Do you integrate with OmanNet and Thawani Pay?",
+        a: "Yes. We build native integrations with OmanNet, Oman's national payment switch, and Thawani Pay for digital wallet and online payment flows, alongside the international payment rails your business also needs.",
       },
     ],
   },
@@ -605,6 +645,12 @@ export const countryHubs: Record<string, CountryHub> = {
         desc: "Arabic-first iOS, Android, and cross-platform apps built for Manama's consumer and financial-sector markets.",
         searchQuery: "Mobile App Development Company Manama Bahrain",
       },
+      {
+        slug: "hire-dedicated-developers",
+        title: "Hire Dedicated Developers for Bahrain",
+        desc: "Pre-vetted senior software engineers working on your timezone with transparent monthly billing.",
+        searchQuery: "Hire Dedicated Developers Manama Bahrain",
+      },
     ],
     regionalHighlights: [
       {
@@ -618,6 +664,35 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         title: "Arabic First (RTL) Design Systems",
         desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Manama market.",
+      },
+      {
+        title: "Bahrain's Open-Banking & Fintech Sandbox",
+        desc: "Manama hosts the Central Bank of Bahrain's regulatory sandbox and a dense cluster of digital banks and fintechs, so most of our Bahrain mobile builds ship with open-banking APIs and KYC flows already in mind.",
+      },
+      {
+        title: "AST (UTC+3) Overlap with India",
+        desc: "A 2.5-hour offset from our Indian engineering centers still leaves roughly 90% of a working day overlapping, so sprint reviews and support happen live rather than async.",
+      },
+    ],
+    regionalContext: {
+      title: "Why Bahraini Businesses Outsource to Konsilience",
+      paragraphs: [
+        "Manama's financial-sector and consumer app market is price-sensitive on local agency rates and talent-constrained on senior mobile engineers, which pushes many Bahraini fintechs and consumer brands toward an offshore team rather than a purely local build. Konsilience runs Arabic-first iOS, Android, and cross-platform engagements from India at a lower cost than Manama consultancies, on a time zone band close enough for live daily collaboration.",
+        "Bahrain's Personal Data Protection Law (Law No. 30 of 2018) restricts transferring personal data outside Bahrain without an adequate safeguard, which matters for any mobile app handling Bahraini customer data. We design data flows, consent, and storage to this law from the first sprint, and build native BenefitPay integration into the payment layer rather than bolting it on afterward.",
+      ],
+    },
+    faqs: [
+      {
+        q: "How much does mobile app development cost in Bahrain?",
+        a: "Manama agencies price senior mobile engineering at local Gulf rates against a limited talent pool. Konsilience's offshore model, run from India on a 2.5-hour time difference, delivers the same Arabic-first iOS/Android scope at a lower cost — ask for a project-specific quote on your first call.",
+      },
+      {
+        q: "Can you build to Bahrain's Personal Data Protection Law?",
+        a: "Yes. Law No. 30 of 2018 restricts transferring personal data outside Bahrain without an adequate safeguard. We design data handling, consent, and storage for Bahrain-facing apps to this law from the start, not as a retrofit.",
+      },
+      {
+        q: "Do you integrate BenefitPay into mobile apps?",
+        a: "Yes. We build native BenefitPay integration — Bahrain's national mobile payment service — directly into the checkout and payment layer, alongside any card or international rails your app also needs.",
       },
     ],
   },
@@ -643,6 +718,12 @@ export const countryHubs: Record<string, CountryHub> = {
         searchQuery: "Software Development Company Kuwait City",
       },
       {
+        slug: "hire-dedicated-developers",
+        title: "Hire Dedicated Developers for Kuwait",
+        desc: "Pre-vetted senior software engineers working on your timezone with transparent monthly billing.",
+        searchQuery: "Hire Dedicated Developers Kuwait City",
+      },
+      {
         slug: "seo-company-kuwait",
         title: "SEO Company Kuwait",
         desc: "Native Arabic SEO, technical SEO, and local search visibility for Kuwait City.",
@@ -662,6 +743,35 @@ export const countryHubs: Record<string, CountryHub> = {
         title: "Arabic First (RTL) Design Systems",
         desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Kuwait market.",
       },
+      {
+        title: "Government-Adjacent Delivery Discipline",
+        desc: "A large share of Kuwaiti IT demand sits with government-adjacent organisations and their vendors, where fixed scope, documentation, and audit trails matter as much as the build itself — our delivery process is structured around that from kickoff.",
+      },
+      {
+        title: "AST (UTC+3) Overlap with India",
+        desc: "Kuwait City and our Indian engineering centers share roughly 90% of a working day, so stand-ups, demos, and support happen live rather than overnight.",
+      },
+    ],
+    regionalContext: {
+      title: "Why Kuwaiti Organisations Outsource to Konsilience",
+      paragraphs: [
+        "Kuwait's enterprise and government-adjacent IT market is served mainly by regional systems integrators and local Kuwait City consultancies pricing at full Gulf rates, with a comparatively thin bench of senior software engineers available locally for custom-build work. That combination is why ERP, logistics, and cloud platform projects in Kuwait frequently go to an offshore partner rather than a purely domestic team.",
+        "Kuwait does not yet have a single, comprehensive data-protection statute, so we align every Kuwait engagement to the rules that do apply in practice: CITRA's sector-specific Data Privacy Protection Regulations for telecom and internet providers, the E-Transactions Law, and the Cybercrime Law — plus native KNET integration for any product that takes payments.",
+      ],
+    },
+    faqs: [
+      {
+        q: "How much does custom software development cost in Kuwait?",
+        a: "Kuwait City consultancies and regional systems integrators price ERP and logistics-platform work at full Gulf consultancy rates against a limited local bench of senior engineers. Konsilience's offshore model, run from India on a 2.5-hour time difference, delivers the same scope at a lower cost — ask for a project-specific quote on your first call.",
+      },
+      {
+        q: "What data-protection rules do you build Kuwait projects to?",
+        a: "Kuwait has no single, comprehensive data-protection law. We align data handling to CITRA's sector-specific Data Privacy Protection Regulations (for telecom/internet providers), the E-Transactions Law, and the Cybercrime Law — whichever apply to your product.",
+      },
+      {
+        q: "Do you integrate KNET into Kuwaiti platforms?",
+        a: "Yes. We build native KNET integration — Kuwait's national card payment network — into any platform that takes payments, alongside the international rails your business also needs.",
+      },
     ],
   },
   qa: {
@@ -673,7 +783,7 @@ export const countryHubs: Record<string, CountryHub> = {
     heroHeadline: "Mobile App & Software Development Company in Qatar",
     heroSubheadline: "Engineered for Doha's enterprises, government initiatives, and Qatar National Vision 2030 megaprojects, with Arabic-first design and offshore cost efficiency.",
     metaTitle: "Software & Mobile App Development Qatar | Konsilience",
-    metaDescription: "Software & mobile app development company for Qatar. NAPS, Fawran, and Qatar PDPPL compliant engineering delivering at offshore cost efficiency.",
+    metaDescription: "Software & mobile app development company for Qatar. NAPS, Fawran integration, engineering built to Qatar PDPPL, delivering at offshore cost efficiency.",
     tagline: "Powering Qatar National Vision 2030 with senior offshore engineering talent.",
     timezoneNote: "AST (UTC+3) • 2.5-hour time difference with 90% overlapping workday with India",
     costAdvantage: "a strong cost advantage over local Doha IT consultancies and European contractors",
@@ -697,6 +807,12 @@ export const countryHubs: Record<string, CountryHub> = {
         desc: "Native Arabic SEO, technical SEO, local search in Doha, and AI-search visibility (GEO).",
         searchQuery: "SEO Company Doha Qatar",
       },
+      {
+        slug: "hire-dedicated-developers",
+        title: "Hire Dedicated Developers for Qatar",
+        desc: "Pre-vetted senior software engineers working on your timezone with transparent monthly billing.",
+        searchQuery: "Hire Dedicated Developers Doha Qatar",
+      },
     ],
     regionalHighlights: [
       {
@@ -714,6 +830,31 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         title: "Arabic First (RTL) Design Systems",
         desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Doha market.",
+      },
+      {
+        title: "AST (UTC+3) Overlap with India",
+        desc: "A 2.5-hour offset from our Indian engineering centers still leaves roughly 90% of a working day overlapping, so Doha teams get live stand-ups and demos rather than next-day replies.",
+      },
+    ],
+    regionalContext: {
+      title: "Why Qatari Organisations Outsource to Konsilience",
+      paragraphs: [
+        "Doha's enterprise and government-megaproject IT demand is served mainly by regional systems integrators and European contractors billing at correspondingly high rates. For an enterprise ERP build, a logistics platform, or a consumer mobile app tied to Qatar National Vision 2030, that pricing makes an offshore engineering partner on a close time zone — rather than a purely local or European team — the more straightforward economic choice.",
+        "Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016) sets requirements for lawful processing, retention, and cross-border transfer of personal data. We design every Qatar engagement's data handling to this law from the first sprint, and build native NAPS and Fawran integration into the payment layer for products that need to take payments in QAR.",
+      ],
+    },
+    faqs: [
+      {
+        q: "How much does software development cost in Qatar?",
+        a: "Regional systems integrators and European contractors serving Doha typically bill at high international rates. Konsilience's offshore model, run from India on a 2.5-hour time difference, delivers comparable enterprise or mobile scope at a lower cost — ask for a project-specific quote on your first call.",
+      },
+      {
+        q: "Can you build to Qatar's PDPPL?",
+        a: "Yes. We design data handling, consent, and cross-border transfer controls to Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016) from the start of the project, not as a later retrofit.",
+      },
+      {
+        q: "Do you integrate NAPS and Fawran into Qatari platforms?",
+        a: "Yes. We build native integration with Qatar's national card switch (NAPS) and the Qatar Central Bank's Fawran instant-payment service directly into the payment layer, alongside any international rails your product also needs.",
       },
     ],
   },
@@ -845,7 +986,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         title: "Secure Payment Gateway Engineering",
-        desc: "PCI-DSS compliant payment processing for Network International, Telr, Apple Pay, Google Pay, and PayBy.",
+        desc: "Payment processing built to PCI-DSS controls for Network International, Telr, Apple Pay, Google Pay, and PayBy.",
         icon: "credit-card",
       },
       {
@@ -1202,7 +1343,7 @@ export const regionalServicesList: RegionalService[] = [
       },
       {
         title: "Cookie Consent & PDPL Privacy",
-        desc: "GDPR and UAE PDPL compliant user consent banners with granular cookie tracking management.",
+        desc: "User consent banners built to GDPR and UAE PDPL, with granular cookie tracking management.",
       },
     ],
     localIntegrations: [
@@ -1622,7 +1763,7 @@ export const regionalServicesList: RegionalService[] = [
     ],
     localIntegrations: [
       { title: "Apple Pay & Google Pay (CAD)", text: "One-touch native mobile checkout in Canadian Dollars." },
-      { title: "Moneris Mobile SDK", text: "PCI-compliant in-app credit and debit card processing." },
+      { title: "Moneris Mobile SDK", text: "In-app credit and debit card processing built to PCI controls." },
     ],
     techStack: ["Swift", "Kotlin", "Flutter", "React Native", "TypeScript", "Node.js", "PostgreSQL", "Firebase"],
     caseStudies: [
@@ -2429,7 +2570,7 @@ export const regionalServicesList: RegionalService[] = [
       { title: "Native iOS (Swift) & Android (Kotlin)", desc: "High-performance applications built for Apple and Google devices.", icon: "smartphone" },
       { title: "Cross-Platform Flutter & React Native", desc: "Single codebase apps with native performance and 40% reduced maintenance costs.", icon: "layers" },
       { title: "Nafath Digital Identity Integration", desc: "Citizen and resident authentication using Saudi Arabia's national digital identity.", icon: "shield-check" },
-      { title: "Mada & STC Pay Checkout", desc: "PCI-compliant payment processing for Mada debit cards and digital wallets.", icon: "credit-card" },
+      { title: "Mada & STC Pay Checkout", desc: "Payment processing built to PCI controls for Mada debit cards and digital wallets.", icon: "credit-card" },
     ],
     complianceBadge: "Built to KSA PDPL & NCA ECC",
     complianceList: [
@@ -2670,6 +2811,374 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "Can we interview developers first, and what if one isn't the right fit?",
         a: "Yes, you interview and approve every developer before they start working on your project — nobody is assigned without your sign-off. If a fit issue comes up after the engagement begins, raise it with your point of contact and we work through a resolution with you.",
+      },
+    ],
+  },
+
+  // --- QA / QATAR — HIRE DEDICATED DEVELOPERS ---
+  {
+    countryCode: "qa",
+    countryName: "Qatar",
+    cityName: "Doha",
+    region: "Middle East / GCC",
+    serviceType: "dedicated-developers",
+    serviceSlug: "hire-dedicated-developers",
+    h1: "Hire Dedicated Developers for Qatar Companies",
+    metaTitle: "Hire Dedicated Indian Developers for Qatar | Konsilience QA",
+    metaDescription: "Hire pre-vetted senior software engineers for Doha and Qatar companies. 2.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
+    eyebrow: "Doha • Qatar Team Augmentation",
+    tagline: "Augment your Doha engineering team with pre-vetted, senior full-stack and mobile developers working on your exact Qatar timezone.",
+    regionalContext: {
+      title: "Hiring Developers in Qatar: What an Offshore Pod Removes",
+      paragraphs: [
+        "Hiring an expatriate engineer in Qatar means sponsoring a residency permit and work visa through the Ministry of Labour, enrolling in mandatory health insurance, and operating within Qatarization workforce-nationalization quotas that apply to many sectors. A B2B offshore pod with Konsilience sits outside all of this: no sponsorship, no Qatari work visa, and no quota impact on your headcount.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, so the working day overlaps for almost your entire workday. Data handling can be aligned to Qatar's PDPPL (Law No. 13 of 2016). A typical engagement is a dedicated monthly pod billed in QAR or USD, with a short evaluation window before you commit — the figures below are market-typical, not a quote for your specific project.",
+      ],
+    },
+    currency: "QAR",
+    currencySymbol: "QAR ",
+    heroStats: [
+      ["Senior", "Vetted Engineering Talent"],
+      ["48 Hours", "Fast Talent Matching"],
+      ["Lower cost", "vs Doha Hiring"],
+      ["0", "Visa & Quota Overhead"],
+    ],
+    rateComparison: {
+      localAgencyRate: "26,000 - 48,000 QAR/mo",
+      konsilienceRate: "11,500 - 18,500 QAR/mo",
+      savingsPct: "offshore rates",
+      turnaround: "Start in 5 Days",
+    },
+    whyChooseUsTitle: "Why Doha CTOs Hire Dedicated Developers Through Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "Skip Local Sponsorship & Quota Overhead",
+        text: "Hiring in Doha involves visa sponsorship through the Ministry of Labour, mandatory health insurance, and Qatarization quota considerations. Konsilience provides pre-vetted senior engineers on a simple, transparent monthly invoice.",
+      },
+      {
+        title: "Seamless 2.5-Hour Timezone Sync",
+        text: "Our engineers in India work during your Qatar business hours, joining your morning standups and following your Jira sprint cycles live.",
+      },
+      {
+        title: "Risk-Free 2-Week Trial Period",
+        text: "Evaluate our engineer directly inside your codebase for 14 days. If you are not satisfied, you owe nothing or we provide an immediate replacement.",
+      },
+    ],
+    deliverablesTitle: "Talent Profiles Available for Dedicated Deployment",
+    deliverables: [
+      { title: "Senior Full-Stack Engineers", desc: "React, Next.js, Node.js, TypeScript, and Python developers with 6+ years experience.", icon: "code" },
+      { title: "Mobile App Specialists", desc: "Native iOS (Swift), Android (Kotlin), and cross-platform Flutter/React Native engineers.", icon: "smartphone" },
+      { title: "Cloud & DevOps Architects", desc: "AWS, Azure, Docker, and Kubernetes specialists maintaining zero-downtime CI/CD.", icon: "server" },
+    ],
+    complianceBadge: "Legally Protected IP & NDA",
+    complianceList: [
+      { title: "100% Intellectual Property Assignment", desc: "Every line of code produced is owned solely by your company under strict international IP assignment agreements." },
+      { title: "Comprehensive NDA & Security Controls", desc: "Enforced NDAs, hardware disk encryption, multi-factor authentication, and secure VPN access." },
+    ],
+    localIntegrations: [
+      { title: "Direct Slack & Microsoft Teams Integration", text: "Engineers join your existing team channels seamlessly." },
+      { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
+    ],
+    techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Swift", "Kotlin", "Flutter", "PostgreSQL", "AWS"],
+    // No case study: there is no verified client result for this market yet.
+    caseStudies: [],
+    deepDive: [
+      {
+        heading: "How a Qatar Engagement Typically Starts",
+        body: [
+          "You do not need a full squad on day one. You can begin with one or two engineers, see how they work inside your own repositories during the two-week evaluation, and add people only when your roadmap calls for it.",
+          "The aim of the first weeks is simple: get the engineer into your standups, agree on how code is reviewed, and ship something small enough for your Doha team to judge the quality for itself.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How quickly can a dedicated developer start on our Qatar project?",
+        a: "We maintain a pre-vetted bench of senior developers ready to start within 3 to 7 business days following technical interviews and environment setup.",
+      },
+      {
+        q: "Can we interview the developers before committing?",
+        a: "Yes. You conduct direct technical and cultural interviews with candidates and make the final hiring decision — nobody is assigned without your sign-off.",
+      },
+      {
+        q: "What happens if a developer is not the right fit?",
+        a: "We offer a 2-week risk-free evaluation. If an engineer doesn't meet your standards, we replace them immediately at no additional cost.",
+      },
+    ],
+  },
+
+  // --- OM / OMAN — HIRE DEDICATED DEVELOPERS ---
+  {
+    countryCode: "om",
+    countryName: "Oman",
+    cityName: "Muscat",
+    region: "Middle East / GCC",
+    serviceType: "dedicated-developers",
+    serviceSlug: "hire-dedicated-developers",
+    h1: "Hire Dedicated Developers for Oman Companies",
+    metaTitle: "Hire Dedicated Indian Developers for Oman | Konsilience OM",
+    metaDescription: "Hire pre-vetted senior software engineers for Muscat and Oman companies. 1.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
+    eyebrow: "Muscat • Oman Team Augmentation",
+    tagline: "Augment your Muscat engineering team with pre-vetted, senior full-stack and mobile developers working on your exact Oman timezone.",
+    regionalContext: {
+      title: "Hiring Developers in Oman: What an Offshore Pod Removes",
+      paragraphs: [
+        "Hiring an expatriate engineer in Oman means sponsoring a labour card and residency through the Ministry of Labour, carrying Omanisation workforce-nationalization quota obligations, and arranging mandatory health insurance. A B2B offshore pod with Konsilience sits outside all of this: no labour card sponsorship and no quota impact on your Omani headcount.",
+        "On timezone, GST (UTC+4) is only 1.5 hours behind our India engineering centre, so the working day overlaps almost end to end. Data handling can be aligned to Oman's Personal Data Protection Law (Royal Decree 6/2022), fully enforceable since February 2026. A typical engagement is a dedicated monthly pod billed in OMR or USD, with a short evaluation window before you commit — the figures below are market-typical, not a quote for your specific project.",
+      ],
+    },
+    currency: "OMR",
+    currencySymbol: "OMR ",
+    heroStats: [
+      ["Senior", "Vetted Engineering Talent"],
+      ["48 Hours", "Fast Talent Matching"],
+      ["Lower cost", "vs Muscat Hiring"],
+      ["0", "Labour Card & Quota Overhead"],
+    ],
+    rateComparison: {
+      localAgencyRate: "2,600 - 4,800 OMR/mo",
+      konsilienceRate: "1,100 - 1,850 OMR/mo",
+      savingsPct: "offshore rates",
+      turnaround: "Start in 5 Days",
+    },
+    whyChooseUsTitle: "Why Muscat CTOs Hire Dedicated Developers Through Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "Skip Local Labour Card & Quota Overhead",
+        text: "Hiring in Muscat involves labour card sponsorship, mandatory health insurance, and Omanisation quota considerations. Konsilience provides pre-vetted senior engineers on a simple, transparent monthly invoice.",
+      },
+      {
+        title: "Seamless 1.5-Hour Timezone Sync",
+        text: "Our engineers in India work during your Oman business hours, joining your morning standups and following your Jira sprint cycles live.",
+      },
+      {
+        title: "Risk-Free 2-Week Trial Period",
+        text: "Evaluate our engineer directly inside your codebase for 14 days. If you are not satisfied, you owe nothing or we provide an immediate replacement.",
+      },
+    ],
+    deliverablesTitle: "Talent Profiles Available for Dedicated Deployment",
+    deliverables: [
+      { title: "Senior Full-Stack Engineers", desc: "React, Next.js, Node.js, TypeScript, and Python developers with 6+ years experience.", icon: "code" },
+      { title: "ERP & Odoo Specialists", desc: "Engineers experienced in ERP customization and Odoo implementations for Omani businesses.", icon: "server" },
+      { title: "Cloud & DevOps Architects", desc: "AWS, Azure, Docker, and Kubernetes specialists maintaining zero-downtime CI/CD.", icon: "cpu" },
+    ],
+    complianceBadge: "Legally Protected IP & NDA",
+    complianceList: [
+      { title: "100% Intellectual Property Assignment", desc: "Every line of code produced is owned solely by your company under strict international IP assignment agreements." },
+      { title: "Comprehensive NDA & Security Controls", desc: "Enforced NDAs, hardware disk encryption, multi-factor authentication, and secure VPN access." },
+    ],
+    localIntegrations: [
+      { title: "Direct Slack & Microsoft Teams Integration", text: "Engineers join your existing team channels seamlessly." },
+      { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
+    ],
+    techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Odoo", "PostgreSQL", "AWS"],
+    // No case study: there is no verified client result for this market yet.
+    caseStudies: [],
+    deepDive: [
+      {
+        heading: "Growing Your Muscat Team Step by Step",
+        body: [
+          "Start with the role that is holding your project up, whether that is a full-stack developer, an Odoo specialist, or a DevOps engineer. You interview the candidate and make the final decision before any work begins.",
+          "If the fit is right after the two-week evaluation, further roles can be added around the same workflow. The goal is a team that grows with your backlog, not a fixed headcount decided before the work is understood.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How quickly can a dedicated developer start on our Oman project?",
+        a: "We maintain a pre-vetted bench of senior developers ready to start within 3 to 7 business days following technical interviews and environment setup.",
+      },
+      {
+        q: "Can we interview the developers before committing?",
+        a: "Yes. You conduct direct technical and cultural interviews with candidates and make the final hiring decision — nobody is assigned without your sign-off.",
+      },
+      {
+        q: "What happens if a developer is not the right fit?",
+        a: "We offer a 2-week risk-free evaluation. If an engineer doesn't meet your standards, we replace them immediately at no additional cost.",
+      },
+    ],
+  },
+
+  // --- BH / BAHRAIN — HIRE DEDICATED DEVELOPERS ---
+  {
+    countryCode: "bh",
+    countryName: "Bahrain",
+    cityName: "Manama",
+    region: "Middle East / GCC",
+    serviceType: "dedicated-developers",
+    serviceSlug: "hire-dedicated-developers",
+    h1: "Hire Dedicated Developers for Bahrain Companies",
+    metaTitle: "Hire Dedicated Indian Developers for Bahrain | Konsilience BH",
+    metaDescription: "Hire pre-vetted senior software engineers for Manama and Bahrain companies. 2.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
+    eyebrow: "Manama • Bahrain Team Augmentation",
+    tagline: "Augment your Manama engineering team with pre-vetted, senior full-stack and mobile developers working on your exact Bahrain timezone.",
+    regionalContext: {
+      title: "Hiring Developers in Bahrain: What an Offshore Pod Removes",
+      paragraphs: [
+        "Hiring an expatriate engineer in Bahrain means sponsoring a work permit through the Labour Market Regulatory Authority (LMRA), registering with the Social Insurance Organisation (SIO), and carrying Bahrainisation workforce-nationalization quota obligations. A B2B offshore pod with Konsilience sits outside all of this: no LMRA permit, no SIO enrolment, and no quota impact on your Bahraini headcount.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, so the working day overlaps for roughly 90% of your workday. Data handling can be aligned to Bahrain's Personal Data Protection Law (Law No. 30 of 2018), including its restrictions on transferring personal data outside Bahrain. A typical engagement is a dedicated monthly pod billed in BHD or USD, with a short evaluation window before you commit — the figures below are market-typical, not a quote for your specific project.",
+      ],
+    },
+    currency: "BHD",
+    currencySymbol: "BHD ",
+    heroStats: [
+      ["Senior", "Vetted Engineering Talent"],
+      ["48 Hours", "Fast Talent Matching"],
+      ["Lower cost", "vs Manama Hiring"],
+      ["0", "LMRA Permit & Quota Overhead"],
+    ],
+    rateComparison: {
+      localAgencyRate: "1,650 - 3,000 BHD/mo",
+      konsilienceRate: "700 - 1,150 BHD/mo",
+      savingsPct: "offshore rates",
+      turnaround: "Start in 5 Days",
+    },
+    whyChooseUsTitle: "Why Manama CTOs Hire Dedicated Developers Through Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "Skip Local LMRA Permit & Quota Overhead",
+        text: "Hiring in Manama involves LMRA work-permit sponsorship, SIO registration, and Bahrainisation quota considerations. Konsilience provides pre-vetted senior engineers on a simple, transparent monthly invoice.",
+      },
+      {
+        title: "Seamless 2.5-Hour Timezone Sync",
+        text: "Our engineers in India work during your Bahrain business hours, joining your morning standups and following your Jira sprint cycles live.",
+      },
+      {
+        title: "Risk-Free 2-Week Trial Period",
+        text: "Evaluate our engineer directly inside your codebase for 14 days. If you are not satisfied, you owe nothing or we provide an immediate replacement.",
+      },
+    ],
+    deliverablesTitle: "Talent Profiles Available for Dedicated Deployment",
+    deliverables: [
+      { title: "Senior Full-Stack Engineers", desc: "React, Next.js, Node.js, TypeScript, and Python developers with 6+ years experience.", icon: "code" },
+      { title: "Mobile App Specialists", desc: "Native iOS (Swift), Android (Kotlin), and cross-platform Flutter/React Native engineers, including open-banking and fintech flows.", icon: "smartphone" },
+      { title: "Cloud & DevOps Architects", desc: "AWS, Azure, Docker, and Kubernetes specialists maintaining zero-downtime CI/CD.", icon: "server" },
+    ],
+    complianceBadge: "Legally Protected IP & NDA",
+    complianceList: [
+      { title: "100% Intellectual Property Assignment", desc: "Every line of code produced is owned solely by your company under strict international IP assignment agreements." },
+      { title: "Comprehensive NDA & Security Controls", desc: "Enforced NDAs, hardware disk encryption, multi-factor authentication, and secure VPN access." },
+    ],
+    localIntegrations: [
+      { title: "Direct Slack & Microsoft Teams Integration", text: "Engineers join your existing team channels seamlessly." },
+      { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
+    ],
+    techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Swift", "Kotlin", "Flutter", "PostgreSQL", "AWS"],
+    // No case study: there is no verified client result for this market yet.
+    caseStudies: [],
+    deepDive: [
+      {
+        heading: "What to Expect in the First Weeks in Bahrain",
+        body: [
+          "An engagement usually opens with access and working agreements: NDA signed, repositories and Jira boards shared, and any limits on moving personal data outside Bahrain agreed before development starts.",
+          "From there, the engineer joins your Manama team's standups and takes tickets from your sprint. The two-week evaluation gives you real pull requests to review before you decide whether to continue or expand the team.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How quickly can a dedicated developer start on our Bahrain project?",
+        a: "We maintain a pre-vetted bench of senior developers ready to start within 3 to 7 business days following technical interviews and environment setup.",
+      },
+      {
+        q: "Can we interview the developers before committing?",
+        a: "Yes. You conduct direct technical and cultural interviews with candidates and make the final hiring decision — nobody is assigned without your sign-off.",
+      },
+      {
+        q: "What happens if a developer is not the right fit?",
+        a: "We offer a 2-week risk-free evaluation. If an engineer doesn't meet your standards, we replace them immediately at no additional cost.",
+      },
+    ],
+  },
+
+  // --- KW / KUWAIT — HIRE DEDICATED DEVELOPERS ---
+  {
+    countryCode: "kw",
+    countryName: "Kuwait",
+    cityName: "Kuwait City",
+    region: "Middle East / GCC",
+    serviceType: "dedicated-developers",
+    serviceSlug: "hire-dedicated-developers",
+    h1: "Hire Dedicated Developers for Kuwait Companies",
+    metaTitle: "Hire Dedicated Indian Developers for Kuwait | Konsilience KW",
+    metaDescription: "Hire pre-vetted senior software engineers for Kuwait City companies. 2.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
+    eyebrow: "Kuwait City • Kuwait Team Augmentation",
+    tagline: "Augment your Kuwait City engineering team with pre-vetted, senior full-stack and mobile developers working on your exact Kuwait timezone.",
+    regionalContext: {
+      title: "Hiring Developers in Kuwait: What an Offshore Pod Removes",
+      paragraphs: [
+        "Hiring an expatriate engineer in Kuwait means sponsoring a residency and work permit through the Public Authority for Manpower (PAM), and carrying Kuwaitisation workforce-nationalization quota obligations that apply to many private-sector roles. A B2B offshore pod with Konsilience sits outside all of this: no PAM permit sponsorship and no quota impact on your Kuwaiti headcount.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, so the working day overlaps for roughly 90% of your workday. Data handling can be aligned to CITRA's sector-specific Data Privacy Protection Regulations, the E-Transactions Law, and the Cybercrime Law. A typical engagement is a dedicated monthly pod billed in KWD or USD, with a short evaluation window before you commit — the figures below are market-typical, not a quote for your specific project.",
+      ],
+    },
+    currency: "KWD",
+    currencySymbol: "KWD ",
+    heroStats: [
+      ["Senior", "Vetted Engineering Talent"],
+      ["48 Hours", "Fast Talent Matching"],
+      ["Lower cost", "vs Kuwait City Hiring"],
+      ["0", "PAM Permit & Quota Overhead"],
+    ],
+    rateComparison: {
+      localAgencyRate: "1,900 - 3,400 KWD/mo",
+      konsilienceRate: "800 - 1,300 KWD/mo",
+      savingsPct: "offshore rates",
+      turnaround: "Start in 5 Days",
+    },
+    whyChooseUsTitle: "Why Kuwait City CTOs Hire Dedicated Developers Through Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "Skip Local PAM Permit & Quota Overhead",
+        text: "Hiring in Kuwait City involves PAM permit sponsorship and Kuwaitisation quota considerations. Konsilience provides pre-vetted senior engineers on a simple, transparent monthly invoice.",
+      },
+      {
+        title: "Seamless 2.5-Hour Timezone Sync",
+        text: "Our engineers in India work during your Kuwait business hours, joining your morning standups and following your Jira sprint cycles live.",
+      },
+      {
+        title: "Risk-Free 2-Week Trial Period",
+        text: "Evaluate our engineer directly inside your codebase for 14 days. If you are not satisfied, you owe nothing or we provide an immediate replacement.",
+      },
+    ],
+    deliverablesTitle: "Talent Profiles Available for Dedicated Deployment",
+    deliverables: [
+      { title: "Senior Full-Stack Engineers", desc: "React, Next.js, Node.js, TypeScript, and Python developers with 6+ years experience.", icon: "code" },
+      { title: "ERP & Logistics Systems Specialists", desc: "Engineers experienced in enterprise ERP and logistics platform builds for Kuwaiti businesses.", icon: "server" },
+      { title: "Cloud & DevOps Architects", desc: "AWS, Azure, Docker, and Kubernetes specialists maintaining zero-downtime CI/CD.", icon: "cpu" },
+    ],
+    complianceBadge: "Legally Protected IP & NDA",
+    complianceList: [
+      { title: "100% Intellectual Property Assignment", desc: "Every line of code produced is owned solely by your company under strict international IP assignment agreements." },
+      { title: "Comprehensive NDA & Security Controls", desc: "Enforced NDAs, hardware disk encryption, multi-factor authentication, and secure VPN access." },
+    ],
+    localIntegrations: [
+      { title: "Direct Slack & Microsoft Teams Integration", text: "Engineers join your existing team channels seamlessly." },
+      { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
+    ],
+    techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "PostgreSQL", "AWS"],
+    // No case study: there is no verified client result for this market yet.
+    caseStudies: [],
+    deepDive: [
+      {
+        heading: "Planning a Development Team for Kuwait",
+        body: [
+          "The right team size depends on your scope, so we begin by going through your backlog with you. A focused product may need a single senior engineer; an ERP or logistics platform may need backend, frontend, and DevOps skills together.",
+          "You can start small, review the work during the two-week evaluation, and scale from there. Timelines are agreed with you once the scope is clear, not promised in advance.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How quickly can a dedicated developer start on our Kuwait project?",
+        a: "We maintain a pre-vetted bench of senior developers ready to start within 3 to 7 business days following technical interviews and environment setup.",
+      },
+      {
+        q: "Can we interview the developers before committing?",
+        a: "Yes. You conduct direct technical and cultural interviews with candidates and make the final hiring decision — nobody is assigned without your sign-off.",
+      },
+      {
+        q: "What happens if a developer is not the right fit?",
+        a: "We offer a 2-week risk-free evaluation. If an engineer doesn't meet your standards, we replace them immediately at no additional cost.",
       },
     ],
   },
@@ -3106,7 +3615,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "digital-marketing-agency-london",
     h1: "Digital Marketing & Performance Agency in London, UK",
     metaTitle: "Digital Marketing Agency London, UK | Konsilience UK",
-    metaDescription: "Digital marketing and performance agency for London & UK businesses. Data-led SEO, multi-channel PPC, CRO, and UK GDPR-compliant marketing.",
+    metaDescription: "Digital marketing and performance agency for London & UK businesses. Data-led SEO, multi-channel PPC, CRO, and marketing built to UK GDPR.",
     eyebrow: "London • UK Growth & Performance Agency",
     tagline: "Connecting UK commercial ambition with high-impact, data-driven digital marketing and revenue engineering.",
     currency: "GBP",
@@ -3454,7 +3963,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "digital-marketing-agency-germany",
     h1: "Digital Marketing & B2B SEO Agency in Germany",
     metaTitle: "Digital Marketing Agency Germany | Konsilience DE",
-    metaDescription: "GDPR-compliant digital marketing agency for German enterprises. Technical SEO, Google Ads, LinkedIn B2B lead generation, and conversion engineering.",
+    metaDescription: "Digital marketing agency for German enterprises, built to GDPR. Technical SEO, Google Ads, LinkedIn B2B lead generation, and conversion engineering.",
     eyebrow: "Germany • B2B Demand Generation Studio",
     tagline: "German data privacy rigor paired with agile, high-impact digital marketing and conversion optimization.",
     currency: "EUR",
@@ -3538,7 +4047,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "fintech-app-development-saudi-arabia",
     h1: "Fintech App Development Company in Saudi Arabia",
     metaTitle: "Fintech App Development Company Saudi Arabia | Konsilience",
-    metaDescription: "SAMA-aware, Sharia-ready fintech app development for Saudi Arabia — wallets, BNPL and open banking built to the PDPL, with mada, SADAD, sarie and Nafath integration.",
+    metaDescription: "SAMA-aware, Sharia-ready fintech app development for Saudi Arabia — wallets and BNPL built to the PDPL, with mada, SADAD and Nafath integration.",
     eyebrow: "Saudi Arabia • SAMA-Aware Fintech Engineering",
     tagline: "Digital wallets, BNPL, and open-banking platforms engineered for Saudi Arabia — built around SAMA's licensing path, the PDPL, and Sharia-compliant architecture.",
     currency: "SAR",
@@ -3817,7 +4326,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "voice-ai-agent-development-saudi-arabia",
     h1: "AI Voice Agent Development in Saudi Arabia",
     metaTitle: "AI Voice Agent Development Saudi Arabia | Konsilience",
-    metaDescription: "Custom Arabic AI voice agent development for Saudi Arabia — Gulf/Khaleeji dialect tuning, telephony and CRM integration, PDPL-aligned KSA data residency and human handoff.",
+    metaDescription: "Custom Arabic AI voice agent development for Saudi Arabia — Gulf/Khaleeji dialect tuning, PDPL-aligned KSA data residency and human handoff.",
     eyebrow: "Saudi Arabia • Arabic Voice-AI Engineering",
     tagline: "Custom Arabic AI voice agents engineered for Saudi Arabia — tuned for Gulf/Khaleeji dialect and code-switching, integrated with your telephony and CRM, PDPL-aligned with KSA data residency and human handoff. Backed by our own production voice platform, AIVA.",
     currency: "SAR",
@@ -3958,7 +4467,7 @@ export const regionalServicesList: RegionalService[] = [
     serviceSlug: "delivery-app-development-saudi-arabia",
     h1: "Delivery App Development Company in Saudi Arabia",
     metaTitle: "Delivery App Development Saudi Arabia | Konsilience",
-    metaDescription: "Delivery, q-commerce and courier app development for Saudi Arabia — multi-vendor marketplaces, dark-store grocery and last-mile dispatch, built to the PDPL with mada, STC Pay and National Address integration.",
+    metaDescription: "Delivery and q-commerce app development for Saudi Arabia — multi-vendor marketplaces and last-mile dispatch, built to the PDPL with mada and National Address integration.",
     eyebrow: "Saudi Arabia • Courier, Q-Commerce & Multi-Vendor Delivery",
     tagline: "Multi-vendor marketplaces, dark-store q-commerce and last-mile courier platforms engineered for Saudi Arabia — with real mada/STC Pay rails, National Address geocoding, live driver dispatch, and PDPL-first data handling.",
     currency: "SAR",

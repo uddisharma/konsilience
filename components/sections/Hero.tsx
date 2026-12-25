@@ -61,7 +61,7 @@ export default async function Hero() {
       </div>
 
       <div className="relative z-10 pb-10">
-        <Marquee duration={40} pauseOnHover={false}>
+        <Marquee duration={40} pauseOnHover={false} fadeEdges>
           {heroTags.map(([big, small, icon]) => (
             <div
               key={big}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { siteUrl } from "@/lib/routes";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 import { brand } from "@/lib/content";
+import { CONTENT_UPDATED } from "@/site.config";
 import {
   getRegionalService,
   getAllRegionalServiceParams,
@@ -121,8 +122,15 @@ export default async function RegionalServicePage({ params }: PageProps) {
 
             {/* Tagline / Subhead */}
             <Reveal delay={120}>
-              <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 leading-relaxed">
+              <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-6 leading-relaxed">
                 {data.tagline}
+              </p>
+            </Reveal>
+
+            {/* Byline: written/maintained-by + last-updated, for human trust and AI-citation signals */}
+            <Reveal delay={150}>
+              <p className="text-xs text-white/45 mb-10">
+                Written by the {brand.name} Engineering Team · Last updated {CONTENT_UPDATED}
               </p>
             </Reveal>
 

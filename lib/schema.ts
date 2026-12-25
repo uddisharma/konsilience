@@ -2,7 +2,7 @@ import { brand } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 import { serviceList, type Industry, type Job, type Post, type Project, type Service } from "@/lib/catalog";
 import type { RegionalService, CountryHub } from "@/lib/regionalServiceData";
-import { isSet, sameAs, siteConfig } from "@/site.config";
+import { CONTENT_UPDATED, isSet, sameAs, siteConfig } from "@/site.config";
 import { ogImage } from "./images";
 
 const toPostalAddress = (a: { street: string; city: string; region: string; postalCode: string; countryCode: string }) => ({
@@ -589,6 +589,8 @@ export function buildRegionalServiceSchema(service: RegionalService) {
     "url": pageUrl,
     "description": service.metaDescription,
     "provider": { "@id": `${siteUrl}/#organization` },
+    "author": { "@id": `${siteUrl}/#organization` },
+    "dateModified": CONTENT_UPDATED,
     "areaServed": {
       "@type": "Country",
       "name": service.countryName,
@@ -631,6 +633,8 @@ export function buildCountryHubSchema(hub: CountryHub) {
     "url": pageUrl,
     "description": hub.metaDescription,
     "provider": { "@id": `${siteUrl}/#organization` },
+    "author": { "@id": `${siteUrl}/#organization` },
+    "dateModified": CONTENT_UPDATED,
     "areaServed": {
       "@type": "Country",
       "name": hub.name,
