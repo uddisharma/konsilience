@@ -247,6 +247,9 @@ export type Project = {
   bg: string;
   dark: boolean;
   accent: string;
+  // Optional real screenshots/diagrams shown in the case-study body (in addition to the
+  // generated showcase banner). Rare: most entries rely on the generated art only.
+  images?: { src: string; alt: string; width: number; height: number }[];
 };
 
 const proj = (p: Omit<Project, "slug">): Project => ({ slug: slugify(p.client), ...p });
@@ -546,6 +549,28 @@ export const projects: Project[] = [
     tech: ["Next.js", "React", "Node.js", "Vercel", "Maps & GPS APIs"], // Next.js + Vercel observed on the site; rest ASSUMED
     tools: ["WhatsApp", "Payment gateway", "Email delivery"],
     bg: "#cbfffd", dark: false, accent: "#0d9488",
+  }),
+  proj({
+    client: "Field Registration Platform",
+    style: "Ecanvasser",
+    url: "https://www.ecanvasser.com",
+    live: true,
+    category: "Civic / field-operations platform",
+    industry: "Civic & Political Organising",
+    service: "Web & Mobile Apps",
+    text: "Offline-first field app for door-to-door supporter registration, with a live admin panel and one central database.",
+    about: "An offline-first platform where field agents register people door to door, capturing identity, consent and GPS location, while coordinators get a live admin dashboard and every record lands in one central database. It is built to work with no signal and sync later. This is Phase 1 of a multi-phase programme.",
+    challenge: "Supporters were tracked on paper lists and scattered files with no single count. Many homes have no street address and are found by landmark or directions. Phones are everywhere but signal is patchy, leaders have no live view of coverage, and non-technical volunteers have to learn the tool in one short session.",
+    solution: ["Offline-first registration app (identity, consent, GPS), syncs when signal returns", "GPS pin + landmark + directions addressing for homes with no street address", "Zone assignments and field activity tracking", "Live admin dashboard: counts by zone, team and day", "Duplicate and incomplete-record flagging before records count", "Central database with conflict-safe sync from offline phones", "Role-based access (national / regional / field)", "Coverage and registration reports exported to Excel/PDF"],
+    metrics: [["Offline-first", "registers with no signal, syncs later"], ["1 register", "replaces paper lists and scattered files"]],
+    platforms: ["Web", "iOS", "Android"],
+    tech: ["React Native", "React", "Node.js", "PostgreSQL", "MongoDB", "AWS", "GCP", "Kubernetes"],
+    tools: ["Google Maps Platform", "AWS S3", "Firebase"],
+    bg: "#f0e7ff", dark: false, accent: "#5b21b6",
+    images: [
+      { src: "/images/portfolio/field-registration-data-flow.webp", alt: "Phase 1 data flow: field data reaches one central database even from offline phones", width: 1520, height: 1496 },
+      { src: "/images/portfolio/field-registration-app-screens.webp", alt: "Field agent app: home, identity, place of residence with GPS, and review (sample data, French UI)", width: 1800, height: 950 },
+    ],
   }),
 ];
 

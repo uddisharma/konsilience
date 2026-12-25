@@ -6,6 +6,7 @@ import PageHero from "@/components/page/PageHero";
 import ProjectCard from "@/components/page/ProjectCard";
 import { PhoneArt } from "@/components/ui/Artwork";
 import { ogImage } from "@/lib/images";
+import SiteImg from "@/components/ui/SiteImg";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
@@ -154,6 +155,23 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
           </div>
         </div>
       </section>
+
+      {p.images && p.images.length > 0 && (
+        <section className="sec bg-black">
+          <div className="wrap">
+            <SectionHead title={["Inside the Platform"]} text="Architecture and concept screens from the build." />
+            <div className="mt-14 grid gap-8 md:grid-cols-2">
+              {p.images.map((img) => (
+                <Reveal key={img.src}>
+                  <div className="overflow-hidden rounded-3xl border border-line bg-card">
+                    <SiteImg img={img} className="h-auto w-full" />
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="sec bg-black">
         <div className="wrap">
