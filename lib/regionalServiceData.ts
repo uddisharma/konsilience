@@ -558,7 +558,7 @@ export const countryHubs: Record<string, CountryHub> = {
     primaryCity: "Muscat",
     flag: "🇴🇲",
     currency: "OMR",
-    heroHeadline: "Custom Software Development Company in Oman",
+    heroHeadline: "Software & ERP Development Partner for Oman",
     heroSubheadline: "Enterprise ERPs and cloud platforms engineered for Muscat's businesses and Oman Vision 2040 digital initiatives, with offshore cost efficiency.",
     metaTitle: "Software & ERP Development Company Oman | Konsilience",
     metaDescription: "Offshore software and ERP development partner for Oman's enterprises. ERP and Odoo implementations, OmanNet/Thawani payments, built to Oman's PDPL.",
