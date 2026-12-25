@@ -528,6 +528,43 @@ export const countryHubs: Record<string, CountryHub> = {
       },
     ],
   },
+  om: {
+    code: "om",
+    name: "Oman",
+    primaryCity: "Muscat",
+    flag: "🇴🇲",
+    currency: "OMR",
+    heroHeadline: "Custom Software Development Company in Oman",
+    heroSubheadline: "Enterprise ERPs and cloud platforms engineered for Muscat's businesses and Oman Vision 2040 digital initiatives, with offshore cost efficiency.",
+    metaTitle: "Software Development Company Oman | Konsilience",
+    metaDescription: "Custom software development company for Oman. ERP and Odoo implementations, OmanNet/Thawani payment integration, built to Oman's PDPL.",
+    tagline: "Senior offshore engineering for Oman's enterprises and growing digital economy.",
+    timezoneNote: "GST (UTC+4) • 1.5-hour time difference with 90%+ overlapping workday with India",
+    costAdvantage: "a strong cost advantage over local Muscat IT consultancies",
+    complianceNote: "Built to Oman's Personal Data Protection Law (Royal Decree 6/2022)",
+    services: [
+      {
+        slug: "software-development-company-oman",
+        title: "Custom Software Development Oman",
+        desc: "Enterprise ERPs, Odoo implementations, and cloud platforms built for Omani businesses.",
+        searchQuery: "Software Development Company Muscat Oman",
+      },
+    ],
+    regionalHighlights: [
+      {
+        title: "ERP & Odoo Implementation",
+        desc: "Custom ERP builds and Odoo implementations for Omani businesses, reflecting the Kingdom's strong local demand for operational software.",
+      },
+      {
+        title: "Oman PDPL Alignment",
+        desc: "Data handling designed to the Personal Data Protection Law (Royal Decree 6/2022), now fully enforceable as of February 2026.",
+      },
+      {
+        title: "OmanNet & Thawani Payments",
+        desc: "Integration with OmanNet, Oman's national payment switch, and Thawani Pay for digital wallets and online payments.",
+      },
+    ],
+  },
   bh: {
     code: "bh",
     name: "Bahrain",
@@ -4463,6 +4500,85 @@ export const regionalServicesList: RegionalService[] = [
       ],
     },
   },
+  {
+    countryCode: "om",
+    countryName: "Oman",
+    cityName: "Muscat",
+    region: "Middle East / GCC",
+    serviceType: "software",
+    serviceSlug: "software-development-company-oman",
+    h1: "Custom Software Development Company in Oman",
+    metaTitle: "Software Development Company Oman | Konsilience",
+    metaDescription: "Custom software development company for Oman. ERP and Odoo implementations, cloud platforms, and OmanNet/Thawani payment integration, built to Oman's PDPL.",
+    eyebrow: "Oman • ERP & Enterprise Software",
+    tagline: "Enterprise ERPs, Odoo implementations, and cloud platforms engineered for Muscat's businesses, built to Oman's data protection law.",
+    currency: "OMR",
+    currencySymbol: "OMR ",
+    heroStats: [
+      ["Built to", "Oman PDPL (Royal Decree 6/2022)"],
+      ["OmanNet · Thawani", "Payment Integration"],
+      ["1.5 Hours", "Timezone Overlap with India"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "220 - 380 OMR/hr",
+      konsilienceRate: "35 - 55 OMR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus Muscat office overhead",
+        "ERP and payment-integration work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Omani Businesses Partner with Konsilience for Custom Software",
+    whyChooseUsPoints: [
+      {
+        title: "ERP & Odoo Specialists",
+        text: "Omani businesses show strong demand for ERP and Odoo implementations over generic custom builds. We specialise in both, tailoring workflows to how your business actually operates rather than forcing a template.",
+      },
+      {
+        title: "Built to Oman's PDPL, Now Fully Enforceable",
+        text: "Oman's Personal Data Protection Law (Royal Decree 6/2022) entered its full enforcement phase in February 2026. We design data residency, consent and retention controls to the law and its executive regulations from the first sprint.",
+      },
+    ],
+    deliverablesTitle: "Oman Enterprise Software Capabilities",
+    deliverables: [
+      { title: "Custom ERP & Odoo Implementation", desc: "Tailored ERP builds and Odoo implementations replacing manual workflows with automated digital systems.", icon: "db" },
+      { title: "Multi-Tenant Cloud Platforms", desc: "Scalable SaaS platforms with role-based access, provisioning and billing.", icon: "cloud" },
+      { title: "OmanNet & Thawani Payment Integration", desc: "Payment flows integrated with OmanNet, Oman's national payment switch, and Thawani Pay digital wallets.", icon: "credit-card" },
+    ],
+    complianceBadge: "Built to Oman PDPL (Royal Decree 6/2022)",
+    complianceList: [
+      { title: "Oman Personal Data Protection Law", desc: "Data residency, consent and retention controls designed to Royal Decree 6/2022 and its 2024 executive regulations, now in full enforcement as of February 2026." },
+    ],
+    localIntegrations: [
+      { title: "OmanNet & Thawani", text: "Oman's national payment switch and the Thawani Pay digital wallet, integrated into checkout and billing flows." },
+    ],
+    techStack: ["Node.js", "NestJS", "React", "PostgreSQL", "Odoo", "Python", "AWS", "Docker"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Do you build or customise ERP and Odoo systems for Omani businesses?",
+        a: "Yes, this is a core focus for Oman. We implement and customise Odoo, and build bespoke ERPs where an off-the-shelf system doesn't fit your workflows.",
+      },
+      {
+        q: "Is the software built to Oman's data protection law?",
+        a: "Yes. Oman's Personal Data Protection Law (Royal Decree 6/2022) is now in full enforcement as of February 2026. We design data residency, consent and retention controls to the law and its executive regulations from the first sprint.",
+      },
+      {
+        q: "Can you integrate Oman's payment systems?",
+        a: "Yes. We integrate OmanNet, Oman's national payment switch, and Thawani Pay for digital wallet and online payment flows.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Enterprise Software for Oman: ERP Is the Real Demand",
+      paragraphs: [
+        "Oman's software market leans heavily toward ERP and Odoo implementation rather than fully bespoke builds — local businesses are digitising operations and increasingly choosing Odoo for its flexibility and lower total cost. Oman's Personal Data Protection Law (Royal Decree 6/2022) entered its original transition period in February 2023 and reached full enforcement in February 2026, so data residency and consent now need to be designed in rather than treated as optional.",
+        "On timezone, Oman runs GST (UTC+4), only 1.5 hours behind our India engineering centre — the tightest overlap of any GCC market we serve. We engage under a service agreement with full IP assignment, billed in OMR or USD.",
+      ],
+    },
+  },
 ];
 
 // Helper functions
@@ -4507,6 +4623,7 @@ export const REGION_CODE: Record<string, string> = {
   qa: "en-QA",
   kw: "en-KW",
   bh: "en-BH",
+  om: "en-OM",
 };
 
 /** hreflang alternates for the country hubs: all 7 hubs + a global-English x-default. */
