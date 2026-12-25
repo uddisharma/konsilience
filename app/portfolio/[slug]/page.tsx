@@ -163,8 +163,9 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             <div className="mt-14 grid gap-8 md:grid-cols-2">
               {p.images.map((img) => (
                 <Reveal key={img.src}>
-                  <div className="overflow-hidden rounded-3xl border border-line bg-card">
-                    <SiteImg img={img} className="h-auto w-full" />
+                  {/* equal frames from md up; object-contain so nothing in the image is cropped */}
+                  <div className="overflow-hidden rounded-3xl border border-line bg-card md:aspect-[8/7]" style={{ backgroundColor: img.bg }}>
+                    <SiteImg img={img} className="h-auto w-full md:h-full md:object-contain" />
                   </div>
                 </Reveal>
               ))}

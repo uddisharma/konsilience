@@ -249,7 +249,7 @@ export type Project = {
   accent: string;
   // Optional real screenshots/diagrams shown in the case-study body (in addition to the
   // generated showcase banner). Rare: most entries rely on the generated art only.
-  images?: { src: string; alt: string; width: number; height: number }[];
+  images?: { src: string; alt: string; width: number; height: number; bg?: string }[]; // bg: the image's own edge colour, fills its frame
 };
 
 const proj = (p: Omit<Project, "slug">): Project => ({ slug: slugify(p.client), ...p });
@@ -568,8 +568,8 @@ export const projects: Project[] = [
     tools: ["Google Maps Platform", "AWS S3", "Firebase"],
     bg: "#f0e7ff", dark: false, accent: "#5b21b6",
     images: [
-      { src: "/images/portfolio/field-registration-data-flow.webp", alt: "Phase 1 data flow: field data reaches one central database even from offline phones", width: 1520, height: 1496 },
-      { src: "/images/portfolio/field-registration-app-screens.webp", alt: "Field agent app: home, identity, place of residence with GPS, and review (sample data, French UI)", width: 1800, height: 950 },
+      { src: "/images/portfolio/field-registration-data-flow.webp", alt: "Phase 1 data flow: field data reaches one central database even from offline phones", width: 1520, height: 1496, bg: "#ffffff" },
+      { src: "/images/portfolio/field-registration-app-screens.webp", alt: "Field agent app: home, identity, place of residence with GPS, and review (sample data, French UI)", width: 1800, height: 950, bg: "#f5f3ef" },
     ],
   }),
 ];
