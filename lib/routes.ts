@@ -54,6 +54,12 @@ export const routeGroups: { title: string; links: Route[] }[] = [
         label: `${r.h1}`,
         href: `/${r.countryCode}/${r.serviceSlug}`,
       })),
+      ...regionalServicesList
+        .filter((r) => r.arabic)
+        .map((r) => ({
+          label: `${r.arabic!.h1} (AR)`,
+          href: `/${r.countryCode}/${r.serviceSlug}/ar`,
+        })),
     ],
   },
   { title: "Portfolio", links: [{ label: "All Case Studies", href: "/portfolio" }, ...projects.map((p) => ({ label: p.client, href: `/portfolio/${p.slug}` }))] },

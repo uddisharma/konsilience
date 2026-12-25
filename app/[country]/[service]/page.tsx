@@ -97,6 +97,16 @@ export default async function RegionalServicePage({ params }: PageProps) {
               </div>
             </Reveal>
 
+            {/* Arabic version switcher — real, crawlable link (not just hreflang metadata), so the
+                Arabic page is reachable from this page and not an orphan. */}
+            {data.arabic && (
+              <div className="mb-6">
+                <Link href={`/${data.countryCode}/${data.serviceSlug}/ar`} className="u-link inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-white">
+                  هذه الصفحة متوفرة باللغة العربية — اضغط هنا
+                </Link>
+              </div>
+            )}
+
             {/* Main Page H1 */}
             <Reveal delay={60}>
               <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.15]">
