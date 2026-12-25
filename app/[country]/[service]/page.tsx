@@ -101,8 +101,13 @@ export default async function RegionalServicePage({ params }: PageProps) {
                 Arabic page is reachable from this page and not an orphan. */}
             {data.arabic && (
               <div className="mb-6">
-                <Link href={`/${data.countryCode}/${data.serviceSlug}/ar`} className="u-link inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-white">
-                  هذه الصفحة متوفرة باللغة العربية — اضغط هنا
+                <Link
+                  href={`/${data.countryCode}/${data.serviceSlug}/ar`}
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-primary bg-primary/15 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5 hover:bg-primary hover:text-white"
+                >
+                  <Icon name="globe" className="size-4" />
+                  <span>اقرأ هذه الصفحة بالعربية</span>
+                  <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs">AR</span>
                 </Link>
               </div>
             )}
