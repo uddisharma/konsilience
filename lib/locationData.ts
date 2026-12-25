@@ -123,7 +123,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "How much does custom mobile app development cost in Dubai, UAE?",
-        a: "A production mobile app in Dubai typically ranges from AED 45,000 to AED 180,000 ($12,000 to $50,000 USD) depending on complexity, third-party integrations (UAE PASS, payment gateways), and whether native iOS/Android or cross-platform Flutter is chosen. Outsourcing to Konsilience typically delivers major savings compared to local Dubai boutique agencies while delivering enterprise code quality.",
+        a: "A production mobile app in Dubai typically ranges from AED 35,000 to AED 95,000 ($9,500 to $26,000 USD) depending on complexity, third-party integrations (UAE PASS, payment gateways), and whether native iOS/Android or cross-platform Flutter is chosen. Outsourcing to Konsilience typically delivers major savings compared to local Dubai boutique agencies while delivering enterprise code quality.",
       },
       {
         q: "How do you handle the timezone difference between Dubai and India?",
