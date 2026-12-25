@@ -1,5 +1,6 @@
 // Structured data that drives the template pages (/services/[slug], /industries/[slug], ...).
 // PLACEHOLDER COPY: replace with Konsilience's real offerings, projects and people.
+import { siteConfig } from "@/site.config";
 
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -255,6 +256,26 @@ export type Project = {
 const proj = (p: Omit<Project, "slug">): Project => ({ slug: slugify(p.client), ...p });
 
 export const projects: Project[] = [
+  // Our own product. Every fact here is stated on aiva.konsilience.tech; the site publishes no stack
+  // beyond Twilio, so `tech` stays empty until the team confirms it.
+  proj({
+    client: "AIVA",
+    style: "AIVA",
+    url: siteConfig.aiva.siteUrl,
+    live: true,
+    category: "AI voice agent",
+    industry: "Customer Support",
+    service: "AI Agents & Workflow Automation",
+    text: "An AI receptionist that answers phone calls, books appointments, takes orders and hands over to staff when a person is needed.",
+    about: "AIVA is our AI voice agent for businesses that run on phone calls, such as clinics, salons, restaurants and hotels. It greets callers, understands what they need, checks availability, completes the booking or order, and leaves a summary of every call on a dashboard.",
+    challenge: "Phones ring while the front desk is busy with people in the room, and after closing time. We built AIVA so those calls are answered in the caller's own language, and staff only step in when they are needed.",
+    solution: ["Appointment booking, rescheduling and waitlists with SMS confirmations", "Order taking with item-by-item confirmation for pickup or delivery", "Automatic language detection and switching during a call", "FAQ answers from the business's own knowledge base", "Handover to staff, or a logged callback request", "Call summaries, caller sentiment and an analytics dashboard"],
+    metrics: [["24/7", "call answering"], [String(siteConfig.aiva.languages.length), "languages, detected during the call"]],
+    platforms: ["Phone", "SMS", "Web dashboard"],
+    tech: [],
+    tools: ["Twilio"],
+    bg: "#ece4f7", dark: false, accent: "#6d4bb3",
+  }),
   proj({
     client: "Omnichannel Helpdesk",
     style: "Freshdesk",

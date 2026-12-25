@@ -86,7 +86,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             </span>
           </>
         }
-        stats={[...p.metrics, [String(p.platforms.length), "Platforms"], [String(p.tech.length), "Core technologies"]]}
+        stats={[...p.metrics, [String(p.platforms.length), "Platforms"], ...(p.tech.length ? [[String(p.tech.length), "Core technologies"] as [string, string]] : [])]}
       />
 
       {/* Showcase banner */}
@@ -196,7 +196,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             ["Tech Stack", p.tech],
             ["Integrations & Tools", p.tools],
             ["Platforms", p.platforms],
-          ].map(([title, items]) => (
+          ].filter(([, items]) => items.length > 0).map(([title, items]) => (
             <div key={title as string}>
               <Reveal>
                 <h2 className="h3 mb-8 font-semibold">{title as string}</h2>

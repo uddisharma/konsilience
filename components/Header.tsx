@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { projects } from "@/lib/catalog";
-import { brand, nav, navDivisions, navProduct, type NavItem } from "@/lib/content";
+import { brand, nav, navDivisions, navProducts, type NavItem } from "@/lib/content";
 import BookCallButton, { BOOK_CALL_LABEL } from "./BookCallButton";
 import Button from "./ui/Button";
 import Icon from "./ui/Icon";
@@ -223,14 +223,17 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
-            <Link
-              href={navProduct.href}
-              onMouseEnter={() => setOpen(null)}
-              className={`group relative hidden h-full items-center text-[15px] font-medium whitespace-nowrap transition-colors lg:flex ${pathname.startsWith(navProduct.href) ? "text-white" : "text-white/80 hover:text-white"}`}
-            >
-              {navProduct.label}
-              <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 group-hover:scale-x-100 ${pathname.startsWith(navProduct.href) ? "scale-x-100" : "scale-x-0"}`} />
-            </Link>
+            {navProducts.map((p) => (
+              <Link
+                key={p.href}
+                href={p.href}
+                onMouseEnter={() => setOpen(null)}
+                className={`group relative hidden h-full items-center text-[15px] font-medium whitespace-nowrap transition-colors lg:flex ${pathname.startsWith(p.href) ? "text-white" : "text-white/80 hover:text-white"}`}
+              >
+                {p.label}
+                <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 group-hover:scale-x-100 ${pathname.startsWith(p.href) ? "scale-x-100" : "scale-x-0"}`} />
+              </Link>
+            ))}
             {navDivisions.map((d) => (
               <Link
                 key={d.href}
@@ -342,10 +345,12 @@ export default function Header() {
               </div>
               ),
             )}
-            <Link href={navProduct.href} className="flex items-center justify-between border-b border-line py-5 text-lg font-semibold">
-              {navProduct.label}
-              <Icon name="upRight" className="size-5" />
-            </Link>
+            {navProducts.map((p) => (
+              <Link key={p.href} href={p.href} className="flex items-center justify-between border-b border-line py-5 text-lg font-semibold">
+                {p.label}
+                <Icon name="upRight" className="size-5" />
+              </Link>
+            ))}
           </div>
           <div className="wrap flex flex-col items-center gap-3 py-5">
             <div className="grid w-full grid-cols-2 gap-3">
