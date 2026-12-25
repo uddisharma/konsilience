@@ -3,7 +3,7 @@ export type RegionalService = {
   countryName: string;
   cityName?: string;
   region: string;
-  serviceType: "mobile-app" | "software" | "web" | "ai" | "dedicated-developers" | "digital-marketing" | "seo" | "ppc" | "fintech-app" | "healthcare-app";
+  serviceType: "mobile-app" | "software" | "web" | "ai" | "dedicated-developers" | "digital-marketing" | "seo" | "ppc" | "fintech-app" | "healthcare-app" | "voice-ai" | "delivery-app";
   serviceSlug: string;
   h1: string;
   metaTitle: string;
@@ -459,6 +459,24 @@ export const countryHubs: Record<string, CountryHub> = {
         title: "Healthcare App Development Saudi Arabia",
         desc: "Telemedicine, e-pharmacy and HMS built to MoH/SFDA rules and PDPL, with Nphies, Wasfaty and Nafath integration.",
         searchQuery: "Healthcare App Development Company Saudi Arabia",
+      },
+      {
+        slug: "voice-ai-agent-development-saudi-arabia",
+        title: "AI Voice Agent Development Saudi Arabia",
+        desc: "Custom Arabic AI voice agents with Gulf/Khaleeji dialect tuning, telephony and CRM integration, PDPL residency and human handoff — backed by our platform, AIVA.",
+        searchQuery: "AI Voice Agent Development Company Saudi Arabia",
+      },
+      {
+        slug: "delivery-app-development-saudi-arabia",
+        title: "Delivery App Development Saudi Arabia",
+        desc: "Multi-vendor, q-commerce and last-mile courier apps with mada/STC Pay, live dispatch and tracking, built to the PDPL.",
+        searchQuery: "Delivery App Development Company Saudi Arabia",
+      },
+      {
+        slug: "seo-company-saudi-arabia",
+        title: "SEO Company Saudi Arabia",
+        desc: "Native Arabic SEO, technical SEO, local search in Riyadh & Jeddah, and AI-search visibility (GEO).",
+        searchQuery: "SEO Company Saudi Arabia Riyadh",
       },
       {
         slug: "mobile-app-development-company-saudi-arabia",
@@ -3427,6 +3445,422 @@ export const regionalServicesList: RegionalService[] = [
         ],
       },
     ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "voice-ai",
+    serviceSlug: "voice-ai-agent-development-saudi-arabia",
+    h1: "AI Voice Agent Development in Saudi Arabia",
+    metaTitle: "AI Voice Agent Development Saudi Arabia | Konsilience",
+    metaDescription: "Custom Arabic AI voice agent development for Saudi Arabia — Gulf/Khaleeji dialect tuning, telephony and CRM integration, PDPL-aligned KSA data residency and human handoff.",
+    eyebrow: "Saudi Arabia • Arabic Voice-AI Engineering",
+    tagline: "Custom Arabic AI voice agents engineered for Saudi Arabia — tuned for Gulf/Khaleeji dialect and code-switching, integrated with your telephony and CRM, PDPL-aligned with KSA data residency and human handoff. Backed by our own production voice platform, AIVA.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Tuned for", "Gulf / Khaleeji Arabic"],
+      ["Phone · IVR · WhatsApp", "voice channels"],
+      ["PDPL-aligned", "KSA data residency"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "250 - 450 SAR/hr",
+      konsilienceRate: "90 - 140 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus per-minute platform lock-in",
+        "Dialect tuning and speech-model work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Saudi Businesses Partner with Konsilience for Voice AI",
+    whyChooseUsPoints: [
+      {
+        title: "Backed by Our Own Production Voice Platform, AIVA",
+        text: "We are not reselling someone else's bot. We run AIVA (aiva.konsilience.tech), our own AI voice agent that answers calls in under a second, books appointments, takes orders, answers from a business knowledge base without inventing prices, hands off to staff, and produces post-call summaries, sentiment and analytics. Your KSA build is engineered by the team that operates a live voice product.",
+      },
+      {
+        title: "We Tune for Gulf / Khaleeji Arabic & Code-Switching",
+        text: "Spoken Arabic is not one language — Gulf, Egyptian and Levantine differ in vocabulary, phonology and rhythm, and Saudi callers routinely mix Arabic and English mid-sentence. We integrate and tune the best available regional Arabic speech models for your dialect and domain rather than shipping a generic Modern Standard Arabic bot that mishears real callers.",
+      },
+      {
+        title: "Custom Build + Integration, Not a Locked Platform",
+        text: "We build an end-to-end agent — speech recognition, language model and text-to-speech — and wire it into your actual telephony/CCaaS, CRM and helpdesk, so you own the source code and are not trapped in a per-minute SaaS you cannot extend.",
+      },
+      {
+        title: "PDPL-First with KSA Data Residency & Human Handoff",
+        text: "Voice recordings are personal data under Saudi Arabia's PDPL. We default to Saudi cloud regions, design consent, retention and audit into the pipeline, align to NCA controls and SDAIA registration where required, and always build a clean escalation path to a human agent.",
+      },
+    ],
+    deliverablesTitle: "Saudi Voice-AI Solutions We Build",
+    deliverables: [
+      { title: "Inbound Call-Centre Agent", desc: "An Arabic-speaking agent that answers 24/7, triages intent, resolves routine queries and routes the rest — built to your telephony and knowledge base.", icon: "phone" },
+      { title: "Outbound Calls & Reminders", desc: "Automated appointment reminders, confirmations, collections and follow-up campaigns with compliant opt-out handling.", icon: "bolt" },
+      { title: "Conversational IVR Automation", desc: "Replacing press-1 menus with natural Gulf-Arabic speech that understands what the caller wants and acts on it.", icon: "agent" },
+      { title: "WhatsApp & Voice Bots", desc: "Voice and messaging agents for WhatsApp Business and voice channels, so customers reach you where they already are.", icon: "chat" },
+      { title: "Customer-Support & Booking Bots", desc: "Support, booking and order-taking agents that check live availability, confirm details and send SMS confirmations.", icon: "calendar" },
+    ],
+    complianceBadge: "Built to KSA PDPL, NCA & SDAIA",
+    complianceList: [
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Voice recordings and transcripts treated as personal data, with consent, retention, residency and breach-notification controls designed in — not bolted on." },
+      { title: "KSA Data Residency", desc: "Speech, model and recording data defaulted to Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud), with in-Kingdom or on-prem options where residency is mandatory." },
+      { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Security architecture aligned to the National Cybersecurity Authority's controls for voice data and integrations." },
+      { title: "SDAIA Registration & Governance", desc: "SDAIA registration where applicable and alignment with national AI governance expectations for automated interactions." },
+    ],
+    localIntegrations: [
+      { title: "Telephony & CCaaS", text: "SIP trunks and cloud telephony/CCaaS (e.g. Twilio, Genesys, Avaya) connected so the agent answers and places real calls." },
+      { title: "CRM & Helpdesk", text: "Salesforce, HubSpot, Zendesk, Freshdesk and custom CRMs wired in so the agent reads and writes real customer context." },
+      { title: "Arabic ASR & TTS Models", text: "We integrate and tune leading Arabic speech-to-text and text-to-speech models for Gulf dialect and natural KSA voices — models we integrate, not a proprietary model we claim to own." },
+      { title: "Human-Agent Handoff", text: "Warm transfer to live staff with full call context, plus callback logging when a person is needed." },
+    ],
+    techStack: ["Python", "Node.js", "NestJS", "WebRTC", "SIP / Twilio", "LiveKit", "FastAPI", "PostgreSQL", "Redis", "Kubernetes", "AWS (Riyadh)", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "Can it handle Gulf / Khaleeji dialect and Arabic-English code-switching?",
+        a: "That is the core of the work. Spoken Arabic varies widely by region, and Saudi callers mix Arabic and English mid-sentence, which generic Modern Standard Arabic models mishear. We integrate and tune the best available regional Arabic speech models for your dialect and domain vocabulary, and test against real call recordings before go-live.",
+      },
+      {
+        q: "Where is the data hosted, and is it PDPL-compliant?",
+        a: "Voice recordings and transcripts are personal data under Saudi Arabia's PDPL, which SDAIA enforces. We default to Saudi cloud regions, with in-Kingdom or on-prem deployment where residency is mandatory, and design consent, retention, access controls and breach notification into the pipeline, plus SDAIA registration where required.",
+      },
+      {
+        q: "Is this a platform I rent, or a custom build I own?",
+        a: "A custom build you own. Unlike the Arabic voice SaaS products on the market, we build the agent end-to-end and integrate it with your own telephony, CRM and systems, and you keep the source code and IP. We do operate our own voice product, AIVA, but your KSA deployment is engineered and owned by you, not locked to a per-minute platform.",
+      },
+      {
+        q: "Can the agent hand off to a human?",
+        a: "Yes. A clean escalation path is part of every build: the agent recognises when a query needs a person and performs a warm transfer with full call context to your live staff, or logs a callback request when no one is available. The AI handles volume; your team handles the cases that need judgement.",
+      },
+    ],
+    regionalContext: {
+      title: "Building Voice AI in Saudi Arabia: Dialect Is the Hard Part",
+      paragraphs: [
+        "Saudi Arabia's Vision 2030 and the push toward AI (SDAIA, the National Strategy for Data & AI) have made Arabic voice automation a fast-growing market, with homegrown products like Lucidya, Maqsam, Ziwo, Wittify and the Hamsa/OmniOps stack all competing on Arabic dialect coverage and in-Kingdom hosting. For a contact centre, clinic, bank or retailer, the technology to answer a call is not the blocker — the hard part is an agent that actually understands Gulf/Khaleeji speech and code-switching, keeps voice data inside PDPL boundaries, and hands cleanly to a human when it should.",
+        "That is where a partner who builds and integrates the full stack — rather than renting you a generic bot — saves the most rework. We build on our own production voice platform, AIVA, so you work with a team that already operates a live voice agent. AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close iteration dialect tuning needs. We engage under a service agreement with full IP assignment, billed in SAR or USD.",
+      ],
+    },
+    deepDive: [
+      {
+        heading: "The Arabic / Khaleeji Dialect Challenge Is the Moat",
+        body: [
+          "Arabic is not one spoken language. Gulf, Egyptian, Levantine and Maghrebi varieties differ in vocabulary, phonology and rhythm — a gap often compared to Portuguese versus Spanish. On top of that sits diglossia: most training data is formal Modern Standard Arabic, which almost no one speaks in a real phone call, so a model trained on broadcast MSA starts dropping words and particles the moment a conversation turns colloquial. And Saudi callers code-switch — naming a product, drug or term in English and finishing the sentence in Arabic.",
+          "This is exactly why most generic voice bots fail in the Kingdom and why the credible competitors compete on dialect coverage. We treat dialect as the design problem, not an afterthought: we integrate and tune regional Arabic speech models for your specific dialect and domain vocabulary, and validate against your real call recordings. We tune and integrate these models — we do not claim to have trained a proprietary Arabic speech model of our own.",
+        ],
+      },
+      {
+        heading: "How We Build a Voice Agent: the ASR → LLM → TTS Pipeline",
+        body: [
+          "A voice agent is a real-time loop: speech-to-text (ASR) transcribes the caller, a language model decides what to say and which action to take, and text-to-speech (TTS) speaks the reply — all fast enough to feel like a conversation. The engineering difficulty is latency and turn-taking: every hop adds delay, and a human notices a gap of even a second, so we optimise streaming recognition, model response time and barge-in (letting the caller interrupt) to keep it natural.",
+          "We connect that loop to real telephony — SIP trunks or a CCaaS such as Twilio — so the agent answers and places genuine calls, and we ground it in your knowledge base so it answers from your real services and prices rather than inventing them. Our own product, AIVA, answers in under a second with no hold music; we bring that same real-time engineering to your KSA build.",
+        ],
+      },
+      {
+        heading: "PDPL & KSA Data Residency for Voice",
+        body: [
+          "A voice recording is personal data, and often sensitive — think a patient describing symptoms or a customer reading a card number. Saudi Arabia's Personal Data Protection Law, enforced by SDAIA, governs how that data is captured, stored, retained and transferred, and cross-border processing triggers extra obligations. Those constraints push serious deployments toward in-Kingdom or on-prem processing.",
+          "We design to that reality: speech, recordings and model data default to Saudi cloud regions, with on-prem or in-Kingdom options where residency is mandatory; consent and retention are handled at capture; and access, audit and breach-notification controls align to the PDPL and NCA, with SDAIA registration where it applies — a posture you can show a regulator, not a 'PDPL-ready' label.",
+        ],
+      },
+      {
+        heading: "Human-in-the-Loop & Escalation",
+        body: [
+          "An honest voice agent knows its limits. We build every agent with a clean escalation path: it detects low confidence, sensitive intents or an explicit request for a person, and performs a warm transfer with the full call context to your live staff — or logs a structured callback request when no one is available. Callbacks and follow-ups become a task queue your team can work, and each call produces a summary, caller sentiment and action items, so supervisors see what the AI handled and what needs a human. The goal is deflecting volume, not pretending there is no human behind it.",
+        ],
+      },
+      {
+        heading: "What Voice Agents We Build",
+        body: [
+          "We build inbound call-centre agents that answer 24/7, triage intent and resolve routine queries; outbound agents for reminders, confirmations, collections and follow-up; conversational IVR that replaces press-1 menus with natural Gulf-Arabic speech; WhatsApp and voice bots that meet customers on the channels they use; and customer-support, booking and order-taking agents that check live availability and send confirmations. Common verticals are contact centres, clinics and hospitals, restaurants and hospitality, retail and banking support — the first customer-facing functions where Arabic voice automation pays off. Each is scoped to your call volume, systems and dialect rather than a fixed template.",
+        ],
+      },
+      {
+        heading: "Honest Cost Drivers for a Saudi Voice Agent",
+        body: [
+          "Market-typical budgets for a production Arabic voice agent commonly run from roughly SAR 90,000 for a focused single-use-case pilot to SAR 400,000+ for a multi-channel, multi-integration deployment — but those are market-typical ranges, not a Konsilience quote, and vendor figures vary widely. Real cost is driven by specifics: the depth of dialect and domain tuning, call volume and concurrency, how many telephony/CRM systems we integrate, whether PDPL residency forces in-Kingdom or on-prem hosting, and ongoing per-minute speech-model and telephony usage, which is a running cost separate from the build.",
+          "We scope and price each build to your actual use case and give you a transparent SAR estimate, separating one-time engineering from ongoing usage, before work starts. Tell us the use case, call volume and dialect and we will map it to a realistic cost, timeline and residency plan.",
+        ],
+      },
+    ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "delivery-app",
+    serviceSlug: "delivery-app-development-saudi-arabia",
+    h1: "Delivery App Development Company in Saudi Arabia",
+    metaTitle: "Delivery App Development Saudi Arabia | Konsilience",
+    metaDescription: "Delivery, q-commerce and courier app development for Saudi Arabia — multi-vendor marketplaces, dark-store grocery and last-mile dispatch, built to the PDPL with mada, STC Pay and National Address integration.",
+    eyebrow: "Saudi Arabia • Courier, Q-Commerce & Multi-Vendor Delivery",
+    tagline: "Multi-vendor marketplaces, dark-store q-commerce and last-mile courier platforms engineered for Saudi Arabia — with real mada/STC Pay rails, National Address geocoding, live driver dispatch, and PDPL-first data handling.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Built to", "KSA PDPL & logistics rules"],
+      ["mada · STC Pay · Urpay", "· BNPL integration"],
+      ["Live dispatch", "routing & tracking"],
+      ["Yours", "Source code & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "250 - 450 SAR/hr",
+      konsilienceRate: "90 - 140 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Agile 2-Week Sprints",
+      localAgencyCons: [
+        "High project minimums plus logistics-integration premiums",
+        "Payment, maps and dispatch work subcontracted, not in-house",
+        "Slow 4-6 month delivery cycles",
+      ],
+    },
+    whyChooseUsTitle: "Why Saudi Retailers, Marketplaces and Logistics Startups Partner with Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "We Build the Hard Part — Dispatch and Last-Mile, Not Just a Menu",
+        text: "Anyone can clone a restaurant list. We engineer the logistics core: automated driver allocation, zone and geofence logic, live tracking, route optimization and real settlement — the parts that make a delivery business actually run.",
+      },
+      {
+        title: "Courier & Q-Commerce Positioning, Not Just Food",
+        text: "The food-delivery clone market is crowded with Jahez and HungerStation incumbents. We help you build where there is still room — multi-vendor marketplaces, dark-store quick-commerce, grocery and pharmacy, and peer-to-peer courier — while still supporting a food build when that is your play.",
+      },
+      {
+        title: "Real KSA Payment-Rail & Identity Integration",
+        text: "mada and Mada Pay, STC Pay, Urpay, Apple Pay and SAMA-regulated gateways, plus Tabby/Tamara BNPL and cash-on-delivery — with Nafath SSO and Iqama/Absher-based driver verification wired into onboarding.",
+      },
+      {
+        title: "PDPL-First Data Engineering with KSA Hosting",
+        text: "Customer, location and payment data designed for data residency in Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud), with consent, audit and breach-notification controls aligned to the PDPL and NCA ECC.",
+      },
+    ],
+    deliverablesTitle: "Saudi Delivery Solutions We Build",
+    deliverables: [
+      { title: "Food & Restaurant Delivery", desc: "Menu, basket and ordering with VAT-correct invoicing, restaurant onboarding and courier hand-off.", icon: "food" },
+      { title: "Grocery & Q-Commerce (Dark Store)", desc: "Dark-store inventory, batch picking, slot/instant delivery and fast fulfilment logic.", icon: "cart" },
+      { title: "Courier & Last-Mile Delivery", desc: "Peer-to-peer parcels, concierge and personal-shopping flows with proof-of-delivery.", icon: "truck" },
+      { title: "Multi-Vendor Delivery Marketplace", desc: "Many stores sharing one courier fleet — vendor dashboards, commissions, payouts and catalog management.", icon: "cloud" },
+      { title: "Driver App + Dispatch & Live Tracking", desc: "Automated driver allocation, turn-by-turn navigation, geofenced zones, surge pricing and real-time map tracking.", icon: "pin" },
+    ],
+    complianceBadge: "Built to KSA PDPL & NCA ECC",
+    complianceList: [
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Customer, location and payment data with residency, consent, breach-notification and SDAIA registration controls designed in." },
+      { title: "SAMA-Regulated Payments & PCI-DSS", desc: "Payment handled through SAMA-regulated gateways with card tokenization and PCI-DSS-aligned architecture." },
+      { title: "Saudi National Address Formatting", desc: "Deliveries built around the Saudi national addressing format and accurate geocoding, not just a map pin." },
+      { title: "NCA Essential Cybersecurity Controls (ECC)", desc: "Security architecture aligned to the National Cybersecurity Authority's controls." },
+    ],
+    localIntegrations: [
+      { title: "mada, STC Pay & BNPL", text: "mada/Mada Pay cards, STC Pay and Urpay wallets, Apple Pay, SAMA-regulated gateways, plus Tabby/Tamara BNPL and cash-on-delivery." },
+      { title: "Maps, Geocoding & National Address", text: "Google Maps or Mapbox routing and geofencing, aligned to the Saudi National Address format for reliable last-mile delivery." },
+      { title: "SMS & WhatsApp Notifications", text: "Order, dispatch and ETA updates over SMS and WhatsApp Business, with Arabic-first message templates." },
+      { title: "Driver App & Dispatch Engine", text: "Automated allocation, route optimization, live location and status milestones, with Iqama/Absher-based driver verification." },
+    ],
+    techStack: ["React Native", "Flutter", "Node.js", "NestJS", "Go", "PostgreSQL", "PostGIS", "Redis", "Kafka", "Kubernetes", "AWS (Riyadh)", "Terraform"],
+    caseStudies: [],
+    faqs: [
+      {
+        q: "How much does it cost to build a delivery app in Saudi Arabia?",
+        a: "Published market guides for KSA delivery builds commonly run from roughly SAR 75,000 for a focused MVP to SAR 400,000+ for an enterprise multi-vendor or q-commerce platform with live dispatch — but those are market-typical figures, not a Konsilience quote, and vendor cost tables vary widely. Real cost is driven by scope: number of apps, logistics complexity, payment rails and real-time tracking. We scope and price each build to your feature set and give you a transparent SAR estimate before work starts.",
+      },
+      {
+        q: "Do you build the driver, customer, admin and dispatch apps together?",
+        a: "Yes. A delivery business is usually four parts: a customer app, a driver/courier app, an admin and vendor dashboard, and a dispatch engine that matches orders to nearby drivers in real time. We build them as one connected system — the dispatch, routing and live-tracking layer is the part that most generic app shops under-build, and it is where we focus.",
+      },
+      {
+        q: "Can the app work offline or on a poor signal?",
+        a: "Driver apps have to survive patchy coverage. We design the courier app to queue status updates and GPS pings locally and sync when the connection returns, so a dropped signal does not lose an order or a proof-of-delivery. We treat intermittent connectivity as a design requirement, not an edge case.",
+      },
+      {
+        q: "Which payment rails and methods do you integrate?",
+        a: "The real Saudi mix: mada and Mada Pay, STC Pay and Urpay wallets, Apple Pay, SAMA-regulated gateways, BNPL via Tabby and Tamara, and cash-on-delivery where your segment still needs it — with card tokenization and a PCI-DSS-aligned architecture.",
+      },
+    ],
+    regionalContext: {
+      title: "Building a Delivery App in Saudi Arabia: Logistics Is the Moat, Not the Menu",
+      paragraphs: [
+        "Saudi Arabia has one of the world's most active on-demand delivery markets, with Jahez, HungerStation, Mrsool, Talabat, ToYou and newer entrants competing hard on speed and fees. For a new entrant, cloning a restaurant list is the easy part; the defensible business is in the logistics — dispatch, last-mile routing, dark-store q-commerce and multi-vendor operations — and in getting Saudi payments, addressing and driver onboarding genuinely right.",
+        "That is where an offshore partner who designs the dispatch and integration architecture up front saves the most time and rework. AST (UTC+3) is only 2.5 hours behind our India engineering centre, giving near-full-day overlap for the close collaboration a real-time logistics build needs. We engage under a service agreement with full IP assignment, billed in SAR or USD.",
+      ],
+    },
+    deepDive: [
+      {
+        heading: "The KSA Delivery Market & Where the Opportunity Is",
+        body: [
+          "Food delivery in Saudi Arabia is saturated — Jahez, HungerStation, Talabat, Mrsool and ToYou compete on razor-thin margins, and a plain 'food app like Jahez' walks into that fight on day one. The room to build is adjacent: quick-commerce from dark stores, multi-vendor marketplaces that let many stores share one courier fleet, and peer-to-peer courier in the Mrsool mould are all less crowded and lean on logistics strength rather than brand spend.",
+          "We help you pick the angle and build the operations core behind it — while still supporting a food build if that is genuinely your market.",
+        ],
+      },
+      {
+        heading: "Multi-Vendor & Q-Commerce vs Plain Food Delivery",
+        body: [
+          "A single-restaurant food app and a multi-vendor q-commerce platform are different engineering problems. Multi-vendor means vendor onboarding, per-store catalogs and pricing, commission and payout logic, and splitting a basket across stores. Q-commerce adds dark-store inventory, batch picking, slot and instant-delivery windows, and fast fulfilment SLAs that put real pressure on your dispatch layer. We build these as first-class capabilities, not a food template with a grocery skin.",
+        ],
+      },
+      {
+        heading: "Payments & Saudi Addressing Integration",
+        body: [
+          "Naming mada is easy; wiring the real Saudi payment mix is the work. We integrate mada and Mada Pay, STC Pay and Urpay wallets, Apple Pay, BNPL via Tabby and Tamara, and cash-on-delivery, through SAMA-regulated gateways with card tokenization and a PCI-DSS-aligned flow.",
+          "Last-mile reliability depends on addressing, and a map pin is not an address in Saudi Arabia. We build around the Saudi national addressing format and accurate geocoding so couriers reach the right door, paired with geofenced delivery zones and surge rules.",
+        ],
+      },
+      {
+        heading: "Driver/Dispatch, Routing & Live Tracking",
+        body: [
+          "The dispatch engine is the heart of a delivery platform. We build automated driver allocation that matches a confirmed order to the nearest available courier, geofenced zones with surge pricing, route optimization and ETA prediction, and a live map that follows an order from vendor to customer with turn-by-turn navigation.",
+          "The driver app is engineered for the road: document-based onboarding, glanceable high-contrast screens, and offline-tolerant status and GPS syncing so a dropped signal never loses an order or a proof-of-delivery.",
+        ],
+      },
+      {
+        heading: "What We Build",
+        body: [
+          "A complete delivery platform is four connected parts, and we build all of them: a customer app, a driver/courier app, an admin and vendor dashboard, and the real-time dispatch engine that ties them together. On top of that we layer the Saudi essentials — genuine right-to-left Arabic UX, local payment rails, national addressing, Nafath and Iqama/Absher verification, and PDPL-compliant data handling in Saudi cloud regions. Logistics licensing where it applies sits with you as the operator; we build the platform to fit it.",
+        ],
+      },
+      {
+        heading: "Honest Cost Drivers (Market-Typical, Not a Quote)",
+        body: [
+          "Published KSA delivery-app guides commonly range from roughly SAR 75,000 for a focused MVP to SAR 400,000+ for an enterprise multi-vendor or q-commerce platform — but those are market-typical figures, not a Konsilience quote, and vendor cost tables are often inconsistent even within a single page.",
+          "The honest drivers of cost are specifics: how many apps you need, the depth of your dispatch and routing logic, real-time tracking, the number of payment rails and BNPL providers, multi-vendor or dark-store inventory complexity, and Arabic/RTL localization. We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts.",
+        ],
+      },
+    ],
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "ai",
+    serviceSlug: "ai-development-company-saudi-arabia",
+    h1: "AI Development Company in Saudi Arabia",
+    metaTitle: "AI Development Company Saudi Arabia | Konsilience",
+    metaDescription: "AI development company for Saudi enterprises. We build agentic AI, generative AI/RAG, computer vision & Arabic conversational AI aligned to SDAIA and PDPL.",
+    eyebrow: "Saudi Arabia • Vision 2030 Applied AI",
+    tagline: "Custom agentic and generative AI systems engineered for Saudi enterprises — Arabic-fluent, data-resident, and aligned to SDAIA's national AI agenda under Vision 2030.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Arabic-first", "MSA & Gulf Dialect Models"],
+      ["Built to", "PDPL (SDAIA) & NCA Controls"],
+      ["Data resident", "Local KSA Cloud Regions"],
+      ["Yours", "Models, Weights & IP"],
+    ],
+    rateComparison: {
+      localAgencyRate: "220 - 380 SAR/hr",
+      konsilienceRate: "90 - 130 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "PoC in 2-3 Weeks",
+    },
+    whyChooseUsTitle: "Why Saudi Enterprises Partner with Konsilience for AI Development",
+    whyChooseUsPoints: [
+      { title: "Aligned to SDAIA & Vision 2030 AI Priorities", text: "We engineer applied AI for Saudi organisations pursuing the Kingdom's national AI agenda — document intelligence, automation, and Arabic language systems that fit Vision 2030 digital-transformation mandates." },
+      { title: "Arabic Language AI Done Properly", text: "We build on Arabic-capable foundation models with specialised tokenisation for Modern Standard Arabic and Gulf dialect, so chatbots and copilots read naturally to Saudi users." },
+      { title: "Data Residency & Private Deployment", text: "Your corporate data never trains public models. We deploy inside your private VPC in local Saudi cloud regions, or via zero-retention enterprise endpoints, aligned to the PDPL and NCA cybersecurity controls." },
+      { title: "Agentic Systems, Not Just Chatbots", text: "We build autonomous agents that take real actions — querying ERPs, parsing documents, and triggering downstream workflows — beyond single-turn question answering." },
+    ],
+    deliverablesTitle: "Saudi Enterprise AI Capabilities",
+    deliverables: [
+      { title: "Agentic AI Workflows", desc: "Multi-step autonomous agents that plan, execute, and verify enterprise tasks across your systems.", icon: "bolt" },
+      { title: "Generative AI & Enterprise RAG", desc: "Retrieval-augmented generation over corporate documents, policies, and contracts using hybrid vector-keyword search.", icon: "spark" },
+      { title: "Arabic Conversational AI", desc: "Customer-facing and internal copilots fluent in Modern Standard Arabic and Gulf dialect, for text and voice channels.", icon: "chat" },
+      { title: "Computer Vision & Document OCR", desc: "Automated extraction and classification of national IDs, commercial registrations, invoices, and contracts in Arabic and English.", icon: "eye" },
+      { title: "Custom Machine Learning Models", desc: "Forecasting, classification, and recommendation models trained on your operational data and deployed to your cloud.", icon: "chart" },
+    ],
+    complianceBadge: "Built to KSA PDPL (SDAIA) & NCA Controls",
+    complianceList: [
+      { title: "KSA Personal Data Protection Law (PDPL)", desc: "Data handling aligned to the PDPL enforced by SDAIA, with local tokenisation and zero-retention model endpoints." },
+      { title: "NCA Essential Cybersecurity Controls", desc: "Cybersecurity baseline controls embedded across model-serving, data pipelines, and deployment." },
+      { title: "Data Residency in KSA", desc: "Models and sensitive data kept in local Saudi cloud regions where residency is required." },
+    ],
+    localIntegrations: [
+      { title: "Arabic Foundation Models", text: "Work with Arabic-optimised open-weight and commercial foundation models for Modern Standard Arabic and Gulf dialect." },
+      { title: "Saudi Cloud Regions", text: "Deployment to AWS and Microsoft Azure Saudi Arabia regions for national data residency." },
+    ],
+    techStack: ["Python", "LangChain", "LangGraph", "Llama 3", "Anthropic", "OpenAI", "Qdrant", "PostgreSQL pgvector", "FastAPI", "Docker"],
+    caseStudies: [],
+    faqs: [
+      { q: "Will our data be used to train public AI models?", a: "Never. We deploy models inside your private VPC in Saudi cloud regions, or via zero-data-retention enterprise endpoints with end-to-end encryption, so corporate data stays under your control." },
+      { q: "How well do your AI systems handle Arabic?", a: "We build on Arabic-capable foundation models and apply specialised tokenisation to handle both Modern Standard Arabic and Gulf dialect accurately." },
+      { q: "Can you keep AI systems compliant with Saudi data regulations?", a: "Yes. We align data handling to the PDPL enforced by SDAIA and to NCA Essential Cybersecurity Controls, and keep sensitive data in local Saudi cloud regions where residency is required." },
+      { q: "Do you build agentic AI or only chatbots?", a: "Both. Beyond conversational copilots, we build autonomous agents that take real actions — querying ERP databases, extracting data from documents, and triggering downstream business workflows." },
+    ],
+    regionalContext: {
+      title: "Building Applied AI for Saudi Arabia's Vision 2030",
+      paragraphs: [
+        "Saudi Arabia has made AI a national priority through SDAIA, the Saudi Data and AI Authority, which both regulates data under the PDPL and has driven Arabic model development. For Saudi enterprises this means two practical requirements on every AI project: genuine Arabic language quality — Modern Standard Arabic and Gulf dialect, not translated English — and data handling that satisfies PDPL and NCA cybersecurity expectations.",
+        "Konsilience delivers full custom AI systems against those requirements: agentic and generative AI, enterprise RAG, computer vision, and Arabic conversational AI built on Arabic-capable foundation models. Deployments run in local Saudi cloud regions or your own private VPC where data residency applies, with zero-retention endpoints so corporate data is never used to train public models. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near end-to-end working-day overlap.",
+      ],
+    },
+  },
+  {
+    countryCode: "sa",
+    countryName: "Saudi Arabia",
+    cityName: "Riyadh",
+    region: "Middle East / GCC",
+    serviceType: "seo",
+    serviceSlug: "seo-company-saudi-arabia",
+    h1: "SEO Company in Saudi Arabia",
+    metaTitle: "SEO Company Saudi Arabia | Konsilience KSA",
+    metaDescription: "SEO company for Saudi Arabia. Rank on Google.com.sa with native Arabic keyword research, technical SEO, local SEO in Riyadh & Jeddah, and AI-search (GEO).",
+    eyebrow: "Saudi Arabia • Arabic & English Organic Search",
+    tagline: "First-page organic rankings and AI-search visibility for Saudi brands — built on native Arabic keyword research, technical SEO, and local search across Riyadh and Jeddah.",
+    currency: "SAR",
+    currencySymbol: "SAR ",
+    heroStats: [
+      ["Arabic & EN", "Dual-Language Search Authority"],
+      ["Riyadh & Jeddah", "Local Map-Pack Focus"],
+      ["Technical-first", "Core Web Vitals & Crawl Health"],
+      ["GEO ready", "AI Overviews, ChatGPT & Perplexity"],
+    ],
+    rateComparison: {
+      localAgencyRate: "180 - 320 SAR/hr",
+      konsilienceRate: "75 - 120 SAR/hr",
+      savingsPct: "offshore rates",
+      turnaround: "Monthly Milestone Deliverables",
+    },
+    whyChooseUsTitle: "Why Saudi Brands Trust Konsilience for SEO",
+    whyChooseUsPoints: [
+      { title: "Native Arabic SEO, Not Translation", text: "Arabic search depends on dialect, transliteration, and local intent — not a translated English keyword list. We research how Saudi users actually search in Arabic and build dual-language URL and content architecture around it." },
+      { title: "Technical SEO That Survives Core Updates", text: "We fix crawl bloat, indexability, JavaScript rendering, and Core Web Vitals so rankings are earned through genuine site health rather than short-lived tactics." },
+      { title: "Local SEO for Riyadh, Jeddah & Beyond", text: "Google Business Profile optimisation, local citations, and city-level landing pages to compete in the Saudi map pack across major cities." },
+      { title: "Generative Engine Optimisation (GEO)", text: "We structure entities and schema so AI search surfaces — Google AI Overviews, ChatGPT, and Perplexity — cite your brand as an authority, in both Arabic and English." },
+    ],
+    deliverablesTitle: "SEO Deliverables for Saudi Brands",
+    deliverables: [
+      { title: "Arabic & English Keyword Mapping", desc: "Native Arabic keyword and content research clustered by intent, with dual-language targeting for Google.com.sa.", icon: "search" },
+      { title: "Technical SEO & Core Web Vitals", desc: "Crawlability, indexation, rendering, and page-speed fixes that build lasting algorithmic trust.", icon: "code" },
+      { title: "Local SEO & Google Business Profile", desc: "Map-pack optimisation, citations, and city pages for Riyadh, Jeddah, and other Saudi markets.", icon: "pin" },
+      { title: "Arabic Content & On-Page SEO", desc: "Culturally grounded, RTL-correct Arabic content and metadata engineered to rank and convert.", icon: "doc" },
+      { title: "High-Authority Link Building", desc: "White-hat editorial placements and regional digital PR across reputable Gulf and global publications.", icon: "award" },
+      { title: "AI-Search Optimisation (GEO)", desc: "Structured schema and entity signals for visibility in AI Overviews, ChatGPT, and Perplexity answers.", icon: "spark" },
+    ],
+    complianceBadge: "Built to Google Search guidelines",
+    complianceList: [
+      { title: "Google Search Essentials", desc: "Strictly white-hat: no PBNs, cloaking, or spam — algorithmic best practice only." },
+      { title: "WCAG 2.2 Accessibility", desc: "Accessible heading structure, RTL layout, and contrast supporting inclusive Arabic and English experiences." },
+    ],
+    localIntegrations: [
+      { title: "Google Search Console (Google.com.sa)", text: "Precision targeting for the Saudi Arabia regional index in Arabic and English." },
+      { title: "Semrush & Ahrefs Gulf Data", text: "Localised Arabic and English search-volume tracking across Riyadh, Jeddah, and the Kingdom." },
+    ],
+    techStack: ["Next.js", "Schema.org", "Semrush", "Ahrefs", "Screaming Frog", "Google Search Console"],
+    caseStudies: [],
+    faqs: [
+      { q: "Do you do SEO in Arabic?", a: "Yes. We conduct native Arabic keyword and intent research — accounting for dialect, transliteration, and local search behaviour — and build dual-language Arabic and English content and URL structures, rather than translating an English keyword list." },
+      { q: "Can you help us rank locally in Riyadh and Jeddah?", a: "Yes. We optimise Google Business Profiles, build local citations, and create city-level landing pages to compete in the Saudi map pack across Riyadh, Jeddah, and other major cities." },
+      { q: "How long does SEO take to show results in Saudi Arabia?", a: "Technical fixes and early movement typically appear within 4 to 8 weeks. Competitive commercial terms and sustainable first-page rankings generally mature between months 3 and 6." },
+      { q: "Do you optimise for AI search like ChatGPT and AI Overviews?", a: "Yes. Through Generative Engine Optimisation we structure entities and schema so AI search surfaces — Google AI Overviews, ChatGPT, and Perplexity — can cite your brand, in both Arabic and English." },
+    ],
+    regionalContext: {
+      title: "Arabic SEO as a Distinct Discipline in Saudi Arabia",
+      paragraphs: [
+        "Ranking in Saudi Arabia is not the same as ranking in English. Arabic search depends on dialect, multiple valid transliterations of the same term, diacritics, and right-to-left layout, and Saudi users frequently mix Arabic and English in the same query. Agencies that merely translate an English keyword list miss how the market actually searches.",
+        "Konsilience treats Arabic SEO as a first-class discipline: native Arabic keyword and intent research, RTL-correct on-page content, dual-language architecture for Google.com.sa, and local optimisation for Riyadh and Jeddah — all built on sound technical SEO and extended to AI-search (GEO) visibility. On timezone, AST (UTC+3) is only 2.5 hours behind India, giving near full working-day overlap for reporting and collaboration.",
+      ],
+    },
   },
 ];
 
