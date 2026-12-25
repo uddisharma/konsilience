@@ -88,6 +88,11 @@ export type CountryHub = {
     searchQuery: string;
   }[];
   regionalHighlights: { title: string; desc: string }[];
+  // Optional, for hubs with no matching entry in lib/locationData.ts's legacy locationsList:
+  // genuine market/compliance prose and FAQs so the hub page isn't just a thin services grid.
+  // Facts only — same rule as RegionalService.regionalContext.
+  regionalContext?: { title: string; paragraphs: string[] };
+  faqs?: { q: string; a: string }[];
 };
 
 export const countryHubs: Record<string, CountryHub> = {
@@ -582,6 +587,35 @@ export const countryHubs: Record<string, CountryHub> = {
         title: "OmanNet & Thawani Payments",
         desc: "Integration with OmanNet, Oman's national payment switch, and Thawani Pay for digital wallets and online payments.",
       },
+      {
+        title: "Oman Vision 2040 Digital Economy",
+        desc: "Engineering aligned to Oman's push to diversify beyond hydrocarbons under Vision 2040, where logistics, tourism, and SME digitization are priority sectors for custom software.",
+      },
+      {
+        title: "GST (UTC+4) Overlap with India",
+        desc: "Muscat and our Indian engineering centers share the same time zone band with only a 1.5-hour offset, so stand-ups, reviews, and support windows overlap almost the entire workday.",
+      },
+    ],
+    regionalContext: {
+      title: "Why Omani Businesses Outsource to Konsilience",
+      paragraphs: [
+        "Oman's IT services market is still dominated by a small number of large regional systems integrators and a handful of boutique Muscat agencies, both pricing projects at Gulf consultancy rates. For a mid-sized Omani business or a government-adjacent entity rolling out an ERP, a customer portal, or a mobile service, that pricing model makes a dedicated offshore engineering partner a straightforward cost decision rather than a trade-off on quality.",
+        "Oman's Personal Data Protection Law (Royal Decree 6/2022) became fully enforceable in February 2026, so any new software built for an Omani business now needs data handling, consent, and breach-notification processes designed to it from day one — not retrofitted later. We build every Oman engagement to this standard, and to OmanNet and Thawani Pay for payments, from the first sprint.",
+      ],
+    },
+    faqs: [
+      {
+        q: "How much does custom software development cost in Oman?",
+        a: "Local Muscat IT consultancies and regional systems integrators typically price custom ERP or platform work at Gulf consultancy rates. Konsilience's offshore engineering model, run from India on the same GST (UTC+4) time zone band as Oman, delivers the same scope at a meaningfully lower cost — ask for a project-specific quote on your first call.",
+      },
+      {
+        q: "Can you build to Oman's Personal Data Protection Law?",
+        a: "Yes. Royal Decree 6/2022 became fully enforceable in February 2026. We design data handling, consent flows, and breach-notification processes to this law from the start of the project, and keep sensitive data in appropriate cloud regions where residency requirements apply.",
+      },
+      {
+        q: "Do you integrate with OmanNet and Thawani Pay?",
+        a: "Yes. We build native integrations with OmanNet, Oman's national payment switch, and Thawani Pay for digital wallet and online payment flows, alongside the international payment rails your business also needs.",
+      },
     ],
   },
   bh: {
@@ -618,6 +652,35 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         title: "Arabic First (RTL) Design Systems",
         desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Manama market.",
+      },
+      {
+        title: "Bahrain's Open-Banking & Fintech Sandbox",
+        desc: "Manama hosts the Central Bank of Bahrain's regulatory sandbox and a dense cluster of digital banks and fintechs, so most of our Bahrain mobile builds ship with open-banking APIs and KYC flows already in mind.",
+      },
+      {
+        title: "AST (UTC+3) Overlap with India",
+        desc: "A 2.5-hour offset from our Indian engineering centers still leaves roughly 90% of a working day overlapping, so sprint reviews and support happen live rather than async.",
+      },
+    ],
+    regionalContext: {
+      title: "Why Bahraini Businesses Outsource to Konsilience",
+      paragraphs: [
+        "Manama's financial-sector and consumer app market is price-sensitive on local agency rates and talent-constrained on senior mobile engineers, which pushes many Bahraini fintechs and consumer brands toward an offshore team rather than a purely local build. Konsilience runs Arabic-first iOS, Android, and cross-platform engagements from India at a lower cost than Manama consultancies, on a time zone band close enough for live daily collaboration.",
+        "Bahrain's Personal Data Protection Law (Law No. 30 of 2018) restricts transferring personal data outside Bahrain without an adequate safeguard, which matters for any mobile app handling Bahraini customer data. We design data flows, consent, and storage to this law from the first sprint, and build native BenefitPay integration into the payment layer rather than bolting it on afterward.",
+      ],
+    },
+    faqs: [
+      {
+        q: "How much does mobile app development cost in Bahrain?",
+        a: "Manama agencies price senior mobile engineering at local Gulf rates against a limited talent pool. Konsilience's offshore model, run from India on a 2.5-hour time difference, delivers the same Arabic-first iOS/Android scope at a lower cost — ask for a project-specific quote on your first call.",
+      },
+      {
+        q: "Can you build to Bahrain's Personal Data Protection Law?",
+        a: "Yes. Law No. 30 of 2018 restricts transferring personal data outside Bahrain without an adequate safeguard. We design data handling, consent, and storage for Bahrain-facing apps to this law from the start, not as a retrofit.",
+      },
+      {
+        q: "Do you integrate BenefitPay into mobile apps?",
+        a: "Yes. We build native BenefitPay integration — Bahrain's national mobile payment service — directly into the checkout and payment layer, alongside any card or international rails your app also needs.",
       },
     ],
   },
@@ -661,6 +724,35 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         title: "Arabic First (RTL) Design Systems",
         desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Kuwait market.",
+      },
+      {
+        title: "Government-Adjacent Delivery Discipline",
+        desc: "A large share of Kuwaiti IT demand sits with government-adjacent organisations and their vendors, where fixed scope, documentation, and audit trails matter as much as the build itself — our delivery process is structured around that from kickoff.",
+      },
+      {
+        title: "AST (UTC+3) Overlap with India",
+        desc: "Kuwait City and our Indian engineering centers share roughly 90% of a working day, so stand-ups, demos, and support happen live rather than overnight.",
+      },
+    ],
+    regionalContext: {
+      title: "Why Kuwaiti Organisations Outsource to Konsilience",
+      paragraphs: [
+        "Kuwait's enterprise and government-adjacent IT market is served mainly by regional systems integrators and local Kuwait City consultancies pricing at full Gulf rates, with a comparatively thin bench of senior software engineers available locally for custom-build work. That combination is why ERP, logistics, and cloud platform projects in Kuwait frequently go to an offshore partner rather than a purely domestic team.",
+        "Kuwait does not yet have a single, comprehensive data-protection statute, so we align every Kuwait engagement to the rules that do apply in practice: CITRA's sector-specific Data Privacy Protection Regulations for telecom and internet providers, the E-Transactions Law, and the Cybercrime Law — plus native KNET integration for any product that takes payments.",
+      ],
+    },
+    faqs: [
+      {
+        q: "How much does custom software development cost in Kuwait?",
+        a: "Kuwait City consultancies and regional systems integrators price ERP and logistics-platform work at full Gulf consultancy rates against a limited local bench of senior engineers. Konsilience's offshore model, run from India on a 2.5-hour time difference, delivers the same scope at a lower cost — ask for a project-specific quote on your first call.",
+      },
+      {
+        q: "What data-protection rules do you build Kuwait projects to?",
+        a: "Kuwait has no single, comprehensive data-protection law. We align data handling to CITRA's sector-specific Data Privacy Protection Regulations (for telecom/internet providers), the E-Transactions Law, and the Cybercrime Law — whichever apply to your product.",
+      },
+      {
+        q: "Do you integrate KNET into Kuwaiti platforms?",
+        a: "Yes. We build native KNET integration — Kuwait's national card payment network — into any platform that takes payments, alongside the international rails your business also needs.",
       },
     ],
   },
@@ -714,6 +806,31 @@ export const countryHubs: Record<string, CountryHub> = {
       {
         title: "Arabic First (RTL) Design Systems",
         desc: "Culturally grounded UI/UX with Arabic typography, icon alignment, and bilingual switching for the Doha market.",
+      },
+      {
+        title: "AST (UTC+3) Overlap with India",
+        desc: "A 2.5-hour offset from our Indian engineering centers still leaves roughly 90% of a working day overlapping, so Doha teams get live stand-ups and demos rather than next-day replies.",
+      },
+    ],
+    regionalContext: {
+      title: "Why Qatari Organisations Outsource to Konsilience",
+      paragraphs: [
+        "Doha's enterprise and government-megaproject IT demand is served mainly by regional systems integrators and European contractors billing at correspondingly high rates. For an enterprise ERP build, a logistics platform, or a consumer mobile app tied to Qatar National Vision 2030, that pricing makes an offshore engineering partner on a close time zone — rather than a purely local or European team — the more straightforward economic choice.",
+        "Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016) sets requirements for lawful processing, retention, and cross-border transfer of personal data. We design every Qatar engagement's data handling to this law from the first sprint, and build native NAPS and Fawran integration into the payment layer for products that need to take payments in QAR.",
+      ],
+    },
+    faqs: [
+      {
+        q: "How much does software development cost in Qatar?",
+        a: "Regional systems integrators and European contractors serving Doha typically bill at high international rates. Konsilience's offshore model, run from India on a 2.5-hour time difference, delivers comparable enterprise or mobile scope at a lower cost — ask for a project-specific quote on your first call.",
+      },
+      {
+        q: "Can you build to Qatar's PDPPL?",
+        a: "Yes. We design data handling, consent, and cross-border transfer controls to Qatar's Personal Data Privacy Protection Law (Law No. 13 of 2016) from the start of the project, not as a later retrofit.",
+      },
+      {
+        q: "Do you integrate NAPS and Fawran into Qatari platforms?",
+        a: "Yes. We build native integration with Qatar's national card switch (NAPS) and the Qatar Central Bank's Fawran instant-payment service directly into the payment layer, alongside any international rails your product also needs.",
       },
     ],
   },

@@ -295,6 +295,36 @@ export default async function CountryHubPage({ params }: PageProps) {
         </Container>
       </Section>
 
+      {/* Country-specific context for hubs with no legacy /locations entry (optional, long-form) */}
+      {hub.regionalContext && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6">
+                {hub.regionalContext.title}
+              </h2>
+              <div className="space-y-4 text-sm md:text-base text-white/70 leading-relaxed">
+                {hub.regionalContext.paragraphs.map((para, i) => (
+                  <p key={i}>{para}</p>
+                ))}
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      {/* FAQs for hubs with no legacy /locations entry */}
+      {hub.faqs && hub.faqs.length > 0 && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-8">Frequently asked questions</h2>
+              <FaqList items={hub.faqs} />
+            </div>
+          </Container>
+        </Section>
+      )}
+
       {/* Rich country content (merged from the former /locations/<slug> page) */}
       {loc && (
         <Section className="border-b border-line bg-black">
