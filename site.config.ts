@@ -103,6 +103,19 @@ export const siteConfig = {
     discordUrl: "{{TRASYS_DISCORD_URL}}", // optional
   },
 
+  // Our second product: AIVA, an AI voice-agent / AI receptionist. Lives on its own
+  // subdomain, "by Konsilience" (not a separate legal brand like Trasys).
+  aiva: {
+    name: "AIVA",
+    siteUrl: "https://aiva.konsilience.tech",
+    demoUrl: "https://aiva.konsilience.tech/demo",
+    tagline: "The AI receptionist that answers every call, in every language, around the clock.",
+    short: "AI voice agent & 24/7 AI receptionist",
+    // Verified on the live page (2026-12). Do not add Arabic or other channels (WhatsApp, web chat)
+    // until the product page actually states them.
+    languages: ["English", "Hindi", "Spanish", "French", "German", "Italian", "Portuguese", "Japanese"],
+  },
+
   social: {
     // Only filled values are shown in the footer and used in schema `sameAs`.
     linkedin: "https://www.linkedin.com/company/konsilience", // {{LINKEDIN_URL}} (live)

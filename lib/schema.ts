@@ -157,6 +157,20 @@ export function getGlobalSchema() {
         "areaServed": "Global",
         "address": postalAddress,
       },
+      // AIVA: our AI voice-agent product, "by Konsilience" on its own subdomain. Fields match
+      // only what aiva.konsilience.tech itself states (8 named languages, phone + SMS) — no
+      // unverified channels (WhatsApp, web chat) or languages (e.g. Arabic) are claimed here.
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${siteConfig.aiva.siteUrl}/#software`,
+        "name": siteConfig.aiva.name,
+        "url": siteConfig.aiva.siteUrl,
+        "description": siteConfig.aiva.tagline,
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Phone",
+        "inLanguage": siteConfig.aiva.languages,
+        "creator": { "@id": `${siteUrl}/#organization` },
+      },
     ],
   };
 }
