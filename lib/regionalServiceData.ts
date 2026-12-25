@@ -573,6 +573,12 @@ export const countryHubs: Record<string, CountryHub> = {
         desc: "Enterprise ERPs, Odoo implementations, and cloud platforms built for Omani businesses.",
         searchQuery: "Software Development Company Muscat Oman",
       },
+      {
+        slug: "hire-dedicated-developers",
+        title: "Hire Dedicated Developers for Oman",
+        desc: "Pre-vetted senior software engineers working on your timezone with transparent monthly billing.",
+        searchQuery: "Hire Dedicated Developers Muscat Oman",
+      },
     ],
     regionalHighlights: [
       {
@@ -639,6 +645,12 @@ export const countryHubs: Record<string, CountryHub> = {
         desc: "Arabic-first iOS, Android, and cross-platform apps built for Manama's consumer and financial-sector markets.",
         searchQuery: "Mobile App Development Company Manama Bahrain",
       },
+      {
+        slug: "hire-dedicated-developers",
+        title: "Hire Dedicated Developers for Bahrain",
+        desc: "Pre-vetted senior software engineers working on your timezone with transparent monthly billing.",
+        searchQuery: "Hire Dedicated Developers Manama Bahrain",
+      },
     ],
     regionalHighlights: [
       {
@@ -704,6 +716,12 @@ export const countryHubs: Record<string, CountryHub> = {
         title: "Custom Software Development Kuwait",
         desc: "Enterprise ERPs, logistics systems, and cloud platforms built for Kuwaiti businesses.",
         searchQuery: "Software Development Company Kuwait City",
+      },
+      {
+        slug: "hire-dedicated-developers",
+        title: "Hire Dedicated Developers for Kuwait",
+        desc: "Pre-vetted senior software engineers working on your timezone with transparent monthly billing.",
+        searchQuery: "Hire Dedicated Developers Kuwait City",
       },
       {
         slug: "seo-company-kuwait",
@@ -788,6 +806,12 @@ export const countryHubs: Record<string, CountryHub> = {
         title: "SEO Company Qatar",
         desc: "Native Arabic SEO, technical SEO, local search in Doha, and AI-search visibility (GEO).",
         searchQuery: "SEO Company Doha Qatar",
+      },
+      {
+        slug: "hire-dedicated-developers",
+        title: "Hire Dedicated Developers for Qatar",
+        desc: "Pre-vetted senior software engineers working on your timezone with transparent monthly billing.",
+        searchQuery: "Hire Dedicated Developers Doha Qatar",
       },
     ],
     regionalHighlights: [
@@ -2787,6 +2811,366 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "Can we interview developers first, and what if one isn't the right fit?",
         a: "Yes, you interview and approve every developer before they start working on your project — nobody is assigned without your sign-off. If a fit issue comes up after the engagement begins, raise it with your point of contact and we work through a resolution with you.",
+      },
+    ],
+  },
+
+  // --- QA / QATAR — HIRE DEDICATED DEVELOPERS ---
+  {
+    countryCode: "qa",
+    countryName: "Qatar",
+    cityName: "Doha",
+    region: "Middle East / GCC",
+    serviceType: "dedicated-developers",
+    serviceSlug: "hire-dedicated-developers",
+    h1: "Hire Dedicated Developers for Qatar Companies",
+    metaTitle: "Hire Dedicated Indian Developers for Qatar | Konsilience QA",
+    metaDescription: "Hire pre-vetted senior software engineers for Doha and Qatar companies. 2.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
+    eyebrow: "Doha • Qatar Team Augmentation",
+    tagline: "Augment your Doha engineering team with pre-vetted, senior full-stack and mobile developers working on your exact Qatar timezone.",
+    regionalContext: {
+      title: "Hiring Developers in Qatar: What an Offshore Pod Removes",
+      paragraphs: [
+        "Hiring an expatriate engineer in Qatar means sponsoring a residency permit and work visa through the Ministry of Labour, enrolling in mandatory health insurance, and operating within Qatarization workforce-nationalization quotas that apply to many sectors. A B2B offshore pod with Konsilience sits outside all of this: no sponsorship, no Qatari work visa, and no quota impact on your headcount.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, so the working day overlaps for almost your entire workday. Data handling can be aligned to Qatar's PDPPL (Law No. 13 of 2016). A typical engagement is a dedicated monthly pod billed in QAR or USD, with a short evaluation window before you commit — the figures below are market-typical, not a quote for your specific project.",
+      ],
+    },
+    currency: "QAR",
+    currencySymbol: "QAR ",
+    heroStats: [
+      ["Senior", "Vetted Engineering Talent"],
+      ["48 Hours", "Fast Talent Matching"],
+      ["Lower cost", "vs Doha Hiring"],
+      ["0", "Visa & Quota Overhead"],
+    ],
+    rateComparison: {
+      localAgencyRate: "26,000 - 48,000 QAR/mo",
+      konsilienceRate: "11,500 - 18,500 QAR/mo",
+      savingsPct: "offshore rates",
+      turnaround: "Start in 5 Days",
+    },
+    whyChooseUsTitle: "Why Doha CTOs Hire Dedicated Developers Through Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "Skip Local Sponsorship & Quota Overhead",
+        text: "Hiring in Doha involves visa sponsorship through the Ministry of Labour, mandatory health insurance, and Qatarization quota considerations. Konsilience provides pre-vetted senior engineers on a simple, transparent monthly invoice.",
+      },
+      {
+        title: "Seamless 2.5-Hour Timezone Sync",
+        text: "Our engineers in India work during your Qatar business hours, joining your morning standups and following your Jira sprint cycles live.",
+      },
+      {
+        title: "Risk-Free 2-Week Trial Period",
+        text: "Evaluate our engineer directly inside your codebase for 14 days. If you are not satisfied, you owe nothing or we provide an immediate replacement.",
+      },
+    ],
+    deliverablesTitle: "Talent Profiles Available for Dedicated Deployment",
+    deliverables: [
+      { title: "Senior Full-Stack Engineers", desc: "React, Next.js, Node.js, TypeScript, and Python developers with 6+ years experience.", icon: "code" },
+      { title: "Mobile App Specialists", desc: "Native iOS (Swift), Android (Kotlin), and cross-platform Flutter/React Native engineers.", icon: "smartphone" },
+      { title: "Cloud & DevOps Architects", desc: "AWS, Azure, Docker, and Kubernetes specialists maintaining zero-downtime CI/CD.", icon: "server" },
+    ],
+    complianceBadge: "Legally Protected IP & NDA",
+    complianceList: [
+      { title: "100% Intellectual Property Assignment", desc: "Every line of code produced is owned solely by your company under strict international IP assignment agreements." },
+      { title: "Comprehensive NDA & Security Controls", desc: "Enforced NDAs, hardware disk encryption, multi-factor authentication, and secure VPN access." },
+    ],
+    localIntegrations: [
+      { title: "Direct Slack & Microsoft Teams Integration", text: "Engineers join your existing team channels seamlessly." },
+      { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
+    ],
+    techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Swift", "Kotlin", "Flutter", "PostgreSQL", "AWS"],
+    caseStudies: [
+      {
+        slug: "enterprise-hrms",
+        title: "Dedicated Engineering Pod for GCC Venture",
+        client: "GCC HR Tech Venture",
+        outcome: "Scaled engineering capacity from 2 to 7 engineers in 3 weeks, shipping their v2 platform 2 months ahead of schedule.",
+        tags: ["Staff Augmentation", "Next.js", "Node.js", "AWS"],
+      },
+    ],
+    faqs: [
+      {
+        q: "How quickly can a dedicated developer start on our Qatar project?",
+        a: "We maintain a pre-vetted bench of senior developers ready to start within 3 to 7 business days following technical interviews and environment setup.",
+      },
+      {
+        q: "Can we interview the developers before committing?",
+        a: "Yes. You conduct direct technical and cultural interviews with candidates and make the final hiring decision — nobody is assigned without your sign-off.",
+      },
+      {
+        q: "What happens if a developer is not the right fit?",
+        a: "We offer a 2-week risk-free evaluation. If an engineer doesn't meet your standards, we replace them immediately at no additional cost.",
+      },
+    ],
+  },
+
+  // --- OM / OMAN — HIRE DEDICATED DEVELOPERS ---
+  {
+    countryCode: "om",
+    countryName: "Oman",
+    cityName: "Muscat",
+    region: "Middle East / GCC",
+    serviceType: "dedicated-developers",
+    serviceSlug: "hire-dedicated-developers",
+    h1: "Hire Dedicated Developers for Oman Companies",
+    metaTitle: "Hire Dedicated Indian Developers for Oman | Konsilience OM",
+    metaDescription: "Hire pre-vetted senior software engineers for Muscat and Oman companies. 1.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
+    eyebrow: "Muscat • Oman Team Augmentation",
+    tagline: "Augment your Muscat engineering team with pre-vetted, senior full-stack and mobile developers working on your exact Oman timezone.",
+    regionalContext: {
+      title: "Hiring Developers in Oman: What an Offshore Pod Removes",
+      paragraphs: [
+        "Hiring an expatriate engineer in Oman means sponsoring a labour card and residency through the Ministry of Labour, carrying Omanisation workforce-nationalization quota obligations, and arranging mandatory health insurance. A B2B offshore pod with Konsilience sits outside all of this: no labour card sponsorship and no quota impact on your Omani headcount.",
+        "On timezone, GST (UTC+4) is only 1.5 hours behind our India engineering centre, so the working day overlaps almost end to end. Data handling can be aligned to Oman's Personal Data Protection Law (Royal Decree 6/2022), fully enforceable since February 2026. A typical engagement is a dedicated monthly pod billed in OMR or USD, with a short evaluation window before you commit — the figures below are market-typical, not a quote for your specific project.",
+      ],
+    },
+    currency: "OMR",
+    currencySymbol: "OMR ",
+    heroStats: [
+      ["Senior", "Vetted Engineering Talent"],
+      ["48 Hours", "Fast Talent Matching"],
+      ["Lower cost", "vs Muscat Hiring"],
+      ["0", "Labour Card & Quota Overhead"],
+    ],
+    rateComparison: {
+      localAgencyRate: "2,600 - 4,800 OMR/mo",
+      konsilienceRate: "1,100 - 1,850 OMR/mo",
+      savingsPct: "offshore rates",
+      turnaround: "Start in 5 Days",
+    },
+    whyChooseUsTitle: "Why Muscat CTOs Hire Dedicated Developers Through Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "Skip Local Labour Card & Quota Overhead",
+        text: "Hiring in Muscat involves labour card sponsorship, mandatory health insurance, and Omanisation quota considerations. Konsilience provides pre-vetted senior engineers on a simple, transparent monthly invoice.",
+      },
+      {
+        title: "Seamless 1.5-Hour Timezone Sync",
+        text: "Our engineers in India work during your Oman business hours, joining your morning standups and following your Jira sprint cycles live.",
+      },
+      {
+        title: "Risk-Free 2-Week Trial Period",
+        text: "Evaluate our engineer directly inside your codebase for 14 days. If you are not satisfied, you owe nothing or we provide an immediate replacement.",
+      },
+    ],
+    deliverablesTitle: "Talent Profiles Available for Dedicated Deployment",
+    deliverables: [
+      { title: "Senior Full-Stack Engineers", desc: "React, Next.js, Node.js, TypeScript, and Python developers with 6+ years experience.", icon: "code" },
+      { title: "ERP & Odoo Specialists", desc: "Engineers experienced in ERP customization and Odoo implementations for Omani businesses.", icon: "server" },
+      { title: "Cloud & DevOps Architects", desc: "AWS, Azure, Docker, and Kubernetes specialists maintaining zero-downtime CI/CD.", icon: "cpu" },
+    ],
+    complianceBadge: "Legally Protected IP & NDA",
+    complianceList: [
+      { title: "100% Intellectual Property Assignment", desc: "Every line of code produced is owned solely by your company under strict international IP assignment agreements." },
+      { title: "Comprehensive NDA & Security Controls", desc: "Enforced NDAs, hardware disk encryption, multi-factor authentication, and secure VPN access." },
+    ],
+    localIntegrations: [
+      { title: "Direct Slack & Microsoft Teams Integration", text: "Engineers join your existing team channels seamlessly." },
+      { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
+    ],
+    techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Odoo", "PostgreSQL", "AWS"],
+    caseStudies: [
+      {
+        slug: "enterprise-hrms",
+        title: "Dedicated Engineering Pod for GCC Venture",
+        client: "GCC HR Tech Venture",
+        outcome: "Scaled engineering capacity from 2 to 7 engineers in 3 weeks, shipping their v2 platform 2 months ahead of schedule.",
+        tags: ["Staff Augmentation", "Next.js", "Node.js", "AWS"],
+      },
+    ],
+    faqs: [
+      {
+        q: "How quickly can a dedicated developer start on our Oman project?",
+        a: "We maintain a pre-vetted bench of senior developers ready to start within 3 to 7 business days following technical interviews and environment setup.",
+      },
+      {
+        q: "Can we interview the developers before committing?",
+        a: "Yes. You conduct direct technical and cultural interviews with candidates and make the final hiring decision — nobody is assigned without your sign-off.",
+      },
+      {
+        q: "What happens if a developer is not the right fit?",
+        a: "We offer a 2-week risk-free evaluation. If an engineer doesn't meet your standards, we replace them immediately at no additional cost.",
+      },
+    ],
+  },
+
+  // --- BH / BAHRAIN — HIRE DEDICATED DEVELOPERS ---
+  {
+    countryCode: "bh",
+    countryName: "Bahrain",
+    cityName: "Manama",
+    region: "Middle East / GCC",
+    serviceType: "dedicated-developers",
+    serviceSlug: "hire-dedicated-developers",
+    h1: "Hire Dedicated Developers for Bahrain Companies",
+    metaTitle: "Hire Dedicated Indian Developers for Bahrain | Konsilience BH",
+    metaDescription: "Hire pre-vetted senior software engineers for Manama and Bahrain companies. 2.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
+    eyebrow: "Manama • Bahrain Team Augmentation",
+    tagline: "Augment your Manama engineering team with pre-vetted, senior full-stack and mobile developers working on your exact Bahrain timezone.",
+    regionalContext: {
+      title: "Hiring Developers in Bahrain: What an Offshore Pod Removes",
+      paragraphs: [
+        "Hiring an expatriate engineer in Bahrain means sponsoring a work permit through the Labour Market Regulatory Authority (LMRA), registering with the Social Insurance Organisation (SIO), and carrying Bahrainisation workforce-nationalization quota obligations. A B2B offshore pod with Konsilience sits outside all of this: no LMRA permit, no SIO enrolment, and no quota impact on your Bahraini headcount.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, so the working day overlaps for roughly 90% of your workday. Data handling can be aligned to Bahrain's Personal Data Protection Law (Law No. 30 of 2018), including its restrictions on transferring personal data outside Bahrain. A typical engagement is a dedicated monthly pod billed in BHD or USD, with a short evaluation window before you commit — the figures below are market-typical, not a quote for your specific project.",
+      ],
+    },
+    currency: "BHD",
+    currencySymbol: "BHD ",
+    heroStats: [
+      ["Senior", "Vetted Engineering Talent"],
+      ["48 Hours", "Fast Talent Matching"],
+      ["Lower cost", "vs Manama Hiring"],
+      ["0", "LMRA Permit & Quota Overhead"],
+    ],
+    rateComparison: {
+      localAgencyRate: "1,650 - 3,000 BHD/mo",
+      konsilienceRate: "700 - 1,150 BHD/mo",
+      savingsPct: "offshore rates",
+      turnaround: "Start in 5 Days",
+    },
+    whyChooseUsTitle: "Why Manama CTOs Hire Dedicated Developers Through Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "Skip Local LMRA Permit & Quota Overhead",
+        text: "Hiring in Manama involves LMRA work-permit sponsorship, SIO registration, and Bahrainisation quota considerations. Konsilience provides pre-vetted senior engineers on a simple, transparent monthly invoice.",
+      },
+      {
+        title: "Seamless 2.5-Hour Timezone Sync",
+        text: "Our engineers in India work during your Bahrain business hours, joining your morning standups and following your Jira sprint cycles live.",
+      },
+      {
+        title: "Risk-Free 2-Week Trial Period",
+        text: "Evaluate our engineer directly inside your codebase for 14 days. If you are not satisfied, you owe nothing or we provide an immediate replacement.",
+      },
+    ],
+    deliverablesTitle: "Talent Profiles Available for Dedicated Deployment",
+    deliverables: [
+      { title: "Senior Full-Stack Engineers", desc: "React, Next.js, Node.js, TypeScript, and Python developers with 6+ years experience.", icon: "code" },
+      { title: "Mobile App Specialists", desc: "Native iOS (Swift), Android (Kotlin), and cross-platform Flutter/React Native engineers, including open-banking and fintech flows.", icon: "smartphone" },
+      { title: "Cloud & DevOps Architects", desc: "AWS, Azure, Docker, and Kubernetes specialists maintaining zero-downtime CI/CD.", icon: "server" },
+    ],
+    complianceBadge: "Legally Protected IP & NDA",
+    complianceList: [
+      { title: "100% Intellectual Property Assignment", desc: "Every line of code produced is owned solely by your company under strict international IP assignment agreements." },
+      { title: "Comprehensive NDA & Security Controls", desc: "Enforced NDAs, hardware disk encryption, multi-factor authentication, and secure VPN access." },
+    ],
+    localIntegrations: [
+      { title: "Direct Slack & Microsoft Teams Integration", text: "Engineers join your existing team channels seamlessly." },
+      { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
+    ],
+    techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "Swift", "Kotlin", "Flutter", "PostgreSQL", "AWS"],
+    caseStudies: [
+      {
+        slug: "enterprise-hrms",
+        title: "Dedicated Engineering Pod for GCC Venture",
+        client: "GCC HR Tech Venture",
+        outcome: "Scaled engineering capacity from 2 to 7 engineers in 3 weeks, shipping their v2 platform 2 months ahead of schedule.",
+        tags: ["Staff Augmentation", "Next.js", "Node.js", "AWS"],
+      },
+    ],
+    faqs: [
+      {
+        q: "How quickly can a dedicated developer start on our Bahrain project?",
+        a: "We maintain a pre-vetted bench of senior developers ready to start within 3 to 7 business days following technical interviews and environment setup.",
+      },
+      {
+        q: "Can we interview the developers before committing?",
+        a: "Yes. You conduct direct technical and cultural interviews with candidates and make the final hiring decision — nobody is assigned without your sign-off.",
+      },
+      {
+        q: "What happens if a developer is not the right fit?",
+        a: "We offer a 2-week risk-free evaluation. If an engineer doesn't meet your standards, we replace them immediately at no additional cost.",
+      },
+    ],
+  },
+
+  // --- KW / KUWAIT — HIRE DEDICATED DEVELOPERS ---
+  {
+    countryCode: "kw",
+    countryName: "Kuwait",
+    cityName: "Kuwait City",
+    region: "Middle East / GCC",
+    serviceType: "dedicated-developers",
+    serviceSlug: "hire-dedicated-developers",
+    h1: "Hire Dedicated Developers for Kuwait Companies",
+    metaTitle: "Hire Dedicated Indian Developers for Kuwait | Konsilience KW",
+    metaDescription: "Hire pre-vetted senior software engineers for Kuwait City companies. 2.5-hour timezone overlap, English fluent, IP ownership, and major cost savings.",
+    eyebrow: "Kuwait City • Kuwait Team Augmentation",
+    tagline: "Augment your Kuwait City engineering team with pre-vetted, senior full-stack and mobile developers working on your exact Kuwait timezone.",
+    regionalContext: {
+      title: "Hiring Developers in Kuwait: What an Offshore Pod Removes",
+      paragraphs: [
+        "Hiring an expatriate engineer in Kuwait means sponsoring a residency and work permit through the Public Authority for Manpower (PAM), and carrying Kuwaitisation workforce-nationalization quota obligations that apply to many private-sector roles. A B2B offshore pod with Konsilience sits outside all of this: no PAM permit sponsorship and no quota impact on your Kuwaiti headcount.",
+        "On timezone, AST (UTC+3) is only 2.5 hours behind our India engineering centre, so the working day overlaps for roughly 90% of your workday. Data handling can be aligned to CITRA's sector-specific Data Privacy Protection Regulations, the E-Transactions Law, and the Cybercrime Law. A typical engagement is a dedicated monthly pod billed in KWD or USD, with a short evaluation window before you commit — the figures below are market-typical, not a quote for your specific project.",
+      ],
+    },
+    currency: "KWD",
+    currencySymbol: "KWD ",
+    heroStats: [
+      ["Senior", "Vetted Engineering Talent"],
+      ["48 Hours", "Fast Talent Matching"],
+      ["Lower cost", "vs Kuwait City Hiring"],
+      ["0", "PAM Permit & Quota Overhead"],
+    ],
+    rateComparison: {
+      localAgencyRate: "1,900 - 3,400 KWD/mo",
+      konsilienceRate: "800 - 1,300 KWD/mo",
+      savingsPct: "offshore rates",
+      turnaround: "Start in 5 Days",
+    },
+    whyChooseUsTitle: "Why Kuwait City CTOs Hire Dedicated Developers Through Konsilience",
+    whyChooseUsPoints: [
+      {
+        title: "Skip Local PAM Permit & Quota Overhead",
+        text: "Hiring in Kuwait City involves PAM permit sponsorship and Kuwaitisation quota considerations. Konsilience provides pre-vetted senior engineers on a simple, transparent monthly invoice.",
+      },
+      {
+        title: "Seamless 2.5-Hour Timezone Sync",
+        text: "Our engineers in India work during your Kuwait business hours, joining your morning standups and following your Jira sprint cycles live.",
+      },
+      {
+        title: "Risk-Free 2-Week Trial Period",
+        text: "Evaluate our engineer directly inside your codebase for 14 days. If you are not satisfied, you owe nothing or we provide an immediate replacement.",
+      },
+    ],
+    deliverablesTitle: "Talent Profiles Available for Dedicated Deployment",
+    deliverables: [
+      { title: "Senior Full-Stack Engineers", desc: "React, Next.js, Node.js, TypeScript, and Python developers with 6+ years experience.", icon: "code" },
+      { title: "ERP & Logistics Systems Specialists", desc: "Engineers experienced in enterprise ERP and logistics platform builds for Kuwaiti businesses.", icon: "server" },
+      { title: "Cloud & DevOps Architects", desc: "AWS, Azure, Docker, and Kubernetes specialists maintaining zero-downtime CI/CD.", icon: "cpu" },
+    ],
+    complianceBadge: "Legally Protected IP & NDA",
+    complianceList: [
+      { title: "100% Intellectual Property Assignment", desc: "Every line of code produced is owned solely by your company under strict international IP assignment agreements." },
+      { title: "Comprehensive NDA & Security Controls", desc: "Enforced NDAs, hardware disk encryption, multi-factor authentication, and secure VPN access." },
+    ],
+    localIntegrations: [
+      { title: "Direct Slack & Microsoft Teams Integration", text: "Engineers join your existing team channels seamlessly." },
+      { title: "Jira, GitHub & GitLab Workflow Sync", text: "Commits, pull requests, and code reviews directly into your repos." },
+    ],
+    techStack: ["React", "Next.js", "Node.js", "Golang", "Python", "PostgreSQL", "AWS"],
+    caseStudies: [
+      {
+        slug: "enterprise-hrms",
+        title: "Dedicated Engineering Pod for GCC Venture",
+        client: "GCC HR Tech Venture",
+        outcome: "Scaled engineering capacity from 2 to 7 engineers in 3 weeks, shipping their v2 platform 2 months ahead of schedule.",
+        tags: ["Staff Augmentation", "Next.js", "Node.js", "AWS"],
+      },
+    ],
+    faqs: [
+      {
+        q: "How quickly can a dedicated developer start on our Kuwait project?",
+        a: "We maintain a pre-vetted bench of senior developers ready to start within 3 to 7 business days following technical interviews and environment setup.",
+      },
+      {
+        q: "Can we interview the developers before committing?",
+        a: "Yes. You conduct direct technical and cultural interviews with candidates and make the final hiring decision — nobody is assigned without your sign-off.",
+      },
+      {
+        q: "What happens if a developer is not the right fit?",
+        a: "We offer a 2-week risk-free evaluation. If an engineer doesn't meet your standards, we replace them immediately at no additional cost.",
       },
     ],
   },
