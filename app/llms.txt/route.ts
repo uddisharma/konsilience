@@ -25,12 +25,12 @@ const body = `# Konsilience
 > Konsilience is an AI-first digital engineering and product studio. We combine business strategy, human-centered UI/UX design, cloud architecture, and autonomous AI systems to build scalable software platforms, enterprise SaaS, mobile apps, and LLM observability solutions.
 
 ## Organization & Contact
-- Website: ${c.siteUrl}
+- Website: [${u}](${u})
 - Email: ${c.contact.salesEmail}
 ${phones}
 - Office: ${registeredOfficeLine}
-- Flagship Observability Product: ${c.trasys.name} (${c.trasys.siteUrl})
-- Flagship Voice-AI Product: ${c.aiva.name} (${c.aiva.siteUrl})
+- Flagship Observability Product: [${c.trasys.name}](${c.trasys.siteUrl})
+- Flagship Voice-AI Product: [${c.aiva.name}](${c.aiva.siteUrl})
 
 ---
 
@@ -95,16 +95,16 @@ ${regions}
 ---
 
 ## Key Site Endpoints
-- Homepage: ${u}
-- All Services: ${u}/services
-- AI Solutions: ${u}/ai
-- Digital Marketing: ${u}/digital
-- Portfolio & Case Studies: ${u}/portfolio
-- Careers: ${u}/careers
-- Frequently Asked Questions: ${u}/faq
-- Contact & Free Quote: ${u}/contact
-- XML Sitemap: ${u}/sitemap.xml
-- Robots Policy: ${u}/robots.txt
+- [Homepage](${u})
+- [All Services](${u}/services)
+- [AI Solutions](${u}/ai)
+- [Digital Marketing](${u}/digital)
+- [Portfolio & Case Studies](${u}/portfolio)
+- [Careers](${u}/careers)
+- [Frequently Asked Questions](${u}/faq)
+- [Contact & Free Quote](${u}/contact)
+- [XML Sitemap](${u}/sitemap.xml)
+- [Robots Policy](${u}/robots.txt)
 `;
 
 export function GET(): Response {
