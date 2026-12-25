@@ -1229,6 +1229,14 @@ export const regionalServicesList: RegionalService[] = [
         q: "Do you build bilingual English and Arabic websites?",
         a: "Yes. Bilingual engineering is one of our core competencies. We implement clean i18n architectures with automatic RTL (right-to-left) CSS mirroring and localized typography.",
       },
+      {
+        q: "How much does a website cost in Dubai?",
+        a: "Market-typical ranges for a Dubai web build commonly run from roughly AED 30,000 for a CMS-based site to AED 300,000+ for a custom, headless-architecture web application — these are market-typical figures, not a Konsilience quote. We scope and price each build to your actual requirements before work starts.",
+      },
+      {
+        q: "What support do you offer after the site launches?",
+        a: "We offer post-launch support with monitoring, bug fixes, and incremental improvements, so the site keeps working well after go-live rather than being left as a one-time deliverable.",
+      },
     ],
   },
   {
@@ -1328,6 +1336,14 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "How well do your AI models understand Arabic?",
         a: "We work directly with Arabic-optimized foundation models (including Jais and fine-tuned Falcon/Llama models) and apply specialized tokenization to accurately process both Modern Standard Arabic (MSA) and Gulf Arabic nuances.",
+      },
+      {
+        q: "Who maintains and fine-tunes the AI system after launch?",
+        a: "We offer ongoing support to monitor model performance and refine prompts, retrieval data, and fine-tuning as usage patterns shift, so the system doesn't drift or degrade after go-live.",
+      },
+      {
+        q: "How fast can you move from pilot to production deployment?",
+        a: "Timeline depends on integration complexity and your approval processes. We scope a realistic pilot-to-production timeline with you up front, with clear milestones, rather than quoting a generic figure that doesn't account for your specific systems.",
       },
     ],
   },
@@ -2440,6 +2456,14 @@ export const regionalServicesList: RegionalService[] = [
         q: "Can you integrate Nafath and Mada into our mobile app?",
         a: "Yes. We have direct experience integrating both Nafath for unified national identity verification and Mada (via Moyasar, PayTabs, or Checkout.com) for secure domestic card acquiring.",
       },
+      {
+        q: "How much does it cost to build a mobile app in Saudi Arabia?",
+        a: "Published market guides for KSA mobile app builds commonly range from roughly SAR 90,000 for a focused MVP to SAR 400,000+ for a complex, multi-integration enterprise app — but those are market-typical figures, not a Konsilience quote. We scope and price each build to your actual feature set and give you a transparent SAR estimate before work starts.",
+      },
+      {
+        q: "Can you host our app's backend in Saudi data centers?",
+        a: "Yes. Where data residency applies, we deploy to local Saudi cloud regions (AWS Riyadh, Oracle, STC Cloud) rather than defaulting to a region outside the Kingdom.",
+      },
     ],
     arabic: {
       h1: "شركة تطوير تطبيقات الجوال في المملكة العربية السعودية",
@@ -2555,6 +2579,14 @@ export const regionalServicesList: RegionalService[] = [
         q: "Do you support ZATCA Phase 2 e-invoicing integration?",
         a: "Yes. We engineer compliant ZATCA Phase 2 e-invoicing workflows with cryptographic stamp generation, XML generation, and direct API clearance with the ZATCA portal.",
       },
+      {
+        q: "How much does custom software development cost in Saudi Arabia?",
+        a: "Market-typical ranges for a KSA custom software build commonly run from roughly SAR 150,000 for a focused MVP to SAR 500,000+ for an enterprise platform — these are market-typical figures, not a Konsilience quote. We give you a transparent SAR estimate scoped to your actual requirements before work starts.",
+      },
+      {
+        q: "What ongoing support do you provide after launch?",
+        a: "We offer tiered post-launch support with monitoring, incident response, and continuous improvement, so the platform keeps working and evolving after go-live rather than being handed over and forgotten.",
+      },
     ],
   },
   {
@@ -2630,6 +2662,14 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "How does the contract and billing work for Saudi companies?",
         a: "We bill on a simple monthly invoice in SAR or USD. There are no recruitment fees or hidden charges, and you retain intellectual property ownership.",
+      },
+      {
+        q: "How do you vet developers before they join our project?",
+        a: "Every engineer goes through technical screening (coding assessment, system-design discussion) and a review of relevant project experience before being proposed to a client. You see their profile and can interview them directly before committing.",
+      },
+      {
+        q: "Can we interview developers first, and what if one isn't the right fit?",
+        a: "Yes, you interview and approve every developer before they start working on your project — nobody is assigned without your sign-off. If a fit issue comes up after the engagement begins, raise it with your point of contact and we work through a resolution with you.",
       },
     ],
   },
@@ -2868,6 +2908,14 @@ export const regionalServicesList: RegionalService[] = [
         q: "What ad channels perform best for consumer brands in Dubai?",
         a: "In the UAE, a multi-channel mix of Instagram/Meta, TikTok, and Snapchat paired with high-intent Google Search captures both spontaneous social discovery and active intent.",
       },
+      {
+        q: "How much does a digital marketing retainer cost in Dubai?",
+        a: "Market-typical monthly retainers in Dubai commonly range from roughly AED 10,000 to AED 50,000+ depending on channel mix and ad spend managed — these are market-typical figures, not a Konsilience quote. We scope a retainer to your goals and budget rather than a fixed package.",
+      },
+      {
+        q: "Who owns our ad accounts and data if we switch agencies?",
+        a: "You do. Ad accounts, pixels, and campaign data are set up under your ownership from day one, so you keep full control and portability if you ever change agencies.",
+      },
     ],
   },
   {
@@ -2951,6 +2999,14 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "Do you optimize for Arabic search keywords?",
         a: "Yes. We conduct extensive native Arabic search research to account for regional dialect nuances, Arabic search intent, and dual-language URL structures.",
+      },
+      {
+        q: "How much does SEO cost in Dubai?",
+        a: "Market-typical monthly SEO retainers in Dubai commonly range from roughly AED 5,000 to AED 20,000+ depending on competitiveness and scope — these are market-typical figures, not a Konsilience quote. We scope a plan to your specific keywords and market before quoting.",
+      },
+      {
+        q: "What happens in the first 90 days of an SEO engagement?",
+        a: "The first phase focuses on technical foundations — fixing crawlability, indexation, and on-page issues — and early content/keyword work. Competitive commercial terms and durable first-page rankings typically build over the following months as authority strengthens, not instantly.",
       },
     ],
   },
@@ -3377,6 +3433,14 @@ export const regionalServicesList: RegionalService[] = [
       {
         q: "Do you write native Saudi Arabic copy?",
         a: "Yes. Our linguists and copywriters produce culturally resonant Saudi Arabic that reflects local idioms and consumer preferences.",
+      },
+      {
+        q: "How much does a digital marketing retainer cost in Saudi Arabia?",
+        a: "Market-typical monthly retainers in Saudi Arabia commonly range from roughly SAR 10,000 to SAR 50,000+ depending on channel mix and ad spend managed — these are market-typical figures, not a Konsilience quote. We scope a retainer to your goals and budget rather than a fixed package.",
+      },
+      {
+        q: "Who owns our ad accounts and data if we switch agencies?",
+        a: "You do. Ad accounts, pixels, and campaign data are set up under your ownership from day one, so you keep full control and portability if you ever change agencies.",
       },
     ],
   },
