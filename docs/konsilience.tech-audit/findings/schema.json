@@ -1,0 +1,83 @@
+{
+  "category": "schema",
+  "site": "https://www.konsilience.tech",
+  "summary": "JSON-LD only, no deprecated types found. Address/phone/email consistent across all sampled pages and match visible content. FAQPage markup valid and price claims match on-page text verbatim, but Google retired FAQ rich results (May 7, 2026), so existing FAQPage blocks are downgraded to Info priority. Two sameAs links (Clutch, GoodFirms) returned HTTP 403 to automated fetch and need manual confirmation.",
+  "pages_checked": [
+    "https://www.konsilience.tech/",
+    "https://www.konsilience.tech/ae/mobile-app-development-company-dubai",
+    "https://www.konsilience.tech/ae/mobile-app-development-company-dubai/ar",
+    "https://www.konsilience.tech/qa/software-development-company-qatar",
+    "https://www.konsilience.tech/contact"
+  ],
+  "findings": [
+    {
+      "id": "schema-01",
+      "severity": "pass",
+      "title": "Address consistency across all sampled pages",
+      "detail": "PostalAddress (1034/25, Ground Floor, Bhatnagar Colony, Jind, Haryana, 126102, IN) is byte-identical in Organization, ProfessionalService, and /contact's LocalBusiness on every sampled page.",
+      "urls": [
+        "https://www.konsilience.tech/",
+        "https://www.konsilience.tech/ae/mobile-app-development-company-dubai",
+        "https://www.konsilience.tech/ae/mobile-app-development-company-dubai/ar",
+        "https://www.konsilience.tech/qa/software-development-company-qatar",
+        "https://www.konsilience.tech/contact"
+      ]
+    },
+    {
+      "id": "schema-02",
+      "severity": "pass",
+      "title": "Phone/email in schema match visible contact details",
+      "detail": "+91 82838 81336, +1 509 253 1672, sales@konsilience.tech in ContactPoint/LocalBusiness all match /contact page's rendered text.",
+      "urls": ["https://www.konsilience.tech/contact"]
+    },
+    {
+      "id": "schema-03",
+      "severity": "pass",
+      "title": "FAQPage price claims match on-page text verbatim (EN and AR)",
+      "detail": "35,000-95,000 AED ($9,500-$26,000 USD) mobile app cost range and the 90,000-250,000 AED local-agency comparison appear identically in the FAQPage JSON-LD and the rendered page text, in both the English and Arabic versions.",
+      "urls": [
+        "https://www.konsilience.tech/ae/mobile-app-development-company-dubai",
+        "https://www.konsilience.tech/ae/mobile-app-development-company-dubai/ar"
+      ]
+    },
+    {
+      "id": "schema-04",
+      "severity": "info",
+      "title": "FAQPage markup is now Info priority only (Google retired FAQ rich results)",
+      "detail": "Google retired FAQ rich results for all sites on 2026-05-07. Existing FAQPage blocks on these pages are syntactically valid and factually accurate but carry no confirmed Google SERP benefit anymore; any AI/GEO surfacing benefit is unconfirmed. Recommend no further investment in FAQPage specifically for SERP purposes; keep the FAQ copy for users/AI.",
+      "urls": [
+        "https://www.konsilience.tech/ae/mobile-app-development-company-dubai",
+        "https://www.konsilience.tech/ae/mobile-app-development-company-dubai/ar",
+        "https://www.konsilience.tech/qa/software-development-company-qatar"
+      ]
+    },
+    {
+      "id": "schema-05",
+      "severity": "warning",
+      "title": "sameAs: Clutch and GoodFirms profile URLs returned HTTP 403 to automated fetch",
+      "detail": "clutch.co/profile/konsilience and goodfirms.co/company/konsilience-private-limited returned 403, consistent with normal bot-protection, not proof of a broken link. Manual click-check recommended before relying on this result. LinkedIn, Instagram, YouTube, and GitHub sameAs links all returned 200. github.com/trasys sameAs is confirmed correct per prior verification.",
+      "urls": ["https://www.konsilience.tech/"]
+    },
+    {
+      "id": "schema-06",
+      "severity": "info",
+      "title": "foundingDate value needs confirmation",
+      "detail": "Organization.foundingDate is \"2026\" (valid ISO 8601 year format); confirm this is the correct incorporation year before treating it as final.",
+      "urls": ["https://www.konsilience.tech/"]
+    },
+    {
+      "id": "schema-07",
+      "severity": "info",
+      "title": "No Review/AggregateRating present; none recommended",
+      "detail": "No rating/review data exists anywhere in the sampled crawl, so none is proposed (verified-facts gate). No jurisdiction restriction applies to Konsilience's India address, but this is moot since there is no rating data to evaluate.",
+      "urls": []
+    }
+  ],
+  "unconfirmed_facts": [
+    "Organization.foundingDate value (2026) — confirm correct incorporation year",
+    "sameAs Clutch profile URL liveness (automated fetch got HTTP 403)",
+    "sameAs GoodFirms profile URL liveness (automated fetch got HTTP 403)",
+    "AIVA (SoftwareApplication) pricing/Offer — no figure found in crawl to add as Offer markup"
+  ],
+  "fix_files": []
+}

@@ -7,6 +7,16 @@ import { PhoneArt } from "../ui/Artwork";
 import Icon from "../ui/Icon";
 import { LineReveal } from "../ui/Reveal";
 
+// White initials on a light accent (amber, lime) fall below 3:1, so those accents get dark ink instead.
+function accentInk(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return 1.05 / (lum + 0.05) >= 3 ? "#fff" : "#111";
+}
+
 export default function CaseStudies() {
   const track = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLDivElement>(null);
@@ -62,7 +72,7 @@ export default function CaseStudies() {
 
   return (
     <section id="work" className="sec overflow-hidden bg-black pb-0">
-      <LineReveal className="h2 wrap-sm text-center" lines={["Innovation, Engineered by Us"]} />
+      <LineReveal className="h2 wrap-sm text-center" lines={["Products we designed and built"]} />
 
       {/* client pills */}
       <div className="wrap mt-12 flex items-center gap-3">
@@ -125,12 +135,12 @@ export default function CaseStudies() {
               >
                 <div className="flex flex-col gap-6">
                   <div className="flex items-center gap-4">
-                    <span className="grid size-14 place-items-center rounded-full text-xl font-extrabold text-white" style={{ backgroundColor: c.accent }}>
+                    <span className="grid size-14 place-items-center rounded-full text-xl font-extrabold" style={{ backgroundColor: c.accent, color: accentInk(c.accent) }}>
                       {c.client[0]}
                     </span>
                     <span>
                       <span className="subtitle block leading-tight">{c.client}</span>
-                      <span className={`text-xs font-semibold ${c.dark ? "text-white/70" : "text-black/55"}`}>{c.live ? "Our product" : `${c.style}-style`} · {c.industry}</span>
+                      <span className={`text-xs font-semibold ${c.dark ? "text-white/70" : "text-black/65"}`}>{c.live ? "Our product" : `${c.style}-style`} · {c.industry}</span>
                     </span>
                   </div>
                   <p className={`fs-para font-medium ${c.dark ? "text-white/80" : "text-black/70"}`}>{c.text}</p>
@@ -147,7 +157,7 @@ export default function CaseStudies() {
                   <div className="absolute inset-x-6 bottom-0 h-3/4 rounded-t-[2rem]" style={{ background: c.dark ? "rgba(255,255,255,.06)" : "rgba(0,0,0,.05)" }} />
                   <PhoneArt slug={c.slug} accent={c.accent} dark={c.dark} className="relative w-[78%]" />
                 </div>
-                <span className={`absolute top-7 right-7 grid size-10 place-items-center rounded-full transition-all duration-500 group-hover:rotate-45 ${c.dark ? "bg-white text-black" : "bg-black text-white"}`}>
+                <span className={`absolute top-7 right-7 grid size-10 place-items-center rounded-full transition-[transform,background-color,color] duration-300 group-hover:rotate-45 ${c.dark ? "bg-white text-black" : "bg-black text-white"}`}>
                   <Icon name="upRight" className="size-4" strokeWidth={2} />
                 </span>
               </Link>

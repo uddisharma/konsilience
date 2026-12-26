@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ridora card images</title>
+<!-- The six feature-card images of /ride-hailing (1600×900). Each is one moment of the film (index.html), with the same colours, type and shapes. See ../render.mjs. -->
+<script type="importmap">{"imports":{"@mapbox/vector-tile":"https://unpkg.com/@mapbox/vector-tile@2.0.4/index.js","@mapbox/point-geometry":"https://unpkg.com/@mapbox/point-geometry@1.1.0/index.js","pbf":"https://unpkg.com/pbf@4.0.1/index.js"}}</script>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { width: 1600px; height: 900px; position: relative; }
+  #ui { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  h2 { font-size: 112px; font-weight: 700; letter-spacing: -.055em; line-height: 1; }
+  .num { font-weight: 700; letter-spacing: -.055em; line-height: 1; }
+  .card { background: #fff; border-radius: 76px; }
+  .drivers { display: flex; gap: 130px; margin-top: 74px; text-align: center; }
+  .drivers .face { width: 230px; height: 230px; margin: 0 auto 38px; font-size: 92px; font-weight: 700; background: #dfe9ff; color: var(--blue); }
+  .drivers .on .face { box-shadow: 0 0 0 12px #f3f5f9, 0 0 0 25px var(--blue); }
+  .drivers .num { font-size: 92px; } .drivers p { font-size: 46px; margin-top: 14px; } .drivers .soft { font-size: 42px; margin-top: 2px; } .off { opacity: .4; }
+  .ride { width: 1080px; height: 184px; padding: 0 44px 0 24px; border-radius: 44px; display: flex; align-items: center; font-size: 54px; line-height: 1.15; }
+  .ride.on { box-shadow: inset 0 0 0 7px var(--ink); } .ride img { width: 226px; margin-right: 34px; } .ride b { margin-left: auto; font-size: 60px; font-weight: 700; } .ride small { display: block; font-size: 38px; font-weight: 500; color: var(--soft); }
+  .digits { display: flex; gap: 32px; margin: 64px 0 48px; } .digits span { width: 210px; height: 240px; border-radius: 42px; background: #fff; display: grid; place-items: center; font-size: 148px; font-weight: 700; letter-spacing: -.05em; }
+  .go { width: 936px; height: 156px; border-radius: 44px; background: var(--blue); color: #fff; font-size: 58px; display: grid; place-items: center; }
+  .say { font-size: 58px; height: 164px; line-height: 158px; padding: 0 58px; border-radius: 58px; background: #fff; } .say.me { background: var(--blue); color: #fff; margin: 70px 0 36px auto; }
+  .tile { width: 88px; height: 88px; border-radius: 25px; background: var(--blue); display: grid; place-items: center; }
+</style>
+</head>
+<body>
+<div id="ui"></div><div class="credit" id="by" style="right:26px;bottom:18px;background:none"></div>
+<script src="routes.js"></script>
+<script type="module">
+import { Path, drawMap, loadMap } from "./map.js";
+import { FARES, image } from "./screens.js";
+const PALE = "#f3f5f9", BLUE = "#1a69fd", NAVY = "#0a1634", trip = new Path(ROUTES.trip), on = 0.6 * trip.length;
+const driver = (name, score, word, cls = "") => `<div class="${cls}"><div class="face">${name[0]}</div><div class="num">${score}</div><p>${name}</p><div class="soft">${word}</div></div>`;
+const CARDS = {
+  "driver-matching": { bg: PALE, html: `<h2>Best driver first</h2><div class="drivers">${driver("Maya", 96, "Passed", "off")}${driver("Omar", 92, "Accepted", "on")}${driver("Daniel", 78, "0.8 mi")}</div>` },
+  "upfront-fares": { bg: BLUE, by: "Car model: Eric Chadwick, DGG, CC BY 4.0", html: `<div class="card" style="padding:28px;border-radius:68px">${FARES.map(([n, d, f, car], i) => `<div class="ride ${i === 1 ? "on" : ""}"><img src="cars/${car}.png"><span>${n}<small>${d}</small></span><b>${f}</b></div>`).join("")}</div>` },
+  "live-trip-tracking": { bg: BLUE, html: `<div class="card" style="width:1420px;height:740px;padding:40px;display:flex">
+    <div style="flex:1;padding:26px 0 26px 34px;display:flex;flex-direction:column"><span style="display:flex;align-items:center;gap:26px;font-size:56px;font-weight:700"><span class="tile"><svg width="54" height="54" viewBox="0 0 24 24"><path fill="#fff" d="M12 1.800c-4.600 0-8.200 3.500-8.200 8 0 5.700 8.200 12.400 8.200 12.400s8.200-6.700 8.200-12.400c0-4.500-3.600-8-8.200-8z"/><circle cx="12" cy="9.800" r="3.300" fill="#1a69fd"/></svg></span>Ridora</span>
+    <div class="num" style="font-size:196px;letter-spacing:-.07em;margin:auto 0 0 -8px">4 min</div><div class="soft" style="font-size:54px;margin-top:26px">to Grand Central</div></div>
+    <div style="position:relative;width:700px;height:660px;border-radius:44px;overflow:hidden"><canvas id="map" width="700" height="660"></canvas><span class="credit" style="right:18px;bottom:14px">© OpenStreetMap contributors</span></div></div>`,
+    draw: () => { const m = drawMap(document.getElementById("map").getContext("2d"), 700, 660, map, { c: trip.point(on), k: 1.3, at: [350, 350] }); m.route(trip, on, trip.length, BLUE, 20); m.car(top, trip.point(on), trip.angle(on), 190); } },
+  "pickup-pin": { bg: NAVY, html: `<h2 style="color:#fff">No PIN, no trip</h2><div class="digits">${[..."4821"].map((d) => `<span>${d}</span>`).join("")}</div><div class="go">Start trip</div>` },
+  "in-ride-chat": { bg: PALE, html: `<h2>Agree the spot</h2><div style="width:1240px"><div class="say me">I’m outside the bookshop</div><div style="display:flex;align-items:center;gap:32px"><span class="face" style="width:148px;height:148px;margin:0;font-size:60px;font-weight:700;background:#dfe9ff;color:var(--blue)">O</span><div class="say">Got it. Pulling up on your side</div></div></div>` },
+  "wallet-and-payouts": { bg: BLUE, html: `<div class="card" style="width:1080px;padding:58px;text-align:center"><svg width="132" height="132" viewBox="0 0 150 150" style="display:block;margin:0 auto 34px"><circle cx="75" cy="75" r="75" fill="#1a69fd"/><path d="M45 77l21 21 40-44" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="num" style="font-size:220px;letter-spacing:-.07em">$18.40</div><div class="soft" style="font-size:54px;margin:20px 0 46px">Paid from wallet</div><div class="row" style="height:148px;padding:0 48px;border-radius:40px;background:${PALE};font-size:50px"><span>Driver payout</span><span style="color:${BLUE};font-weight:700">Sent to bank</span></div></div>` },
+};
+let map, top;
+window.VIDEO = { cards: Object.keys(CARDS), folder: "images/ride-hailing/cards", fonts: ['500 40px "Plus Jakarta Sans"', '600 40px "Plus Jakarta Sans"', '700 40px "Plus Jakarta Sans"'], ready: Promise.all([loadMap(), image("cars/top.png")]).then(([m, i]) => { map = m; top = i; }) };
+window.seek = async (id) => {
+  const c = CARDS[id], by = document.getElementById("by"); document.body.style.background = c.bg;
+  document.getElementById("ui").innerHTML = c.html; by.textContent = c.by ?? ""; by.style.color = "rgba(255,255,255,.85)";
+  await Promise.all([...document.images].map((i) => i.decode())); c.draw?.();
+};
+if (!location.hash.includes("render")) window.VIDEO.ready.then(() => window.seek(new URLSearchParams(location.search).get("id") ?? "driver-matching"));
+</script>
+</body>
+</html>

@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import BackToTop from "@/components/BackToTop";
+import MotionToggle from "@/components/MotionToggle";
 import ConversionWidgets from "@/components/ConversionWidgets";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -129,6 +130,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <>
               <Footer />
               <BackToTop />
+              <MotionToggle />
               <ConversionWidgets />
             </>
           }

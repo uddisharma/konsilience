@@ -84,12 +84,12 @@ function DetailGroups({ groups }: { readonly groups: readonly (readonly [string,
   return groups.map(([heading, items]) =>
     items.length ? (
       <div key={heading} className="mb-14 last:mb-0">
-        <h3 className="text-xs uppercase tracking-widest text-primary font-mono font-semibold mb-6">{heading}</h3>
+        <h3 className="text-sm text-white/60 font-mono mb-6">{heading}</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
           {items.map((item, idx) => (
             <Reveal key={item.title} delay={idx * 50}>
               <div className="p-7 rounded-2xl border border-line bg-surface/40 h-full">
-                <h4 className="text-base font-bold text-white mb-2">{item.title}</h4>
+                <h4 className="text-base font-semibold text-white mb-2">{item.title}</h4>
                 <p className="text-sm text-white/65 leading-relaxed">{item.text}</p>
               </div>
             </Reveal>
@@ -121,23 +121,21 @@ export default async function CountryHubPage({ params }: PageProps) {
       <JsonLd data={schemas} />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28 border-b border-line bg-gradient-to-b from-primary/5 via-black to-black">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(17,99,251,0.15),rgba(255,255,255,0))]" />
+      <section className="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-28 border-b border-line bg-black">
 
         <Container className="relative">
           <div className="max-w-4xl mx-auto text-center">
             {/* Country Flag & Eyebrow */}
             <Reveal variant="fade">
-              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs md:text-sm font-medium tracking-wide mb-8">
+              <div className="inline-flex items-center gap-2.5 text-sm text-white/70 mb-8">
                 <span className="text-xl">{hub.flag}</span>
-                <span>{hub.name} Regional Technology Hub</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                <span>{hub.name} regional technology hub</span>
                 <span className="text-white/60 font-mono">{hub.primaryCity}</span>
               </div>
             </Reveal>
 
             {/* Headline — movement-only entrance (no opacity gate) so the LCP text paints immediately */}
-            <h1 className="anim-hero-text text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.15]">
+            <h1 className="anim-hero-text text-3xl sm:text-4xl md:text-6xl font-semibold tracking-tight text-white mb-6 leading-[1.15]">
               {hub.heroHeadline}
             </h1>
 
@@ -148,7 +146,7 @@ export default async function CountryHubPage({ params }: PageProps) {
 
             {/* Byline: written/maintained-by + last-updated, for human trust and AI-citation signals */}
             <p className="anim-hero-text text-xs text-white/45 mb-10" style={{ animationDelay: "100ms" }}>
-              Written by the {brand.name} Engineering Team · Last updated {CONTENT_UPDATED}
+              Written by the {brand.name} Engineering team · Last updated {CONTENT_UPDATED}
             </p>
 
             {/* CTA */}
@@ -156,42 +154,42 @@ export default async function CountryHubPage({ params }: PageProps) {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
                 <Link
                   href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base shadow-lg shadow-primary/25 hover:bg-primary/90 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base hover:bg-primary/90 active:scale-[0.98] transition-colors"
                 >
-                  <span>Book a Consultation for {hub.name}</span>
+                  <span>Book a consultation for {hub.name}</span>
                   <Icon name="arrow" className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/locations"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 bg-white/5 text-white/80 font-medium text-base hover:bg-white/10 hover:text-white transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 bg-white/5 text-white/80 font-medium text-base hover:bg-white/10 hover:text-white transition-colors"
                 >
-                  <span>View All Global Locations</span>
+                  <span>View all global locations</span>
                 </Link>
               </div>
             </Reveal>
 
             {/* Hub Highlights Bar */}
             <Reveal delay={240}>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 rounded-2xl border border-line bg-surface/50 backdrop-blur-md text-left">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 rounded-2xl border border-line bg-surface/50 text-left">
                 <div className="p-3">
-                  <div className="text-xs font-mono uppercase tracking-wider text-primary mb-1">
-                    Timezone Alignment
+                  <div className="text-sm font-mono text-white/60 mb-1">
+                    Timezone alignment
                   </div>
                   <div className="text-sm font-semibold text-white">
                     {hub.timezoneNote}
                   </div>
                 </div>
                 <div className="p-3 border-t md:border-t-0 md:border-l border-line">
-                  <div className="text-xs font-mono uppercase tracking-wider text-primary mb-1">
-                    Offshore Economics
+                  <div className="text-sm font-mono text-white/60 mb-1">
+                    Offshore economics
                   </div>
                   <div className="text-sm font-semibold text-white">
                     {hub.costAdvantage}
                   </div>
                 </div>
                 <div className="p-3 border-t md:border-t-0 md:border-l border-line">
-                  <div className="text-xs font-mono uppercase tracking-wider text-primary mb-1">
-                    Regulatory Rigor
+                  <div className="text-sm font-mono text-white/60 mb-1">
+                    Compliance
                   </div>
                   <div className="text-sm font-semibold text-white">
                     {hub.complianceNote}
@@ -207,14 +205,14 @@ export default async function CountryHubPage({ params }: PageProps) {
       <Section className="border-b border-line bg-black">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs uppercase tracking-widest text-primary font-mono font-semibold">
-              Tailored Regional Offerings
+            <span className="text-sm text-white/60 font-mono">
+              Services for your region
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">
-              Engineering Services Available in {hub.name}
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mt-2">
+              Engineering services available in {hub.name}
             </h2>
             <p className="text-sm md:text-base text-white/60 mt-3">
-              Select a specialized engineering capability to view dedicated rates, local compliance standards, and deliverables.
+              Pick a service to see its rates, local compliance standards, and deliverables.
             </p>
           </div>
 
@@ -225,7 +223,7 @@ export default async function CountryHubPage({ params }: PageProps) {
                   {svc.arabic && (
                     <Link
                       href={`/${svc.countryCode}/${svc.serviceSlug}/ar`}
-                      className="absolute top-4 right-4 z-10 inline-flex items-center gap-1 rounded-full border-2 border-primary bg-primary px-3 py-1 text-xs font-bold text-white shadow-lg hover:bg-primary/80"
+                      className="absolute top-4 right-4 z-10 inline-flex items-center gap-1 rounded-full border-2 border-primary bg-primary px-3 py-1 text-xs font-semibold text-white shadow-lg hover:bg-primary/80"
                       title="اقرأ هذه الصفحة بالعربية"
                     >
                       <Icon name="globe" className="size-3" />
@@ -234,13 +232,13 @@ export default async function CountryHubPage({ params }: PageProps) {
                   )}
                   <Link
                     href={`/${svc.countryCode}/${svc.serviceSlug}`}
-                    className="p-8 rounded-2xl border border-line bg-surface/30 hover:border-primary/50 hover:bg-surface/70 transition-all group flex flex-col justify-between h-full"
+                    className="p-8 rounded-2xl border border-line bg-surface/30 hover:border-primary/50 hover:bg-surface/70 transition-colors group flex flex-col justify-between h-full"
                   >
                     <div>
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/5 border border-line text-xs font-mono text-primary mb-5">
                         <span>{svc.serviceType.toUpperCase()}</span>
                       </div>
-                    <h3 className="text-xl font-bold text-white group-hover:text-primary transition-colors mb-3">
+                    <h3 className="text-xl font-semibold text-white group-hover:text-primary transition-colors mb-3">
                       {svc.h1}
                     </h3>
                     <p className="text-sm text-white/60 leading-relaxed mb-6">
@@ -250,14 +248,14 @@ export default async function CountryHubPage({ params }: PageProps) {
 
                   <div>
                     <div className="p-4 rounded-xl bg-black/40 border border-line mb-6 flex items-center justify-between text-xs">
-                      <span className="text-white/50">Offshore Rate:</span>
-                      <span className="text-white font-bold font-mono">
+                      <span className="text-white/50">Offshore rate:</span>
+                      <span className="text-white font-semibold font-mono">
                         {svc.rateComparison.konsilienceRate}
                       </span>
                     </div>
 
                     <div className="flex items-center justify-between pt-4 border-t border-line text-sm font-semibold text-primary group-hover:text-white transition-colors">
-                      <span>View Full Service Details</span>
+                      <span>View full service details</span>
                       <Icon name="arrow" className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>
@@ -273,11 +271,11 @@ export default async function CountryHubPage({ params }: PageProps) {
       <Section className="border-b border-line bg-surface/10">
         <Container>
           <div className="max-w-3xl mx-auto mb-14 text-center">
-            <span className="text-xs uppercase tracking-widest text-primary font-mono font-semibold">
-              Deep Regional Fluency
+            <span className="text-sm text-white/60 font-mono">
+              Local knowledge
             </span>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">
-              Why Global Enterprises Choose Konsilience for {hub.name}
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mt-2">
+              Why global enterprises choose Konsilience for {hub.name}
             </h2>
           </div>
 
@@ -285,10 +283,10 @@ export default async function CountryHubPage({ params }: PageProps) {
             {hub.regionalHighlights.map((item, idx) => (
               <Reveal key={item.title} delay={idx * 60}>
                 <div className="p-8 rounded-2xl border border-line bg-surface/40 hover:border-primary/40 transition-colors h-full">
-                  <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-bold text-sm mb-5">
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary font-semibold text-sm mb-5">
                     <Icon name="check" className="w-5 h-5" />
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2">
+                  <h3 className="text-lg font-semibold text-white mb-2">
                     {item.title}
                   </h3>
                   <p className="text-sm text-white/65 leading-relaxed">
@@ -306,7 +304,7 @@ export default async function CountryHubPage({ params }: PageProps) {
         <Section className="border-b border-line bg-black">
           <Container>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-6">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-6">
                 {hub.regionalContext.title}
               </h2>
               <div className="space-y-4 text-sm md:text-base text-white/70 leading-relaxed">
@@ -324,7 +322,7 @@ export default async function CountryHubPage({ params }: PageProps) {
         <Section className="border-b border-line bg-black">
           <Container>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-8">Frequently asked questions</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-8">Frequently asked questions</h2>
               <FaqList items={hub.faqs} />
             </div>
           </Container>
@@ -336,7 +334,7 @@ export default async function CountryHubPage({ params }: PageProps) {
         <Section className="border-b border-line bg-black">
           <Container>
             <div className="max-w-3xl mx-auto mb-14">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">{loc.whyOutsourceTitle}</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white">{loc.whyOutsourceTitle}</h2>
               <p className="mt-5 text-base text-white/70 leading-relaxed">{loc.whyOutsourceText}</p>
             </div>
             <DetailGroups
@@ -355,8 +353,8 @@ export default async function CountryHubPage({ params }: PageProps) {
         <Section className="border-b border-line bg-black">
           <Container>
             <div className="max-w-3xl mx-auto mb-14">
-              <span className="text-xs uppercase tracking-widest text-primary font-mono font-semibold">Dubai</span>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mt-2">{dubai.whyOutsourceTitle}</h2>
+              <span className="text-sm text-white/60 font-mono">Dubai</span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mt-2">{dubai.whyOutsourceTitle}</h2>
               <p className="mt-5 text-base text-white/70 leading-relaxed">{dubai.whyOutsourceText}</p>
             </div>
             <DetailGroups
@@ -375,7 +373,7 @@ export default async function CountryHubPage({ params }: PageProps) {
         <Section className="border-b border-line bg-black">
           <Container>
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-8">Frequently asked questions</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-8">Frequently asked questions</h2>
               <FaqList items={faqs} />
             </div>
           </Container>
@@ -383,14 +381,14 @@ export default async function CountryHubPage({ params }: PageProps) {
       )}
 
       {/* Bottom Conversion CTA */}
-      <Section className="relative overflow-hidden bg-gradient-to-t from-primary/15 via-surface/40 to-black py-20 md:py-28 text-center">
+      <Section className="relative overflow-hidden border-t border-line bg-surface/40 py-20 md:py-28 text-center">
         <Container className="relative">
           <div className="max-w-3xl mx-auto">
-            <span className="inline-block px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-mono font-semibold tracking-wide mb-6">
-              Accelerate Delivery
+            <span className="inline-block font-mono text-sm text-white/60 mb-6">
+              Accelerate delivery
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-6 leading-tight">
-              Ready to Build for {hub.name}?
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight mb-6 leading-tight">
+              Ready to build for {hub.name}?
             </h2>
             <p className="text-base md:text-lg text-white/70 max-w-xl mx-auto mb-10 leading-relaxed">
               Book a confidential discovery session with our senior solutions team for your {hub.name} project, covering {hub.primaryCity} delivery, local compliance and timezone overlap. You get a detailed architectural roadmap within 48 hours.
@@ -398,16 +396,16 @@ export default async function CountryHubPage({ params }: PageProps) {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-base hover:bg-primary/90 transition-colors"
               >
-                <span>Schedule Discovery Call</span>
+                <span>Schedule discovery call</span>
                 <Icon name="arrow" className="w-4 h-4" />
               </Link>
               <Link
                 href="/locations"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/20 bg-white/5 text-white/80 font-medium text-base hover:bg-white/10 transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/20 bg-white/5 text-white/80 font-medium text-base hover:bg-white/10 transition-colors"
               >
-                <span>Browse All Locations</span>
+                <span>Browse all locations</span>
               </Link>
             </div>
           </div>

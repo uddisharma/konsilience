@@ -17,7 +17,7 @@ export default function Stats() {
                 <span className="font-condensed text-6xl leading-none font-medium text-white">
                   <Counter value={s.value} suffix={s.suffix} />
                 </span>
-                <p className="fs-base leading-tight font-semibold text-white uppercase">
+                <p className="fs-base leading-tight font-medium text-white">
                   {s.label[0]}
                   <br />
                   {s.label[1]}

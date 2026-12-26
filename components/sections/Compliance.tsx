@@ -37,7 +37,7 @@ export default function Compliance() {
               <LineReveal className="h2" lines={["Compliance-aware", "engineering"]} />
               <Reveal delay={250}>
                 <p className="fs-base max-w-md font-medium text-white/85">
-                  We design systems to meet the requirements your auditors check &mdash; the GDPR, HIPAA, SOC 2 and ISO 27001 <Link href="/compliance" className="underline underline-offset-4">controls</Link> below.
+                  We design systems to meet the requirements your auditors check: the GDPR, HIPAA, SOC 2 and ISO 27001 <Link href="/compliance" className="underline underline-offset-4">controls</Link> below.
                   We don&rsquo;t hold these certifications ourselves; we build to them.
                 </p>
               </Reveal>
@@ -64,7 +64,7 @@ export default function Compliance() {
                   </span>
                   <Icon name="chevron" className={`size-5 shrink-0 transition-transform duration-500 ${open ? "rotate-180" : ""}`} />
                 </button>
-                <div className={`grid transition-all duration-700 ease-[cubic-bezier(.19,1,.22,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                <div className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.19,1,.22,1)] ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <div className="overflow-hidden">
                     <div className="grid gap-3 pb-8 sm:grid-cols-2">
                       {c.items.map((it, k) => (

@@ -20,10 +20,10 @@ export type IndustryDetailData = {
 export const industryData: Record<string, IndustryDetailData> = {
   healthcare: {
     challenges: [
-      { title: "HIPAA & Data Privacy", text: "Strict regulatory requirements mandating end-to-end PHI encryption, audit logging, and signed BAAs." },
-      { title: "EHR / EMR Fragmentation", text: "Legacy clinical systems operating on incompatible data silos without native FHIR or HL7 interfaces." },
-      { title: "Provider Workflow Burden", text: "Clinicians spending excessive time on repetitive charting rather than direct patient consultation." },
-      { title: "Patient Engagement Friction", text: "Complex portals and low telehealth adoption due to unintuitive mobile interfaces." },
+      { title: "HIPAA & data privacy", text: "Strict regulatory requirements mandating end-to-end PHI encryption, audit logging, and signed BAAs." },
+      { title: "EHR / EMR fragmentation", text: "Legacy clinical systems operating on incompatible data silos without native FHIR or HL7 interfaces." },
+      { title: "Provider workflow burden", text: "Clinicians spending excessive time on repetitive charting rather than direct patient consultation." },
+      { title: "Patient engagement friction", text: "Complex portals and low telehealth adoption due to unintuitive mobile interfaces." },
     ],
     faqs: [
       {
@@ -46,10 +46,10 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   finance: {
     challenges: [
-      { title: "Stringent Compliance Mandates", text: "Navigating strict regulatory landscapes including PCI-DSS Level 1, SOC 2, KYC/AML, and GLBA." },
-      { title: "Real-Time Fraud & Abuse", text: "Sophisticated credential stuffing, synthetic identity theft, and account takeover attacks." },
-      { title: "Legacy Core Banking Anchors", text: "Outdated mainframe cores that struggle to support sub-second mobile payment rails." },
-      { title: "Consumer Expectation of Immediacy", text: "Demands for instant peer-to-peer transfers, biometric logins, and intuitive portfolio analytics." },
+      { title: "Compliance mandates", text: "Strict rules to meet, including PCI-DSS Level 1, SOC 2, KYC/AML, and GLBA." },
+      { title: "Real-time fraud & abuse", text: "Credential stuffing, synthetic identity theft, and account takeover attacks." },
+      { title: "Legacy core banking anchors", text: "Outdated mainframe cores that struggle to support sub-second mobile payment rails." },
+      { title: "Consumer expectation of immediacy", text: "Demands for instant peer-to-peer transfers, biometric logins, and intuitive portfolio analytics." },
     ],
     faqs: [
       {
@@ -58,7 +58,7 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "How do you prevent transaction fraud in real-time banking apps?",
-        a: "We integrate sub-second fraud detection pipelines analyzing device fingerprints, IP velocity, behavioral biometrics, and machine learning risk scoring before authorizing withdrawals.",
+        a: "We integrate sub-second fraud detection pipelines that check device fingerprints, IP velocity, behavioral biometrics, and machine learning risk scores before a withdrawal is authorized.",
       },
       {
         q: "Can you connect with Open Banking APIs and Core Banking engines?",
@@ -72,19 +72,19 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   "retail-and-ecommerce": {
     challenges: [
-      { title: "Inventory Desynchronization", text: "Discrepancies between physical warehouse stock, store shelves, and online checkout systems leading to overselling." },
-      { title: "Peak Traffic Flash Spikes", text: "Black Friday and promotional traffic surges crashing checkout funnels and database connections." },
-      { title: "Rising Customer Acquisition Costs", text: "Difficulty in retaining shoppers without hyper-personalized recommendations and frictionless loyalty rewards." },
-      { title: "Headless Architecture Complexity", text: "Integrating disparate CMS, PIM, ERP, and payment systems into one cohesive customer experience." },
+      { title: "Inventory desynchronization", text: "Discrepancies between physical warehouse stock, store shelves, and online checkout systems leading to overselling." },
+      { title: "Peak traffic flash spikes", text: "Black Friday and promotional traffic surges crashing checkout funnels and database connections." },
+      { title: "Rising customer acquisition costs", text: "Difficulty in retaining shoppers without personalized recommendations and loyalty rewards that are easy to redeem." },
+      { title: "Headless architecture complexity", text: "Integrating disparate CMS, PIM, ERP, and payment systems into one cohesive customer experience." },
     ],
     faqs: [
       {
         q: "Why should we migrate to a Headless Commerce architecture?",
-        a: "Headless commerce decouples your frontend customer experience from backend commerce engines (Shopify Plus, commercetools). This unlocks sub-second page loads, limitless design flexibility, and unified checkout across web, mobile, and in-store kiosks.",
+        a: "Headless commerce decouples your frontend customer experience from backend commerce engines (Shopify Plus, commercetools). That allows sub-second page loads, a design that no theme restricts, and one checkout across web, mobile, and in-store kiosks.",
       },
       {
         q: "How do you handle flash sales and Black Friday traffic spikes?",
-        a: "We utilize serverless edge computing, static asset pre-rendering, distributed Redis caching, and asynchronous queue workers for order placement to absorb massive traffic surges without degradation.",
+        a: "We use serverless edge computing, static asset pre-rendering, distributed Redis caching, and asynchronous queue workers for order placement to absorb traffic surges without slowing down.",
       },
       {
         q: "Can you synchronize inventory in real time across multiple warehouses?",
@@ -92,7 +92,7 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "How do personalized AI recommendation engines work on your platforms?",
-        a: "We train collaborative filtering and vector-based embedding models on browsing and order histories, displaying contextual cross-sells and personalized bundles that increase Average Order Value (AOV).",
+        a: "We train collaborative filtering and vector-based embedding models on browsing and order histories. Shoppers then see cross-sells and bundles that match their history, which raises Average Order Value (AOV).",
       },
     ],
   },
@@ -114,10 +114,10 @@ export const industryData: Record<string, IndustryDetailData> = {
       "on-demand",
     ],
     challenges: [
-      { title: "Unoptimized Fleet Routing", text: "Excessive fuel waste and driver overtime caused by static routes that ignore real-time traffic and delivery windows." },
-      { title: "Blind Spots in Freight Visibility", text: "Shippers and end customers left without real-time GPS tracking or proactive delay notifications." },
-      { title: "Paper-Heavy Warehouse Operations", text: "Manual pen-and-paper pick-and-pack workflows creating high picking error rates and sluggish order turnaround." },
-      { title: "ELD & Cold-Chain Compliance", text: "Stringent electronic logging device (ELD) mandates and temperature monitoring requirements for perishable cargo." },
+      { title: "Unoptimized fleet routing", text: "Excessive fuel waste and driver overtime caused by static routes that ignore real-time traffic and delivery windows." },
+      { title: "Blind spots in freight visibility", text: "Shippers and end customers left without real-time GPS tracking or proactive delay notifications." },
+      { title: "Paper-heavy warehouse operations", text: "Manual pen-and-paper pick-and-pack workflows creating high picking error rates and sluggish order turnaround." },
+      { title: "ELD & cold-chain compliance", text: "Strict electronic logging device (ELD) mandates and temperature monitoring requirements for perishable cargo." },
     ],
     faqs: [
       {
@@ -140,10 +140,10 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   education: {
     challenges: [
-      { title: "Low Learner Completion Rates", text: "Static video lectures and passive reading materials resulting in disengaged students and high drop-out rates." },
-      { title: "Institutional LMS Silos", text: "Inflexible legacy Learning Management Systems (LMS) that resist third-party tool integration." },
-      { title: "Scalability During Assessment Spikes", text: "System crashes when thousands of students submit synchronized online exams simultaneously." },
-      { title: "Student Privacy (FERPA / COPPA)", text: "Strict legal penalties for improper handling of student academic records and minor data." },
+      { title: "Low learner completion rates", text: "Static video lectures and passive reading materials resulting in disengaged students and high drop-out rates." },
+      { title: "Institutional LMS silos", text: "Inflexible legacy Learning Management Systems (LMS) that resist third-party tool integration." },
+      { title: "Scalability during assessment spikes", text: "System crashes when thousands of students submit synchronized online exams simultaneously." },
+      { title: "Student privacy (FERPA / COPPA)", text: "Strict legal penalties for improper handling of student academic records and minor data." },
     ],
     faqs: [
       {
@@ -166,10 +166,10 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   "real-estate": {
     challenges: [
-      { title: "Stale Property Listings", text: "Inaccurate availability and delayed price adjustments caused by fragmented MLS feeds and manual broker updates." },
-      { title: "Tedious Tenant Onboarding", text: "Paper applications, manual credit checks, and cumbersome lease signing delaying occupancy." },
-      { title: "Fragmented Maintenance Communication", text: "Tenants and landlords exchanging chaotic emails and phone calls regarding urgent repairs." },
-      { title: "High-Friction Property Inspections", text: "Inability of remote buyers or prospective tenants to assess properties without physically visiting." },
+      { title: "Stale property listings", text: "Inaccurate availability and delayed price adjustments caused by fragmented MLS feeds and manual broker updates." },
+      { title: "Tedious tenant onboarding", text: "Paper applications, manual credit checks, and cumbersome lease signing delaying occupancy." },
+      { title: "Fragmented maintenance communication", text: "Tenants and landlords exchanging chaotic emails and phone calls regarding urgent repairs." },
+      { title: "High-friction property inspections", text: "Inability of remote buyers or prospective tenants to assess properties without physically visiting." },
     ],
     faqs: [
       {
@@ -185,22 +185,22 @@ export const industryData: Record<string, IndustryDetailData> = {
         a: "Yes. We embed Matterport 3D tours, interactive WebXR floor plans, and high-definition video walkthroughs optimized for mobile browsers.",
       },
       {
-        q: "How do you streamline rent collection and landlord payouts?",
+        q: "How do you automate rent collection and landlord payouts?",
         a: "We implement recurring ACH rent payments, automated late fee rules, split disbursements to property owners, and automated expense reconciliation.",
       },
     ],
   },
   emobility: {
     challenges: [
-      { title: "Charger Interoperability & Uptime", text: "EV drivers encountering broken charge points or protocol incompatibilities across different hardware vendors." },
-      { title: "Grid Capacity & High Demand Charges", text: "Simultaneous high-power EV charging triggering punishing utility peak demand penalties." },
-      { title: "Fragmented Roaming & Payment Apps", text: "Drivers forced to download dozens of separate regional charging apps to complete a road trip." },
-      { title: "Battery Degradation Monitoring", text: "Fleet operators lacking predictive analytics on commercial EV battery health and range degradation." },
+      { title: "Charger interoperability & uptime", text: "EV drivers encountering broken charge points or protocol incompatibilities across different hardware vendors." },
+      { title: "Grid capacity & high demand charges", text: "Simultaneous high-power EV charging triggering punishing utility peak demand penalties." },
+      { title: "Fragmented roaming & payment apps", text: "Drivers forced to download dozens of separate regional charging apps to complete a road trip." },
+      { title: "Battery degradation monitoring", text: "Fleet operators lacking predictive analytics on commercial EV battery health and range degradation." },
     ],
     faqs: [
       {
         q: "Which EV charging protocols do your platforms support?",
-        a: "We build Charge Point Management Systems (CPMS) compliant with OCPP 1.6J and OCPP 2.0.1, as well as OCPI for seamless cross-network roaming.",
+        a: "We build Charge Point Management Systems (CPMS) compliant with OCPP 1.6J and OCPP 2.0.1, as well as OCPI for cross-network roaming.",
       },
       {
         q: "How does smart charging prevent grid overload and high utility fees?",
@@ -208,7 +208,7 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "Can drivers initiate charging sessions via Apple Pay and Plug & Charge?",
-        a: "Yes. We support ISO 15118 Plug & Charge authentication, RFID card scanning, in-app QR code initiation, and frictionless mobile wallet checkout.",
+        a: "Yes. We support ISO 15118 Plug & Charge authentication, RFID card scanning, in-app QR code initiation, and mobile wallet checkout.",
       },
       {
         q: "Do you build software for commercial EV fleet electrification?",
@@ -218,19 +218,19 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   wearables: {
     challenges: [
-      { title: "Bluetooth Connection Instability", text: "Intermittent BLE disconnections and packet drops during mobile background syncing." },
-      { title: "Severe Battery Constraints", text: "Excessive background polling draining smartphone and wearable battery within hours." },
-      { title: "Noisy Sensor Artifacts", text: "Accelerometer and optical PPG noise distorting heart rate, SpO2, and step count calculations." },
-      { title: "Complex Apple Health & Health Connect Sync", text: "Navigating strict permission frameworks and rate limits when syncing biometrics with mobile OS stores." },
+      { title: "Bluetooth connection instability", text: "Intermittent BLE disconnections and packet drops during mobile background syncing." },
+      { title: "Severe battery constraints", text: "Excessive background polling draining smartphone and wearable battery within hours." },
+      { title: "Noisy sensor artifacts", text: "Accelerometer and optical PPG noise distorting heart rate, SpO2, and step count calculations." },
+      { title: "Complex Apple Health & Health Connect sync", text: "Navigating strict permission frameworks and rate limits when syncing biometrics with mobile OS stores." },
     ],
     faqs: [
       {
         q: "How do you maintain reliable Bluetooth Low Energy (BLE) syncing in the background?",
-        a: "We design resilient BLE state machines with exponential backoff reconnections, compact binary packet serialization (Protocol Buffers), and batch sync queues triggered on OS wakeup events.",
+        a: "We design reliable BLE state machines with exponential backoff reconnections, compact binary packet serialization (Protocol Buffers), and batch sync queues triggered on OS wakeup events.",
       },
       {
         q: "How do you integrate with Apple HealthKit and Google Health Connect?",
-        a: "We implement bidirectional data synchronization with granular permission models, ensuring compliance with Apple and Google strict health data privacy policies.",
+        a: "We implement bidirectional data synchronization with granular permission models that follow Apple's and Google's health data privacy policies.",
       },
       {
         q: "Can you assist with Over-The-Air (OTA) firmware update architecture?",
@@ -238,16 +238,16 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "How do you filter raw sensor data on companion mobile apps?",
-        a: "We implement digital signal processing (DSP) filters—such as Kalman and Butterworth filters—to remove motion artifacts before calculating user health scores.",
+        a: "We implement digital signal processing (DSP) filters, such as Kalman and Butterworth filters, to remove motion artifacts before calculating user health scores.",
       },
     ],
   },
   energy: {
     challenges: [
-      { title: "Intermittent Renewable Generation", text: "Solar and wind output fluctuations requiring rapid grid balancing and battery energy storage dispatch." },
-      { title: "Aging SCADA & Grid Infrastructure", text: "Substations running legacy industrial protocols isolated from cloud analytical tools." },
-      { title: "Complex Dynamic Energy Tariffs", text: "Consumers unable to understand variable hourly energy pricing without automated home optimization tools." },
-      { title: "Strict Utility Cyber Regulations", text: "Meeting NERC-CIP cybersecurity standards protecting critical national infrastructure from state-sponsored attacks." },
+      { title: "Intermittent renewable generation", text: "Solar and wind output fluctuations requiring rapid grid balancing and battery energy storage dispatch." },
+      { title: "Aging SCADA & grid infrastructure", text: "Substations running legacy industrial protocols isolated from cloud analytical tools." },
+      { title: "Complex dynamic energy tariffs", text: "Consumers unable to understand variable hourly energy pricing without automated home optimization tools." },
+      { title: "Strict utility cyber regulations", text: "Meeting NERC-CIP cybersecurity standards protecting critical national infrastructure from state-sponsored attacks." },
     ],
     faqs: [
       {
@@ -270,10 +270,10 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   agriculture: {
     challenges: [
-      { title: "Severe Rural Connectivity Gaps", text: "Farm management software failing in remote fields lacking reliable 4G or 5G mobile coverage." },
-      { title: "Late Pest & Disease Detection", text: "Crop infestations identified too late, resulting in significant yield loss and excessive chemical spraying." },
-      { title: "Opaque Agricultural Supply Chains", text: "Farmers losing margins to middlemen due to lack of direct transparent pricing and logistics coordination." },
-      { title: "Extreme Weather Volatility", text: "Unpredictable drought and frost events threatening seasonal harvest viability." },
+      { title: "Severe rural connectivity gaps", text: "Farm management software failing in remote fields lacking reliable 4G or 5G mobile coverage." },
+      { title: "Late pest & disease detection", text: "Crop infestations identified too late, resulting in significant yield loss and excessive chemical spraying." },
+      { title: "Opaque agricultural supply chains", text: "Farmers losing margins to middlemen due to lack of direct transparent pricing and logistics coordination." },
+      { title: "Extreme weather volatility", text: "Unpredictable drought and frost events threatening seasonal harvest viability." },
     ],
     faqs: [
       {
@@ -296,10 +296,10 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   gaming: {
     challenges: [
-      { title: "Global Latency & Jitter", text: "Multiplayer sync lag ruining competitive fairness for players across different continents." },
-      { title: "High-Throughput Matchmaking", text: "Matchmakers collapsing under peak player concurrency during global updates or tournaments." },
-      { title: "Cheating & Exploitation", text: "Memory manipulation and bot scripts eroding player trust and destroying virtual game economies." },
-      { title: "Complex Live-Ops Orchestration", text: "Game studios struggling to release events, battle passes, and balance patches without app store redeployments." },
+      { title: "Global latency & jitter", text: "Multiplayer sync lag ruining competitive fairness for players across different continents." },
+      { title: "High-throughput matchmaking", text: "Matchmakers collapsing under peak player concurrency during global updates or tournaments." },
+      { title: "Cheating & exploitation", text: "Memory manipulation and bot scripts eroding player trust and destroying virtual game economies." },
+      { title: "Complex live-ops orchestration", text: "Game studios struggling to release events, battle passes, and balance patches without app store redeployments." },
     ],
     faqs: [
       {
@@ -322,10 +322,10 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   "ott-and-media": {
     challenges: [
-      { title: "Buffering & Multi-Bitrate Inefficiencies", text: "Poor video startup times and buffering on low-bandwidth mobile connections causing viewer abandonment." },
-      { title: "Device Ecosystem Fragmentation", text: "Maintaining consistent video playback across Apple TV, Android TV, FireStick, Roku, and Smart TVs." },
-      { title: "Content Piracy & DRM Enforcement", text: "Protecting premium licensed video assets against unauthorized screen capture and stream ripping." },
-      { title: "Ad Insertion Buffering", text: "Clunky client-side ad switches introducing black screens and audio glitches during live events." },
+      { title: "Buffering & multi-bitrate inefficiencies", text: "Poor video startup times and buffering on low-bandwidth mobile connections causing viewer abandonment." },
+      { title: "Device fragmentation", text: "Maintaining consistent video playback across Apple TV, Android TV, FireStick, Roku, and Smart TVs." },
+      { title: "Content piracy & DRM enforcement", text: "Protecting premium licensed video assets against unauthorized screen capture and stream ripping." },
+      { title: "Ad insertion buffering", text: "Client-side ad switches that cause black screens and audio glitches during live events." },
     ],
     faqs: [
       {
@@ -342,16 +342,16 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "Do you develop dedicated Smart TV applications?",
-        a: "Yes. We build native and React Native TV applications tailored for Apple tvOS, Android TV, Samsung Tizen, LG webOS, and Roku.",
+        a: "Yes. We build native and React Native TV applications for Apple tvOS, Android TV, Samsung Tizen, LG webOS, and Roku.",
       },
     ],
   },
   "on-demand": {
     challenges: [
-      { title: "Marketplace Cold-Start Problem", text: "Balancing local supply and customer demand in new geographic markets to prevent long wait times." },
-      { title: "High Real-Time Tracking Battery Drain", text: "Continuous GPS polling exhausting service provider smartphone batteries during active jobs." },
-      { title: "Dispute Resolution & Unreliable Service", text: "Customer complaints and billing chargebacks arising from inconsistent provider quality." },
-      { title: "Automated Payout Complexities", text: "Navigating 1099 compliance, instant contractor payouts, and split commission fee structures." },
+      { title: "Marketplace cold-start problem", text: "Balancing local supply and customer demand in new geographic markets to prevent long wait times." },
+      { title: "High real-time tracking battery drain", text: "Continuous GPS polling exhausting service provider smartphone batteries during active jobs." },
+      { title: "Dispute resolution & unreliable service", text: "Customer complaints and billing chargebacks arising from inconsistent provider quality." },
+      { title: "Automated payout complexities", text: "Navigating 1099 compliance, instant contractor payouts, and split commission fee structures." },
     ],
     faqs: [
       {
@@ -374,10 +374,10 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   "food-delivery": {
     challenges: [
-      { title: "Lunch & Dinner Peak Volume Surges", text: "Order intake volume multiplying 10x during lunch and dinner windows, overwhelming restaurant kitchen printers." },
-      { title: "Food Quality & Transit Cold-Time", text: "Cooked food waiting cold on counters because delivery drivers arrive too late or too early." },
-      { title: "Menu & Pricing Desynchronization", text: "Customers ordering out-of-stock items due to disconnected restaurant POS systems." },
-      { title: "Delivery Rider Multi-Apping", text: "Couriers taking overlapping orders on competing platforms, causing unpredictable delays." },
+      { title: "Lunch & dinner peak volume surges", text: "Order intake volume multiplying 10x during lunch and dinner windows, overwhelming restaurant kitchen printers." },
+      { title: "Food quality & transit cold-time", text: "Cooked food waiting cold on counters because delivery drivers arrive too late or too early." },
+      { title: "Menu & pricing desynchronization", text: "Customers ordering out-of-stock items due to disconnected restaurant POS systems." },
+      { title: "Delivery rider multi-apping", text: "Couriers taking overlapping orders on competing platforms, causing unpredictable delays." },
     ],
     faqs: [
       {
@@ -390,7 +390,7 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "How do you manage peak rush ordering without crashing?",
-        a: "We decouple checkout with Redis message queues and use edge caching for restaurant menus, ensuring checkout remains instant even during major sports events or holiday rushes.",
+        a: "We decouple checkout with Redis message queues and use edge caching for restaurant menus, so checkout stays fast during major sports events and holiday rushes.",
       },
       {
         q: "Do you build dedicated Kitchen Display Systems (KDS) for restaurant staff?",
@@ -416,15 +416,15 @@ export const industryData: Record<string, IndustryDetailData> = {
       "on-demand",
     ],
     challenges: [
-      { title: "Global GDS Search Latency", text: "Calling Global Distribution Systems (Amadeus, Sabre) taking 8–15 seconds to return flight availability." },
-      { title: "Volatile Dynamic Pricing Changes", text: "Flight and hotel rates changing mid-checkout, creating customer checkout drop-offs." },
-      { title: "Complex Multi-Leg Cancellations", text: "Handling disrupted flights, hotel refunds, and insurance claims across multiple independent vendors." },
-      { title: "Multi-Currency & International Taxes", text: "Managing local tourism taxes, VAT regulations, and fluctuating foreign exchange rates." },
+      { title: "Global GDS search latency", text: "Calling Global Distribution Systems (Amadeus, Sabre) taking 8–15 seconds to return flight availability." },
+      { title: "Volatile dynamic pricing changes", text: "Flight and hotel rates changing mid-checkout, so customers abandon the booking." },
+      { title: "Complex multi-leg cancellations", text: "Handling disrupted flights, hotel refunds, and insurance claims across multiple independent vendors." },
+      { title: "Multi-currency & international taxes", text: "Managing local tourism taxes, VAT regulations, and fluctuating foreign exchange rates." },
     ],
     faqs: [
       {
         q: "How do you speed up flight and hotel search queries?",
-        a: "We implement intelligent caching layers using Redis and asynchronous streaming responses on modern [cloud infrastructure](/services/cloud-migration), displaying preliminary options in under 1 second while deeper vendor queries complete.",
+        a: "We add caching layers using Redis and asynchronous streaming responses on modern [cloud infrastructure](/services/cloud-migration), displaying preliminary options in under 1 second while deeper vendor queries complete.",
       },
       {
         q: "Which travel APIs and Global Distribution Systems (GDS) do you work with?",
@@ -432,7 +432,7 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "Have you built production transportation or booking platforms before?",
-        a: "Yes. For example, explore our [Bus Operator Platform case study (SafarWay)](/portfolio/bus-operator-platform), featuring live GPS fleet tracking, automated trip scheduling, driver workflows, and QR-code scan-to-board mobile ticketing.",
+        a: "Yes. For example, explore our [Bus Operator Platform case study (SafarWay)](/portfolio/bus-operator-platform). It has live GPS fleet tracking, automated trip scheduling, driver workflows, and QR-code scan-to-board mobile ticketing.",
       },
       {
         q: "How do you manage currency exchange and international payments?",
@@ -463,10 +463,10 @@ export const industryData: Record<string, IndustryDetailData> = {
       "on-demand",
     ],
     challenges: [
-      { title: "Strict FAA & EASA Regulatory Standards", text: "Aviation software requiring uncompromising audit trails, data integrity, and safety compliance." },
-      { title: "Crew Scheduling & Rest Rule Complexity", text: "FAA Part 117 flight time limitations and union collective bargaining agreements complicating crew rosters." },
-      { title: "Aircraft On Ground (AOG) Downtime", text: "Unscheduled maintenance and missing spare parts grounding aircraft at costs of thousands of dollars per hour." },
-      { title: "Irregular Operations (IROPS) Recovery", text: "Severe weather stranding aircraft and crews, requiring rapid re-accommodation of thousands of passengers." },
+      { title: "Strict FAA & EASA regulatory standards", text: "Aviation software requiring strict audit trails, data integrity, and safety compliance." },
+      { title: "Crew scheduling & rest rule complexity", text: "FAA Part 117 flight time limitations and union collective bargaining agreements complicating crew rosters." },
+      { title: "Aircraft on ground (AOG) downtime", text: "Unscheduled maintenance and missing spare parts grounding aircraft at costs of thousands of dollars per hour." },
+      { title: "Irregular operations (IROPS) recovery", text: "Severe weather stranding aircraft and crews, requiring rapid re-accommodation of thousands of passengers." },
     ],
     faqs: [
       {
@@ -483,21 +483,21 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "Do you develop passenger mobile apps with gate and baggage tracking?",
-        a: "Yes. We engineer airline mobile apps featuring biometric boarding passes, interactive airport indoor navigation, and real-time RFID baggage location updates.",
+        a: "Yes. We engineer airline mobile apps with biometric boarding passes, interactive airport indoor navigation, and real-time RFID baggage location updates.",
       },
     ],
   },
   telecom: {
     challenges: [
-      { title: "Monolithic OSS/BSS Legacy Stacks", text: "Decades-old billing and provisioning software preventing rapid rollout of new 5G customer plans." },
-      { title: "Massive CDR Data Volumes", text: "Billions of Call Detail Records (CDRs) and data sessions needing real-time rating and billing." },
-      { title: "High Customer Churn Rates", text: "Subscribers switching carriers due to unhelpful customer support and opaque bill surprise charges." },
-      { title: "eSIM Activation & Provisioning Friction", text: "Complex carrier profile downloads and remote SIM provisioning (RSP) security protocols." },
+      { title: "Monolithic OSS/BSS legacy stacks", text: "Decades-old billing and provisioning software preventing rapid rollout of new 5G customer plans." },
+      { title: "Massive CDR data volumes", text: "Billions of Call Detail Records (CDRs) and data sessions needing real-time rating and billing." },
+      { title: "High customer churn rates", text: "Subscribers switching carriers due to unhelpful customer support and opaque bill surprise charges." },
+      { title: "eSIM activation & provisioning friction", text: "Complex carrier profile downloads and remote SIM provisioning (RSP) security protocols." },
     ],
     faqs: [
       {
         q: "How do you modernize legacy OSS/BSS telecom architectures?",
-        a: "We build microservice mediation layers compliant with TM Forum Open Digital Architecture (ODA) and Open APIs, enabling rapid plan provisioning without altering legacy billing engines.",
+        a: "We build microservice mediation layers compliant with TM Forum Open Digital Architecture (ODA) and Open APIs, so new plans go live without changes to the legacy billing engine.",
       },
       {
         q: "Can you develop instant digital eSIM activation apps?",
@@ -515,10 +515,10 @@ export const industryData: Record<string, IndustryDetailData> = {
   },
   startups: {
     challenges: [
-      { title: "Aggressive Runway Constraints", text: "Burn rate dictating a tight 8–12 week window to launch an MVP before capital dries up." },
-      { title: "Unvalidated Product Hypotheses", text: "Spending engineering months building features that customers are not actually willing to pay for." },
-      { title: "Technical Debt vs. Speed Tradeoff", text: "Hasty early codebases collapsing under early user growth and requiring an immediate total rewrite." },
-      { title: "Investor Technical Due Diligence", text: "Series A and B investors scrutinizing code architecture, IP ownership, and security posture." },
+      { title: "Aggressive runway constraints", text: "Burn rate dictating a tight 8–12 week window to launch an MVP before capital dries up." },
+      { title: "Unvalidated product hypotheses", text: "Spending engineering months building features that customers are not willing to pay for." },
+      { title: "Technical debt vs. speed tradeoff", text: "Hasty early codebases collapsing under early user growth and requiring an immediate total rewrite." },
+      { title: "Investor technical due diligence", text: "Series A and B investors scrutinizing code architecture, IP ownership, and security posture." },
     ],
     faqs: [
       {

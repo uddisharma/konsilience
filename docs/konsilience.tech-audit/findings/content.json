@@ -1,0 +1,75 @@
+{
+  "skill": "seo-content-quality",
+  "site": "https://www.konsilience.tech",
+  "scope": "Middle East (AE/SA/QA/OM/BH/KW) content quality pass, from cached crawl-summary.json (153 pages) + direct repo source inspection",
+  "data_limitations": [
+    "No cached per-page extracted_text or metadata.json pairs file existed under raw/; content_quality.py and metadata_template.py scripts were not run this pass",
+    "Findings rely on crawl-summary.json metadata fields (title/meta_description/h1/word_count) plus direct read of lib/regionalServiceData.ts and related source files in the repo working tree"
+  ],
+  "eeat": {
+    "experience": { "score": 55, "notes": "Named country-specific payment rails/regulators (mada, Nafath, BenefitPay, NAPS/Fawran, KNET, SAMA, ZATCA) show real domain familiarity; two case studies exist (/portfolio/omnichannel-helpdesk, /portfolio/salon-and-spa-booking) but ME-specific client case studies were not found in the crawl." },
+    "expertise": { "score": 60, "notes": "regulatory/payment detail is specific and accurate-reading (ZATCA Phase 2, SAMA-regulated gateways, Nafath); lib/regionalServiceData.ts:3748-3749 explicitly corrects a common error (HIPAA is not the KSA standard) — a strong expertise signal." },
+    "authoritativeness": { "score": 40, "notes": "No third-party citations, press mentions, or named client logos found in the crawled ME pages; schema_types on homepage include Organization/ProfessionalService/SoftwareApplication/WebSite but no Review or external citation markup observed." },
+    "trustworthiness": { "score": 50, "notes": "app/compliance/page.tsx correctly discloses 'we don't hold these certifications ourselves; we engineer to them' and the /us page description correctly uses 'built to'. However at least 8 other locations across the codebase (lib/regionalServiceData.ts lines 848, 1205, 1625, 2432, 3109, 3457; app/security/page.tsx:62; app/digital/page.tsx:168-169) use 'compliant'/'comply strictly' instead of 'built to'/'aligned to', an inconsistent trust-signal pattern. No outright false certification claim found." }
+  },
+  "metadata": {
+    "duplicate_titles": 0,
+    "duplicate_descriptions": 0,
+    "duplicate_h1s": 1,
+    "missing_titles": 0,
+    "missing_descriptions": 0,
+    "thin_pages_under_300w": ["https://www.konsilience.tech/about/team","https://www.konsilience.tech/bh","https://www.konsilience.tech/blog","https://www.konsilience.tech/careers","https://www.konsilience.tech/careers/backend-engineer-golang","https://www.konsilience.tech/careers/motion-graphics-designer","https://www.konsilience.tech/compliance","https://www.konsilience.tech/free-seo-audit","https://www.konsilience.tech/om","https://www.konsilience.tech/security","https://www.konsilience.tech/terms"],
+    "me_hub_word_counts": {
+      "https://www.konsilience.tech/ae": 1733,
+      "https://www.konsilience.tech/sa": 1163,
+      "https://www.konsilience.tech/qa": 373,
+      "https://www.konsilience.tech/kw": 310,
+      "https://www.konsilience.tech/om": 261,
+      "https://www.konsilience.tech/bh": 259
+    },
+    "location_page_word_floor": "500-600",
+    "description_length_outliers": [
+      {"url": "https://www.konsilience.tech/sa/delivery-app-development-saudi-arabia", "desc_len": 208, "issue": "over SERP-safe limit"},
+      {"url": "https://www.konsilience.tech/sa/fintech-app-development-saudi-arabia", "desc_len": 165, "issue": "over SERP-safe limit"},
+      {"url": "https://www.konsilience.tech/sa/voice-ai-agent-development-saudi-arabia", "desc_len": 171, "issue": "over SERP-safe limit"},
+      {"url": "https://www.konsilience.tech/ae/mobile-app-development-company-dubai/ar", "desc_len": 168, "issue": "over SERP-safe limit (Arabic char counting is softer)"},
+      {"url": "https://www.konsilience.tech/blog/app-development-cost-2026", "desc_len": 71, "issue": "under-filled, wastes SERP real estate"},
+      {"url": "https://www.konsilience.tech/blog/cloud-cost-optimization-guide", "desc_len": 74, "issue": "under-filled"},
+      {"url": "https://www.konsilience.tech/blog/design-systems-that-scale", "desc_len": 78, "issue": "under-filled"},
+      {"url": "https://www.konsilience.tech/blog/rag-architecture-patterns", "desc_len": 81, "issue": "under-filled"},
+      {"url": "https://www.konsilience.tech/blog/modernize-legacy-without-downtime", "desc_len": 82, "issue": "under-filled"},
+      {"url": "https://www.konsilience.tech/blog/agentic-ai-enterprise-playbook", "desc_len": 89, "issue": "under-filled"}
+    ]
+  },
+  "compliance_wording_inconsistency": {
+    "correct_pattern_examples": [
+      "app/compliance/page.tsx:23 'we engineer to them'",
+      "lib/regionalServiceData.ts:251 'built to SOC 2, HIPAA and CCPA controls' (/us page, matches the brief's expectation)",
+      "lib/regionalServiceData.ts:3579 'aligned to the PDPL' (SA fintech)",
+      "lib/regionalServiceData.ts:3748-3749 explicit HIPAA-vs-PDPL honesty FAQ (SA healthcare)",
+      "https://www.konsilience.tech/bh description: 'built to Bahrain's PDPL'",
+      "https://www.konsilience.tech/om description: 'built to Oman's PDPL'"
+    ],
+    "inconsistent_pattern_examples": [
+      "https://www.konsilience.tech/qa description: 'Qatar PDPPL compliant engineering'",
+      "lib/regionalServiceData.ts:848 'PCI-DSS compliant payment processing' (AE page)",
+      "lib/regionalServiceData.ts:1205 'GDPR and UAE PDPL compliant user consent banners' (AE page)",
+      "lib/regionalServiceData.ts:2432 'PCI-compliant payment processing for Mada debit cards' (SA page)",
+      "lib/regionalServiceData.ts:3109 'UK GDPR-compliant marketing' (non-ME, same codebase pattern)",
+      "app/security/page.tsx:62 badge chips list SOC 2/HIPAA/PCI DSS/GDPR with no inline 'built to' qualifier",
+      "app/digital/page.tsx:168-169 'comply strictly with EU GDPR, UK DPA, California CCPA, and UAE PDPL mandates'"
+    ],
+    "false_certification_claims_found": false
+  },
+  "faq_expansion_review": {
+    "commit": "8da73e1",
+    "pages_reviewed": 8,
+    "finding": "Genuine, topic- and country-specific FAQ content added (data residency, post-launch support, developer vetting, ad-account ownership, ranking timelines); cost-FAQ answers share a repeated disclaimer clause ('market-typical figures, not a Konsilience quote') across pages which is minor templated phrasing but the underlying numbers/currency are correctly localized per country (AED/SAR amounts differ, not just swapped)."
+  },
+  "fact_contradictions": [],
+  "ai_citation_readiness": {
+    "score_qualitative": "moderate",
+    "notes": "llms.txt (app/llms.txt/route.ts) correctly uses 'built to' framing sitewide; AE/SA hub pages have specific, citable regulatory/payment facts; BH/OM/QA/KW hubs are too thin to give an AI summarizer confident country-specific material."
+  },
+  "fix_kit_csv": "docs/konsilience.tech-audit/fixes/04-titles-and-descriptions.csv"
+}

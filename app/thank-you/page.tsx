@@ -23,13 +23,13 @@ export default function ThankYouPage() {
           <span className="anim-hero mx-auto grid size-24 place-items-center rounded-full bg-primary shadow-[0_0_80px_10px_rgb(var(--brand-rgb)/.5)]">
             <Icon name="check" className="size-12 text-white" strokeWidth={2.5} />
           </span>
-          <h1 className="anim-hero h1 mt-10" style={{ animationDelay: "120ms" }}>Thank You!</h1>
+          <h1 className="anim-hero h1 mt-10" style={{ animationDelay: "120ms" }}>Thank you!</h1>
           <p className="anim-hero fs-base mx-auto mt-5 max-w-xl font-medium text-white/80" style={{ animationDelay: "240ms" }}>
             Your message is with our team. A solution architect will reach out within one business day.
           </p>
           <div className="anim-hero mt-10 flex flex-wrap justify-center gap-4" style={{ animationDelay: "360ms" }}>
-            <Button href="/">Back to Home</Button>
-            <Button variant="outline" href="/portfolio">Explore Our Work</Button>
+            <Button href="/">Back to home</Button>
+            <Button variant="outline" href="/portfolio">Explore our work</Button>
           </div>
         </div>
       </section>

@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIVA, a multilingual AI voice agent</title><meta name="description" content="AIVA answers business calls around the clock in eight languages, books appointments, takes orders and hands over to staff."><link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet"><style>
+/* Hallmark · shape: Night Log · genre: atmospheric · theme: Midnight (deal 3/3, seed multilingual-voice-agent-answers-23f5·0c6d6e5b·2026-12-26·r0) · job: try · draw: night-log
+ * hero: Settled, copy left and the product held still on the right · nav: edge-aligned, a wordmark and one action · footer: a mast, the wordmark over the links · imagery: the product · signature: the call log, each step of a call set as an hour
+ * axes: dark/grotesk-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E3 S4 R4 V3 · weakest: E, the how-a-call section carries the one moving meter and nothing else moves */
+@import url("./tokens.css");
+@import url("./base.css");
+.nav { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-lg); }
+.nav .word { font-weight: 500; font-size: var(--text-lg); text-decoration: none; }
+.btn { display: inline-block; padding: var(--space-md) var(--space-lg); font-weight: 500; text-decoration: none; border: 1px solid transparent; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn-primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn-primary:hover { background: var(--color-focus); }
+.btn:active { transform: translateY(1px); }
+.btn-secondary { border-color: var(--color-rule-2); color: var(--color-ink); }
+.btn-secondary:hover { background: var(--color-paper-3); }
+.hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; padding-block: var(--space-2xl) var(--section-gap-s); }
+.hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); }
+.hero .actions { display: flex; gap: var(--space-md); flex-wrap: wrap; margin-top: var(--space-xl); }
+.hero h1 { animation: settle var(--dur-long) var(--ease-out) both; }
+@keyframes settle { from { opacity: 0.6; } }
+.frame { background: var(--color-paper-2); box-shadow: var(--shadow-card); outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
+.frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.frame figcaption { padding: var(--space-sm) var(--space-md); font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); }
+section { padding-block: var(--section-gap-s); border-top: var(--rule-hair) solid var(--color-rule); }
+section.band { background: var(--color-paper-2); color: var(--color-ink); }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.rows li:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.rows h3 { font-weight: 500; font-stretch: 125%; }
+.rows p { color: var(--color-muted); }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); }
+.figure { font-variant-numeric: tabular-nums; font-size: var(--text-display-s); font-weight: 300; font-stretch: 125%; letter-spacing: -0.03em; line-height: 1; }
+.facts p { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.log { list-style: none; margin: var(--space-2xl) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); counter-reset: hr; }
+.log li { padding-top: var(--space-md); border-top: 2px solid var(--color-rule-2); color: var(--color-muted); }
+.log li:first-child { border-top-color: var(--color-accent); color: var(--color-ink); }
+.log h3 { margin-top: var(--space-xs); font-weight: 500; color: inherit; }
+.log .t { font-size: var(--text-sm); font-weight: 500; font-variant-numeric: tabular-nums; }
+.langs { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xl); font-size: var(--text-lg); }
+details { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-md); }
+details:last-of-type { border-bottom: var(--rule-hair) solid var(--color-rule); }
+summary { cursor: pointer; font-size: var(--text-title); font-weight: 500; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details p { margin-top: var(--space-sm); color: var(--color-muted); }
+.cta { text-align: left; }
+.cta .actions { display: flex; gap: var(--space-md); margin-top: var(--space-xl); flex-wrap: wrap; }
+footer { padding-block: var(--space-2xl); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
+footer .word { color: var(--color-ink); font-size: var(--text-xl); font-weight: 500; margin-bottom: var(--space-md); }
+footer nav { display: flex; gap: var(--space-lg); flex-wrap: wrap; }
+@media (max-width: 60rem) { .hero, .split, .rows li { grid-template-columns: minmax(0, 1fr); } .facts, .log { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style></head><body>
+<header class="container nav"><a class="word" href="#">AIVA</a><a class="btn btn-primary" href="#demo">Try the demo</a></header>
+<main>
+<div class="container hero">
+  <div>
+    <h1>Every call answered, in any language</h1>
+    <p class="lead">AIVA books, takes orders and hands over to your team.</p>
+    <div class="actions"><a class="btn btn-primary" href="#demo">Try the demo</a><a class="btn btn-secondary" href="#demo">Book a call</a></div>
+  </div>
+  <figure class="frame"><img src="file:///Users/whohardik/konsilience/public/aiva-voice-agent-demo-poster.jpg" alt="AIVA voice agent screen listening to a caller"><figcaption>The AIVA demo, from the sample call</figcaption></figure>
+</div>
+<div class="container"><div class="facts" style="margin-top:0;padding-bottom:var(--section-gap-s)">
+  <div><div class="figure num">24/7</div><p>Answers every call</p></div>
+  <div><div class="figure num">8</div><p>Languages, detected during the call</p></div>
+  <div><div class="figure">SMS</div><p>Confirmations and reminders</p></div>
+  <div><div class="figure">Log</div><p>Summaries and analytics</p></div>
+</div></div>
+
+<section class="band"><div class="container split">
+  <div><h2>The calls a front desk can&rsquo;t reach</h2></div>
+  <ul class="rows" style="grid-column:2">
+    <li><h3>A busy front desk</h3><p>Phones ring while staff serve the people in the room.</p></li>
+    <li><h3>Calls after closing</h3><p>Customers call in the evening and at weekends.</p></li>
+    <li><h3>Callers in other languages</h3><p>Not everyone on the team can switch to them.</p></li>
+    <li><h3>No record of the call</h3><p>No notes, no summary, no follow-up.</p></li>
+  </ul>
+</div></section>
+
+<section><div class="container">
+  <h2>What AIVA does on a call</h2>
+  <ul class="rows" style="margin-top:var(--space-2xl)">
+    <li><h3>Books, reschedules and waitlists</h3><p>It checks live availability, offers free slots, books the visit and sends an SMS confirmation and a next-day reminder.</p></li>
+    <li><h3>Takes pickup and delivery orders</h3><p>It confirms each item with the caller and gives the total.</p></li>
+    <li><h3>Answers from your knowledge base</h3><p>It never invents prices or policies.</p></li>
+    <li><h3>Hands over to staff</h3><p>It transfers the caller, or logs a callback as a task.</p></li>
+    <li><h3>Summarises every call</h3><p>A summary, the caller&rsquo;s sentiment and follow-ups for your team.</p></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="container">
+  <h2>From ring to resolved</h2>
+  <ol class="log">
+    <li><div class="t">Ring</div><h3>The caller rings your number</h3></li>
+    <li><div class="t">Listen</div><h3>It detects the language and the request</h3></li>
+    <li><div class="t">Act</div><h3>It books, orders or answers</h3></li>
+    <li><div class="t">Close</div><h3>It hands over or logs a summary</h3></li>
+  </ol>
+</div></section>
+
+<section><div class="container">
+  <h2>Built for businesses that run on calls</h2>
+  <p class="lead" style="margin-top:var(--space-lg);color:var(--color-ink-2)">Clinics, salons, restaurants and hotels.</p>
+  <div class="langs"><span>English</span><span>Hindi</span><span>Spanish</span><span>French</span><span>German</span><span>Italian</span><span>Portuguese</span><span>Japanese</span></div>
+</div></section>
+
+<section class="band" id="demo"><div class="container split">
+  <div><h2>Hear it, then book a call</h2><p class="lead" style="margin-top:var(--space-lg);color:var(--color-ink-2)">Call the live demo and hear AIVA book and switch languages.</p><div class="actions" style="display:flex;gap:var(--space-md);margin-top:var(--space-xl)"><a class="btn btn-primary" href="#">Try the live demo</a></div></div>
+  <div><p style="color:var(--color-muted)">A calendar to book a call with the team goes here.</p></div>
+</div></section>
+
+<section><div class="container split">
+  <div><h2>AIVA, explained</h2></div>
+  <div>
+    <details open><summary>Which languages can it speak?</summary><p>Eight, detected during the call, even partway through.</p></details>
+    <details><summary>Can we keep our phone number?</summary><p>Yes. Forward your current number to AIVA, or port it over.</p></details>
+    <details><summary>What if a call needs a person?</summary><p>AIVA transfers to your staff, or logs a callback with a summary.</p></details>
+  </div>
+</div></section>
+
+<section class="band cta"><div class="container">
+  <h2>Answer every call with AIVA</h2>
+  <div class="actions"><a class="btn btn-primary" href="#demo">Try the demo</a><a class="btn btn-secondary" href="#demo">Book a call</a></div>
+</div></section>
+</main>
+<footer><div class="container"><div class="word">AIVA by Konsilience</div><nav><a href="#">Home</a><a href="#">Products</a><a href="#">Contact</a></nav></div></footer>
+</body></html>

@@ -94,7 +94,7 @@ const aiFaqs: Record<string, { q: string; a: string }[]> = {
   "ai-copilots": [
     {
       q: "How does an in-product copilot differ from a generic chat widget?",
-      a: "A copilot is deeply integrated into your software UI: it inspects the user's active screen context, prefills forms, highlights anomalies, and executes in-app actions on command.",
+      a: "A copilot is built into your software. It reads the screen the user is on, prefills forms, flags anomalies, and runs in-app actions when asked.",
     },
     {
       q: "How do you keep copilot response latency low (<500ms)?",
@@ -102,7 +102,7 @@ const aiFaqs: Record<string, { q: string; a: string }[]> = {
     },
     {
       q: "Can users review and undo copilot actions?",
-      a: "Yes. All copilot mutations are executed as staged, reversible actions with clear preview diffs and instant undo capabilities.",
+      a: "Yes. All copilot mutations are staged and reversible, with a preview diff and an undo button.",
     },
     {
       q: "How do you measure copilot adoption and business ROI?",
@@ -112,7 +112,7 @@ const aiFaqs: Record<string, { q: string; a: string }[]> = {
   "computer-vision": [
     {
       q: "Which computer vision architectures and models do you deploy?",
-      a: "We deploy YOLOv10/v11, Segment Anything (SAM 2), ResNet, and multimodal vision-language models (CLIP, GPT-4o Vision) tailored for high-speed detection and segmentation.",
+      a: "We deploy YOLOv10/v11, Segment Anything (SAM 2), ResNet, and multimodal vision-language models (CLIP, GPT-4o Vision) for detection and segmentation.",
     },
     {
       q: "Can computer vision models run locally on edge devices without cloud connectivity?",
@@ -165,14 +165,14 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
     <>
       <JsonLd data={schema} />
       <PageHero
-        crumbs={[{ label: "AI Solutions", href: "/ai" }, { label: a.name }]}
+        crumbs={[{ label: "AI Solutions", href: "/services/ai-solutions" }, { label: a.name }]}
         eyebrow="AI Solutions"
-        title={[a.name, <span key="d" className="text-primary">Development</span>]}
+        title={[a.name, <span key="d" className="text-primary">development</span>]}
         text={`${a.short} ${detail?.intro ?? "Built on your data, integrated with your systems and governed for enterprise use."}`}
         actions={
           <>
-            <Button>Book an AI Advisory Session</Button>
-            <Button variant="outline" href="/ai">All AI Solutions</Button>
+            <Button>Book an AI advisory session</Button>
+            <Button variant="outline" href="/services/ai-solutions">All AI solutions</Button>
             {(AI_RELATED[a.slug] ?? []).map((l) => (
               <Button key={l.href} variant="ghost" href={l.href}>{l.label}</Button>
             ))}
@@ -182,21 +182,21 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
       />
 
       <section className="sec bg-black">
-        <Split title={["Use Cases"]} text={detail?.useCaseLead ?? `Where ${n} creates measurable operational ROI today.`}>
-          <NumberedRows items={a.useCases.map((u, i) => ({ title: u, text: detail?.useCaseText?.[i] ?? `Production-ready ${u.toLowerCase()} engineered with strict latency, safety, and evaluation benchmarks.` }))} />
+        <Split title={["Use cases"]} text={detail?.useCaseLead ?? `Where ${n} creates measurable operational ROI today.`}>
+          <NumberedRows items={a.useCases.map((u, i) => ({ title: u, text: detail?.useCaseText?.[i] ?? `Production-ready ${u.toLowerCase()} tested against latency, safety, and evaluation benchmarks.` }))} />
         </Split>
       </section>
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["What We Deliver"]} />
+          <SectionHead title={["What we deliver"]} />
           <div className="mt-14">
             <CardGrid
               items={detail?.deliver ?? [
                 { icon: "compass", title: "Strategy & roadmap", text: `Use-case discovery, ROI modelling and a phased ${n.toLowerCase()} delivery roadmap.` },
                 { icon: "db", title: "Data foundation", text: "Secure ingestion pipelines, vector indices and metadata governance so models get clean context." },
                 { icon: "code", title: "Build & integrate", text: "Production model orchestration, custom agents and REST/gRPC APIs integrated with your core workflows." },
-                { icon: "target", title: "Evaluation & safety", text: "Comprehensive safety guardrails, hallucination testing and performance latency benchmarks." },
+                { icon: "target", title: "Evaluation & safety", text: "Safety guardrails, hallucination tests and latency benchmarks." },
                 { icon: "cloud", title: "MLOps / LLMOps", text: "Automated deployment, token spend monitoring with Trasys AI, and continuous regression suites." },
                 { icon: "users", title: "Enablement", text: "Technical documentation, architecture blueprints and team training so your squad owns the system." },
               ]}
@@ -208,9 +208,9 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Industries We Serve"]}
-            text="Domain-specific AI applications engineered around operational workflows and regulatory standards."
-            action={<Button variant="ghost" href="/industries">All Industries</Button>}
+            title={["Industries we serve"]}
+            text="Domain-specific AI applications built around your workflows and the regulations you work under."
+            action={<Button variant="ghost" href="/industries">All industries</Button>}
           />
           <div className="mt-12">
             <Chips
@@ -225,7 +225,7 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Our Approach"]} />
+          <SectionHead title={["Our approach"]} />
           <div className="mt-14">
             <ProcessSteps steps={aiProcess} />
           </div>
@@ -234,7 +234,7 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Built Responsibly"]} />
+          <SectionHead title={["Built responsibly"]} />
           <div className="mt-14">
             <CardGrid cols={4} items={responsibleAi} />
           </div>
@@ -244,7 +244,7 @@ export default async function AiSolutionPage({ params }: PageProps<"/ai/[slug]">
         </div>
       </section>
 
-      <CtaBand title={`Start your ${n} journey.`} text={detail?.ctaText ?? "Get a working prototype in as little as 6 weeks."} label="Talk to an AI Expert" />
+      <CtaBand title={`Start your ${n} project.`} text={detail?.ctaText ?? "Get a working prototype in as little as 6 weeks."} label="Talk to an AI Expert" />
       <Faq
         title={`${a.name} FAQs`}
         items={faqs}

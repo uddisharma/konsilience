@@ -1,0 +1,102 @@
+{
+  "url": "http://localhost:3000",
+  "host": "localhost",
+  "tls": {
+    "skipped": "not an https URL, so there is no certificate to read; pass the https:// address to check TLS"
+  },
+  "headers": {
+    "url": "http://localhost:3000/",
+    "status": 200,
+    "https": false,
+    "hsts": {
+      "present": true,
+      "value": "max-age=63072000; includeSubDomains; preload",
+      "max_age": 63072000,
+      "include_subdomains": true,
+      "preload": true,
+      "meets_preload_requirements": false,
+      "preload_gaps": [
+        "HTTP does not redirect to HTTPS on the same host first."
+      ],
+      "preload_scope_note": "Covers the header directives, the certificate and the same-host HTTP redirect when those sections ran. Not checked: that every subdomain serves HTTPS, and that this host is the registrable domain the preload list requires.",
+      "issues": []
+    },
+    "csp": {
+      "present": true,
+      "report_only": false,
+      "policies": 1,
+      "issues": [
+        "'unsafe-inline' in script-src."
+      ]
+    },
+    "x_content_type_options": {
+      "present": true,
+      "value": "nosniff",
+      "ok": true
+    },
+    "framing": {
+      "x_frame_options": "DENY",
+      "frame_ancestors": true,
+      "ok": true
+    },
+    "referrer_policy": {
+      "present": true,
+      "value": "strict-origin-when-cross-origin",
+      "ok": true
+    },
+    "permissions_policy": {
+      "present": true,
+      "feature_policy_present": false
+    },
+    "cookies": []
+  },
+  "redirects": {
+    "http_to_https": {
+      "checked_url": "http://localhost:3000/",
+      "redirects_to_https": false,
+      "one_hop": false,
+      "first_hop_status": null,
+      "first_hop_target": null,
+      "first_hop_same_host": null,
+      "permanent": null,
+      "hops": 0,
+      "final_url": "http://localhost:3000/",
+      "error": null
+    },
+    "www": {
+      "skipped": "no www counterpart for an IP address or a bare label"
+    }
+  },
+  "findings": [
+    {
+      "id": "http-no-https-redirect",
+      "severity": "High",
+      "message": "The http:// address does not redirect to https://.",
+      "evidence": {
+        "checked_url": "http://localhost:3000/",
+        "first_hop_status": null,
+        "first_hop_target": null,
+        "hops": 0,
+        "final_url": "http://localhost:3000/"
+      }
+    },
+    {
+      "id": "csp-weak",
+      "severity": "Low",
+      "message": "The Content-Security-Policy has obvious gaps.",
+      "evidence": {
+        "issues": [
+          "'unsafe-inline' in script-src."
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "Critical": 0,
+    "High": 1,
+    "Medium": 0,
+    "Low": 1,
+    "Info": 0,
+    "total": 2
+  }
+}

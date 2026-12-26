@@ -13,24 +13,24 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
 function Card({ s }: { s: (typeof services)[number] }) {
   return (
-    <div className="group flex h-full flex-col justify-between gap-8 border-y border-black/10 bg-cream p-8 text-[#111] transition-colors duration-500 hover:bg-white lg:border-y-0 lg:border-x lg:p-6 2xl:p-8">
-      <span className="grid size-16 place-items-center rounded-2xl bg-white text-primary shadow-[0_8px_24px_-12px_rgba(0,0,0,.25)] transition-all duration-500 group-hover:bg-primary group-hover:text-white">
-        <Icon name={s.icon} className="size-8" strokeWidth={1.4} />
-      </span>
-      <div className="flex flex-col gap-8">
-        <div className="flex flex-col gap-4">
+    <div className="group flex h-full flex-col gap-6 border-y border-black/10 bg-cream p-8 text-[#111] transition-colors duration-500 hover:bg-white lg:border-y-0 lg:border-x lg:p-6 2xl:p-8">
+      <div className="flex flex-col gap-4">
+        <div className="flex items-start gap-3.5">
+          <Icon name={s.icon} className="mt-0.5 size-9 shrink-0 text-primary transition-colors duration-300 group-hover:text-primary-hover" strokeWidth={1.4} />
           <h3 className="subtitle">
             {s.title[0]}
             <br />
             {s.title[1]}
           </h3>
-          <p className="fs-base font-medium text-black/65">{s.text}</p>
         </div>
+        <p className="fs-base font-medium text-black/65">{s.text}</p>
+      </div>
+      <div className="mt-auto flex flex-col">
         <nav className="flex flex-col">
           {s.links.map(([l, href]) => (
             <Link key={href} href={href} className="group/l flex items-center justify-between border-t border-black/10 py-3 text-[15px] font-medium transition-colors hover:text-primary">
               {l}
-              <span className="grid size-7 place-items-center rounded-full border border-black/15 transition-all duration-300 group-hover/l:rotate-45 group-hover/l:border-primary group-hover/l:bg-primary group-hover/l:text-white">
+              <span className="grid size-7 place-items-center rounded-full border border-black/15 transition-[transform,background-color,border-color,color] duration-200 group-hover/l:rotate-45 group-hover/l:border-primary group-hover/l:bg-primary group-hover/l:text-white">
                 <Icon name="upRight" className="size-3.5" strokeWidth={2} />
               </span>
             </Link>
@@ -74,15 +74,17 @@ export default function Services() {
     <section id="services" className="bg-cream text-[#111]">
       <div ref={ref} className="max-lg:py-[clamp(56px,5.5vw,110px)] lg:relative lg:h-[var(--pin-h)]" style={pin}>
         <div ref={pinned} className="lg:sticky lg:top-[var(--pin-top)] lg:flex lg:min-h-screen lg:flex-col lg:pt-24 lg:pb-16">
-          <LineReveal className="h2 wrap-sm text-center" lines={["Technology Services Built", "Around Your Business Goals"]} />
+          <LineReveal className="h2 wrap-sm text-center" lines={["Technology services built", "around your business goals"]} />
           <div className="wrap mt-10 grid gap-4 sm:grid-cols-2 lg:flex-1 lg:grid-cols-5 lg:gap-0 lg:overflow-hidden lg:[&>div+div>div]:border-l-0">
             {services.map((s, i) => {
               const t = ease(clamp((p - i * 0.14) / 0.42));
               return (
                 <div
                   key={s.title[0]}
+                  data-scroll-card
                   style={{ "--t": t } as CSSProperties}
-                  className="lg:[opacity:calc(0.4_+_var(--t)_*_0.6)] lg:[transform:translateY(calc((1_-_var(--t))_*_75vh))] lg:will-change-transform"
+                  // will-change only while this card is moving (0 < t < 1); a permanent hint keeps five tall layers in memory.
+                  className={`lg:[opacity:calc(0.4_+_var(--t)_*_0.6)] lg:[transform:translateY(calc((1_-_var(--t))_*_75vh))] ${t > 0 && t < 1 ? "lg:will-change-transform" : ""}`}
                 >
                   <Card s={s} />
                 </div>
@@ -90,7 +92,7 @@ export default function Services() {
             })}
           </div>
           <div className="mt-12 text-center lg:[opacity:var(--btn)]" style={{ "--btn": clamp((p - 0.55) / 0.2) } as CSSProperties}>
-            <Button href="/services">View All Services</Button>
+            <Button href="/services">View all services</Button>
           </div>
         </div>
       </div>

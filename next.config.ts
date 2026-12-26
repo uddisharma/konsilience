@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       // Matching is on the Host header, so it covers http and https; www and non-www are two rules.
       { source: "/:path*", has: [{ type: "host", value: "konsilience.net" }], destination: "https://www.konsilience.tech/:path*", statusCode: MOVED_PERMANENTLY },
       { source: "/:path*", has: [{ type: "host", value: "www.konsilience.net" }], destination: "https://www.konsilience.tech/:path*", statusCode: MOVED_PERMANENTLY },
+      // AI landing moved into Services (2026-12-27): /ai is now the AI Solutions service page, which carries
+      // its solution cards, responsible-AI list and stack. /ai 301s there. The /ai/<solution> pages stay.
+      { source: "/ai", destination: "/services/ai-solutions", statusCode: MOVED_PERMANENTLY },
       // Regional consolidation (2026-12-24): the /locations/<country> overview pages duplicated the
       // /<country> hubs for the same "software development <country>" intent. The hubs now render the
       // former locations content, so each /locations/<slug> 301s to its hub. /locations (index) stays.

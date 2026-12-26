@@ -23,7 +23,7 @@ export function PhoneArt({ slug, accent, dark = false, className = "" }: { slug:
       </div>
       {/* floating notification */}
       <div
-        className="float-b absolute top-[16cqw] -left-[3cqw] z-20 flex items-center gap-[.6em] rounded-[1.1em] px-[.85em] py-[.65em] text-[2.7cqw] shadow-[0_1em_2.5em_-.6em_rgba(0,0,0,.45)] backdrop-blur-xl"
+        className="absolute top-[16cqw] -left-[3cqw] z-20 flex items-center gap-[.6em] rounded-[1.1em] px-[.85em] py-[.65em] text-[2.7cqw] shadow-[0_1em_2.5em_-.6em_rgba(0,0,0,.45)]"
         style={{ background: dark ? "rgba(20,20,22,.88)" : "rgba(255,255,255,.92)", border: `1px solid ${dark ? "rgba(255,255,255,.1)" : "rgba(0,0,0,.06)"}` }}
       >
         <span className="grid size-[2.2em] shrink-0 place-items-center rounded-full" style={{ background: t.a, color: t.on }}>
@@ -134,33 +134,17 @@ export function DashboardArt({ hue, className = "" }: { hue: number; className?:
   );
 }
 
-export function SceneArt({ hue, icon, label, className = "" }: { hue: number; icon: string; label?: string; className?: string }) {
+// A quiet placeholder visual: a graphite tile with one line icon. `hue` is accepted so existing callers keep
+// working, but the tile no longer takes a colour: the page's one accent stays the brand blue.
+export function SceneArt({ icon, label, className = "" }: { hue?: number; icon: string; label?: string; className?: string }) {
   return (
-    <div
-      className={`relative overflow-hidden ${className}`}
-      style={{ background: `linear-gradient(160deg, hsl(${hue} 70% 18%), #050505 70%)` }}
-    >
-      <div className="absolute -top-1/4 -right-1/4 size-[80%] rounded-full blur-3xl" style={{ background: `hsl(${hue} 90% 55% / .45)` }} />
-      <div className="absolute -bottom-1/3 -left-1/4 size-[70%] rounded-full blur-3xl" style={{ background: `hsl(${(hue + 50) % 360} 90% 50% / .3)` }} />
-      <div
-        className="absolute inset-0 opacity-40"
-        style={{
-          backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage: "radial-gradient(circle at 50% 50%, #000 20%, transparent 75%)",
-        }}
-      />
+    <div className={`relative overflow-hidden border border-white/10 bg-[#111215] ${className}`}>
       <div className="absolute inset-0 grid place-items-center">
-        <div className="relative grid size-28 place-items-center rounded-[2rem] border border-white/15 bg-white/[.06] backdrop-blur-xl sm:size-36">
-          <span className="absolute inset-0 rounded-[2rem] border border-white/20" style={{ animation: "ping-soft 2.8s ease-out infinite" }} />
-          <Icon name={icon} className="size-12 text-white sm:size-16" strokeWidth={1.3} />
+        <div className="grid size-28 place-items-center rounded-3xl border border-white/10 bg-white/[.04] sm:size-36">
+          <Icon name={icon} className="size-12 text-white/70 sm:size-16" strokeWidth={1.3} />
         </div>
       </div>
-      {label && (
-        <span className="absolute bottom-5 left-5 rounded-full border border-white/15 bg-black/40 px-4 py-1.5 text-xs font-semibold tracking-widest text-white uppercase backdrop-blur">
-          {label}
-        </span>
-      )}
+      {label && <span className="absolute bottom-5 left-5 font-mono text-sm text-white/60">{label}</span>}
     </div>
   );
 }

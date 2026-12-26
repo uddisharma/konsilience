@@ -4,12 +4,14 @@ import { CardGrid, CtaBand, NumberedRows, SectionHead, Split } from "@/component
 import PageHero from "@/components/page/PageHero";
 import Compliance from "@/components/sections/Compliance";
 import Button from "@/components/ui/Button";
+import { pageOpenGraph } from "@/lib/og";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Compliance-Aware Engineering",
   description: "How Konsilience builds software and AI to HIPAA, SOC 2, GDPR and ISO 27001 controls. We build to these frameworks; we don't hold the certifications ourselves.",
   alternates: { canonical: `${siteUrl}/compliance` },
+  openGraph: pageOpenGraph({ path: "/compliance", title: "Compliance-Aware Engineering | Konsilience", description: "How Konsilience builds software and AI to HIPAA, SOC 2, GDPR and ISO 27001 controls. We build to these frameworks; we don't hold the certifications ourselves." }),
 };
 
 export default function CompliancePage() {
@@ -20,12 +22,12 @@ export default function CompliancePage() {
         crumbs={[{ label: "About", href: "/about" }, { label: "Compliance" }]}
         eyebrow="Compliance"
         title={["Compliance-aware", <span key="r" className="text-primary">engineering</span>]}
-        text="We build to the controls your auditors check — GDPR, HIPAA, SOC 2 and ISO 27001 — from day one. We don't hold these certifications ourselves; we engineer to them."
-        actions={<Button>Talk to a Compliance Expert</Button>}
+        text="We build to the controls your auditors check from day one: GDPR, HIPAA, SOC 2 and ISO 27001. We don't hold these certifications ourselves. We build to them."
+        actions={<Button>Talk to a compliance expert</Button>}
       />
       <Compliance />
       <section className="sec bg-black">
-        <Split title={["Compliance", "by Design"]} text="How we embed compliance into delivery.">
+        <Split title={["Compliance", "by design"]} text="How we embed compliance into delivery.">
           <NumberedRows
             items={[
               { title: "Requirements mapping", text: "Regulations are translated into user stories, controls and acceptance criteria during discovery." },
@@ -38,7 +40,7 @@ export default function CompliancePage() {
       </section>
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Industries We Support"]} />
+          <SectionHead title={["Industries we support"]} />
           <div className="mt-14">
             <CardGrid
               cols={4}

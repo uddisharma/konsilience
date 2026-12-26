@@ -1,0 +1,129 @@
+{
+  "site": "https://www.konsilience.tech",
+  "audit_date": "2026-12-25",
+  "technical_score": 84,
+  "categories": {
+    "crawlability": {
+      "status": "pass",
+      "notes": [
+        "robots.txt well-formed, Allow: / for all agents incl. AI crawlers (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Claude-SearchBot, Google-Extended, Applebot-Extended, cohere-ai), Disallow /thank-you /admin /api/*",
+        "sitemap.xml declared in robots.txt, HTTP 200, valid urlset, 160 URLs, lastmod current through 2026-11-28",
+        "no uncrawled sitemap URLs (crawl-summary.json)",
+        "no ai_directive_pages conflicts found",
+        "404s are genuine (verified live), not soft-404",
+        "no orphan pages (orphans_verified true)"
+      ]
+    },
+    "indexability": {
+      "status": "pass_with_notes",
+      "notes": [
+        "homepage canonical self-referencing, meta robots index,follow",
+        "ae and qa sample pages canonical self-referencing, index,follow",
+        "duplicate H1 'Custom Software Development Company in Oman' on /om and /om/software-development-company-oman",
+        "thin pages <300 words include /bh and /om country hubs plus legal/boilerplate pages"
+      ]
+    },
+    "security": {
+      "status": "pass_with_notes",
+      "notes": [
+        "TLS: Let's Encrypt, TLSv1.3, valid, expires 2027-02-20 (56 days at audit time)",
+        "HSTS present, preload-ready, max-age=63072000, includeSubDomains",
+        "HTTP->HTTPS single 308 hop",
+        "X-Content-Type-Options nosniff, X-Frame-Options DENY, Referrer-Policy strict-origin-when-cross-origin, Permissions-Policy present",
+        "CSP is report-only only, not enforced; includes unsafe-inline in script-src"
+      ]
+    },
+    "url_structure_redirects": {
+      "status": "fail",
+      "issues": [
+        {
+          "id": "locations-redirect-map-incomplete",
+          "severity": "High",
+          "evidence": "https://www.konsilience.tech/locations/dubai -> 301 /ae; /locations/uae -> 301 /ae; /locations/saudi-arabia -> 301 /sa; /locations/qatar, /locations/doha, /locations/oman, /locations/muscat, /locations/bahrain, /locations/manama, /locations/kuwait, /locations/kuwait-city, /locations/abu-dhabi, /locations/sharjah all return plain 404",
+          "note": "Wayback Machine CDX API for konsilience.tech/locations/* returned zero snapshots, so prior existence/indexing of the 404ing slugs could not be confirmed or ruled out."
+        },
+        {
+          "id": "net-redirect-two-hops",
+          "severity": "Medium",
+          "evidence": "https://konsilience.net/ -> 308 -> https://www.konsilience.net/ -> 301 -> https://www.konsilience.tech/ -> 200"
+        }
+      ],
+      "passes": [
+        "no 301->301 redirect chains found for any mapped /locations/ slug",
+        "no redirect chains anywhere in 153-page crawl (crawl-summary.json redirect_chains: [])"
+      ]
+    },
+    "mobile": {
+      "status": "pass",
+      "notes": [
+        "viewport meta present on homepage and sampled pages",
+        "single responsive codebase, no m. subdomain, no device-based variation",
+        "0 images missing dimensions across pages checked"
+      ]
+    },
+    "core_web_vitals": {
+      "status": "data_unavailable",
+      "notes": [
+        "pagespeed_check.py call failed: 'API key not valid. Please pass a valid API key.' Config file contains placeholder PASTE_API_KEY_HERE despite google_auth.py --check reporting [OK] for PSI and CrUX.",
+        "No real PSI lab or CrUX field data obtained for homepage, /ae/mobile-app-development-company-dubai, or /qa/software-development-company-qatar.",
+        "Source-based qualitative risk only: LCP Medium risk on homepage (first content image loading=lazy on /images/us/acic.jpg); LCP Low risk generally (SSR/prerendered, mode_used=raw); CLS Low risk (0 missing image dimensions); INP not assessable from static HTML."
+      ]
+    },
+    "structured_data": {
+      "status": "pass_presence_only",
+      "notes": [
+        "homepage: 1 JSON-LD block valid, types Organization/WebSite/ProfessionalService/SoftwareApplication/ContactPoint/PostalAddress/ImageObject/PropertyValue",
+        "/ae/mobile-app-development-company-dubai: 2 JSON-LD blocks valid, types include Service/FAQPage/BreadcrumbList/Offer/OfferCatalog/Country/Question/ListItem",
+        "/qa/software-development-company-qatar: same type set, 2 blocks valid",
+        "deep schema.org validation deferred to seo-schema agent"
+      ]
+    },
+    "javascript_rendering": {
+      "status": "pass",
+      "notes": [
+        "all 3 pages checked rendered with mode_used=raw (server-rendered/prerendered, no Playwright needed)",
+        "X-Nextjs-Prerender: 1 header confirms static/ISR prerendering"
+      ]
+    },
+    "indexnow": {
+      "status": "not_implemented",
+      "severity": "Low",
+      "evidence": "https://www.konsilience.tech/indexnow.txt returns 404; no IndexNow reference in robots.txt"
+    },
+    "hreflang": {
+      "status": "deferred",
+      "note": "full validation deferred to seo-hreflang sub-skill",
+      "facts": {
+        "homepage_hreflang_count": 0,
+        "ae_mobile_app_page_hreflang_count": 10,
+        "qa_software_page_hreflang_count": 11
+      }
+    }
+  },
+  "page_checks_summary": {
+    "homepage": {"critical": 0, "high": 0, "medium": 1, "low": 2, "checks_run": 49},
+    "ae_mobile_app_dubai": {"critical": 0, "high": 0, "medium": 0, "low": 1, "checks_run": 47},
+    "qa_software_qatar": {"critical": 0, "high": 0, "medium": 0, "low": 2, "checks_run": 47}
+  },
+  "prioritized_issues": [
+    {"priority": "High", "id": "locations-redirect-map-incomplete", "recommendation": "Add qatar, doha, oman, muscat, bahrain, manama, kuwait, kuwait-city (and other GCC city slugs) to the /locations/[slug] redirect map, mirroring dubai/uae/saudi-arabia pattern."},
+    {"priority": "Medium", "id": "homepage-lcp-lazy-image", "recommendation": "Remove loading=lazy from /images/us/acic.jpg (or whichever element is the actual LCP candidate) on homepage; consider fetchpriority=high."},
+    {"priority": "Medium", "id": "thin-bh-om-hubs", "recommendation": "Expand /bh and /om content to match /ae, /sa, /qa hub depth."},
+    {"priority": "Medium", "id": "psi-api-key-placeholder", "recommendation": "Replace PASTE_API_KEY_HERE in claude-seo config with a real Google API key with PSI v5 and CrUX APIs enabled, then rerun pagespeed_check.py for real CWV numbers."},
+    {"priority": "Medium", "id": "net-redirect-two-hops", "recommendation": "Collapse konsilience.net chain to a single 301/308 hop directly to https://www.konsilience.tech/."},
+    {"priority": "Low", "id": "csp-report-only", "recommendation": "Promote Content-Security-Policy-Report-Only to an enforcing CSP once validated; remove unsafe-inline from script-src."},
+    {"priority": "Low", "id": "om-duplicate-h1", "recommendation": "Differentiate H1 on /om vs /om/software-development-company-oman."},
+    {"priority": "Low", "id": "homepage-hreflang-missing", "recommendation": "Add hreflang annotations to homepage consistent with country/service pages; hand off to seo-hreflang for full audit."},
+    {"priority": "Low", "id": "indexnow-not-implemented", "recommendation": "Implement IndexNow for faster Bing/Yandex/Naver pickup of page updates."},
+    {"priority": "Low", "id": "tls-cert-expiry-monitor", "recommendation": "No action needed now; monitor auto-renewal, cert expires 2027-02-20."}
+  ],
+  "evidence_files": [
+    "docs/konsilience.tech-audit/raw/robots.txt",
+    "docs/konsilience.tech-audit/raw/sitemap-discovery.json",
+    "docs/konsilience.tech-audit/raw/crawl-summary.json",
+    "docs/konsilience.tech-audit/raw/homepage.html",
+    "docs/konsilience.tech-audit/raw/homepage.json",
+    "docs/konsilience.tech-audit/raw/ae-mobile-app.html",
+    "docs/konsilience.tech-audit/raw/qa-software.html"
+  ]
+}

@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Muted, looping promo video. The file is only fetched once the player nears the viewport,
+// Muted promo video. Loops unless loop={false}, which stops on the last frame and replays when scrolled back to. The file is only fetched once the player nears the viewport,
 // and playback pauses whenever it scrolls out of view.
-export default function AdVideo({ src, poster, label, className = "" }: { src: string; poster: string; label: string; className?: string }) {
+export default function AdVideo({ src, poster, label, loop = true, className = "" }: { src: string; poster: string; label: string; loop?: boolean; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [load, setLoad] = useState(false);
 
@@ -33,7 +33,7 @@ export default function AdVideo({ src, poster, label, className = "" }: { src: s
       poster={poster}
       aria-label={label}
       muted
-      loop
+      loop={loop}
       playsInline
       autoPlay
       preload="none"

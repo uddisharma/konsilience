@@ -34,7 +34,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const contentDate = new Date(CONTENT_UPDATED);
   const images = imagesByPage();
-  const pages = routeGroups.flatMap((g) =>
+  const listed = routeGroups.flatMap((g) =>
     g.links.map((l) => ({
       url: `${siteUrl}${l.href === "/" ? "" : l.href}`,
       lastModified: l.updated ? new Date(l.updated) : contentDate,
@@ -43,6 +43,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(images[l.href] ? { images: images[l.href].map((i) => `${siteUrl}${i.src}`) } : {}),
     })),
   );
+  // A page can sit in more than one route group (the country hubs are in both "Markets we serve" and
+  // "Regional Hubs & Services" on the HTML sitemap). The XML sitemap lists each URL once, first entry wins.
+  const seen = new Set<string>();
+  const pages = listed.filter((p) => !seen.has(p.url) && !!seen.add(p.url));
   // Posts published from the admin (built-in posts are already in routeGroups).
   const known = new Set(pages.map((p) => p.url));
   const adminPosts = (await publicPosts("konsilience"))

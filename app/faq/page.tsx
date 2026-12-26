@@ -5,6 +5,7 @@ import FaqList from "@/components/FaqList";
 import PageHero from "@/components/page/PageHero";
 import Reveal, { LineReveal } from "@/components/ui/Reveal";
 import { faqs } from "@/lib/content";
+import { pageOpenGraph } from "@/lib/og";
 import { siteUrl } from "@/lib/routes";
 import { buildFaqPageSchema } from "@/lib/schema";
 
@@ -12,11 +13,12 @@ export const metadata: Metadata = {
   title: "FAQ | Frequently Asked Questions",
   description: "Answers to common questions about working with Konsilience, engineering processes, IP ownership, and pricing.",
   alternates: { canonical: `${siteUrl}/faq` },
+  openGraph: pageOpenGraph({ path: "/faq", title: "FAQ | Frequently Asked Questions | Konsilience", description: "Answers to common questions about working with Konsilience, engineering processes, IP ownership, and pricing." }),
 };
 
 const groups = [
   { title: "General", items: faqs.slice(0, 4) },
-  { title: "Process & Pricing", items: faqs.slice(4) },
+  { title: "Process & pricing", items: faqs.slice(4) },
   {
     title: "Contracts & IP",
     items: [
@@ -36,7 +38,7 @@ export default function FaqPage() {
       <PageHero
         crumbs={[{ label: "FAQ" }]}
         eyebrow="Help center"
-        title={["Frequently Asked", <span key="q" className="text-primary">Questions</span>]}
+        title={["Frequently asked", <span key="q" className="text-primary">questions</span>]}
         text="Everything you need to know about working with us. Can't find an answer? Ask us directly."
       />
       <section className="sec bg-black pt-0">

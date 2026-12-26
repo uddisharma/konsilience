@@ -1,0 +1,128 @@
+{
+  "audit_type": "visual_mobile",
+  "date": "2026-12-25",
+  "site": "https://www.konsilience.tech",
+  "sandbox": true,
+  "pages": [
+    {
+      "url": "https://www.konsilience.tech",
+      "label": "homepage",
+      "screenshots": {
+        "desktop": "screenshots/home_desktop.png",
+        "laptop": "screenshots/home_laptop.png",
+        "tablet": "screenshots/home_tablet.png",
+        "mobile": "screenshots/home_mobile.png"
+      },
+      "above_the_fold": {
+        "h1_visible_desktop": true,
+        "h1_visible_mobile": true,
+        "primary_cta_visible_desktop": true,
+        "primary_cta_visible_mobile": true,
+        "cta_text": "Book a Free Consultation"
+      },
+      "issues": [
+        {
+          "severity": "low",
+          "type": "visual_polish",
+          "description": "Horizontal service-chip ticker (SAAS/MOBILE/WEB/CLOUD/MVP/DESIGN/AI AGENTS) is clipped at the left viewport edge on desktop, showing truncated text on load; likely an intentional marquee but should be confirmed not an overflow bug."
+        },
+        {
+          "severity": "low",
+          "type": "touch_target",
+          "description": "Sticky announcement-bar close (X) control appears visually small; recommend confirming it meets 24x24 CSS px minimum (WCAG 2.2 SC 2.5.8) and consider enlarging toward 48x48."
+        }
+      ],
+      "horizontal_scroll": false,
+      "overlapping_elements": false
+    },
+    {
+      "url": "https://www.konsilience.tech/ae",
+      "label": "uae_country_hub",
+      "screenshots": {
+        "desktop": "screenshots/ae_desktop.png",
+        "laptop": "screenshots/ae_laptop.png",
+        "tablet": "screenshots/ae_tablet.png",
+        "mobile": "screenshots/ae_mobile.png"
+      },
+      "above_the_fold": {
+        "h1_visible_desktop": true,
+        "h1_visible_mobile": true,
+        "primary_cta_visible_desktop": true,
+        "primary_cta_visible_mobile": true,
+        "cta_text": "Book a Consultation for United Arab Emirates"
+      },
+      "issues": [],
+      "horizontal_scroll": false,
+      "overlapping_elements": false
+    },
+    {
+      "url": "https://www.konsilience.tech/qa/software-development-company-qatar",
+      "label": "qatar_service_page",
+      "screenshots": {
+        "desktop": "screenshots/qa_desktop.png",
+        "laptop": "screenshots/qa_laptop.png",
+        "tablet": "screenshots/qa_tablet.png",
+        "mobile": "screenshots/qa_mobile.png"
+      },
+      "above_the_fold": {
+        "h1_visible_desktop": true,
+        "h1_visible_mobile": true,
+        "primary_cta_visible_desktop": true,
+        "primary_cta_visible_mobile": true,
+        "cta_text": "Book a Regional Discovery Call"
+      },
+      "issues": [],
+      "horizontal_scroll": false,
+      "overlapping_elements": false
+    },
+    {
+      "url": "https://www.konsilience.tech/ae/mobile-app-development-company-dubai/ar",
+      "label": "arabic_service_page",
+      "screenshots": {
+        "desktop": "screenshots/ar_desktop.png",
+        "laptop": "screenshots/ar_laptop.png",
+        "tablet": "screenshots/ar_tablet.png",
+        "mobile": "screenshots/ar_mobile.png"
+      },
+      "above_the_fold": {
+        "h1_visible_desktop": true,
+        "h1_visible_mobile": true,
+        "primary_cta_visible_desktop": true,
+        "primary_cta_visible_mobile": true,
+        "cta_text": "تواصل معنا"
+      },
+      "lang_dir_check": {
+        "live_html_tag": "<html lang=\"en\" class=\"t0mrfW_variable _c8B_a_variable\">",
+        "html_lang_is_ar": false,
+        "html_dir_attribute_present": false,
+        "inner_wrapper_found": "<div lang=\"ar\" dir=\"rtl\" class=\"text-right\">",
+        "fix_deployed_to_production": false,
+        "note": "Local commit sets lang=ar dir=rtl on <html>, but live site still serves lang=en with no dir attribute at the document root as of this audit. An inner div-level lang=ar dir=rtl wrapper does cover the main content, which is why..."
+      },
+      "visual_rtl_assessment": {
+        "text_direction_correct": true,
+        "text_alignment_correct": true,
+        "breadcrumb_order_correct": true,
+        "overlapping_or_cutoff_text": false,
+        "nav_bar_remains_ltr": true,
+        "nav_bar_ltr_expected": true
+      },
+      "issues": [
+        {
+          "severity": "medium",
+          "type": "lang_dir_attribute",
+          "description": "Root <html> element lacks lang=\"ar\" dir=\"rtl\" on the live site. Visual rendering is correct today only because of a scoped inner wrapper div; content outside that wrapper (modals, toasts, cookie/announcement banner, third-party chat widget, pre-hydration SSR flash, browser UI like translate prompts and find-in-page) is not guaranteed to inherit correct RTL/language semantics. This is an accessibility (screen reader language switching) and SEO (hreflang/lang-signal) issue even though pixels look fine in this capture. Confirm the already-committed fix has been deployed to production."
+        }
+      ],
+      "horizontal_scroll": false,
+      "overlapping_elements": false
+    }
+  ],
+  "touch_targets_mobile": [
+    {"element": "primary_cta_buttons", "pages": ["home", "ae", "qa"], "approx_size_px": "full-width x 60-70 tall", "wcag_2_2_aa_pass": true},
+    {"element": "hamburger_menu_icon", "pages": ["all"], "approx_size_px": "~24px icon, likely >=44px tap area", "wcag_2_2_aa_pass": "likely, recommend DOM measurement"},
+    {"element": "announcement_bar_close_x", "pages": ["all shared layout"], "approx_size_px": "small glyph, modest padding", "wcag_2_2_aa_pass": "borderline, verify >=24x24"}
+  ],
+  "cls_risk": "low (static capture shows settled above-the-fold state with no empty placeholders; recommend confirming with Lighthouse/CrUX field data in the performance audit)",
+  "summary": "Above-the-fold content (H1 + primary CTA) is present without scrolling on desktop and mobile for all 4 pages tested. No horizontal scroll or overlapping elements found. The Arabic page visually reads correctly as RTL due to a scoped inner wrapper, but the live site's root <html> tag still lacks lang=ar dir=rtl -- the locally committed fix has not yet reached production."
+}

@@ -36,34 +36,34 @@ export const locationsList: LocationDetail[] = [
     region: "Middle East / GCC",
     h1: "Mobile App & Software Development Company in Dubai, UAE",
     eyebrow: "Dubai & UAE Digital Engineering",
-    tagline: "Custom iOS, Android, and AI-driven enterprise platforms built for Dubai's ambitious startups and visionary enterprises.",
+    tagline: "Custom iOS, Android, and AI-driven enterprise platforms built for startups and enterprises in Dubai.",
     metaTitle: "Mobile App & Software Development Company in Dubai, UAE | Konsilience",
     metaDescription: "Mobile app and software development company in Dubai, UAE. We engineer scalable iOS, Android, and AI platforms with UAE PASS and Arabic RTL, built to Dubai PDPL.",
     complianceBadge: "Dubai PDPL & UAE PASS Ready",
     heroStats: [
       ["Built to", "Dubai PDPL"],
-      ["90 Min", "Timezone Difference (GST vs IST)"],
-      ["Lower cost", "vs Local UAE Agencies"],
-      ["100%", "Source Code & IP Ownership"],
+      ["90 min", "Timezone difference (GST vs IST)"],
+      ["Lower cost", "vs local UAE agencies"],
+      ["100%", "Source code & IP ownership"],
     ],
-    whyOutsourceTitle: "Why Dubai Enterprises Outsource Software Engineering to Konsilience India",
-    whyOutsourceText: "Dubai is the digital capital of the Middle East, driven by the D33 economic agenda and rapid AI adoption. Partnering with Konsilience gives UAE founders and CTOs the best of both worlds: London/Dubai-standard architectural rigor paired with India's senior engineering powerhouse at offshore cost efficiency.",
+    whyOutsourceTitle: "Why Dubai enterprises outsource software engineering to Konsilience India",
+    whyOutsourceText: "Dubai is the digital capital of the Middle East, driven by the D33 economic agenda and rapid AI adoption. Partnering with Konsilience gives UAE founders and CTOs senior engineers in India who work to London and Dubai standards, at offshore rates.",
     outsourcingPoints: [
       {
-        title: "Near-Zero Timezone Friction (1.5-Hour Difference)",
+        title: "Small timezone difference (1.5-hour difference)",
         text: "Dubai (GST / UTC+4) and our India development center (IST / UTC+5:30) have only a 90-minute time difference. Your UAE team and our senior engineers share a 95% identical working day for live Slack sync, daily agile standups, and instant support.",
       },
       {
-        title: "Tier-1 Senior Engineers, No Junior Handoffs",
+        title: "Senior engineers, no junior handoffs",
         text: "At Konsilience, you work directly with senior architects and full-stack engineers with 8+ years experience.",
       },
       {
-        title: "Enterprise UAE Compliance & Arabic RTL Mastery",
+        title: "UAE compliance and Arabic RTL",
         text: "From native right-to-left (RTL) Arabic typography to UAE PASS biometric authentication and UAE Personal Data Protection Law (PDPL) encryption, we engineer regional compliance into core codebases.",
       },
       {
-        title: "Accelerated Time-to-Market for GITEX & UAE Launches",
-        text: "Our dedicated agile pods ship high-performance MVPs in 8 to 12 weeks, ensuring your product is production-ready for regional investor demos, sovereign sandboxes, and commercial market rollouts.",
+        title: "Faster launches for GITEX & UAE launches",
+        text: "Our dedicated agile pods ship production-ready MVPs in 8 to 12 weeks, in time for investor demos, regulatory sandboxes, and market launch.",
       },
     ],
     localCompliance: [
@@ -72,29 +72,29 @@ export const locationsList: LocationDetail[] = [
         text: "End-to-end data encryption at rest (AES-256) and in transit (TLS 1.3), granular consent workflows, and strict role-based access control complying with federal UAE data residency mandates.",
       },
       {
-        title: "UAE PASS & Digital Identity Verification",
-        text: "Direct integration with UAE PASS APIs for seamless, biometric citizen and resident onboarding without manual document uploads or KYC friction.",
+        title: "UAE PASS & digital identity verification",
+        text: "Direct integration with UAE PASS APIs, so citizens and residents sign up with biometrics and skip manual document uploads.",
       },
       {
-        title: "Arabic RTL UX/UI Typography & Semantics",
+        title: "Arabic RTL UX/UI typography & semantics",
         text: "Native right-to-left layout mirroring, responsive Arabic typography (Almarai, Cairo), bilingual Arabic/English toggling, and regional cultural navigation patterns.",
       },
       {
-        title: "Central Bank (CBUAE) FinTech Standards",
+        title: "Central Bank (CBUAE) FinTech standards",
         text: "Architecture built to PCI-DSS Level 1 requirements, hosted tokenization gateways, and encrypted audit logs aligned with Central Bank of the UAE regulatory sandboxes.",
       },
     ],
     localIntegrations: [
       {
-        title: "Regional Payment Gateways",
-        text: "Seamless integration with Network International, Telr, PayTabs, Checkout.com, Stripe UAE, and local Buy-Now-Pay-Later (BNPL) providers Tabby and Tamara.",
+        title: "Regional payment gateways",
+        text: "Integration with Network International, Telr, PayTabs, Checkout.com, Stripe UAE, and local Buy-Now-Pay-Later (BNPL) providers Tabby and Tamara.",
       },
       {
-        title: "Government & Municipal APIs",
+        title: "Government & municipal APIs",
         text: "Direct connectivity with Dubai Municipality, RTA transit services, Dubai Economy & Tourism (DET), and local trade licensing registries.",
       },
       {
-        title: "GCC Cloud Infrastructure",
+        title: "GCC cloud infrastructure",
         text: "Deployment on AWS UAE (Middle East) Region and Microsoft Azure UAE North / Central for ultra-low latency (<20ms) and national data sovereignty compliance.",
       },
       {
@@ -154,69 +154,69 @@ export const locationsList: LocationDetail[] = [
     region: "Middle East / GCC",
     h1: "Custom Software & App Development Company in UAE",
     eyebrow: "Emirates-Wide Engineering",
-    tagline: "Enterprise software, cloud platforms, and mobile apps engineered for corporations and fast-growing ventures across Abu Dhabi, Dubai, and Sharjah.",
+    tagline: "Enterprise software, cloud platforms, and mobile apps built for corporations and fast-growing ventures across Abu Dhabi, Dubai, and Sharjah.",
     metaTitle: "Software & Mobile App Development Company in UAE | Konsilience",
     metaDescription: "Software and mobile app development partner in the UAE. We deliver AI solutions, enterprise SaaS, and iOS/Android apps compliant with UAE PDPL and sovereign cloud standards.",
     complianceBadge: "UAE Federal PDPL & Sovereign Cloud Ready",
     heroStats: [
-      ["100%", "UAE Sovereign Cloud Ready"],
-      ["1.5h", "Timezone Alignment"],
-      ["Tier-1", "Senior Engineering Talent"],
-      [`${projects.length}+`, "Digital Platforms Delivered"],
+      ["100%", "UAE sovereign cloud ready"],
+      ["1.5h", "Timezone alignment"],
+      ["Tier-1", "Senior engineering talent"],
+      [`${projects.length}+`, "Digital platforms delivered"],
     ],
-    whyOutsourceTitle: "Why UAE Companies Outsource Digital Engineering to Konsilience India",
-    whyOutsourceText: "As the UAE advances its Vision 2031 digital economy, enterprises require scalable cloud architectures and custom AI systems delivered without local recruitment overheads. Konsilience provides specialized dedicated pods from India that seamlessly embed with your in-house teams.",
+    whyOutsourceTitle: "Why UAE companies outsource digital engineering to Konsilience India",
+    whyOutsourceText: "As the UAE advances its Vision 2031 digital economy, enterprises require scalable cloud architectures and custom AI systems delivered without local recruitment overheads. Konsilience provides dedicated pods from India that work inside your in-house teams.",
     outsourcingPoints: [
       {
-        title: "Immediate Access to Niche AI and Cloud Talent",
+        title: "Access to niche AI and cloud talent",
         text: "Recruiting senior Golang, Python, React Native, and AI specialists locally in the UAE involves high visa costs and lengthy notice periods. Konsilience deploys ready-to-code pods within 1 to 2 weeks.",
       },
       {
-        title: "Shared GCC Business Calendar & Hours",
-        text: "With only a 90-minute difference, our teams coordinate during standard UAE working hours, providing rapid turnaround for critical deployments and live operational support.",
+        title: "Shared GCC business calendar & hours",
+        text: "With only a 90-minute difference, our teams coordinate during standard UAE working hours, so critical deployments and live support happen during your day.",
       },
       {
-        title: "Sovereign Cloud Deployment (AWS UAE & Azure UAE)",
+        title: "Sovereign cloud deployment (AWS UAE & Azure UAE)",
         text: "We configure multi-tenant and single-tenant applications deployed directly to regional UAE cloud datacenters, satisfying local public sector and banking data residency mandates.",
       },
       {
-        title: "Predictable Agile Sprints & Budget Transparency",
+        title: "Predictable agile sprints & budget transparency",
         text: "Fixed-rate dedicated pods remove staffing overages and give you predictable, senior-led engineering capacity for your technology budget.",
       },
     ],
     localCompliance: [
       {
-        title: "UAE Federal Decree Law on Data Protection",
+        title: "UAE Federal Decree Law on data protection",
         text: "Architected around UAE PDPL provisions for lawful data processing, international transfer safeguards, and user privacy rights.",
       },
       {
-        title: "Abu Dhabi Global Market (ADGM) & DIFC Alignment",
+        title: "Abu Dhabi Global Market (ADGM) & DIFC alignment",
         text: "Compliance engineering for FinTech startups operating within DIFC Innovation Hub and ADGM regulatory sandboxes.",
       },
       {
-        title: "Enterprise Multi-Factor Authentication",
+        title: "Enterprise multi-factor authentication",
         text: "Zero-trust identity layers integrating SAML, OAuth 2.0, Okta, and UAE PASS for enterprise staff and customer portals.",
       },
       {
-        title: "Bilingual Localization Architecture",
+        title: "Bilingual localization architecture",
         text: "Dynamic string catalogs and CDN-cached localization bundles ensuring instant Arabic/English switching with sub-millisecond overhead.",
       },
     ],
     localIntegrations: [
       {
-        title: "UAE Cloud Regions",
+        title: "UAE cloud regions",
         text: "Zero-latency hosting on AWS Middle East (UAE) and Azure UAE North (Dubai) with automated multi-zone failover.",
       },
       {
-        title: "Regional Payment Gateways",
+        title: "Regional payment gateways",
         text: "Integration with Network International, Telr, PayTabs, Stripe, and Apple Pay for multi-currency GCC transactions.",
       },
       {
-        title: "ERP & Legacy Enterprise Connectors",
+        title: "ERP & legacy enterprise connectors",
         text: "Custom middleware connecting modern frontends with legacy Oracle, SAP, and Microsoft Dynamics instances.",
       },
       {
-        title: "Omnichannel Customer Support",
+        title: "Omnichannel customer support",
         text: "Automated WhatsApp Business and voice bot customer support channels integrated with local telephony trunking.",
       },
     ],
@@ -247,11 +247,11 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "How does outsourcing to India compare with hiring local developers in the UAE?",
-        a: "Hiring a full-time senior engineer in Dubai or Abu Dhabi typically costs AED 30,000–50,000 per month plus recruitment fees, visas, and office overheads. With Konsilience, you access an entire cross-functional team (senior architect, frontend, backend, and QA) for comparable or lower investment, with zero administrative friction.",
+        a: "Hiring a full-time senior engineer in Dubai or Abu Dhabi typically costs AED 30,000–50,000 per month plus recruitment fees, visas, and office overheads. With Konsilience, you access an entire cross-functional team (senior architect, frontend, backend, and QA) for comparable or lower investment, with no hiring paperwork on your side.",
       },
       {
         q: "Can our software be hosted inside the UAE?",
-        a: "Yes. We deploy to AWS UAE (me-central-1) or Microsoft Azure UAE North, ensuring all customer data remains strictly within national borders.",
+        a: "Yes. We deploy to AWS UAE (me-central-1) or Microsoft Azure UAE North, so customer data stays inside the country.",
       },
       {
         q: "What security measures protect our code and confidential data?",
@@ -266,66 +266,66 @@ export const locationsList: LocationDetail[] = [
     region: "North America",
     h1: "Software & Mobile App Development Outsourcing Partner in Canada",
     eyebrow: "Canadian Technology Partner",
-    tagline: "Scalable SaaS platforms, mobile applications, and AI systems engineered for Canadian startups and enterprises in Toronto, Vancouver, and Montreal.",
+    tagline: "SaaS platforms, mobile applications, and AI systems built for Canadian startups and enterprises in Toronto, Vancouver, and Montreal.",
     metaTitle: "Software & Mobile App Development Company for Canada | Konsilience",
     metaDescription: "Software and mobile app development outsourcing company for Canadian businesses. Senior dedicated engineering teams, data handling built to PIPEDA, and a strong cost advantage.",
     complianceBadge: "Built to PIPEDA; CAD billing",
     heroStats: [
       ["PIPEDA", "Built to its rules"],
-      ["Lower cost", "vs Canadian Agencies"],
-      ["EST / PST", "Daily Timezone Overlap"],
-      ["100%", "Source Code & IP Ownership"],
+      ["Lower cost", "vs Canadian agencies"],
+      ["EST / PST", "Daily timezone overlap"],
+      ["100%", "Source code & IP ownership"],
     ],
-    whyOutsourceTitle: "Why Canadian Companies Outsource Engineering to Konsilience India",
-    whyOutsourceText: "Canadian tech hubs like Toronto, Vancouver, and Montreal face high competition for senior engineering talent and escalating local agency rates ($120–$180 CAD/hr). Konsilience provides Canadian founders and CTOs with senior offshore pods that maintain rigorous code quality while accelerating release cycles.",
+    whyOutsourceTitle: "Why Canadian companies outsource engineering to Konsilience India",
+    whyOutsourceText: "Canadian tech hubs like Toronto, Vancouver, and Montreal face high competition for senior engineering talent and escalating local agency rates ($120–$180 CAD/hr). Konsilience provides Canadian founders and CTOs with senior offshore pods that review and test every change and release on a regular cycle.",
     outsourcingPoints: [
       {
-        title: "Overnight Development & Rapid Release Cycles",
+        title: "Overnight development & rapid release cycles",
         text: "The 9.5 to 12.5 hour timezone difference creates a 24-hour development cycle: your Canadian team reviews requirements during the day, our India engineers build and test overnight, and new builds are ready for your morning standup.",
       },
       {
-        title: "PIPEDA and Canadian Privacy Compliance",
+        title: "PIPEDA and Canadian privacy compliance",
         text: "We architect applications compliant with the Personal Information Protection and Electronic Documents Act (PIPEDA) and provincial frameworks (such as Quebec's Law 25), with secure data residency on AWS Canada Central.",
       },
       {
-        title: "Canadian Banking & Interac Integrations",
-        text: "Hands-on experience integrating Canadian payment rails: Interac e-Transfer, Stripe Canada, Moneris, and Bambora for seamless CAD commerce.",
+        title: "Canadian banking & Interac integrations",
+        text: "Hands-on experience integrating Canadian payment rails: Interac e-Transfer, Stripe Canada, Moneris, and Bambora for CAD payments.",
       },
       {
-        title: "Savings on Engineering Overhead",
+        title: "Savings on engineering overhead",
         text: "Eliminate expensive domestic recruiting fees, Canadian payroll taxes, and inflated local agency billings while working with senior developers who write clean, documented code.",
       },
     ],
     localCompliance: [
       {
-        title: "PIPEDA & Law 25 Compliance",
+        title: "PIPEDA & Law 25 compliance",
         text: "Automated encryption of personal identifying information (PII), granular user consent tracking, and zero-leakage database architectures meeting federal and Quebec standards.",
       },
       {
-        title: "Canadian Data Sovereignty (AWS Canada Central)",
+        title: "Canadian data sovereignty (AWS Canada Central)",
         text: "Hosting configuration on AWS Montreal or Azure Canada Central for organizations that require data residency within Canadian borders.",
       },
       {
-        title: "Accessibility Standards (AODA)",
+        title: "Accessibility standards (AODA)",
         text: "WCAG 2.1 AA compliant UI/UX design and frontend implementations ensuring accessibility for Canadian public and private sector web portals.",
       },
       {
-        title: "SOC 2 Architecture Principles",
+        title: "SOC 2 architecture principles",
         text: "Continuous audit logging, immutable CI/CD pipelines, and vulnerability scanning integrated into all software build cycles.",
       },
     ],
     localIntegrations: [
       {
-        title: "Canadian Payment Rails",
+        title: "Canadian payment rails",
         text: "Direct integration with Interac e-Transfer, Moneris, Stripe Canada, and Helcim for domestic CAD transactions.",
       },
       {
-        title: "Cloud Infrastructure (Canada)",
+        title: "Cloud infrastructure (Canada)",
         text: "Low-latency hosting on AWS Canada Central (Montreal) and Google Cloud Montreal/Toronto.",
       },
       {
         title: "Bilingual English/French UX",
-        text: "Canadian bilingual localization supporting seamless English and Canadian French language switching for national market rollouts.",
+        text: "Bilingual localization, so users can switch between English and Canadian French.",
       },
       {
         title: "Telehealth & FinTech APIs",
@@ -377,69 +377,69 @@ export const locationsList: LocationDetail[] = [
     region: "North America",
     h1: "Enterprise Software & Mobile App Development Offshore Partner in USA",
     eyebrow: "USA Technology Partner",
-    tagline: "High-velocity product engineering, custom SaaS, and mobile apps built for American startups and enterprises in New York, California, Texas, and across the nation.",
+    tagline: "Product engineering, custom SaaS, and mobile apps built for American startups and enterprises in New York, California, Texas, and across the nation.",
     metaTitle: "Software & App Development Outsourcing Company for USA | Konsilience",
     metaDescription: "Software and mobile app development partner for US companies. Senior pods with SOC 2 and HIPAA-aligned delivery and 4-hour daily US overlap.",
     complianceBadge: "Built to SOC 2 & HIPAA controls",
     heroStats: [
-      ["SOC 2 & HIPAA", "Architecture Ready"],
-      ["$0", "Recruitment or Overhead Fees"],
-      ["4–5 Hours", "Daily US Timezone Overlap"],
+      ["SOC 2 & HIPAA", "Architecture ready"],
+      ["$0", "Recruitment or overhead fees"],
+      ["4–5 hours", "Daily US timezone overlap"],
       ["Yours", "IP assigned by contract"],
     ],
-    whyOutsourceTitle: "Why US Founders and CTOs Choose Konsilience as Their Offshore Engineering Studio",
-    whyOutsourceText: "US domestic agency rates now exceed $150–$250/hour, while local hiring cycles in Silicon Valley, Austin, and New York stretch into months. Konsilience provides venture-backed startups and enterprises with dedicated senior agile squads that deliver silicon-grade code at substantial cost advantages.",
+    whyOutsourceTitle: "Why US founders and CTOs choose Konsilience as their offshore engineering studio",
+    whyOutsourceText: "US domestic agency rates now exceed $150–$250/hour, while local hiring cycles in Silicon Valley, Austin, and New York stretch into months. Konsilience provides venture-backed startups and enterprises with dedicated senior agile squads at much lower rates.",
     outsourcingPoints: [
       {
-        title: "Guaranteed 4+ Hour Daily US Timezone Sync",
+        title: "Guaranteed 4+ hour daily US timezone sync",
         text: "Our dedicated engineering pods align their working schedule to ensure 4 to 5 hours of direct overlap with US Eastern (EST) and Pacific (PST) business hours for daily standups and live Slack collaboration.",
       },
       {
-        title: "24-Hour Continuous Delivery Flywheel",
+        title: "24-hour delivery cycle",
         text: "While your US product team sleeps, our engineers build, test, and push code. By 9 AM EST, sprint deliverables are staged and ready for your product managers to test and approve.",
       },
       {
-        title: "Enforceable US IP Protection & NDAs",
+        title: "Enforceable US IP protection & NDAs",
         text: "We sign standard US mutual non-disclosure agreements with complete IP assignment. All code repositories, patents, and documentation remain 100% your proprietary property from commit one.",
       },
       {
-        title: "Deep Expertise in US Regulated Stacks (HIPAA, SOC 2, FinTech)",
+        title: "Experience with US regulated stacks (HIPAA, SOC 2, FinTech)",
         text: "We have architected healthcare platforms meeting strict HIPAA Business Associate standards, financial ledgers built to PCI-DSS Level 1 requirements, and cloud systems with SOC 2 audit readiness.",
       },
     ],
     localCompliance: [
       {
-        title: "HIPAA & HITECH Healthcare Compliance",
+        title: "HIPAA & HITECH healthcare compliance",
         text: "Signed BAAs, immutable audit trails, AES-256 encrypted Protected Health Information (PHI), and role-based access controls for US healthcare providers.",
       },
       {
-        title: "SOC 2 Security Controls",
+        title: "SOC 2 security controls",
         text: "Automated vulnerability scanning, least-privilege AWS IAM policies, encrypted CI/CD pipelines, and penetration testing support.",
       },
       {
-        title: "CCPA / CPRA California Data Privacy",
+        title: "CCPA / CPRA California data privacy",
         text: "Consumer data deletion APIs, opt-out workflows, and automated personal data mapping conforming to California and state privacy laws.",
       },
       {
-        title: "FinTech & Banking Security (PCI-DSS)",
+        title: "FinTech & banking security (PCI-DSS)",
         text: "Tokenized payment gateways (Stripe, Plaid, Adyen) so raw credit card numbers and bank credentials never touch your core application databases.",
       },
     ],
     localIntegrations: [
       {
-        title: "US Payment & FinTech Rails",
+        title: "US payment & FinTech rails",
         text: "Direct integration with Stripe, Plaid, ACH transfers, Apple Pay, Google Pay, and modern card issuing APIs.",
       },
       {
-        title: "US Cloud Datacenters",
+        title: "US cloud datacenters",
         text: "Architected for AWS US-East (N. Virginia), US-West (Oregon), and Google Cloud Iowa with multi-region redundancy.",
       },
       {
-        title: "Enterprise CRM & MarTech Stacks",
+        title: "Enterprise CRM & MarTech stacks",
         text: "Integrations with Salesforce, HubSpot, Segment, Mixpanel, and Zendesk for end-to-end data pipelines.",
       },
       {
-        title: "Communication & Messaging APIs",
+        title: "Communication & messaging APIs",
         text: "Twilio voice/SMS, SendGrid email delivery, and Sendbird in-app chat systems for high-volume customer interaction.",
       },
     ],
@@ -490,21 +490,21 @@ export const locationsList: LocationDetail[] = [
     region: "Europe",
     h1: "Software & Mobile App Development Company for UK Businesses",
     eyebrow: "UK Technology Partner",
-    tagline: "High-performance digital products, web platforms, and mobile apps engineered for British startups and enterprises in London, Manchester, and across the UK.",
+    tagline: "Digital products, web platforms, and mobile apps built for British startups and enterprises in London, Manchester, and across the UK.",
     metaTitle: "Software & App Development Outsourcing Partner in UK | Konsilience",
-    metaDescription: "Software and mobile app development partner for UK businesses. Senior engineering pods, delivery built to UK GDPR, 4.5h timezone synergy, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for UK businesses. Senior engineering pods, delivery built to UK GDPR, a 4.5h timezone difference, and offshore rates.",
     complianceBadge: "UK GDPR & FCA FinTech Ready",
     heroStats: [
       ["UK GDPR", "Built to its rules"],
-      ["4.5 Hours", "Timezone Synergy (BST vs IST)"],
-      ["Lower cost", "vs London Agencies"],
+      ["4.5 hours", "Timezone difference (BST vs IST)"],
+      ["Lower cost", "vs London agencies"],
       ["Yours", "IP & GBP contracts"],
     ],
-    whyOutsourceTitle: "Why British Businesses Partner with Konsilience India for Digital Engineering",
-    whyOutsourceText: "London is a global fintech and enterprise hub, but local dev shop rates (£100–£180/hr) strain product budgets. With only a 4.5-hour timezone difference, UK companies and our India engineers share an entire afternoon working window, combining European UX sensibilities with high-throughput engineering.",
+    whyOutsourceTitle: "Why British businesses partner with Konsilience India for digital engineering",
+    whyOutsourceText: "London is a global fintech and enterprise hub, but local dev shop rates (£100–£180/hr) strain product budgets. With only a 4.5-hour timezone difference, UK companies and our India engineers share an entire afternoon working window.",
     outsourcingPoints: [
       {
-        title: "Ideal 4.5-Hour Timezone Synergy",
+        title: "4.5-hour timezone difference",
         text: "The UK (GMT/BST) is only 4.5 to 5.5 hours behind India (IST). Your London or UK team shares an entire afternoon working window with our engineers for live sprint planning, pair programming, and deployments.",
       },
       {
@@ -512,11 +512,11 @@ export const locationsList: LocationDetail[] = [
         text: "Our software architectures implement strict data privacy safeguards, automated consent tracking, and localized European hosting complying with UK GDPR requirements.",
       },
       {
-        title: "FCA Open Banking and FinTech Standards",
+        title: "FCA open banking and FinTech standards",
         text: "Extensive experience interfacing with UK Open Banking APIs, TrueLayer, GoCardless, and Stripe UK for domestic payments and direct debit collection.",
       },
       {
-        title: "Savings Compared to Central London Rates",
+        title: "Savings compared to central London rates",
         text: "Avoid inflated London overheads and recruitment fees while scaling engineering capacity with senior full-stack developers and AI practitioners.",
       },
     ],
@@ -526,33 +526,33 @@ export const locationsList: LocationDetail[] = [
         text: "Right-to-be-forgotten endpoints, encrypted personal data stores, and transparent data processing logs aligned with Information Commissioner's Office (ICO) guidelines.",
       },
       {
-        title: "Financial Conduct Authority (FCA) Security",
+        title: "Financial Conduct Authority (FCA) security",
         text: "Cryptographic transaction audit trails and dual-control approval systems designed for UK FinTech and InsurTech platforms.",
       },
       {
-        title: "EU & UK Data Residency (AWS London)",
+        title: "EU & UK data residency (AWS London)",
         text: "Deployments hosted on AWS London (eu-west-2) or Azure UK South for regional compliance and sub-20ms latency.",
       },
       {
-        title: "Strong Customer Authentication (SCA)",
+        title: "Strong customer authentication (SCA)",
         text: "Implementation of 3D Secure 2.0 and biometric authentication for compliant digital payments across the UK and Europe.",
       },
     ],
     localIntegrations: [
       {
-        title: "UK Payment & Open Banking Rails",
+        title: "UK payment & open banking rails",
         text: "Integration with GoCardless (Direct Debit), TrueLayer (Open Banking), Stripe UK, and BACS payment rails.",
       },
       {
-        title: "UK Cloud Datacenters",
+        title: "UK cloud datacenters",
         text: "Hosted on AWS London (eu-west-2) and Microsoft Azure UK South (London) for low-latency national performance.",
       },
       {
-        title: "Enterprise Accounting & ERP Systems",
+        title: "Enterprise accounting & ERP systems",
         text: "Direct integration with Xero, Sage, QuickBooks UK, and custom corporate ERP backends.",
       },
       {
-        title: "High-Deliverability Messaging",
+        title: "High-deliverability messaging",
         text: "Integration with localized SMS aggregators and WhatsApp Business Cloud API for UK customer notifications.",
       },
     ],
@@ -578,7 +578,7 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "Why do UK companies outsource software development to India?",
-        a: "Hiring senior developers in London or Manchester costs £75,000–£110,000+ base salary plus NI contributions and recruitment fees. Partnering with Konsilience gives UK businesses senior engineers at major cost savings, with an ideal 4.5-hour timezone difference allowing shared working afternoons.",
+        a: "Hiring senior developers in London or Manchester costs £75,000–£110,000+ base salary plus NI contributions and recruitment fees. Partnering with Konsilience gives UK businesses senior engineers at major cost savings, and a 4.5-hour timezone difference leaves the afternoon shared.",
       },
       {
         q: "How does the UK-India timezone difference work in practice?",
@@ -603,31 +603,31 @@ export const locationsList: LocationDetail[] = [
     eyebrow: "Australia Technology Partner",
     tagline: "Scalable web applications, mobile platforms, and AI systems built for Australian startups and enterprises in Sydney, Melbourne, Brisbane, and Perth.",
     metaTitle: "Software & Mobile App Development Company for Australia | Konsilience",
-    metaDescription: "Software and mobile app development partner for Australian companies. Daytime timezone overlap, delivery built to the Privacy Act, and offshore cost efficiency.",
+    metaDescription: "Software and mobile app development partner for Australian companies. Daytime timezone overlap, delivery built to the Privacy Act, and offshore rates.",
     complianceBadge: "Australian Privacy Principles (APPs) Ready",
     heroStats: [
       ["Privacy Act", "Built to its rules"],
-      ["4.5 Hours", "Daytime Timezone Overlap"],
-      ["Lower cost", "vs Sydney Agencies"],
-      ["100%", "AUD Transparent Contracts"],
+      ["4.5 hours", "Daytime timezone overlap"],
+      ["Lower cost", "vs Sydney agencies"],
+      ["100%", "AUD transparent contracts"],
     ],
-    whyOutsourceTitle: "Why Australian Businesses Partner with Konsilience India for Software Delivery",
+    whyOutsourceTitle: "Why Australian businesses partner with Konsilience India for software delivery",
     whyOutsourceText: "Australian companies face severe domestic developer shortages and steep agency fees in Sydney and Melbourne ($140–$220 AUD/hr). Located just 4.5 to 5.5 hours behind Australian Eastern Standard Time (AEST), our India engineering pods work throughout the Australian business day.",
     outsourcingPoints: [
       {
-        title: "Convenient Daytime Working Overlap",
-        text: "India (IST) is only 4.5 to 5.5 hours behind Sydney and Melbourne (AEST/AEDT). Your morning standups in Australia align with our early workday, giving your team real-time collaboration for the majority of the day.",
+        title: "Convenient daytime working overlap",
+        text: "India (IST) is only 4.5 to 5.5 hours behind Sydney and Melbourne (AEST/AEDT). Your morning standups in Australia align with our early workday, so you work with us live for most of the day.",
       },
       {
         title: "Compliance with Australian Privacy Principles (APPs)",
         text: "We architect systems adhering to the Privacy Act 1988 and Australian Privacy Principles, with data sovereignty configurations on AWS Sydney.",
       },
       {
-        title: "Australian Payment Rails & Banking Integrations",
-        text: "Hands-on experience integrating PayID, BPAY, Stripe Australia, and local merchant payment processors for seamless AUD commerce.",
+        title: "Australian payment rails & banking integrations",
+        text: "Hands-on experience integrating PayID, BPAY, Stripe Australia, and local merchant payment processors for AUD payments.",
       },
       {
-        title: "Engineering Cost Efficiency",
+        title: "Engineering cost efficiency",
         text: "Scale from MVP to enterprise platform with senior full-stack developers at a fraction of domestic Australian recruitment and agency costs.",
       },
     ],
@@ -637,33 +637,33 @@ export const locationsList: LocationDetail[] = [
         text: "Strict data privacy architectures conforming to APP guidelines regarding data collection, storage, and cross-border disclosure.",
       },
       {
-        title: "Australian Data Sovereignty (AWS Sydney)",
+        title: "Australian data sovereignty (AWS Sydney)",
         text: "Hosted in AWS Sydney (ap-southeast-2) or Azure Australia East for sovereign data retention and sub-30ms national response times.",
       },
       {
-        title: "Essential Eight Cybersecurity Guidelines",
+        title: "Essential Eight cybersecurity guidelines",
         text: "Application hardening principles aligned with the Australian Cyber Security Centre (ACSC) Essential Eight mitigation strategies.",
       },
       {
-        title: "Consumer Data Right (CDR) Ready",
+        title: "Consumer Data Right (CDR) ready",
         text: "Open API architectures compatible with Australian Consumer Data Right protocols for financial and utility data sharing.",
       },
     ],
     localIntegrations: [
       {
-        title: "Australian Payment Systems",
+        title: "Australian payment systems",
         text: "Direct integration with PayID, BPAY, Stripe Australia, Tyro, and Square for AUD digital transactions.",
       },
       {
-        title: "Cloud Regions (Australia)",
+        title: "Cloud regions (Australia)",
         text: "Low-latency deployments on AWS Sydney and Google Cloud Sydney/Melbourne with high availability.",
       },
       {
-        title: "Australian Address & Verification APIs",
+        title: "Australian address & verification APIs",
         text: "Integration with G-NAF (Geocoded National Address File) and Australia Post APIs for validated address autocompletion.",
       },
       {
-        title: "Local Business Management Connectors",
+        title: "Local business management connectors",
         text: "Middleware connectors for MYOB, Xero Australia, and regional ERP databases.",
       },
     ],
@@ -689,11 +689,11 @@ export const locationsList: LocationDetail[] = [
     faqs: [
       {
         q: "Why do Australian companies outsource software engineering to India?",
-        a: "Australian senior developers command $130,000–$180,000+ AUD salaries plus superannuation and payroll taxes. Konsilience delivers senior agile pods at major cost savings, with daytime timezone alignment that makes remote collaboration effortless.",
+        a: "Australian senior developers command $130,000–$180,000+ AUD salaries plus superannuation and payroll taxes. Konsilience delivers senior agile pods at major cost savings, working during your business day.",
       },
       {
         q: "How does the Australia-India timezone overlap work?",
-        a: "India is only 4.5 to 5.5 hours behind Sydney and Melbourne. When it is 1:00 PM in Sydney, it is 8:30 AM in India, providing a large, synchronized afternoon overlap for daily agile rituals, Slack communication, and deployment releases.",
+        a: "India is only 4.5 to 5.5 hours behind Sydney and Melbourne. When it is 1:00 PM in Sydney, it is 8:30 AM in India, so your afternoon overlaps with ours for standups, Slack, and releases.",
       },
       {
         q: "Are your platforms compliant with the Australian Privacy Act?",
@@ -712,33 +712,33 @@ export const locationsList: LocationDetail[] = [
     region: "Europe",
     h1: "Software & App Development Outsourcing Partner in Germany & DACH",
     eyebrow: "Germany & DACH Technology Partner",
-    tagline: "Industrial IoT platforms, enterprise cloud systems, and scalable mobile apps engineered for German, Austrian, and Swiss enterprises.",
+    tagline: "Industrial IoT platforms, enterprise cloud systems, and scalable mobile apps built for German, Austrian, and Swiss enterprises.",
     metaTitle: "Software & Mobile App Development Outsourcing in Germany | Konsilience",
     metaDescription: "Software and app development partner for German businesses. GDPR & EU AI Act compliance, clean code, ISO 27001 standards, and a strong cost advantage.",
     complianceBadge: "EU GDPR & EU AI Act Ready",
     heroStats: [
-      ["EU GDPR", "Strict Compliance"],
-      ["ISO 27001", "Security Architecture"],
-      ["Clean Code", "Rigorous Test Automation"],
-      ["3.5h – 4.5h", "European Timezone Sync"],
+      ["EU GDPR", "Strict compliance"],
+      ["ISO 27001", "Security architecture"],
+      ["Clean code", "Test automation"],
+      ["3.5h – 4.5h", "European timezone sync"],
     ],
-    whyOutsourceTitle: "Why German & DACH Enterprises Outsource Engineering to Konsilience India",
+    whyOutsourceTitle: "Why German & DACH enterprises outsource engineering to Konsilience India",
     whyOutsourceText: "Germany is celebrated for engineering precision, but face severe domestic shortages of modern cloud and AI developers. Konsilience provides German Mittelstand and tech startups with disciplined engineering teams that adhere to strict architectural standards, documentation, and European data privacy laws.",
     outsourcingPoints: [
       {
-        title: "German Engineering Precision & Clean Architecture",
-        text: "We apply rigorous Clean Code principles, comprehensive automated test coverage (unit, integration, E2E), and typed interfaces (TypeScript, Go, Java) meeting strict German engineering expectations.",
+        title: "German engineering precision & clean architecture",
+        text: "We follow Clean Code principles, automate unit, integration, and E2E tests, and use typed interfaces (TypeScript, Go, Java), as German engineering teams expect.",
       },
       {
-        title: "EU GDPR & EU AI Act Readiness",
+        title: "EU GDPR & EU AI Act readiness",
         text: "Our systems are architected from the ground up to comply with GDPR, German Federal Data Protection Act (BDSG), and the emerging EU AI Act governance guidelines.",
       },
       {
-        title: "Convenient 3.5 to 4.5 Hour Timezone Overlap",
-        text: "Germany (CET/CEST) is only 3.5 to 4.5 hours behind India (IST), providing full afternoon synchronized collaboration, sprint reviews, and live video planning.",
+        title: "Convenient 3.5 to 4.5 hour timezone overlap",
+        text: "Germany (CET/CEST) is only 3.5 to 4.5 hours behind India (IST), so sprint reviews and planning calls fit into your working day.",
       },
       {
-        title: "High-Calibre Cloud & IoT Expertise",
+        title: "High-calibre cloud & IoT expertise",
         text: "Hands-on experience building telemetry, MQTT data ingestion pipelines, and industrial IoT monitoring systems for smart manufacturing and logistics.",
       },
     ],
@@ -748,34 +748,34 @@ export const locationsList: LocationDetail[] = [
         text: "Zero-knowledge encryption, explicit cookie and consent management, data minimization principles, and automated data portability endpoints.",
       },
       {
-        title: "EU AI Act Compliance Frameworks",
+        title: "EU AI Act compliance frameworks",
         text: "Transparent model lineage, training data governance, and deterministic human-in-the-loop validation for enterprise AI deployments.",
       },
       {
-        title: "German Data Sovereignty (AWS Frankfurt)",
+        title: "German data sovereignty (AWS Frankfurt)",
         text: "Hosted on AWS Frankfurt (eu-central-1) or Azure Germany West Central for strict sovereign compliance and ultra-low latency.",
       },
       {
-        title: "BSI IT-Grundschutz Standards",
+        title: "BSI IT-Grundschutz standards",
         text: "Security baselines and threat modeling aligned with German Federal Office for Information Security guidelines.",
       },
     ],
     localIntegrations: [
       {
-        title: "European Payment Systems",
-        text: "Integration with SEPA Direct Debit, Klarna, Sofort, Giropay, and Stripe Europe for frictionless EUR checkout.",
+        title: "European payment systems",
+        text: "Integration with SEPA Direct Debit, Klarna, Sofort, Giropay, and Stripe Europe for EUR checkout.",
       },
       {
-        title: "EU Cloud Datacenters",
+        title: "EU cloud datacenters",
         text: "High-availability deployment on AWS Frankfurt (eu-central-1) and Google Cloud Frankfurt.",
       },
       {
-        title: "Industrial IoT & Telematics Protocols",
+        title: "Industrial IoT & telematics protocols",
         text: "MQTT, OPC UA, and Modbus protocol connectors for smart industrial and fleet IoT hardware.",
       },
       {
         title: "Multilingual German & English UX",
-        text: "Seamless multilingual user interfaces with precise German localization and character encoding.",
+        text: "Multilingual user interfaces with German localization and character encoding.",
       },
     ],
     featuredServices: [
@@ -805,11 +805,11 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "How do you build to EU GDPR requirements?",
-        a: "We implement privacy-by-design architecture, including encrypted data at rest and in transit, strict access control, and complete deployment on AWS Frankfurt (eu-central-1). All client contracts include comprehensive EU Standard Contractual Clauses (SCCs).",
+        a: "We implement privacy-by-design architecture, including encrypted data at rest and in transit, strict access control, and complete deployment on AWS Frankfurt (eu-central-1). All client contracts include EU Standard Contractual Clauses (SCCs).",
       },
       {
         q: "What programming standards and documentation do you follow?",
-        a: "We adhere strictly to clean code conventions, comprehensive automated test suites (unit, integration, E2E via Playwright), API documentation (OpenAPI/Swagger), and continuous code quality reviews via SonarQube.",
+        a: "We follow clean code conventions, automated test suites (unit, integration, E2E via Playwright), API documentation (OpenAPI/Swagger), and continuous code quality reviews via SonarQube.",
       },
       {
         q: "Can we contract and pay in Euros (EUR)?",
@@ -824,34 +824,34 @@ export const locationsList: LocationDetail[] = [
     region: "Middle East / GCC",
     h1: "Custom Software & Mobile App Development in Saudi Arabia",
     eyebrow: "Saudi Arabia & GCC Digital Studio",
-    tagline: "Enterprise platforms, sovereign cloud systems, and native mobile apps powering Saudi Arabia's Vision 2030 digital transformation in Riyadh and Jeddah.",
+    tagline: "Enterprise platforms, sovereign cloud systems, and native mobile apps for organisations in Riyadh and Jeddah working toward Vision 2030.",
     metaTitle: "Software & Mobile App Development Company in Saudi Arabia | Konsilience",
     metaDescription: "Software and mobile app development partner in Saudi Arabia. ZATCA e-invoicing, Mada payments, Arabic RTL UX, and Vision 2030 digital solutions.",
     complianceBadge: "ZATCA e-Invoicing & NDMO Ready",
     heroStats: [
-      ["Vision 2030", "Digital Ready"],
+      ["Vision 2030", "Digital ready"],
       ["ZATCA", "Phase 2 e-Invoicing"],
-      ["Arabic RTL", "Native UX Mastery"],
-      ["2.5h", "Timezone Alignment (AST vs IST)"],
+      ["Arabic RTL", "Native UX"],
+      ["2.5h", "Timezone alignment (AST vs IST)"],
     ],
-    whyOutsourceTitle: "Why Saudi Enterprises Partner with Konsilience India for Digital Transformation",
-    whyOutsourceText: "Saudi Arabia's Vision 2030 is driving the world's most aggressive digital transformation across government, giga-projects, and private enterprise. Konsilience delivers agile software engineering pods that build sovereign, high-performance platforms with full Arabic localization and local regulatory compliance.",
+    whyOutsourceTitle: "Why Saudi enterprises partner with Konsilience India for digital transformation",
+    whyOutsourceText: "Saudi Arabia's Vision 2030 is pushing government, giga-projects, and private companies to digitise. Konsilience delivers agile software engineering pods that build platforms with in-Kingdom hosting, full Arabic localization and local regulatory compliance.",
     outsourcingPoints: [
       {
-        title: "Convenient 2.5-Hour Timezone Difference",
+        title: "Convenient 2.5-hour timezone difference",
         text: "Riyadh (AST / UTC+3) is only 2.5 hours behind India (IST). Both teams share almost identical working hours for daily agile standups, live Slack chats, and instant production support.",
       },
       {
-        title: "ZATCA Phase 2 e-Invoicing & Compliance",
+        title: "ZATCA phase 2 e-invoicing & compliance",
         text: "Hands-on experience implementing ZATCA (Zakat, Tax and Customs Authority) Phase 2 e-invoicing integration, XML invoice generation, and cryptographic stamps.",
       },
       {
-        title: "Saudi Payment Gateway Integration (Mada & STC Pay)",
-        text: "Seamless integration with Mada, STC Pay, Urpay, HyperPay, and Tap Payments for frictionless domestic SAR transactions.",
+        title: "Saudi payment gateway integration (Mada & STC Pay)",
+        text: "Integration with Mada, STC Pay, Urpay, HyperPay, and Tap Payments for SAR payments.",
       },
       {
-        title: "Arabic-First User Experience & Cultural Nuance",
-        text: "Complete Arabic right-to-left layout engineering, bilingual English/Arabic content switching, and regional UI patterns tailored for Saudi consumers.",
+        title: "Arabic-first user experience & cultural nuance",
+        text: "Complete Arabic right-to-left layout engineering, bilingual English/Arabic content switching, and regional UI patterns that Saudi users know.",
       },
     ],
     localCompliance: [
@@ -860,33 +860,33 @@ export const locationsList: LocationDetail[] = [
         text: "Data architectures built to the National Data Management Office (NDMO) and Saudi PDPL standards, with strict local residency controls.",
       },
       {
-        title: "ZATCA e-Invoicing Integration",
+        title: "ZATCA e-invoicing integration",
         text: "ZATCA-aligned cryptographic stamp generation, QR code encoding, and direct REST API reporting to ZATCA servers.",
       },
       {
-        title: "Mada & SAMA Regulatory Standards",
+        title: "Mada & SAMA regulatory standards",
         text: "Payment architectures conforming to Saudi Central Bank (SAMA) cyber security frameworks and card tokenization protocols.",
       },
       {
-        title: "Sovereign In-Kingdom Cloud Hosting",
+        title: "Sovereign in-Kingdom cloud hosting",
         text: "Deployments configured on Google Cloud Dammam and Oracle Cloud Riyadh for strict sovereign data residency compliance.",
       },
     ],
     localIntegrations: [
       {
-        title: "Saudi Payment Systems",
+        title: "Saudi payment systems",
         text: "Integration with Mada, STC Pay, Apple Pay, HyperPay, Tap, and Moyasar for domestic SAR checkout.",
       },
       {
-        title: "Saudi Cloud Regions",
+        title: "Saudi cloud regions",
         text: "Low-latency hosting on Google Cloud Dammam (me-central2) and Microsoft Azure Saudi Arabia regions.",
       },
       {
-        title: "National Identity & Logistics APIs",
+        title: "National identity & logistics APIs",
         text: "Integration with Absher / Nafath verification workflows and Saudi Post (SPL) National Address lookup APIs.",
       },
       {
-        title: "Regional Communication Services",
+        title: "Regional communication services",
         text: "Integration with Unifonic and regional SMS gateways for instant OTP and transaction alerts.",
       },
     ],
@@ -920,7 +920,7 @@ export const locationsList: LocationDetail[] = [
       },
       {
         q: "Can you build Arabic-first apps with Mada payment integration?",
-        a: "Yes. We design native Arabic right-to-left (RTL) applications integrated with Mada, STC Pay, HyperPay, and Apple Pay for frictionless checkout in Saudi Riyals (SAR).",
+        a: "Yes. We design native Arabic right-to-left (RTL) applications integrated with Mada, STC Pay, HyperPay, and Apple Pay for checkout in Saudi Riyals (SAR).",
       },
       {
         q: "How does your team coordinate with clients in Riyadh and Jeddah?",

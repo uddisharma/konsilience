@@ -1,5 +1,5 @@
 import { industryList, posts, resourceTypes, serviceList } from "./catalog";
-import { registry, type Entry } from "./image-registry";
+import { filmImages, registry, type Entry } from "./image-registry";
 import { siteUrl } from "./routes";
 
 // Static marketing images in /public/images, rendered by scripts/render-images.mjs from lib/image-registry.ts.
@@ -18,7 +18,10 @@ const byId = (id: string) => {
 const toImage = (e: Entry): SiteImage => ({ src: `/images/${e.file}.webp`, alt: e.alt, width: PX[e.size][0], height: PX[e.size][1] });
 
 /** Image by registry id, e.g. "services-overview". */
-export const image = (id: string) => toImage(byId(id));
+export const image = (id: string): SiteImage => {
+  const film = filmImages.find((x) => x.key === id);
+  return film ? { src: `/images/${film.path}.webp`, alt: film.alt, width: PX.wide[0], height: PX.wide[1] } : toImage(byId(id));
+};
 
 // Main service → hero and share image. The artwork predates the current service list, so three of
 // the five borrow the closest existing illustration until new ones are rendered.
@@ -113,8 +116,6 @@ export const serviceOgImage = (category: string) => og(byId(CATEGORY_IMAGE[categ
 export function imagesByPage(): Record<string, SiteImage[]> {
   const pages: Record<string, SiteImage[]> = {
     "/services": [image("services-overview")],
-    "/ai": [image("ai-production-stack")],
-    "/trasys": [image("trasys-llm-trace"), image("trasys-token-cost")],
     "/about": [image("about")],
     "/careers": [image("careers")],
     "/security": [image("security")],

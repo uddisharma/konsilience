@@ -17,18 +17,11 @@ export default function AcademyBand() {
   return (
     <section className="sec bg-black">
       <Reveal variant="zoom" className="wrap">
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-[linear-gradient(120deg,#0d0d0d_35%,rgb(var(--brand-deep-rgb))_80%,rgb(var(--brand-mid-rgb)))]">
-          <div
-            className="absolute inset-0 opacity-25"
-            style={{
-              backgroundImage: "linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
-          />
+        <div className="relative overflow-hidden rounded-3xl border border-line bg-[#0d0d0d]">
           <div className="relative grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_1fr] lg:p-16">
             <div className="flex flex-col gap-10">
               <div className="flex flex-col gap-5">
-                <p className="text-xs font-semibold tracking-[.2em] text-white/60 uppercase">Konsilience Academy</p>
+                <p className="text-sm text-white/60">Konsilience Academy</p>
                 <h2 className="h3 font-semibold">
                   Learn to code from the team
                   <span className="block text-white/60">that builds our client products.</span>
@@ -45,10 +38,8 @@ export default function AcademyBand() {
             </div>
             <ul className="grid gap-3 sm:grid-cols-2">
               {POINTS.map((p) => (
-                <li key={p.title} className="flex flex-col gap-4 rounded-2xl border border-white/15 bg-white/[.06] p-6 backdrop-blur-xl">
-                  <span className="grid size-11 place-items-center rounded-xl bg-white text-primary">
-                    <Icon name={p.icon} className="size-5" />
-                  </span>
+                <li key={p.title} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[.04] p-6">
+                  <Icon name={p.icon} className="mt-0.5 size-6 shrink-0 text-primary" />
                   <span>
                     <span className="block text-lg font-semibold">{p.title}</span>
                     <span className="mt-1 block text-sm text-white/70">{p.text}</span>
