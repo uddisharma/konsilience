@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { CardGrid, CtaBand, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
-import { PhoneArt } from "@/components/ui/Artwork";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import ProductLogo from "@/components/ui/ProductLogo";
@@ -79,9 +79,9 @@ export default function ProductsPage() {
             action={<Button href={p.href}>{p.cta}</Button>}
             reverse={i % 2 === 1}
           >
-            <div className="relative mb-10 flex h-[360px] items-start justify-center overflow-hidden rounded-3xl border border-line bg-card pt-10">
-              <div className="absolute inset-x-10 bottom-0 h-3/4 rounded-t-[2rem] bg-white/[.04]" />
-              <PhoneArt slug={p.slug} accent={p.accent} dark className="relative w-[58%] max-w-xs" />
+            <div className="mx-auto mb-10 w-full max-w-sm overflow-hidden rounded-3xl border border-line">
+              {/* Served as-is from /public (already sized for the web), so the src stays a crawlable URL */}
+              <Image src={p.poster.src} alt={p.poster.alt} width={p.poster.width} height={p.poster.height} sizes="(min-width: 1024px) 384px, 90vw" className="h-auto w-full" unoptimized />
             </div>
             <CardGrid cols={2} items={p.features} />
           </Split>

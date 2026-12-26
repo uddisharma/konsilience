@@ -50,3 +50,13 @@ next-env.d.ts
 # image render sources (scripts/render-images.mjs)
 /.render-cache/
 .env*.local
+
+# Local tooling and audit output: kept on disk, not committed
+/.impeccable/
+/PRODUCT.md
+/DESIGN.md
+/skills-lock.json
+/docs/skill-tests/
+/docs/pending-seo-tasks.md
+/docs/konsilience.tech-audit/
+/docs/localhost-audit-*/
