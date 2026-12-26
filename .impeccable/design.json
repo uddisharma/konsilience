@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "title": "Design System: Konsilience",
+  "extensions": {
+    "colorMeta": {
+      "signal-blue": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "rgb(26 105 253)",
+        "tonalRamp": [
+          "#031432",
+          "#0b2f86",
+          "#0c4fcb",
+          "#1163fb",
+          "#1a69fd",
+          "#5e96fe",
+          "#a9c7fe",
+          "#e3edff"
+        ]
+      },
+      "void": {
+        "role": "neutral",
+        "displayName": "Void",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#000000",
+          "#191918",
+          "#262625",
+          "#3e3e3d",
+          "#5e5e5c",
+          "#888886",
+          "#ececef",
+          "#f8f7f4"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headlines."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and controls."
+      }
+    },
+    "shadows": [
+      {
+        "name": "float-lg",
+        "value": "0 30px 80px rgba(0,0,0,.7)",
+        "purpose": "Large floating panels and device mockups."
+      },
+      {
+        "name": "float-md",
+        "value": "0 20px 60px rgba(0,0,0,.6)",
+        "purpose": "Floating panels."
+      },
+      {
+        "name": "lift-light",
+        "value": "0 8px 24px -12px rgba(0,0,0,.25)",
+        "purpose": "Light-panel lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.19, 1, 0.22, 1)",
+        "purpose": "Heading line reveal and hero entrance."
+      },
+      {
+        "name": "ease-reveal",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Section fade-up."
+      },
+      {
+        "name": "ease-swap",
+        "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "purpose": "Button text swap."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main call to action.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Book a call</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;border-radius:3rem;padding:18px 32px;font:600 1rem/1.26 'Plus Jakarta Sans',system-ui,sans-serif;border:0;cursor:pointer;transition:background-color .2s,transform .12s}.ds-btn-primary{background:rgb(26 105 253);color:#fff}.ds-btn-primary:hover{background:rgb(12 79 203)}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:2px solid rgb(94 150 254);outline-offset:2px}"
+    },
+    {
+      "name": "White Button",
+      "kind": "button",
+      "refersTo": "button-white",
+      "description": "Secondary action on dark panels.",
+      "html": "<button class=\"ds-btn ds-btn-white\">Learn more</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;border-radius:3rem;padding:18px 32px;font:600 1rem/1.26 'Plus Jakarta Sans',system-ui,sans-serif;border:0;cursor:pointer;transition:background-color .2s}.ds-btn-white{background:#ececef;color:#111}.ds-btn-white:hover{background:#fff}.ds-btn:focus-visible{outline:2px solid rgb(94 150 254);outline-offset:2px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Low-emphasis action.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">View work</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;border-radius:3rem;padding:18px 32px;font:600 1rem/1.26 'Plus Jakarta Sans',system-ui,sans-serif;background:transparent;cursor:pointer;transition:border-color .2s}.ds-btn-ghost{border:1px solid #3e3e3d;color:#fff}.ds-btn-ghost:hover{border-color:#888886}.ds-btn:focus-visible{outline:2px solid rgb(94 150 254);outline-offset:2px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Graphite raised panel.",
+      "html": "<div class=\"ds-card\"><h3>Trasys AI</h3><p>LLM observability for production AI.</p></div>",
+      "css": ".ds-card{background:#191918;color:#fff;border:1px solid #3e3e3d;border-radius:24px;padding:32px;font-family:'Plus Jakarta Sans',system-ui,sans-serif}.ds-card h3{margin:0 0 8px;font-weight:600;font-size:1.4rem}.ds-card p{margin:0;color:#888886}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Floor",
+    "overview": "The site is a near-black working floor where one confident blue marks what matters and real product screens do the proving. It should read as a studio that ships, not a brochure. Surfaces stay quiet so the product, the work and the words carry the page.",
+    "keyCharacteristics": [
+      "Void-black canvas with graphite cards and thin graphite lines.",
+      "One accent, Signal Blue, driven by --brand-rgb variables so the whole site can re-theme.",
+      "Pill buttons and large rounded cards (up to 24px).",
+      "Fluid type scale with tight negative tracking on headings.",
+      "Reveal-on-scroll motion with a reduced-motion fallback."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Signal Blue is the only accent. Use it for action and state, never as a second decorative color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Variable Brand Rule",
+        "body": "Reference the brand through --brand-*-rgb variables or primary utilities, not hardcoded blue hex.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use Signal Blue only for actions, active states and small markers.",
+      "Do show real app screens on phones for Gliden and Kitcho.",
+      "Do keep contact details and links coming from site.config.ts.",
+      "Do honor prefers-reduced-motion."
+    ],
+    "donts": [
+      "Don't draw illustrations in place of real product screens.",
+      "Don't hardcode blue hex values; use the brand variables.",
+      "Don't add a second accent color.",
+      "Don't stack cards inside cards."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "ca323b28871163083804b64f09c93fa84de5fb2ec66bc446241ee99c975ff88c"
+  }
+}

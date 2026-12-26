@@ -16,10 +16,12 @@ import Stats from "@/components/sections/Stats";
 import StrategyCta from "@/components/sections/StrategyCta";
 import Testimonials from "@/components/sections/Testimonials";
 import ContactModal from "@/components/ContactModal";
+import JsonLd from "@/components/JsonLd";
 import { industryList } from "@/lib/catalog";
 import { industryImage } from "@/lib/images";
 import { siteUrl } from "@/lib/routes";
 import { hubHreflangLanguages } from "@/lib/regionalServiceData";
+import { getTrasysSchema } from "@/lib/schema";
 
 // Set here, not in the root layout, so other routes don't inherit the homepage canonical.
 // languages mirrors each hub's own hreflang block (which already points its x-default back here),
@@ -29,6 +31,8 @@ export const metadata: Metadata = { alternates: { canonical: siteUrl, languages:
 export default function Home() {
   return (
     <>
+      {/* The AI section features Trasys AI, so its SoftwareApplication goes on this page only (not site-wide). */}
+      <JsonLd data={[getTrasysSchema()]} />
       <Hero />
       <Services />
       <CaseStudies />

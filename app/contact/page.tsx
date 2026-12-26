@@ -41,7 +41,7 @@ export default function ContactPage() {
       <PageHero
         crumbs={[{ label: "Contact" }]}
         eyebrow="Let's talk"
-        title={["Let's Build", "Something", <span key="r" className="text-primary">Remarkable</span>]}
+        title={["Let's build", "something", <span key="r" className="text-primary">remarkable</span>]}
         text="Tell us about your product, platform or AI idea. We'll set up a free consultation with a senior solution architect, under NDA if you need it."
         actions={
           <div data-placement="contact_hero" className="flex flex-col gap-4">
@@ -67,12 +67,12 @@ export default function ContactPage() {
             )}
           </div>
         }
-        aside={<ContactForm title="Tell Us About Your Project" text="Fill in the form and we'll get back to you within 24 hours." />}
+        aside={<ContactForm title="Tell us about your project" text="Fill in the form and we'll get back to you within 24 hours." />}
       />
 
       <section id="book" className="sec scroll-mt-24 bg-black">
         <div className="wrap">
-          <SectionHead title={["Prefer to Talk? Pick a Time"]} text={`Book a ${siteConfig.booking.introCallMinutes}-minute intro call straight into our calendar.`} />
+          <SectionHead title={["Prefer to talk? Pick a time"]} text={`Book a ${siteConfig.booking.introCallMinutes}-minute intro call straight into our calendar.`} />
           <div className="mt-12">
             <CalendlyInline url={siteConfig.booking.calendlyIntroUrl} />
           </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
 
       <section className="sec bg-black pt-0">
         <div className="wrap">
-          <SectionHead title={["What Happens Next?"]} text="A simple, transparent path from first message to kickoff." />
+          <SectionHead title={["What happens next?"]} text="A simple, transparent path from first message to kickoff." />
           <div className="mt-14">
             <ProcessSteps
               steps={[
@@ -100,11 +100,11 @@ export default function ContactPage() {
           <CardGrid
             cols={3}
             items={[
-              { icon: "mail", title: "Email Us", text: brand.email, href: `mailto:${brand.email}` },
-              { icon: "phone", title: "Call Us (India)", text: brand.phone, href: `tel:${brand.phoneHref}` },
-              { icon: "phone", title: "Call Us (US)", text: brand.usPhone, href: `tel:${brand.usPhoneHref}` },
+              { icon: "mail", title: "Email us", text: brand.email, href: `mailto:${brand.email}` },
+              { icon: "phone", title: "Call us (India)", text: brand.phone, href: `tel:${brand.phoneHref}` },
+              { icon: "phone", title: "Call us (US)", text: brand.usPhone, href: `tel:${brand.usPhoneHref}` },
               ...(whatsappUrl ? [{ icon: "chat", title: "WhatsApp", text: "Message us on WhatsApp", href: whatsappUrl }] : []),
-              { icon: "pin", title: "Visit Us", text: `${office.city}, ${office.region}`, href: "#office" },
+              { icon: "pin", title: "Visit us", text: `${office.city}, ${office.region}`, href: "#office" },
             ]}
           />
         </div>
@@ -112,7 +112,7 @@ export default function ContactPage() {
 
       <section id="office" className="sec scroll-mt-24 bg-black">
         <div className="wrap">
-          <SectionHead title={["Visit Our Office"]} text={"Our registered office is in " + office.city + ", " + office.region + "."} />
+          <SectionHead title={["Visit our office"]} text={"Our registered office is in " + office.city + ", " + office.region + "."} />
           <div className="mt-14 grid gap-3 lg:grid-cols-[1fr_1.6fr]">
             <Reveal variant="left">
               <OfficeDetails />
@@ -126,7 +126,7 @@ export default function ContactPage() {
 
       <section className="sec bg-black">
         <div className="wrap-sm">
-          <SectionHead center title={["Common Questions"]} />
+          <SectionHead center title={["Common questions"]} />
           <FaqList items={faqs.slice(0, CONTACT_FAQ_COUNT)} className="mt-12" />
         </div>
       </section>

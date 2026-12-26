@@ -1,0 +1,106 @@
+{
+  "sxo": {
+    "scope": {
+      "hubs": ["/ae", "/sa", "/qa", "/om", "/bh", "/kw"],
+      "sample_subpage_live_rendered": "https://www.konsilience.tech/qa/software-development-company-qatar",
+      "data_sources": [
+        "docs/konsilience.tech-audit/raw/crawl-summary.json (reused, no re-crawl)",
+        "docs/konsilience.tech-audit/raw/qa-software-dev.html (live re-render)",
+        "WebSearch (3 sample queries)"
+      ],
+      "rank_data_used": false
+    },
+    "page_inventory": {
+      "ae": {"hub_word_count": 1733, "subpages": 7, "subpage_word_range": [593, 1155]},
+      "sa": {"hub_word_count": 1163, "subpages": 10, "subpage_word_range": [972, 2495]},
+      "qa": {"hub_word_count": 373, "subpages": 3, "subpage_word_range": [729, 817]},
+      "om": {"hub_word_count": 261, "subpages": 1, "subpage_word_range": [735, 735], "flags": ["thin_page_under_300w", "duplicate_h1_with_subpage"]},
+      "bh": {"hub_word_count": 259, "subpages": 1, "subpage_word_range": [721, 721], "flags": ["thin_page_under_300w"]},
+      "kw": {"hub_word_count": 310, "subpages": 2, "subpage_word_range": [709, 793]}
+    },
+    "serp_features_and_question_signals": [
+      {
+        "query": "software development company in Qatar",
+        "dominant_result_types": ["directory_listicle", "vendor_service_agency_page"],
+        "ai_overview": "not_assessable",
+        "featured_snippet": "not_assessable",
+        "paa": "not_assessable_fallback_used",
+        "video_image_pack": "not_assessable",
+        "local_pack": "not_assessable",
+        "discussions_forums": "none_observed",
+        "related_searches": "not_assessable"
+      },
+      {
+        "query": "mobile app development company Dubai UAE",
+        "dominant_result_types": ["directory_listicle", "vendor_service_agency_page"],
+        "ai_overview": "not_assessable",
+        "featured_snippet": "not_assessable",
+        "paa": "not_assessable_fallback_used",
+        "video_image_pack": "not_assessable",
+        "local_pack": "not_assessable",
+        "discussions_forums": "none_observed",
+        "related_searches": "not_assessable"
+      },
+      {
+        "query": "hire dedicated developers UAE offshore",
+        "dominant_result_types": ["directory_listicle", "vendor_dedicated_team_landing_page", "forum_thread"],
+        "ai_overview": "not_assessable",
+        "featured_snippet": "not_assessable",
+        "paa": "not_assessable_fallback_used",
+        "video_image_pack": "not_assessable",
+        "local_pack": "not_assessable",
+        "discussions_forums": "weak_signal_one_forum_thread",
+        "related_searches": "not_assessable"
+      }
+    ],
+    "serp_consensus": {
+      "dominant_page_type": "Service/Agency landing page competing against B2B directory aggregators",
+      "confidence_pct": 70,
+      "confidence_basis": "3 sampled queries, text-only WebSearch output, no rank data"
+    },
+    "page_type_mismatch": {
+      "target_page_type": "Service/Agency landing page",
+      "severity": "MEDIUM",
+      "reasoning": "Format aligned with SERP consensus; gap is in evidentiary depth (reviews, case studies, media) vs competing directory-style and vendor pages, and in hub-page thinness for om/bh/kw"
+    },
+    "user_stories": [
+      {"story": "Doha operations lead wants PDPPL/payment-law confirmation before a call", "signal": "FAQPage PDPPL + NAPS/Fawran content on /qa subpage", "stage": "consideration"},
+      {"story": "UAE founder wants proof (reviews/clients/team size) within seconds of landing", "signal": "SERP dominance of Clutch/DesignRush directories leading with review counts", "stage": "awareness_consideration"},
+      {"story": "Non-technical founder wants plain-English IP/entity answer before talking to sales", "signal": "Competitor 'no UAE entity needed' framing + Konsilience's own 'Source code & IP: Yours' stat", "stage": "consideration"},
+      {"story": "Procurement/compliance officer wants unambiguous security-certification wording", "signal": "Industry pattern of blanket HIPAA/SOC2 'compliant' claims vs Konsilience's careful 'built to' framing", "stage": "decision"},
+      {"story": "Buyer wants direct offshore-vs-local cost/speed/IP comparison", "signal": "Existing 'Offshore Advantage vs Local Doha Agencies' H2 mirrors competitor offshore-vs-local framing", "stage": "decision"}
+    ],
+    "gap_analysis_sample_page": {
+      "url": "https://www.konsilience.tech/qa/software-development-company-qatar",
+      "page_type": 12,
+      "content_depth": 9,
+      "ux_signals": 7,
+      "schema": 13,
+      "media": 4,
+      "authority": 6,
+      "freshness": 5,
+      "total_sxo_gap_score": 56
+    },
+    "persona_scores": [
+      {"persona": "CTO evaluating offshore vendors", "relevance": 20, "clarity": 18, "trust": 12, "action": 15, "total": 65},
+      {"persona": "Non-technical founder", "relevance": 22, "clarity": 20, "trust": 14, "action": 18, "total": 74},
+      {"persona": "Procurement/compliance officer (SOC2/HIPAA wording)", "relevance": 18, "clarity": 16, "trust": 15, "action": 12, "total": 61},
+      {"persona": "Doha/Gulf procurement vs local agencies", "relevance": 23, "clarity": 19, "trust": 13, "action": 17, "total": 72},
+      {"persona": "GCC government-adjacent entity evaluator", "relevance": 19, "clarity": 15, "trust": 10, "action": 13, "total": 57, "weakest": true}
+    ],
+    "priority_fix_order": [
+      "GCC government-adjacent entity evaluator",
+      "Procurement/compliance officer",
+      "CTO evaluating offshore vendors",
+      "Doha/Gulf procurement vs local agencies",
+      "Non-technical founder"
+    ],
+    "limitations": [
+      "No live rank-tracking tool used; no ranking position claims made",
+      "Only 3 queries sampled, not one per sub-page",
+      "WebSearch text output cannot expose live AI Overview/Featured Snippet/PAA/Local Pack/Video pack presence",
+      "Only one sub-page (qa/software-development-company-qatar) live-rendered for deep structural inspection; Media/Authority scores for other sub-pages inferred from this sample, not independently verified",
+      "Arabic-language variants inventoried but not separately SERP-analyzed"
+    ]
+  }
+}

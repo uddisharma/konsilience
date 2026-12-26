@@ -42,8 +42,7 @@ export function CardGrid({ items, cols = 3 }: { items: CardItem[]; cols?: 2 | 3 
     <div className={`grid gap-3 ${grid}`}>
       {items.map((it, i) => {
         const body = (
-          <div className="group relative flex h-full flex-col gap-8 overflow-hidden rounded-3xl border border-line bg-card p-7 transition-all duration-500 hover:-translate-y-1 hover:border-primary sm:p-8">
-            <div className="absolute -top-24 -right-24 size-48 rounded-full bg-primary/0 blur-3xl transition-colors duration-700 group-hover:bg-primary/40" />
+          <div className="group relative flex h-full flex-col gap-8 overflow-hidden rounded-3xl border border-line bg-card p-7 transition-[transform,border-color] duration-500 hover:-translate-y-1 hover:border-primary sm:p-8">
             <div className="relative flex items-start justify-between gap-4">
               {it.icon ? (
                 <span className="grid size-14 place-items-center rounded-2xl bg-black text-primary transition-colors duration-500 group-hover:bg-primary group-hover:text-white">
@@ -54,7 +53,7 @@ export function CardGrid({ items, cols = 3 }: { items: CardItem[]; cols?: 2 | 3 
               )}
               {it.tag && <span className="rounded-full border border-line px-3 py-1 text-xs font-semibold text-muted">{it.tag}</span>}
               {it.href && !it.tag && (
-                <span className="grid size-10 place-items-center rounded-full border border-line transition-all duration-500 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-black">
+                <span className="grid size-10 place-items-center rounded-full border border-line transition-[transform,background-color,border-color,color] duration-300 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-black">
                   <Icon name="upRight" className="size-4" strokeWidth={2} />
                 </span>
               )}
@@ -95,7 +94,7 @@ export function ProcessSteps({ steps }: { steps: { title: string; text: string }
     >
       {steps.map((s, i) => (
         <Reveal key={s.title} delay={i * 110} className="group relative border-b border-line py-8 lg:border-r lg:border-b-0 lg:px-7 lg:first:pl-0 lg:last:border-r-0">
-          <span className="absolute top-0 left-0 h-0.5 w-0 bg-primary transition-all duration-700 group-hover:w-full" />
+          <span className="absolute top-0 left-0 h-0.5 w-full origin-left scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
           <span className="fs-base font-medium text-muted">[ {String(i + 1).padStart(2, "0")} ]</span>
           <h3 className="subtitle mt-8">{s.title}</h3>
           <p className="fs-para mt-3 font-medium text-muted">{s.text}</p>
@@ -112,7 +111,7 @@ export function Chips({ items }: { items: (string | { label: string; href?: stri
         const label = typeof it === "string" ? it : it.label;
         const href = typeof it === "string" ? undefined : it.href;
         const content = (
-          <span className="flex items-center gap-2.5 rounded-full border border-line bg-card px-5 py-3 text-sm font-semibold transition-all duration-300 hover:border-primary hover:text-white">
+          <span className="flex items-center gap-2.5 rounded-full border border-line bg-card px-5 py-3 text-sm font-semibold transition-colors duration-200 hover:border-primary hover:text-white">
             <span className="size-2 rounded-full bg-primary" />
             {label}
             {href && <Icon name="upRight" className="size-3 text-muted group-hover:text-white" strokeWidth={2} />}
@@ -148,19 +147,11 @@ export function CtaBand({
   return (
     <section className="sec bg-black">
       <Reveal variant="zoom" className="wrap">
-        <div className="relative overflow-hidden rounded-3xl bg-[linear-gradient(110deg,rgb(var(--brand-deep-rgb))_0%,rgb(var(--brand-mid-rgb))_45%,rgb(var(--brand-strong-rgb))_100%)] p-8 sm:p-12 lg:p-16">
-          <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_85%_50%,rgb(var(--brand-light-rgb)/.45),transparent_70%)]" />
-          <div
-            className="absolute inset-0 opacity-30"
-            style={{
-              backgroundImage: "linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px)",
-              backgroundSize: "48px 48px",
-            }}
-          />
+        <div className="relative overflow-hidden rounded-3xl bg-primary p-8 sm:p-12 lg:p-16">
           <div className="relative flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <div className="flex max-w-3xl flex-col gap-5">
               <h2 className="h3 font-semibold">{title}</h2>
-              {text && <p className="fs-base font-medium text-white/85">{text}</p>}
+              {text && <p className="fs-base font-medium text-white">{text}</p>}
             </div>
             <div className="shrink-0">
               <Button variant="white" href={href}>{label}</Button>
@@ -172,10 +163,11 @@ export function CtaBand({
   );
 }
 
-// Two-column block: sticky heading on the left, content on the right (like the compliance section).
-export function Split({ title, text, children }: { title: ReactNode[]; text?: ReactNode; children: ReactNode }) {
+// Two-column block: sticky heading on one side, content on the other (like the compliance section).
+// `reverse` puts the heading on the right on large screens, so a repeated section can alternate sides.
+export function Split({ title, text, action, children, reverse = false }: { title: ReactNode[]; text?: ReactNode; action?: ReactNode; children: ReactNode; reverse?: boolean }) {
   return (
-    <div className="wrap flex flex-col justify-between gap-12 lg:flex-row">
+    <div className={`wrap flex flex-col justify-between gap-12 lg:flex-row ${reverse ? "lg:flex-row-reverse" : ""}`}>
       <div className="lg:w-[38%]">
         <div className="flex flex-col gap-4 lg:sticky lg:top-32">
           <LineReveal className="h2" lines={title} />
@@ -184,6 +176,7 @@ export function Split({ title, text, children }: { title: ReactNode[]; text?: Re
               <p className="fs-base font-medium text-muted">{text}</p>
             </Reveal>
           )}
+          {action && <Reveal delay={200} className="mt-4">{action}</Reveal>}
         </div>
       </div>
       <div className="lg:w-[56%]">{children}</div>

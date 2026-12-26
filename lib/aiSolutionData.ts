@@ -33,7 +33,7 @@ export const aiSolutionDetails: Record<string, AiSolutionDetail> = {
     ctaText: "Start with one workflow and see a working agent in weeks, not quarters.",
   },
   "generative-ai": {
-    intro: "Every answer is grounded in your own content and traceable to a source, so the output is useful, not just fluent.",
+    intro: "Every answer is grounded in your own content and traceable to a source, so you can check it.",
     useCaseLead: "Where generative AI turns your documents and data into usable answers.",
     useCaseText: [
       "Answer staff and customer questions from your own documents, with sources cited.",
@@ -66,7 +66,7 @@ export const aiSolutionDetails: Record<string, AiSolutionDetail> = {
       { icon: "code", title: "In-app actions", text: "Staged, reversible actions that prefill forms and run tasks, wired to your app's APIs." },
       { icon: "bolt", title: "Low-latency responses", text: "Streaming replies, background embedding prefetch and model routing for a sub-second feel." },
       { icon: "shield", title: "Review & undo", text: "Every copilot change previews as a diff with instant undo, so users stay in control." },
-      { icon: "chart", title: "Adoption & ROI", text: "We track acceptance rates, task acceleration and support deflection to prove the copilot earns its place." },
+      { icon: "chart", title: "Adoption & ROI", text: "We track acceptance rates, task acceleration and support deflection to show whether the copilot is worth keeping." },
     ],
     ctaText: "Start with one high-use screen and see a working copilot in weeks.",
   },
@@ -99,7 +99,7 @@ export const aiSolutionDetails: Record<string, AiSolutionDetail> = {
       "Deflect routine call-centre volume and summarise the rest for human agents.",
     ],
     deliver: [
-      { icon: "compass", title: "Journey & intent design", text: "We map the conversations worth automating and the exact points to escalate to a human." },
+      { icon: "compass", title: "Conversation & intent design", text: "We map the conversations worth automating and the exact points to escalate to a human." },
       { icon: "db", title: "Knowledge grounding", text: "Answers drawn from your own content, with access rules and up-to-date sources." },
       { icon: "chat", title: "Voice & chat pipeline", text: "Low-latency speech-to-text, streaming LLM and natural text-to-speech for sub-500ms voice turns." },
       { icon: "mail", title: "Omnichannel integration", text: "One assistant across WhatsApp, SMS, web chat, telephony and your CRM or helpdesk." },

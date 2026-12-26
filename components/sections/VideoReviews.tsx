@@ -66,7 +66,7 @@ export default function VideoReviews() {
     <section className="sec bg-black">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <LineReveal className="h2" lines={["Hear It From", "Our Clients"]} />
+          <LineReveal className="h2" lines={["Hear it from", "our clients"]} />
           <p className="fs-base max-w-sm font-medium text-muted">Short videos from the people we built for, in their own words.</p>
         </div>
         {/* phones: one card at a time, swiped sideways; larger screens: centred rows, so one or two videos do not look stranded */}

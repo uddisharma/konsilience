@@ -1,0 +1,69 @@
+{
+  "category": "AI Search Readiness",
+  "subcategory": "agentic",
+  "url": "https://www.konsilience.tech",
+  "checked_at": "2026-12-25",
+  "facts_checked_on": "2026-09-23",
+  "lighthouse_agentic_fraction": null,
+  "lighthouse_error": "PSI returned HTTP 400: API key not valid. Please pass a valid API key.",
+  "agent_ux_scores": [
+    { "url": "https://www.konsilience.tech/", "score": 96, "status": "complete" },
+    { "url": "https://www.konsilience.tech/ae", "score": 100, "status": "complete" }
+  ],
+  "findings": [
+    {
+      "title": "Server-rendered primary content without JavaScript",
+      "severity": "info",
+      "description": "Homepage returns 3,852 words of primary content without executing JavaScript and no JS-shell marker, so non-JS fetcher agents (GPTBot, ClaudeBot, PerplexityBot) can read real content.",
+      "recommendation": "No action needed; maintain server-side rendering."
+    },
+    {
+      "title": "robots.txt declares deliberate AI agent groups",
+      "severity": "info",
+      "description": "robots.txt (12 groups) explicitly allows GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended at root; wildcard group leaves Claude-User, Perplexity-User, Google-Agent, CCBot, OAI-AdsBot allowed too.",
+      "recommendation": "No action needed. Optionally confirm whether cohere-ai and anthropic-ai tokens should be added as named groups, since they were not found in this fetch."
+    },
+    {
+      "title": "No Content-Signal directive in robots.txt",
+      "severity": "low",
+      "description": "robots.txt has zero Content-Signal lines. Content-Signal is a Cloudflare CC0 policy plus an IETF individual draft that expired 2026-04-04; it is a stated preference only, not enforced, and Google does not act on it.",
+      "recommendation": "Optional: add Content-Signal lines (e.g. 'Content-Signal: search=yes, ai-input=yes, ai-train=no') per group to state an explicit AI-training/search/input preference. No ranking or compliance effect guaranteed."
+    },
+    {
+      "title": "llms.txt present but has format-hygiene issues",
+      "severity": "low",
+      "description": "llms.txt (200, 11,579 bytes) passes the Lighthouse llms.txt audit but has 13 malformed-link bullets (plain URLs not written as [name](url)) and 11 info-level structural notes (empty H2 sections, list items without links) against the unratified llmstxt.org v2 community proposal.",
+      "recommendation": "Optional cosmetic fix: rewrite link-shaped bullets as markdown links and move general contact/compliance prose out of H2 sections. Not a ranking factor; Google Search ignores llms.txt."
+    },
+    {
+      "title": "No Markdown-equivalent page delivery",
+      "severity": "low",
+      "description": "No Vary: Accept header, no response to Accept: text/markdown, no rel=alternate type=text/markdown link, and /index.md returns 404. No primary source confirms any consumer agent currently requests Markdown.",
+      "recommendation": "Optional, speculative: offer a Markdown alternate via content negotiation or a .md URL if desired. Low priority given no confirmed agent demand."
+    },
+    {
+      "title": "WebMCP not implemented",
+      "severity": "low",
+      "description": "Static scan found 1 form, 0 annotated with toolname/tooldescription, 0 registerTool( call sites, and no navigator.modelContext/document.modelContext. WebMCP is a W3C Community Group draft; WebKit opposes it, Mozilla is neutral, Chrome's origin trial (M149-M156) ended without a ship date.",
+      "recommendation": "Optional: if the site wants agents to transact through forms (lead capture, booking), register WebMCP tools or annotate forms with toolname/tooldescription. This is a draft proposal, not a standard, and has no proven ranking or conversion effect."
+    },
+    {
+      "title": "No ARD/ai-catalog.json or other agent-resource .well-known files",
+      "severity": "info",
+      "description": "ard.json (current) and ai-catalog.json (legacy) both 404; agent-card.json, api-catalog, and ucp also 404. OAuth protected-resource and authorization-server metadata (RFC 9728/8414) are present and valid.",
+      "recommendation": "Optional and situational: only publish these if the site operates a matching MCP server, A2A agent, or commerce/API service. Absence is not a defect for a marketing/services site."
+    },
+    {
+      "title": "Accessibility tree quality for agent browsing",
+      "severity": "info",
+      "description": "Agent-UX heuristic scored homepage 96/100 (one input without an accessible label) and /ae 100/100, both with complete status, real buttons/anchors, and zero unnamed interactive elements.",
+      "recommendation": "Add an accessible label (aria-label or associated <label>) to the one unlabeled input on the homepage to reach full marks."
+    },
+    {
+      "title": "Lighthouse Agentic Browsing fraction unavailable",
+      "severity": "info",
+      "description": "PageSpeed Insights API rejected the request with 'API key not valid' for both mobile and desktop strategies, so no X/N Lighthouse Agentic Browsing fraction could be measured in this run.",
+      "recommendation": "Provide a valid PSI API key and re-run lighthouse_agentic.py to obtain the measurable fraction."
+    }
+  ]
+}

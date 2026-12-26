@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ridora cars</title>
+<!--
+  Draws the cut-out cars in cars/: window.car(name) gives a transparent PNG. Needs --allow-file-access-from-files.
+  Model: "Car Concept" by Eric Chadwick, © Darmstadt Graphics Group, CC BY 4.0. Repainted, made taller, logos removed.
+-->
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.180.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.180.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 0.9;
+const scene = new THREE.Scene(), studio = new THREE.Scene(); studio.background = new THREE.Color(0.62, 0.63, 0.65);
+const panel = (w, h, k, p) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(k, k, k), side: 2 })); m.position.set(...p); m.lookAt(0, 0, 0); studio.add(m); };
+panel(9, 5, 3.4, [0, 7, 0]); panel(7, 2.4, 2.4, [6, 3, 4]); panel(7, 2, 1.7, [-7, 2.5, 1]); panel(40, 40, 0.42, [0, -6, 0]);
+scene.environment = new THREE.PMREMGenerator(r).fromScene(studio, 0.02).texture;
+const { scene: car } = await new GLTFLoader().loadAsync("https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb");
+const mat = (o) => new THREE.MeshPhysicalMaterial(o), paint = mat({ roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.05 }), dark = mat({ color: 0x15171b, roughness: 0.35, clearcoat: 0.6 }), glass = mat({ color: 0x0b0d10, roughness: 0.06, clearcoat: 1 });
+const lamp = new THREE.MeshBasicMaterial({ color: 0xffffff }), tail = new THREE.MeshBasicMaterial({ color: 0xd9202a }), rim = mat({ color: 0xc9ccd1, roughness: 0.3, metalness: 0.8 }), tyre = mat({ color: 0x141518, roughness: 0.8 });
+car.updateMatrixWorld(true);
+car.traverse((o) => { if (!o.isMesh) return; const n = o.material.name; if (n === "License") return (o.visible = false); o.material = /^Paint/.test(n) ? paint : /Glass/.test(n) ? glass : /Headlight/.test(n) ? lamp : /Brakelight/.test(n) ? tail : /Rim/.test(n) ? rim : /Tire/.test(n) ? tyre : dark; });
+for (const n of ["WheelFrontL", "WheelFrontR"]) { const w = car.getObjectByName(n), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(); w.matrix.decompose(p, q, s); const x = new THREE.Vector3(1, 0, 0).applyQuaternion(q).x; w.position.copy(p); w.scale.copy(s); w.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), x > 0 ? 0 : Math.PI); w.matrixAutoUpdate = true; w.updateMatrix(); }
+const rig = new THREE.Group(); rig.add(car); scene.add(rig); const box = new THREE.Box3().setFromObject(car); car.position.y = -box.min.y; car.position.z = -(box.min.z + box.max.z) / 2;
+const sh = document.createElement("canvas"); sh.width = sh.height = 256; const g = sh.getContext("2d"), gr = g.createRadialGradient(128, 128, 40, 128, 128, 128); gr.addColorStop(0, "rgba(0,0,0,.55)"); gr.addColorStop(0.55, "rgba(0,0,0,.28)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.3, 5.7), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sh), transparent: true, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.005; scene.add(shadow);
+const LOOKS = { hero: ["#f4f5f7", 1.13, 1], go: ["#f4f5f7", 1.13, 1], comfort: ["#b9bec6", 1.16, 1.03], xl: ["#f4f5f7", 1.42, 1.06], premium: ["#17191d", 1.1, 1.04], top: ["#ffffff", 1.1, 1] };
+window.car = (name) => {
+  const [c, h, l] = LOOKS[name], top = name === "top", W = name === "hero" ? 1500 : top ? 260 : 640, H = name === "hero" ? 900 : top ? 480 : 400;
+  paint.color.set(c); rig.scale.set(1, h, l); r.setSize(W, H, false); let cam;
+  if (top) { const k = 2.65; cam = new THREE.OrthographicCamera((-k * W) / H, (k * W) / H, k, -k, 0.1, 30); cam.position.set(0, 12, 0); cam.up.set(0, 0, 1); cam.lookAt(0, 0, 0); }
+  else { cam = new THREE.PerspectiveCamera(17, W / H, 0.1, 100); cam.position.set(9.2, 4.6, 11.2); cam.lookAt(0, 0.62, 0); }
+  shadow.visible = !top; r.setClearColor(0, 0); r.render(scene, cam); return r.domElement.toDataURL("image/png");
+};
+window.READY = true;
+</script>

@@ -37,7 +37,7 @@ export function OfficeDetails({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`flex h-full flex-col justify-between gap-8 rounded-3xl border border-line bg-card ${compact ? "p-7" : "p-8 sm:p-10"}`}>
       <div className="flex flex-col gap-6">
-        <span className="flex w-fit items-center gap-2 rounded-full border border-line bg-black px-3 py-1.5 text-xs font-bold tracking-widest uppercase">
+        <span className="flex w-fit items-center gap-2 rounded-full border border-line bg-black px-3 py-1.5 text-sm font-medium">
           <Icon name="pin" className="size-3.5 text-primary" strokeWidth={2} />
           {office.code} · {office.label}
         </span>

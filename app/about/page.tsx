@@ -13,19 +13,22 @@ import { team, teamSize } from "@/lib/catalog";
 import { brand, facts, office } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 
+const TITLE = "About Us | AI-First Engineering Studio";
+const DESCRIPTION = `${brand.name} is an AI-first product studio from ${office.city}: a senior team building SaaS platforms, apps and AI systems.`;
+
 export const metadata: Metadata = {
-  title: "About Us | AI-First Engineering Studio",
-  description: `${brand.name} is an AI-first product studio from ${office.city}: a senior team building SaaS platforms, apps and AI systems.`,
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: `${siteUrl}/about` },
   openGraph: { url: `${siteUrl}/about`, images: [ogImage("/about")!] },
-  twitter: { card: "summary_large_image", images: [ogImage("/about")!.url] },
+  twitter: { card: "summary_large_image", title: `${TITLE} | Konsilience`, description: DESCRIPTION, images: [ogImage("/about")!.url] },
 };
 
 const values = [
   { title: "Many disciplines, one outcome", text: "Consilience means knowledge converging. Strategy, design, engineering and AI work as one team on one goal." },
   { title: "Engineering over theatre", text: "We ship working software early and often. Demos over decks, measurable results over promises." },
   { title: "Radical transparency", text: "Open roadmaps, honest estimates and weekly demos. You always know where your product stands." },
-  { title: "Security by default", text: "Privacy, compliance and security are designed in from day one, not bolted on before launch." },
+  { title: "Security by default", text: "Privacy, compliance and security are designed in from day one." },
   { title: "Small team, senior talent", text: "You work directly with the people who build your product. No layers, no handoffs, no juniors learning on your budget." },
 ];
 
@@ -38,7 +41,7 @@ const timeline = [
   { year: "Step 2", title: "First platform shipped", text: "Delivered our first SaaS build end to end, from discovery to launch." },
   { year: "Step 3", title: `${brand.product.name} launched`, text: "Our own AI observability platform for teams running LLMs in production." },
   { year: String(new Date().getFullYear()), title: `${facts.projectsDone} projects done`, text: `Support, legal, HR, real estate, healthcare and more, across ${facts.industries} industries.` },
-  { year: "Next", title: "What's next", text: "Growing the team carefully and partnering with ambitious companies." },
+  { year: "Next", title: "What's next", text: "Growing the team carefully and taking on new clients." },
 ];
 
 export default function AboutPage() {
@@ -48,25 +51,25 @@ export default function AboutPage() {
       <PageHero
         crumbs={[{ label: "About Us" }]}
         eyebrow="About Konsilience"
-        title={["A Young Studio", "With a Proven", <span key="p" className="text-primary">Portfolio</span>]}
+        title={["A young studio", "with a proven", <span key="p" className="text-primary">portfolio</span>]}
         text={`${brand.name} is an AI-first product studio in ${office.city}, ${office.region}. Our senior team brings strategy, design, engineering and AI together to build products that last.`}
         actions={
           <>
-            <Button>Work With Us</Button>
-            <Button variant="outline" href="/careers">Join Our Team</Button>
+            <Button>Work with us</Button>
+            <Button variant="outline" href="/careers">Join our team</Button>
           </>
         }
         stats={[[String(brand.teamSince), "Team since"], [facts.projectsDone, "Projects done"], [String(facts.industries), "Industries served"], [String(facts.technologies) + "+", "Technologies"]]}
       />
 
       <section className="sec bg-black">
-        <Split title={["Our Story"]} text="Why we started, and the idea behind our name.">
+        <Split title={["Our story"]} text="Why we started, and the idea behind our name.">
           <div className="flex flex-col gap-8">
             <Reveal>
               <p className="subtitle !font-normal text-white/85">
                 <b className="font-bold text-white">Consilience</b> is the principle that knowledge from different fields converges to explain
-                the world better. We built {brand.name} around that idea: the best digital products happen when business strategy, human-centred
-                design, rigorous engineering and applied AI stop working in silos.
+                the world better. We built {brand.name} around that idea: digital products come out better when strategy, human-centred
+                design, rigorous engineering and applied AI people work on one team.
               </p>
             </Reveal>
             <Reveal delay={100}>
@@ -88,22 +91,22 @@ export default function AboutPage() {
           <CardGrid
             cols={2}
             items={[
-              { icon: "target", title: "Our Mission", text: "To help founders and growing teams turn ideas into secure, intelligent, scalable products, combining every discipline it takes to get there." },
-              { icon: "globe", title: "Our Vision", text: "To become the go-to AI-first product partner for ambitious companies, known for quality, speed and honesty." },
+              { icon: "target", title: "Our mission", text: "To help founders and growing teams build secure software, with strategy, design, engineering and AI in one team." },
+              { icon: "globe", title: "Our vision", text: "To become the AI-first product partner that founders call first, known for quality, speed and honesty." },
             ]}
           />
         </div>
       </section>
 
       <section className="sec bg-black">
-        <Split title={["What We", "Stand For"]} text="The principles that guide how we hire, build and partner.">
+        <Split title={["What we", "stand for"]} text="The principles that guide how we hire, build and partner.">
           <NumberedRows items={values} />
         </Split>
       </section>
 
       <section className="sec overflow-hidden bg-black">
         <div className="wrap">
-          <SectionHead title={["Our Journey"]} text="Early days, and we're just getting started." />
+          <SectionHead title={["Our history"]} text="Early days, and we're just getting started." />
         </div>
         <div className="wrap mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {timeline.map((t, i) => (
@@ -123,9 +126,9 @@ export default function AboutPage() {
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Who Builds", "Your Product"]}
+            title={["Who builds", "your product"]}
             text="A dedicated senior team with every discipline you need to ship."
-            action={<Button variant="ghost" href="/about/team">View Full Team</Button>}
+            action={<Button variant="ghost" href="/about/team">View full team</Button>}
           />
           <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((t, i) => (

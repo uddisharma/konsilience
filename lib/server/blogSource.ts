@@ -54,7 +54,7 @@ function staticToRecord(p: (typeof staticPosts)[number]): PostRecord {
     readTime: p.read,
     blocks: sectionsToBlocks(blogArticles[p.slug] ?? fallbackSections(p.title)),
     design: { ...emptyDesign(), artHue: art.hue, artIcon: art.icon, sidebarLinks: LEGACY_SIDEBAR_LINKS, ctaBand: { enabled: true, ...cta } },
-    seo: emptySeo(),
+    seo: { ...emptySeo(), metaDescription: p.metaDescription ?? "" },
     createdAt: date,
     updatedAt: date,
   };

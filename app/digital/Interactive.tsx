@@ -75,7 +75,7 @@ export function ServiceRows({ items }: { items: ServiceRow[] }) {
             <button type="button" aria-expanded={active} onClick={() => pick(i)} className="flex w-full cursor-pointer items-center gap-5 py-6 text-left sm:gap-8 sm:py-8">
               <span className={`w-9 shrink-0 font-mono text-sm font-semibold ${active ? "text-white/60" : "text-black/40"}`}>{String(i + 1).padStart(2, "0")}</span>
               <span className="kd-display kd-h3 flex-1">{s.title}</span>
-              <span className={`hidden text-xs font-bold tracking-[.18em] uppercase md:block ${active ? "text-white/60" : "text-black/45"}`}>{s.tag}</span>
+              <span className={`hidden text-sm md:block ${active ? "text-white/60" : "text-black/45"}`}>{s.tag}</span>
               <span className={`kd-row-arrow grid size-11 shrink-0 place-items-center rounded-full border ${active ? "" : "border-black/20"}`}>
                 <Icon name="upRight" className="size-4" strokeWidth={2} />
               </span>

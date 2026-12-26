@@ -6,7 +6,6 @@ import PageHero from "@/components/page/PageHero";
 import ProjectCard from "@/components/page/ProjectCard";
 import Compliance from "@/components/sections/Compliance";
 import Testimonials from "@/components/sections/Testimonials";
-import { SceneArt } from "@/components/ui/Artwork";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
@@ -56,27 +55,19 @@ export default function LocationsIndexPage() {
       <PageHero
         crumbs={[{ label: "Locations" }]}
         eyebrow="Global Technology Delivery"
-        title={["Software & App", <span key="l" className="text-primary">Development Hubs</span>]}
-        text="Partner with senior Indian engineering squads delivering silicon-grade mobile apps, SaaS platforms, and AI architectures across Dubai, North America, Europe, and the Asia-Pacific."
+        title={["Software & app", <span key="l" className="text-primary">development hubs</span>]}
+        text="Partner with senior Indian engineering squads building mobile apps, SaaS platforms, and AI architectures across Dubai, North America, Europe, and the Asia-Pacific."
         actions={
           <>
-            <Button href="/contact">Book an Offshore Strategy Call</Button>
-            <Button variant="outline" href="/portfolio">Explore Client Work</Button>
+            <Button href="/contact">Book an offshore strategy call</Button>
+            <Button variant="outline" href="/portfolio">Explore client work</Button>
           </>
         }
-        aside={
-          <SceneArt
-            hue={210}
-            icon="compass"
-            label="Markets we serve"
-            className="hidden aspect-[4/3] rounded-3xl lg:block"
-          />
-        }
         stats={[
-          ["8+", "Global Target Regions"],
+          ["8+", "Global target regions"],
           ["Offshore", "Cost advantage"],
-          ["100%", "Source Code & IP Ownership"],
-          ["24/7", "Continuous Delivery Cycles"],
+          ["100%", "Source code & IP ownership"],
+          ["24/7", "Continuous delivery cycles"],
         ]}
       />
 
@@ -84,13 +75,13 @@ export default function LocationsIndexPage() {
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Markets We Serve", "& Regional Focus"]}
+            title={["Markets we serve", "& regional focus"]}
             text="Explore region-specific compliance frameworks, local payment integrations, and dedicated engineering pods."
           />
 
           {/* Direct Regional Portals Bar */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-            <span className="text-xs font-mono uppercase tracking-wider text-muted mr-2">Dedicated Country Hubs:</span>
+            <span className="font-mono text-sm text-muted mr-2">Dedicated country hubs:</span>
             {Object.values(countryHubs).map((c) => (
               <Link
                 key={c.code}
@@ -108,15 +99,14 @@ export default function LocationsIndexPage() {
               <Reveal key={loc.slug} delay={i * 80}>
                 <Link
                   href={`/${LOCATION_HUB[loc.slug] ?? ""}`}
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-card p-8 transition-all duration-500 hover:-translate-y-1 hover:border-primary"
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-line bg-card p-8 transition-colors duration-200 hover:border-primary"
                 >
-                  <div className="absolute -top-24 -right-24 size-48 rounded-full bg-primary/0 blur-3xl transition-colors duration-700 group-hover:bg-primary/30" />
                   <div>
                     <div className="flex items-start justify-between gap-4">
                       <span className="rounded-full border border-line bg-black px-3.5 py-1 text-xs font-semibold text-primary">
                         {loc.region}
                       </span>
-                      <span className="grid size-10 place-items-center rounded-full border border-line transition-all duration-500 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-black">
+                      <span className="grid size-10 place-items-center rounded-full border border-line transition-[transform,background-color,border-color,color] duration-300 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-black">
                         <Icon name="upRight" className="size-4" strokeWidth={2} />
                       </span>
                     </div>
@@ -132,7 +122,7 @@ export default function LocationsIndexPage() {
                   </div>
 
                   <div className="mt-8 border-t border-line pt-5 text-sm font-semibold text-primary transition-colors group-hover:text-white">
-                    Explore {loc.name} Services & Case Studies →
+                    Explore {loc.name} services & case studies →
                   </div>
                 </Link>
               </Reveal>
@@ -144,31 +134,31 @@ export default function LocationsIndexPage() {
       {/* The Global Offshore Advantage */}
       <section className="sec bg-black">
         <Split
-          title={["Why Outsource to", "Konsilience India?"]}
-          text="A modern, senior-led product engineering studio bridging international product vision with Indian software scalability."
+          title={["Why outsource to", "Konsilience India?"]}
+          text="A senior-led engineering studio in India that builds products for international clients."
         >
           <div className="flex flex-col gap-6">
             {[
               {
-                title: "Overnight Development Cycles (24-Hour Velocity)",
-                text: "For North American and European clients, the timezone offset unlocks non-stop progress. Features specified during your workday are engineered, tested, and staged overnight in India.",
+                title: "Overnight development cycles",
+                text: "For North American and European clients, work continues while you sleep. Features you specify during your workday are built, tested, and staged overnight in India.",
               },
               {
-                title: "50%–65% Engineering Cost Advantage",
-                text: "Avoid astronomical domestic agency rates in London, New York, Toronto, or Dubai. Redirect your technology budget into building more features and deeper test automation.",
+                title: "50%–65% engineering cost advantage",
+                text: "Avoid high domestic agency rates in London, New York, Toronto, or Dubai. Redirect your technology budget into building more features and deeper test automation.",
               },
               {
-                title: "Rigorous Code Quality & Automated QA",
+                title: "Code quality and automated QA",
                 text: "We reject typical offshore maintenance shortcuts. Every commit undergoes automated linting, unit testing, integration tests via Playwright, and containerized CI/CD builds.",
               },
               {
-                title: "Full Intellectual Property Transfer & Ironclad NDAs",
+                title: "Full intellectual property transfer and NDAs",
                 text: "We operate under enforceable international contracts and bilateral NDAs. All source code, design systems, and patentable logic belong 100% to your company from commit one.",
               },
             ].map((item, idx) => (
               <Reveal key={item.title} delay={idx * 80}>
                 <div className="rounded-3xl border border-line bg-card p-6">
-                  <span className="font-condensed text-2xl font-bold text-primary">[ 0{idx + 1} ]</span>
+                  <span className="font-mono text-lg text-primary">[ 0{idx + 1} ]</span>
                   <h3 className="subtitle mt-3">{item.title}</h3>
                   <p className="fs-para mt-2 text-muted">{item.text}</p>
                 </div>
@@ -182,9 +172,9 @@ export default function LocationsIndexPage() {
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Production Platforms", "Engineered for Global Clients"]}
-            text="High-concurrency systems, mobile apps, and SaaS products delivered with senior engineering precision."
-            action={<Button variant="ghost" href="/portfolio">All Case Studies</Button>}
+            title={["Production platforms", "built for global clients"]}
+            text="High-concurrency systems, mobile apps, and SaaS products built by senior engineers."
+            action={<Button variant="ghost" href="/portfolio">All case studies</Button>}
           />
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {projects.slice(0, 3).map((p, i) => (
@@ -200,8 +190,8 @@ export default function LocationsIndexPage() {
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["How We Collaborate Globally"]}
-            text="A proven agile framework providing complete visibility inside your Slack, Jira, and GitHub."
+            title={["How we collaborate globally"]}
+            text="An agile process you can follow in your own Slack, Jira, and GitHub."
           />
           <div className="mt-14">
             <ProcessSteps steps={deliveryProcess} />
@@ -213,7 +203,7 @@ export default function LocationsIndexPage() {
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Flexible Global Engagement Models"]}
+            title={["Flexible global engagement models"]}
             text="Choose between Dedicated Pods, Fixed-Scope Milestones, or Staff Augmentation."
           />
           <div className="mt-14">

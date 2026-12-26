@@ -46,7 +46,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
             // eslint-disable-next-line @next/next/no-img-element -- author photos can come from any host
             <img src={post.author.avatar} alt="" className="size-11 rounded-full object-cover" />
           ) : (
-            <span className="grid size-11 place-items-center rounded-full bg-primary font-bold text-white">{initials}</span>
+            <span className="grid size-11 place-items-center rounded-full bg-primary font-medium text-white">{initials}</span>
           )}
           <span>
             <span className="block font-semibold text-white">{post.author.name}</span>
@@ -79,7 +79,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
 
   const shareLinks = d.showShare && (
     <div>
-      <p className="mb-3 text-xs font-semibold tracking-[.2em] text-muted uppercase">Share</p>
+      <p className="mb-3 text-sm text-muted">Share</p>
       <div className="flex gap-2">
         {([
           ["linkedin", "LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${share}`],
@@ -96,7 +96,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
 
   const sidebarLinks = d.sidebarLinks.length > 0 && (
     <div className="flex flex-col gap-3 border-t border-line pt-6">
-      <p className="text-xs font-semibold tracking-[.2em] text-muted uppercase">Related reading</p>
+      <p className="text-sm text-muted">Related reading</p>
       {d.sidebarLinks.map((l) => (
         <Link key={l.href + l.label} href={l.href} className="u-link w-fit text-xs font-semibold text-white/80 hover:text-primary">
           {l.label} →
@@ -108,7 +108,6 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
   return (
     <div style={style}>
       <section className="relative overflow-hidden bg-black pt-40 lg:pt-48">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_0%,rgb(var(--brand-rgb)/.28),transparent_60%)]" />
         {hero === "split" ? (
           <div className="wrap relative grid items-center gap-12 lg:grid-cols-2">
             <div>
@@ -154,7 +153,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
             {toc.length > 0 && (
               <aside className="hidden lg:block">
                 <div className="sticky top-32">
-                  <p className="mb-4 text-xs font-semibold tracking-[.2em] text-muted uppercase">On this page</p>
+                  <p className="mb-4 text-sm text-muted">On this page</p>
                   <ul className="flex flex-col gap-3 border-l border-line">
                     {toc.map((s) => (
                       <li key={s.id}>
@@ -184,7 +183,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
       {d.showRelated && related.length > 0 && (
         <section className="sec bg-black">
           <div className="wrap">
-            <SectionHead title={["Related Articles"]} />
+            <SectionHead title={["Related articles"]} />
             <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {related.map((p, i) => (
                 <Reveal key={p.slug} delay={i * 100}>

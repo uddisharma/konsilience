@@ -115,7 +115,7 @@ export default function TrainingForm(): ReactNode {
         />
         <label
           htmlFor={f("goal")}
-          className="pointer-events-none absolute top-1 left-0 text-xs text-white/70 transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-[15px] peer-focus:top-1 peer-focus:text-xs"
+          className="pointer-events-none absolute top-1 left-0 text-xs text-white/70 transition-[transform,color,font-size] peer-placeholder-shown:translate-y-4 peer-placeholder-shown:text-[15px] peer-focus:translate-y-0 peer-focus:text-xs"
         >
           What do you want to build or become? (optional)
         </label>

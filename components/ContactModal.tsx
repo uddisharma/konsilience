@@ -78,15 +78,15 @@ export default function ContactModal() {
             <div className="flex flex-col gap-6">
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary">
                 <span className="size-2 rounded-full bg-primary animate-pulse" />
-                Let&apos;s Build Together
+                Let&apos;s build together
               </span>
 
               <h2 className="h2 font-condensed text-3xl sm:text-4xl font-semibold uppercase tracking-tight text-white leading-tight">
-                Have a Project in Mind?
+                Have a project in mind?
               </h2>
 
               <p className="text-sm text-white/80 leading-relaxed">
-                Partner with an AI-first digital engineering studio. We turn complex ideas into high-performing SaaS platforms, web applications, and autonomous AI systems.
+                We are an AI-first engineering studio. We build SaaS platforms, web applications, and AI agents.
               </p>
 
               <div className="flex flex-col gap-4 mt-2">
@@ -95,7 +95,7 @@ export default function ContactModal() {
                     <Icon name="check" className="size-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-white">24-Hour SLA Response</h4>
+                    <h4 className="text-sm font-semibold text-white">24-hour SLA response</h4>
                     <p className="text-xs text-white/60">Fast initial review and technical scoping from senior engineers.</p>
                   </div>
                 </div>
@@ -105,8 +105,8 @@ export default function ContactModal() {
                     <Icon name="lock" className="size-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-white">NDA & IP Protection</h4>
-                    <p className="text-xs text-white/60">Mutual non-disclosure agreements upfront to safeguard your ideas.</p>
+                    <h4 className="text-sm font-semibold text-white">NDA & IP protection</h4>
+                    <p className="text-xs text-white/60">Mutual non-disclosure agreements up front to protect your ideas.</p>
                   </div>
                 </div>
 
@@ -115,8 +115,8 @@ export default function ContactModal() {
                     <Icon name="spark" className="size-4" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-white">Senior Product Team</h4>
-                    <p className="text-xs text-white/60">Direct collaboration with experienced software and AI architects.</p>
+                    <h4 className="text-sm font-semibold text-white">Senior product team</h4>
+                    <p className="text-xs text-white/60">You work directly with experienced software and AI architects.</p>
                   </div>
                 </div>
               </div>
@@ -124,7 +124,7 @@ export default function ContactModal() {
 
             {/* Direct Contact Footer */}
             <div className="mt-8 pt-6 border-t border-white/10 flex flex-col gap-2 text-xs text-white/70">
-              <p className="font-mono text-white/50 uppercase tracking-wider text-[11px]">Get in Touch</p>
+              <p className="font-mono text-white/50 uppercase tracking-wider text-[11px]">Get in touch</p>
               <div className="flex items-center gap-2">
                 <Icon name="mail" className="size-4 text-primary" />
                 <a href={`mailto:${brand.email}`} className="hover:text-white transition-colors">{brand.email}</a>
@@ -143,7 +143,7 @@ export default function ContactModal() {
           {/* Right Side: Contact Form */}
           <div className="lg:col-span-7 bg-[linear-gradient(180deg,rgb(var(--brand-deep-rgb))_0%,rgb(var(--brand-strong-rgb))_100%)]">
             <ContactForm
-              title="Send Project Details"
+              title="Send project details"
               text="Fill in your project details below to receive a custom roadmap and estimate."
               className="border-none shadow-none rounded-none p-7 sm:p-10"
             />

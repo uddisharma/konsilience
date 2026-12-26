@@ -7,6 +7,7 @@ import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
 import JsonLd from "@/components/JsonLd";
 import { jobs } from "@/lib/catalog";
+import { pageOpenGraph } from "@/lib/og";
 import { siteUrl } from "@/lib/routes";
 import { buildJobPostingSchema } from "@/lib/schema";
 
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/careers/[slug]">)
     title: `${j.title} | Careers`,
     description: j.summary,
     alternates: { canonical: url },
+    openGraph: pageOpenGraph({ path: `/careers/${j.slug}`, title: `${j.title} | Careers | Konsilience`, description: j.summary }),
   };
 }
 
@@ -76,7 +78,7 @@ export default async function JobPage({ params }: PageProps<"/careers/[slug]">) 
               </Reveal>
             ))}
             <Reveal>
-              <h2 className="h3 mb-6 font-semibold">Skills &amp; Tools</h2>
+              <h2 className="h3 mb-6 font-semibold">Skills &amp; tools</h2>
               <Chips items={j.skills} />
             </Reveal>
           </div>

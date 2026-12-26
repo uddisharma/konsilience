@@ -5,12 +5,14 @@ import PageHero from "@/components/page/PageHero";
 import Compliance from "@/components/sections/Compliance";
 import Button from "@/components/ui/Button";
 import { deliveryProcess, engagementModels, whyUs } from "@/lib/catalog";
+import { pageOpenGraph } from "@/lib/og";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "How We Work | Delivery Process & Standards",
   description: "Our delivery process, engagement models, communication cadence, and engineering quality standards at Konsilience.",
   alternates: { canonical: `${siteUrl}/how-we-work` },
+  openGraph: pageOpenGraph({ path: "/how-we-work", title: "How We Work | Delivery Process & Standards | Konsilience", description: "Our delivery process, engagement models, communication cadence, and engineering quality standards at Konsilience." }),
 };
 
 const rituals = [
@@ -29,14 +31,14 @@ export default function HowWeWorkPage() {
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "How We Work" }]}
         eyebrow="Our process"
-        title={["Predictable Delivery,", <span key="e" className="text-primary">Every Sprint</span>]}
+        title={["Predictable delivery,", <span key="e" className="text-primary">every sprint</span>]}
         text="A transparent, outcome-driven way of working, refined across every platform we've shipped."
-        actions={<Button>Start a Project</Button>}
+        actions={<Button>Start a project</Button>}
         stats={[["2 wks", "Sprint length"], ["1 wk", "To kickoff"], ["Weekly", "Live demos"], ["24/7", "Post-launch support"]]}
       />
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Our Delivery Process"]} />
+          <SectionHead title={["Our delivery process"]} />
           <div className="mt-14">
             <ProcessSteps steps={deliveryProcess} />
           </div>
@@ -44,20 +46,20 @@ export default function HowWeWorkPage() {
       </section>
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Engagement Models"]} text="Pick the model that fits your stage and switch as you grow." />
+          <SectionHead title={["Engagement models"]} text="Pick the model that fits your stage and switch as you grow." />
           <div className="mt-14">
             <CardGrid items={engagementModels} />
           </div>
         </div>
       </section>
       <section className="sec bg-black">
-        <Split title={["Communication", "& Transparency"]} text="You always know what's happening and why.">
+        <Split title={["Communication", "& transparency"]} text="You always know what's happening and why.">
           <NumberedRows items={rituals} />
         </Split>
       </section>
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Quality Standards"]} text="Non-negotiables on every project." />
+          <SectionHead title={["Quality standards"]} text="Non-negotiables on every project." />
           <div className="mt-12">
             <Chips items={quality} />
           </div>

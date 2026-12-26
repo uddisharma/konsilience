@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delivora card images</title>
+<!-- The six feature-card images of /delivery (1600×900): the film's bowl on the left, a few words on the right. See ../render.mjs. -->
+<script type="importmap">{"imports":{"@mapbox/vector-tile":"https://unpkg.com/@mapbox/vector-tile@2.0.4/index.js","@mapbox/point-geometry":"https://unpkg.com/@mapbox/point-geometry@1.1.0/index.js","pbf":"https://unpkg.com/pbf@4.0.1/index.js"}}</script>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 1600px; height: 900px; position: relative; } #ui { position: absolute; inset: 0; overflow: hidden; }
+  .words { position: absolute; left: 940px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 104px; letter-spacing: -.04em; line-height: 1.1; } .words .soft { font-size: 52px; letter-spacing: -.02em; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div id="ui"></div>
+<script src="../ridora/routes.js"></script>
+<script type="module">
+import { loadMap } from "../ridora/map.js";
+import { AROUND, FONTS, SHARES, dish, ring, scooter, street } from "./parts.js";
+const put = (html, x, y, css = "") => `<div class="a" style="left:${x}px;top:${y}px;transform:translate(-50%,-50%);${css}">${html}</div>`, words = (title, line, more = "") => `<div class="words">${title}<div class="soft">${line}</div>${more}</div>`;
+const CARDS = {
+  "courier-dispatch": put(ring(362), 480, 450) + put(dish("bowl", 650), 480, 450) + put(`<div class="chip" style="width:128px;height:128px">${scooter(68)}</div>`, 480, 88) + words("Packed", "Courier at the counter"),
+  "live-order-tracking": `<div id="map" style="position:absolute;left:0;top:0;width:900px;height:900px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent)"><div id="street"></div><span class="credit" style="left:24px;bottom:18px">© OpenStreetMap contributors</span></div><div id="here" class="a" style="transform:translate(-50%,-50%)">${dish("bowl", 150)}</div>` + words("5 min", "to your door"),
+  "kitchen-display": put(dish("bowl", 700), 480, 450) + words("Order 214", "Dressing on the side", `<div class="button" style="width:400px;height:124px;font-size:48px;letter-spacing:-.02em;margin-top:52px">Mark ready</div>`),
+  "pos-sync": put(dish("bowl", 700), 480, 450, "filter:grayscale(1) opacity(.45)") + words("Sold out", "On the till and in the app"),
+  "commission-and-payouts": put(dish("bowl", 560), 400, 450) + `<div class="words" style="left:800px;width:680px;font-size:128px">$36.00<div style="margin-top:40px">${SHARES.map(([n, v]) => `<div class="row" style="font-size:54px;letter-spacing:-.02em;line-height:1.75"><span style="color:#77716b;font-weight:500">${n}</span><span>${v}</span></div>`).join("")}</div></div>`,
+  "peak-hours": put(dish("bowl", 270), 460, 450) + AROUND.map((n, i) => put(dish(n, 270), 460 + 298 * Math.cos((i * Math.PI) / 3), 450 + 298 * Math.sin((i * Math.PI) / 3))).join("") + words("Ready for<br>the rush", "Lunch, dinner and festivals"),
+};
+let map;
+window.VIDEO = { cards: Object.keys(CARDS), folder: "images/food-delivery/bowl", fonts: FONTS, ready: loadMap().then((m) => { map = m; }) };
+window.seek = async (id) => {
+  document.getElementById("ui").innerHTML = CARDS[id]; const root = document.getElementById("street");
+  if (root) { const [x, y] = street(root, map, 900, 900, 170, 1)(0.6); Object.assign(document.getElementById("here").style, { left: `${x}px`, top: `${y}px` }); }
+  await Promise.all([...document.images].map((i) => i.decode()));
+};
+if (!location.hash.includes("render")) window.VIDEO.ready.then(() => window.seek(new URLSearchParams(location.search).get("id") ?? "courier-dispatch"));
+</script>
+</body>
+</html>

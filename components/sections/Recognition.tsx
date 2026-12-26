@@ -4,7 +4,7 @@ import SiteImg from "../ui/SiteImg";
 
 // The caption states only what is visible in the photo; add the partnership scope once confirmed.
 const CAPTIONS = [
-  { title: "ACIC RISE Association", text: "Signing with the Atal Community Innovation Centre at Chandigarh Engineering College." },
+  { title: "ACIC RISE association", text: "Signing with the Atal Community Innovation Centre at Chandigarh Engineering College." },
 ];
 
 export default function Recognition() {

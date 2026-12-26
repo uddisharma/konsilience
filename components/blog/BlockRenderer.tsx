@@ -125,7 +125,7 @@ export function BlockView({ block: b, wideMedia }: { block: Block; wideMedia: bo
     case "quote":
       return (
         <blockquote className="border-l-2 border-primary py-2 pl-6">
-          <p className="subtitle !font-medium italic text-white/90">
+          <p className="subtitle !font-medium text-white/90">
             <Inline text={b.text} />
           </p>
           {b.cite && <cite className="mt-3 block text-sm not-italic text-muted">— {b.cite}</cite>}
@@ -151,7 +151,7 @@ export function BlockView({ block: b, wideMedia }: { block: Block; wideMedia: bo
           {(b.filename || b.language) && (
             <figcaption className="flex justify-between border-b border-line px-5 py-2.5 font-mono text-xs text-muted">
               <span>{b.filename}</span>
-              <span className="uppercase">{b.language}</span>
+              <span>{b.language}</span>
             </figcaption>
           )}
           <pre className="overflow-x-auto p-5 font-mono text-sm leading-relaxed text-white/85">
@@ -216,7 +216,7 @@ export function BlockView({ block: b, wideMedia }: { block: Block; wideMedia: bo
           </Link>
         </aside>
       ) : (
-        <aside className="flex flex-col gap-4 rounded-3xl border border-line bg-[radial-gradient(80%_120%_at_100%_0%,rgb(var(--brand-rgb)/.22),transparent_60%)] bg-card p-8">
+        <aside className="flex flex-col gap-4 rounded-3xl border border-line bg-card p-8">
           <p className="subtitle">{b.title}</p>
           {b.text && (
             <p className="fs-para font-medium text-muted">

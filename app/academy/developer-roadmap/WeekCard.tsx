@@ -107,7 +107,7 @@ export default function WeekCard(): ReactNode {
         <div className="kc-course-foot">
           <span>{progress(n)}</span>
           <a href={`#kc-week-${n}`} onClick={(e) => { e.preventDefault(); openInRoadmap(); }}>
-            Open Week {n}
+            Open week {n}
           </a>
         </div>
       </div>

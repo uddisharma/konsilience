@@ -7,7 +7,6 @@ import ProjectCard from "@/components/page/ProjectCard";
 import Compliance from "@/components/sections/Compliance";
 import Faq from "@/components/sections/Faq";
 import Testimonials from "@/components/sections/Testimonials";
-import { SceneArt } from "@/components/ui/Artwork";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
@@ -108,27 +107,19 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         text={loc.tagline}
         actions={
           <>
-            <Button href="/contact">Book Free Strategy Call</Button>
-            <Button variant="outline" href="/portfolio">Explore Case Studies</Button>
+            <Button href="/contact">Book free strategy call</Button>
+            <Button variant="outline" href="/portfolio">Explore case studies</Button>
             <span className="flex items-center gap-2 self-center rounded-full border border-line bg-card px-4 py-2.5 text-sm font-medium text-white/85">
               <Icon name="shield" className="size-4 text-primary" /> {loc.complianceBadge}
             </span>
           </>
-        }
-        aside={
-          <SceneArt
-            hue={210}
-            icon="compass"
-            label={`${loc.name} Studio`}
-            className="hidden aspect-[4/3] rounded-3xl lg:block"
-          />
         }
         stats={loc.heroStats}
       />
 
       {/* The India Offshore Engineering Advantage */}
       <section className="sec bg-black">
-        <Split title={["The Offshore", "Advantage"]} text={loc.whyOutsourceText}>
+        <Split title={["The offshore", "advantage"]} text={loc.whyOutsourceText}>
           <NumberedRows items={loc.outsourcingPoints} />
         </Split>
       </section>
@@ -137,12 +128,12 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Core Platform Services", `for ${loc.name}`]}
-            text={`High-velocity mobile, web, and custom AI systems engineered to match ${loc.name} market standards.`}
+            title={["Core platform services", `for ${loc.name}`]}
+            text={`Mobile, web, and custom AI systems built for the ${loc.name} market.`}
             action={
               <div className="flex flex-wrap gap-3">
                 {hub && <Button variant="ghost" href={`/${hub.code}`}>{`Services in ${hub.name}`}</Button>}
-                <Button variant="ghost" href="/services">All Services</Button>
+                <Button variant="ghost" href="/services">All services</Button>
               </div>
             }
           />
@@ -165,7 +156,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         <div className="wrap grid gap-14 lg:grid-cols-2">
           <div>
             <SectionHead
-              title={["Local Compliance &", "Security Standards"]}
+              title={["Local compliance &", "security standards"]}
               text={`Architected for ${loc.country} data residency, statutory frameworks, and privacy laws.`}
             />
             <div className="mt-10 flex flex-col gap-4">
@@ -187,7 +178,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
 
           <div>
             <SectionHead
-              title={["Regional Payment &", "Ecosystem Integrations"]}
+              title={["Regional payment &", "local integrations"]}
               text={`Pre-built connectivity with leading payment rails, government identity APIs, and cloud regions in ${loc.name}.`}
             />
             <div className="mt-10 flex flex-col gap-4">
@@ -213,9 +204,9 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Featured Production", "Platforms Delivered"]}
-            text="Explore digital platforms we have engineered from concept to production."
-            action={<Button variant="ghost" href="/portfolio">All Case Studies</Button>}
+            title={["Featured production", "platforms delivered"]}
+            text="Platforms we have designed, built and shipped."
+            action={<Button variant="ghost" href="/portfolio">All case studies</Button>}
           />
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {work.map((p, i) => (
@@ -231,22 +222,22 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={[`Key Industries`, `Served in ${loc.name}`]}
-            text={`Specialized digital solutions engineered for ${loc.name}'s leading economic sectors.`}
-            action={<Button variant="ghost" href="/industries">All Industries</Button>}
+            title={[`Key industries`, `served in ${loc.name}`]}
+            text={`Software for ${loc.name}'s largest industries.`}
+            action={<Button variant="ghost" href="/industries">All industries</Button>}
           />
           <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind, i) => (
               <Reveal key={ind.slug} delay={i * 80}>
                 <Link
                   href={`/industries/${ind.slug}`}
-                  className="group block overflow-hidden rounded-3xl border border-line bg-card p-7 transition-all duration-300 hover:border-primary"
+                  className="group block overflow-hidden rounded-3xl border border-line bg-card p-7 transition-colors duration-200 hover:border-primary"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <span className="grid size-12 place-items-center rounded-2xl bg-black text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                       <Icon name={ind.icon} className="size-6" strokeWidth={1.5} />
                     </span>
-                    <span className="grid size-9 place-items-center rounded-full border border-line transition-all group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-black">
+                    <span className="grid size-9 place-items-center rounded-full border border-line transition-[transform,background-color,border-color,color] duration-200 group-hover:rotate-45 group-hover:border-white group-hover:bg-white group-hover:text-black">
                       <Icon name="upRight" className="size-3.5" strokeWidth={2} />
                     </span>
                   </div>
@@ -263,8 +254,8 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["How We Deliver Across Borders"]}
-            text="A proven agile delivery framework built for distributed teams, clear milestones, and complete transparency."
+            title={["How we deliver across borders"]}
+            text="An agile process for distributed teams, with clear milestones and weekly demos."
           />
           <div className="mt-14">
             <ProcessSteps steps={deliveryProcess} />
@@ -276,8 +267,8 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Engagement Models", `for ${loc.name} Clients`]}
-            text="Choose the engagement model that fits your product stage, budget, and delivery velocity."
+            title={["Engagement models", `for ${loc.name} clients`]}
+            text="Choose the engagement model that fits your product stage, budget, and timeline."
           />
           <div className="mt-14">
             <CardGrid items={engagementModels} />
@@ -289,9 +280,9 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
-            title={["Markets We Serve"]}
+            title={["Markets we serve"]}
             text="Explore how Konsilience partners with startups and enterprises across major international tech centers."
-            action={<Button variant="ghost" href="/locations">All Locations</Button>}
+            action={<Button variant="ghost" href="/locations">All locations</Button>}
           />
           <div className="mt-12">
             <Chips

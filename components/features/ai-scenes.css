@@ -1,0 +1,23 @@
+/* Scenes for /ai (components/features/AiScenes.tsx). They sit on the stage from features.css (.fs) and use its
+   .fs-in, .fs-say and .fs-check, so they enter, rest and replay like the other product scenes. */
+
+.fa-stage { position: absolute; inset: 28px 32px 0; display: flex; flex-direction: column; }
+@container (max-width: 400px) { .fa-stage { left: 24px; right: 24px; } }
+
+.fa-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--av-line); }
+.fa-state { font-size: 14px; color: var(--av-t2); }
+.fa-state[data-done] { color: var(--av-t1); }
+
+/* A row of the run, or a cited source: what it is on the left, how it ended on the right. */
+.fa-steps .fa-step, .fa-sources .fa-source { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--av-line); }
+.fa-step strong, .fa-source strong { display: block; font-size: 16px; }
+.fa-result { display: block; flex: none; font-size: 14px; color: var(--av-t2); white-space: nowrap; }
+
+.fa-talk { margin-top: 14px; }
+.fa-talk .fs-say sup { margin-left: 2px; font-size: 11px; color: rgb(var(--brand-light-rgb)); }
+.fa-talk .fs-say-me sup { color: #fff; }
+.fa-sources { margin-top: 18px; }
+.fa-sources .fa-source { padding: 10px 0; }
+
+/* The use-case line under a card's text (FeatureGrid `meta`). */
+.fc-text .fc-meta { margin-top: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; color: var(--av-t3); }

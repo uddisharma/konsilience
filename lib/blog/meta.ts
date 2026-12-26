@@ -21,7 +21,8 @@ export function resolveSeo(p: PostRecord) {
     siteConfigs.konsilience.baseUrl,
   );
   return {
-    title: p.seo.metaTitle || `${p.title} | ${cfg.name} Insights`,
+    // Brand suffix only when the whole title stays within ~60 characters; longer ones would be cut in results.
+    title: p.seo.metaTitle || (`${p.title} | ${cfg.name}`.length <= 60 ? `${p.title} | ${cfg.name}` : p.title),
     description,
     canonical,
     keywords: p.seo.keywords.length ? p.seo.keywords : [p.category, ...p.tags].filter(Boolean),
