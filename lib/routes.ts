@@ -1,3 +1,5 @@
+import { designStudies } from "./designStudies";
+import { devStudies } from "./devStudies";
 import { aiSolutions, industryList, jobs, posts, projects, serviceList } from "./catalog";
 import { brand } from "./content";
 import { DELIVERY_APP_NAME, RIDE_APP_NAME } from "./products";
@@ -64,7 +66,7 @@ export const routeGroups: { title: string; links: Route[] }[] = [
         })),
     ],
   },
-  { title: "Portfolio", links: [{ label: "All Case Studies", href: "/portfolio" }, ...projects.map((p) => ({ label: p.client, href: `/portfolio/${p.slug}` }))] },
+  { title: "Portfolio", links: [{ label: "All Case Studies", href: "/portfolio" }, ...projects.map((p) => ({ label: p.client, href: `/portfolio/${p.slug}` })), ...[...devStudies, ...designStudies].map((d) => ({ label: d.name, href: `/portfolio/${d.slug}` }))] },
   {
     title: "Resources",
     links: [

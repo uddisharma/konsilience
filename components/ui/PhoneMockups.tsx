@@ -146,24 +146,6 @@ function Bars({ vals, t, hi = -1, h = 3.2 }: { vals: number[]; t: Theme; hi?: nu
   );
 }
 
-function Spark({ pts, c, h = 2.6, fill = true, id }: { pts: number[]; c: string; h?: number; fill?: boolean; id: string }) {
-  const max = Math.max(...pts);
-  const min = Math.min(...pts);
-  const d = pts.map((v, i) => `${(i / (pts.length - 1)) * 100},${28 - ((v - min) / (max - min || 1)) * 24}`).join(" L");
-  return (
-    <svg viewBox="0 0 100 30" preserveAspectRatio="none" className="block w-full" style={{ height: `${h}em` }} aria-hidden>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={c} stopOpacity=".35" />
-          <stop offset="1" stopColor={c} stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {fill && <path d={`M0,30 L${d} L100,30 Z`} fill={`url(#${id})`} />}
-      <path d={`M${d}`} fill="none" stroke={c} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function Ring({ pct, t, size = 4.2, label }: { pct: number; t: Theme; size?: number; label: string }) {
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: `${size}em`, height: `${size}em` }}>
@@ -352,7 +334,7 @@ const Body = ({ children, className = "" }: { children: ReactNode; className?: s
 
 /* ---------- screens ---------- */
 
-type Pair = { front: (t: Theme) => ReactNode; back: (t: Theme) => ReactNode; toast: { icon: string; title: string; sub: string } };
+type Pair = { front: (t: Theme) => ReactNode; back: (t: Theme) => ReactNode; toast?: { icon: string; title: string; sub: string } };
 
 const helpdesk: Pair = {
   front: (t) => (
@@ -938,158 +920,29 @@ const salon: Pair = {
   toast: { icon: "calendar", title: "Booked for Sat", sub: "Reminder 24h before" },
 };
 
+/** A real screen of one of our own products, 780 × 1690, with room for the status bar at its top.
+    Taken from the product's own site or film; see public/images/portfolio/screens. */
+const RealScreen = ({ t, src, light = false }: { t: Theme; src: string; light?: boolean }) => (
+  <>
+    {/* eslint-disable-next-line @next/next/no-img-element -- fills the phone, already an optimised WebP */}
+    <img src={`/images/portfolio/screens/${src}.webp`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+    <StatusBar t={{ ...t, tx: "#111" }} light={light} />
+  </>
+);
+
 const trasys: Pair = {
-  front: (t) => (
-    <>
-      <Body>
-        <Header t={t} title="Traces" sub="prod · chat-agent" right={<Pill bg={alpha(GREEN, 0.18)} fg="#4ade80">● Live</Pill>} />
-        <div className="grid grid-cols-3 gap-[.4em]">
-          {[["p95", "1.84s"], ["Tokens", "3.4k"], ["Cost", "$0.021"]].map(([l, v], i) => (
-            <Card t={t} key={l} className="!p-[.55em]" style={i === 2 ? { background: t.soft, border: `1px solid ${alpha(t.a, 0.35)}` } : undefined}>
-              <Txt s={0.52} w={700} c={t.mu} className="uppercase tracking-wider">{l}</Txt>
-              <Txt s={0.85} w={800} c={t.tx}>{v}</Txt>
-            </Card>
-          ))}
-        </div>
-        <Card t={t} className="mt-[.5em]">
-          <div className="flex justify-between"><Txt s={0.6} w={700} c={t.tx}>Token spend · 24h</Txt><Txt s={0.56} c={t.mu}>$38.70</Txt></div>
-          <Spark id="ts-spend" pts={[6, 9, 8, 11, 10, 13, 12, 14, 15, 13, 17, 16]} c={t.a} />
-        </Card>
-        <div className="mt-[.6em] flex flex-col gap-[.35em]">
-          {[["POST /chat", 0, 100, "1.84s"], ["retrieve.context", 3, 20, "362ms"], ["llm.completion", 25, 44, "812ms"], ["tool.search", 71, 12, "221ms"], ["llm.completion", 84, 15, "284ms"]].map(([n, s, w, ms], i) => (
-            <div key={i} className="grid grid-cols-[5.4em_1fr] items-center gap-[.4em]">
-              <Txt s={0.54} c={t.mu} className="truncate font-mono" style={{ paddingLeft: i ? ".6em" : 0 }}>{n}</Txt>
-              <div className="relative h-[.9em] rounded-[.25em]" style={{ background: t.line }}>
-                <span className="absolute inset-y-[.12em] rounded-[.2em]" style={{ left: `${s}%`, width: `${w}%`, background: (n as string).startsWith("llm") ? t.a : "rgba(255,255,255,.35)" }} />
-                <span className="absolute inset-y-0 right-[.3em] flex items-center"><Txt s={0.46} c={t.mu} className="font-mono">{ms}</Txt></span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Body>
-      <TabBar t={t} icons={["eye", "chart", "bolt", "menu"]} />
-    </>
-  ),
-  back: (t) => (
-    <Body>
-      <Header t={t} title="Incident" sub="Just now · chat-agent" back right={<Pill bg={alpha(RED, 0.2)} fg="#ff8a8c">SEV-2</Pill>} />
-      <div className="rounded-[1.1em] p-[.9em]" style={{ background: alpha(RED, 0.12), border: `1px solid ${alpha(RED, 0.35)}` }}>
-        <div className="flex items-center gap-[.5em]">
-          <span className="grid size-[2.2em] place-items-center rounded-full" style={{ background: alpha(RED, 0.25), color: "#ff8a8c" }}><Ico name="bolt" size={0.95} /></span>
-          <div><Txt s={0.78} w={800} c={t.tx}>Agent loop detected</Txt><Txt s={0.56} c={t.mu}>tool.search called 41× in 90s</Txt></div>
-        </div>
-        <Spark id="ts-loop" pts={[3, 3, 4, 3, 4, 5, 9, 16, 24, 30, 31, 31]} c="#ff6b6e" h={3.2} />
-      </div>
-      {[["Spend capped", "$4.20 limit reached", "lock"], ["On-call paged", "#oncall · Priya", "users"], ["Trace captured", "8f3a…c21 · 41 spans", "eye"]].map(([a, b, ic], i) => (
-        <Row key={a} t={t} lead={<IconTile name={ic} c={t.a} />} title={a} sub={b} last={i === 2} />
-      ))}
-      <div className="mt-[.8em]"><Btn t={t}>Open trace</Btn></div>
-    </Body>
-  ),
-  toast: { icon: "bolt", title: "Loop detected", sub: "Spend capped at $4.20" },
+  front: (t) => <RealScreen t={t} src="trasys-ai-cost" />,
+  back: (t) => <RealScreen t={t} src="trasys-traces" />,
 };
 
 const storefront: Pair = {
-  front: (t) => (
-    <>
-      <Body>
-        <div className="flex items-center justify-between pb-[.7em]">
-          <Txt s={1.1} w={900} c={t.tx} className="tracking-[.04em]">ASTER&amp;CO</Txt>
-          <span className="relative"><Ico name="cart" size={1.1} c={t.tx} /><span className="absolute -top-[.3em] -right-[.4em] grid size-[1.1em] place-items-center rounded-full text-[.55em] font-bold" style={{ background: t.a, color: t.on }}>2</span></span>
-        </div>
-        <div className="relative overflow-hidden rounded-[1.1em] p-[.9em]" style={{ background: "linear-gradient(135deg,#e7d7c1,#c9ab86)" }}>
-          <span className="absolute -right-[1.5em] -bottom-[2em] size-[7em] rounded-full bg-white/30" />
-          <Txt s={0.56} w={800} c="#5b4630" className="tracking-widest">NEW SEASON</Txt>
-          <Txt s={1.2} w={800} c="#2b2118" className="mt-[.15em] leading-tight">Autumn<br />Linen Edit</Txt>
-          <div className="mt-[.5em]"><Pill bg="#2b2118" fg="#fff">Shop now</Pill></div>
-        </div>
-        <div className="mt-[.7em] grid grid-cols-2 gap-[.5em]">
-          {[["Linen shirt", "$68", "#9ca3af"], ["Wool scarf", "$42", "#b45309"], ["Canvas tote", "$36", "#65a30d"], ["Knit beanie", "$28", "#7c3aed"]].map(([n, p, c]) => (
-            <div key={n}>
-              <Photo c={c} h={4.6} icon="heart" />
-              <div className="mt-[.3em] flex justify-between px-[.1em]"><Txt s={0.6} w={650} c={t.tx}>{n}</Txt><Txt s={0.6} w={800} c={t.tx}>{p}</Txt></div>
-            </div>
-          ))}
-        </div>
-      </Body>
-      <TabBar t={t} icons={["home", "search", "heart", "cart"]} />
-    </>
-  ),
-  back: (t) => (
-    <Body>
-      <Header t={t} title="Checkout" sub="2 items" back />
-      {[["Linen shirt", "Sand · M", "$68", "#9ca3af"], ["Wool scarf", "Rust", "$42", "#b45309"]].map(([n, v, p, c], i) => (
-        <Row key={n} t={t} lead={<Photo c={c} h={2.8} className="w-[2.8em]" />} title={n} sub={v} right={<Txt s={0.66} w={750} c={t.tx}>{p}</Txt>} last={i === 1} />
-      ))}
-      <Card t={t} className="mt-[.5em] flex flex-col gap-[.35em]">
-        <div className="flex justify-between"><Txt s={0.6} c={t.mu}>Subtotal</Txt><Txt s={0.62} w={700} c={t.tx}>$110.00</Txt></div>
-        <div className="flex justify-between"><Txt s={0.6} c={t.mu}>Shipping</Txt><Txt s={0.62} w={700} c={t.tx}>$18.00</Txt></div>
-        <div className="flex justify-between"><Txt s={0.6} c={GREEN} w={650}>Platform commission</Txt><Txt s={0.62} w={800} c={GREEN}>$0.00</Txt></div>
-      </Card>
-      <div className="mt-[.5em] flex gap-[.4em]">
-        {["Card", "UPI", "COD"].map((m, i) => (
-          <span key={m} className="flex-1 rounded-[.7em] py-[.5em] text-center" style={{ border: `1.5px solid ${i === 0 ? t.a : t.line}` }}><Txt s={0.6} w={700} c={t.tx}>{m}</Txt></span>
-        ))}
-      </div>
-      <div className="mt-[.7em]"><Btn t={t}>Pay $128.00</Btn></div>
-    </Body>
-  ),
-  toast: { icon: "cart", title: "New order", sub: "$128 · 0% commission" },
+  front: (t) => <RealScreen t={t} src="thribute-studio" light />,
+  back: (t) => <RealScreen t={t} src="thribute-atelier" light />,
 };
 
 const bus: Pair = {
-  front: (t) => (
-    <>
-      <Body>
-        <Header t={t} title="Your ticket" sub="Booking #SW-88142" right={<Ico name="share" size={1} c={t.tx} />} />
-        <div className="overflow-hidden rounded-[1.2em]" style={{ background: `linear-gradient(150deg, ${t.a}, ${alpha(t.a, 0.8)})`, color: t.on }}>
-          <div className="p-[.9em]">
-            <div className="flex items-center justify-between">
-              <div><Txt s={1.3} w={800}>DEL</Txt><Txt s={0.56} style={{ opacity: 0.8 }}>06:30 · Kashmere Gate</Txt></div>
-              <Ico name="truck" size={1.2} />
-              <div className="text-right"><Txt s={1.3} w={800}>JAI</Txt><Txt s={0.56} style={{ opacity: 0.8 }}>11:45 · Sindhi Camp</Txt></div>
-            </div>
-            <div className="mt-[.6em] grid grid-cols-3 gap-[.4em]">
-              {[["Seat", "14B"], ["Bus", "Volvo AC"], ["Date", "Oct 4"]].map(([l, v]) => (
-                <div key={l}><Txt s={0.5} style={{ opacity: 0.75 }}>{l}</Txt><Txt s={0.7} w={800}>{v}</Txt></div>
-              ))}
-            </div>
-          </div>
-          <div className="relative border-t-2 border-dashed border-white/40 bg-white p-[.8em]">
-            <span className="absolute -top-[.7em] -left-[.7em] size-[1.4em] rounded-full" style={{ background: t.bg }} />
-            <span className="absolute -top-[.7em] -right-[.7em] size-[1.4em] rounded-full" style={{ background: t.bg }} />
-            <div className="flex items-center gap-[.8em]">
-              <QR fg="#111" size={6} />
-              <div><Txt s={0.72} w={800} c="#111">Scan to board</Txt><Txt s={0.56} c="rgba(0,0,0,.55)">Show this code to the conductor</Txt></div>
-            </div>
-          </div>
-        </div>
-      </Body>
-      <TabBar t={t} icons={["home", "doc", "pin", "users"]} />
-    </>
-  ),
-  back: (t) => (
-    <div className="relative flex flex-1 flex-col">
-      <MapArt t={t} h={30}>
-        <span className="absolute grid size-[2.2em] place-items-center rounded-full border-[.2em] border-white shadow-lg" style={{ left: "38%", top: "48%", background: t.a, color: t.on }}>
-          <Ico name="truck" size={0.9} />
-        </span>
-      </MapArt>
-      <div className="absolute inset-x-0 bottom-0 rounded-t-[1.4em] px-[1.1em] pt-[.5em] pb-[2.2em]" style={{ background: t.bg, boxShadow: "0 -.5em 2em rgba(0,0,0,.15)" }}>
-        <span className="mx-auto mb-[.6em] block h-[.3em] w-[2.6em] rounded-full" style={{ background: t.line }} />
-        <div className="flex items-center justify-between">
-          <div><Txt s={0.58} w={700} c={t.a}>NEXT STOP</Txt><Txt s={1} w={800} c={t.tx}>Gurugram</Txt></div>
-          <Pill bg={t.soft} fg={t.a}>8 min</Pill>
-        </div>
-        <div className="mt-[.6em]">
-          {[["Kashmere Gate", "06:30", 1], ["Dhaula Kuan", "07:05", 1], ["Gurugram", "07:40", 0]].map(([s, tm, done], i) => (
-            <Row key={s as string} t={t} lead={<span className="size-[.8em] rounded-full" style={{ background: done ? t.a : t.bg, border: `.18em solid ${t.a}` }} />} title={s} right={<Txt s={0.6} w={700} c={t.mu}>{tm}</Txt>} last={i === 2} />
-          ))}
-        </div>
-      </div>
-    </div>
-  ),
-  toast: { icon: "pin", title: "Bus is 8 min away", sub: "Live GPS tracking" },
+  front: (t) => <RealScreen t={t} src="safarway-search" light />,
+  back: (t) => <RealScreen t={t} src="safarway-book" light />,
 };
 
 const hairAi: Pair = {
@@ -1143,39 +996,8 @@ const hairAi: Pair = {
 
 // Sample data only. Features shown are the ones listed on aiva.konsilience.tech.
 const aiva: Pair = {
-  front: (t) => (
-    <>
-      <Body>
-        <Header t={t} title="Live call" sub="Front desk · sample call" right={<Pill bg={alpha(GREEN, 0.14)} fg={GREEN}>● On call</Pill>} />
-        <Card t={t} className="flex items-center gap-[.6em]" style={{ background: t.soft }}>
-          <IconTile name="phone" c={t.a} />
-          <div><Txt s={0.74} w={750} c={t.tx}>AIVA is answering</Txt><Txt s={0.58} c={t.mu}>English · switched to Español</Txt></div>
-        </Card>
-        <div className="mt-[.8em] flex flex-col gap-[.45em]">
-          <Bubble t={t}>Hi, can I book a haircut for tomorrow?</Bubble>
-          <Bubble t={t} me>Of course. 3:00 PM and 4:30 PM are free.</Bubble>
-          <Bubble t={t}>A las tres, por favor.</Bubble>
-          <Bubble t={t} me>Perfecto, reservado para las 15:00.</Bubble>
-        </div>
-      </Body>
-      <TabBar t={t} icons={["phone", "calendar", "chart", "menu"]} />
-    </>
-  ),
-  back: (t) => (
-    <Body>
-      <Header t={t} title="Call summary" sub="Just now" back right={<Pill bg={alpha(GREEN, 0.14)} fg={GREEN}>Positive</Pill>} />
-      <Card t={t}>
-        <Txt s={0.56} w={700} c={t.a} className="uppercase tracking-wider">Booked</Txt>
-        <Txt s={0.9} w={800} c={t.tx} className="mt-[.2em]">Tomorrow, 15:00</Txt>
-        <Txt s={0.6} c={t.mu} className="mt-[.15em]">Haircut · new caller</Txt>
-      </Card>
-      {[["SMS confirmation", "Sent to caller", "mail"], ["Follow-up", "Reminder the day before", "calendar"], ["Staff handover", "Not needed", "users"]].map(([a, b, ic], i) => (
-        <Row key={a} t={t} lead={<IconTile name={ic} c={t.a} />} title={a} sub={b} last={i === 2} />
-      ))}
-      <div className="mt-[.8em]"><Btn t={t}>Open dashboard</Btn></div>
-    </Body>
-  ),
-  toast: { icon: "calendar", title: "Appointment booked", sub: "SMS confirmation sent" },
+  front: (t) => <RealScreen t={t} src="aiva-booking" />,
+  back: (t) => <RealScreen t={t} src="aiva-summary" />,
 };
 
 // Sample data only.
@@ -1281,4 +1103,4 @@ export const phoneScreens: Record<string, Pair> = {
 };
 
 // Screens that draw their own full-bleed top area (camera, video) manage their status bar.
-export const flushScreens = new Set(["browser-telehealth:front", "visual-inventory-tracker:back", "shared-inbox-help-desk:back", "field-registration-platform:front", "field-registration-platform:back"]);
+export const flushScreens = new Set([...["aiva", "trasys-ai", "zero-commission-storefronts", "bus-operator-platform"].flatMap((s) => [`${s}:front`, `${s}:back`]), "browser-telehealth:front", "visual-inventory-tracker:back", "shared-inbox-help-desk:back", "field-registration-platform:front", "field-registration-platform:back"]);

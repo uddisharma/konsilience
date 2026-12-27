@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Inline from "@/components/blog/Inline";
+import { projects } from "@/lib/catalog";
 import { siteUrl } from "@/lib/routes";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 import { brand } from "@/lib/content";
@@ -72,6 +73,8 @@ export default async function RegionalServicePage({ params }: PageProps) {
   const { country, service } = await params;
   const data = getRegionalService(country, service);
   if (!data) notFound();
+  // Only case studies that still exist: the ones for products that are not ours were removed.
+  const shownCases = data.caseStudies.filter((cs) => projects.some((p) => p.slug === cs.slug));
 
   const countryHub = getCountryHub(country);
   const otherServices = getServicesForCountry(country).filter(
@@ -477,7 +480,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
       </Section>
 
       {/* Case Studies / Track Record */}
-      {data.caseStudies.length > 0 && (
+      {shownCases.length > 0 && (
         <Section className="border-b border-line bg-black">
           <Container>
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
@@ -499,7 +502,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {data.caseStudies.map((cs) => (
+              {shownCases.map((cs) => (
                 <div
                   key={cs.slug}
                   className="p-8 rounded-2xl border border-line bg-surface/30 hover:border-primary/40 transition-colors flex flex-col justify-between"

@@ -22,6 +22,8 @@ export const brand = {
   email: siteConfig.contact.salesEmail,
 };
 
+import { designStudies } from "./designStudies";
+import { devStudies } from "./devStudies";
 import { industryList, projects, serviceCategories, serviceList, slugify, type Project } from "./catalog";
 
 // Project count shown across the site: the real number of case studies in the catalog (no inflated claim).
@@ -55,9 +57,6 @@ const categoryOf = (p: Project) => serviceList.find((s) => s.name === p.service)
 // The Portfolio menu: AI work in its own tab, everything else we built under Development. These products are filed as
 // SaaS or apps but have AI features (see their case studies), so here they sit with the AI work, with a line saying why.
 const AI_FEATURE_TEXT: Record<string, string> = {
-  "omnichannel-helpdesk": "Helpdesk with an AI copilot",
-  "property-management-cloud": "AI assistant for property teams",
-  "shared-inbox-help-desk": "Shared inbox with AI-drafted replies",
 };
 const aiProjects = projects.filter((p) => categoryOf(p) === "AI & Automation" || p.slug in AI_FEATURE_TEXT)
   .sort((a, b) => Number(a.slug in AI_FEATURE_TEXT) - Number(b.slug in AI_FEATURE_TEXT)); // AI products first
@@ -102,14 +101,17 @@ export const nav: NavItem[] = [
         icon: "code",
         text: "SaaS platforms, web and mobile apps.",
         href: "/portfolio",
-        links: devProjects.map(projectLink),
+        // Delivered projects first, then the ones in progress or planned (their text says which). Only the first count as done.
+        links: [...devProjects.map(projectLink), ...devStudies.map((d) => ({ label: d.name, href: `/portfolio/${d.slug}`, text: d.does }))],
       },
       {
         title: "AI Automation & Integrations",
         icon: "agent",
         text: "AI agents and tools in real products.",
         href: "/portfolio",
-        links: aiProjects.map(projectLink),
+        // The four AI automation designs. They are designs, not delivered projects, so they live outside `projects`
+        // and out of the "projects done" count. The delivered AI projects stay on /portfolio.
+        links: designStudies.map((d) => ({ label: d.name, href: `/portfolio/${d.slug}`, text: d.does })),
       },
       // No marketing case studies in the catalog yet, so this tab lists the services themselves.
       {
@@ -125,7 +127,7 @@ export const nav: NavItem[] = [
     ],
     featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and built.", href: "/portfolio" },
     tabs: true,
-    maxLinks: 6,
+    maxLinks: 8,
   },
   {
     label: "About",

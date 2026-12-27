@@ -4,24 +4,21 @@
 
 .pm-glide { transition: transform .55s var(--pm-ease), width .55s var(--pm-ease), height .55s var(--pm-ease), opacity .3s; }
 
-/* Icons: the accent part takes the brand colour, and an icon draws itself when its tile is pointed at. */
+/* Icons: the accent part takes the brand colour. */
 .project-icon .k-accent { stroke: rgb(var(--brand-light-rgb)); }
-@keyframes pm-draw { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: 0; } }
 
-/* Stage: brand blue, so every project stands on the same ground. */
-.pm-stage { background: linear-gradient(155deg, rgb(var(--brand-deep-rgb)) 8%, rgb(var(--brand-mid-rgb)) 52%, rgb(var(--brand-rgb)) 118%); }
+/* Stage: one solid deep blue, so the product screens on it carry the colour. */
+.pm-stage { background: rgb(var(--brand-mid-rgb)); }
 
 /* ---------- /portfolio ---------- */
-.pf-tile { --pm-ease: cubic-bezier(.22, 1, .36, 1); background: rgb(var(--brand-ink-rgb)); }
-/* The brand blue: always on for wide tiles, and it rises on the others when pointed at. */
-.pf-tile::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--pm-ease); background: linear-gradient(155deg, rgb(var(--brand-deep-rgb)) 8%, rgb(var(--brand-mid-rgb)) 52%, rgb(var(--brand-rgb)) 118%); }
-.pf-tile.is-wide::before, .pf-tile:focus-visible::before { opacity: 1; }
-.pf-phones { transition: transform .9s var(--pm-ease); }
+.pf-tile { --pm-ease: cubic-bezier(.22, 1, .36, 1); background: rgb(var(--brand-ink-rgb)); border: 1px solid rgb(255 255 255 / .1); transition: border-color .3s var(--pm-ease); }
+/* Only the lead project stands on the brand blue; the rest stay graphite. */
+.pf-tile.is-lead { background: rgb(var(--brand-mid-rgb)); border-color: transparent; }
+.pf-tile:focus-visible { border-color: rgb(var(--brand-rgb)); outline: 2px solid #fff; outline-offset: 3px; }
+.pf-phones { transition: transform .6s var(--pm-ease); }
 @media (hover: hover) {
-  .pf-tile:hover::before { opacity: 1; }
-  .pf-tile:hover .pf-phones { transform: translateY(-8px); }
-  .pf-tile:hover .project-icon > * { stroke-dasharray: 1; animation: pm-draw .9s var(--pm-ease) both; }
-  .pf-tile:hover .project-icon > .k-accent { animation-delay: .12s; }
+  .pf-tile:hover { border-color: rgb(var(--brand-rgb) / .7); }
+  .pf-tile:hover .pf-phones { transform: translateY(-4px); }
 }
 .pf-rise { animation: pf-rise 1.3s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i) * 110ms + 380ms); }
 @keyframes pf-rise { from { transform: translateY(75%); } }

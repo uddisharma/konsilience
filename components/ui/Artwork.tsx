@@ -21,7 +21,8 @@ export function PhoneArt({ slug, accent, dark = false, className = "" }: { slug:
           </Phone>
         ))}
       </div>
-      {/* floating notification */}
+      {/* floating notification, only on drawn screens: a real one is left uncovered */}
+      {pair.toast && (
       <div
         className="absolute top-[16cqw] -left-[3cqw] z-20 flex items-center gap-[.6em] rounded-[1.1em] px-[.85em] py-[.65em] text-[2.7cqw] shadow-[0_1em_2.5em_-.6em_rgba(0,0,0,.45)]"
         style={{ background: dark ? "rgba(20,20,22,.88)" : "rgba(255,255,255,.92)", border: `1px solid ${dark ? "rgba(255,255,255,.1)" : "rgba(0,0,0,.06)"}` }}
@@ -34,6 +35,7 @@ export function PhoneArt({ slug, accent, dark = false, className = "" }: { slug:
           <span className="block text-[.82em] font-medium whitespace-nowrap" style={{ color: dark ? "rgba(255,255,255,.6)" : "rgba(15,15,18,.55)" }}>{pair.toast.sub}</span>
         </span>
       </div>
+      )}
     </div>
   );
 }

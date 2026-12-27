@@ -24,6 +24,20 @@ const nextConfig: NextConfig = {
       // AI landing moved into Services (2026-12-27): /ai is now the AI Solutions service page, which carries
       // its solution cards, responsible-AI list and stack. /ai 301s there. The /ai/<solution> pages stay.
       { source: "/ai", destination: "/services/ai-solutions", statusCode: MOVED_PERMANENTLY },
+      // Case studies for products that are not ours were removed (2026-12-27); their pages go to the portfolio.
+      { source: "/portfolio/omnichannel-helpdesk", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/legal-practice-suite", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/enterprise-hrms", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/field-service-platform", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/property-management-cloud", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/shared-inbox-help-desk", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/browser-telehealth", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/trade-job-manager", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/landlord-management-app", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/visual-inventory-tracker", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/construction-field-reporting", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/salon-and-spa-booking", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/ai-hair-intelligence-platform", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
       // Regional consolidation (2026-12-24): the /locations/<country> overview pages duplicated the
       // /<country> hubs for the same "software development <country>" intent. The hubs now render the
       // former locations content, so each /locations/<slug> 301s to its hub. /locations (index) stays.
