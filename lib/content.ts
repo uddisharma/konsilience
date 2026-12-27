@@ -35,14 +35,14 @@ export const facts = {
 };
 
 export type NavLink = { label: string; href: string; text?: string; note?: string }; // text: one-line description; note: small suffix after the label
-export type NavGroup = { title: string; icon?: string; text?: string; href?: string; links: NavLink[] };
+export type NavGroup = { title: string; icon?: string; text?: string; href?: string; cta?: string; links: NavLink[] }; // cta: label of the link to `href` (Portfolio)
 export type NavItem = {
   label: string;
   href: string;
   groups: NavGroup[];
   featured?: { title: string; text: string; href: string };
   tabs?: boolean; // desktop layout: groups listed on the left, the chosen group's links on the right (Services)
-  portfolio?: boolean; // desktop layout: projects by category, with a live preview (Portfolio)
+  portfolio?: boolean; // desktop layout: one column per practice, with descriptions (Portfolio)
   wideOnly?: boolean; // header shows it only on screens wider than a 12-inch laptop (About)
   products?: boolean; // desktop layout: one card per product (Products)
   activeOn?: string[]; // pages that light up this item even though they sit outside its href (Products)
@@ -51,6 +51,11 @@ export type NavItem = {
 
 // Which service category a case study belongs to, by matching its `service` to serviceList.
 const categoryOf = (p: Project) => serviceList.find((s) => s.name === p.service)?.category ?? p.category;
+
+// The Portfolio menu: AI work in its own column, everything else we built under Development.
+const aiProjects = projects.filter((p) => categoryOf(p) === "AI & Automation");
+const devProjects = projects.filter((p) => !aiProjects.includes(p));
+const projectLink = (p: Project): NavLink => ({ label: p.client, href: `/portfolio/${p.slug}`, text: p.text });
 
 export const nav: NavItem[] = [
   // Our four products, from lib/products.ts.
@@ -76,17 +81,30 @@ export const nav: NavItem[] = [
   {
     label: "Portfolio",
     href: "/portfolio",
-    groups: serviceCategories
-      .map((c) => ({
-        title: c.name,
-        icon: c.icon,
-        text: c.text,
+    groups: [
+      {
+        title: "Development",
+        text: "SaaS platforms, web and mobile apps we have designed and built.",
         href: "/portfolio",
-        links: projects
-          .filter((p) => categoryOf(p) === c.name)
-          .map((p) => ({ label: p.client, href: `/portfolio/${p.slug}`, text: p.text })),
-      }))
-      .filter((g) => g.links.length > 0),
+        cta: `All ${devProjects.length} projects`,
+        links: devProjects.map(projectLink),
+      },
+      {
+        title: "AI Automation & Integrations",
+        text: "AI agents and tools that put AI to work in real products.",
+        href: "/services#ai-and-automation",
+        cta: "All AI services",
+        links: aiProjects.map(projectLink),
+      },
+      // No marketing case studies in the catalog yet, so this column lists the services themselves.
+      {
+        title: "Digital Marketing",
+        text: "Get found, earn the click and turn visitors into customers.",
+        href: "/digital",
+        cta: "Explore Digital",
+        links: serviceList.filter((s) => s.category === "Digital Marketing").map((s) => ({ label: s.name, href: `/services/${s.slug}`, text: s.short })),
+      },
+    ],
     featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and built.", href: "/portfolio" },
     portfolio: true,
   },

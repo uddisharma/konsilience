@@ -1,20 +1,16 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { brand, nav, navDivisions, type NavItem } from "@/lib/content";
 import { products } from "@/lib/products";
 import BookCallButton, { BOOK_CALL_LABEL } from "./BookCallButton";
+import PortfolioMenu from "./PortfolioMenu";
 import ProductCard from "./ProductCard";
 import Button from "./ui/Button";
 import Icon from "./ui/Icon";
-
-// The Portfolio menu draws every project's app screens, so its code loads only when someone reaches for the header.
-const loadPortfolioMenu = () => import("./PortfolioMenu");
-const PortfolioMenu = dynamic(loadPortfolioMenu, { ssr: false, loading: () => <div className="h-[440px] flex-1" /> });
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -178,12 +174,10 @@ export default function Header() {
   }, [mobile]);
 
   const active = nav.find((n) => n.label === open);
-  const dark = active?.portfolio; // Portfolio opens on a dark panel, the other menus on white
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ${hidden && !open ? "-translate-y-full" : ""}`}
-      onMouseEnter={loadPortfolioMenu}
       onMouseLeave={() => setOpen(null)}
     >
       {strip && (
@@ -252,8 +246,8 @@ export default function Header() {
         {active && (
           // Floating card: pt-3 (not margin) keeps the pointer inside the header while it crosses the gap.
           <div key={active.label} className="absolute inset-x-0 top-full hidden pt-3 lg:block">
-           <div className={`wrap anim-fade-up rounded-2xl ${dark ? "border border-white/10 bg-[rgb(var(--brand-ink-rgb))] text-white" : "bg-white text-[#111]"}`}>
-            <div className={`relative z-10 flex gap-12 ${active.products || dark ? "p-5 xl:p-7" : "p-10"}`}>
+           <div className="wrap anim-fade-up rounded-2xl bg-white text-[#111]">
+            <div className={`relative z-10 flex gap-12 ${active.products ? "p-5 xl:p-7" : active.portfolio ? "p-6 xl:p-8" : "p-10"}`}>
               {active.portfolio ? (
                 <PortfolioMenu item={active} />
               ) : active.tabs ? (
@@ -283,11 +277,11 @@ export default function Header() {
                 </>
               )}
             </div>
-            <div className={`rounded-b-3xl border-t ${dark ? "border-white/10" : "border-black/10 bg-[rgb(var(--brand-rgb)/.06)]"}`}>
-              <div className={`flex items-center justify-between gap-6 py-5 ${dark ? "px-7" : "px-10"}`}>
-                <span className={`text-sm ${dark ? "text-white/65" : "text-black/65"}`}>Didn&apos;t find what you&apos;re looking for? Tell us your needs and we&apos;ll suggest an approach.</span>
-                {dark && <Link href={active.href} className="ml-auto shrink-0 text-sm font-semibold text-white underline-offset-4 hover:underline">All case studies</Link>}
-                <Link href="/contact" className={`shrink-0 text-sm font-semibold underline-offset-4 hover:underline ${dark ? "text-[rgb(var(--brand-light-rgb))]" : "text-primary"}`}>Schedule Free Consultation →</Link>
+            <div className="rounded-b-3xl border-t border-black/10 bg-[rgb(var(--brand-rgb)/.06)]">
+              <div className="flex items-center justify-between gap-6 px-10 py-5">
+                <span className="text-sm text-black/65">Didn&apos;t find what you&apos;re looking for? Tell us your needs and we&apos;ll suggest an approach.</span>
+                {active.portfolio && <Link href={active.href} className="ml-auto shrink-0 text-sm font-semibold text-[#111] underline-offset-4 hover:underline">All case studies</Link>}
+                <Link href="/contact" className="shrink-0 text-sm font-semibold text-primary underline-offset-4 hover:underline">Schedule Free Consultation →</Link>
               </div>
             </div>
            </div>
