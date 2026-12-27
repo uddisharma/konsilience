@@ -20,9 +20,9 @@ export default function Clients() {
     <section className="sec bg-black">
       <div>
         <LineReveal className="h2 wrap-sm text-center" lines={["Platforms we've", "built"]} />
-        <ul className="wrap mt-14 hidden grid-cols-5 gap-x-10 gap-y-2 md:grid">
+        <ul className="wrap mt-14 hidden grid-cols-4 gap-x-10 gap-y-2 md:grid">
           {projects.slice(0, 15).map((p, i) => (
-            <Reveal as="li" key={p.slug} delay={(i % 5) * 70 + Math.floor(i / 5) * 90} variant="fade">
+            <Reveal as="li" key={p.slug} delay={(i % 4) * 70 + Math.floor(i / 4) * 90} variant="fade">
               <Link href={`/portfolio/${p.slug}`} className="group flex min-h-[100px] items-center justify-center">
                 <Wordmark name={p.client} i={i} />
               </Link>

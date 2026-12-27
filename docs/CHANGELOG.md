@@ -2,6 +2,57 @@
 
 Every page, section, claim or URL that is removed or changed is logged here with the reason. Removed URLs get a 301 in `next.config.ts`.
 
+## Captions under the case study pictures removed (2026-12-27)
+- The lines "From our Gliden app, with sample data. Car model: Eric Chadwick, DGG, CC BY 4.0." and "From our Kitcho app, with sample data." are gone, and so are "Concept design with sample data." and "App screens with sample data." on the others, at the user's request. Each page still states its status at the top. The car model's licence (CC BY 4.0) asks for a credit; it still appears on `/ride-hailing`, not next to the case study picture.
+
+## Real screens in the product phones, smaller pictures on case studies (2026-12-27)
+- The phones for AIVA, Trasys AI, Zero-Commission Storefronts and Bus Operator Platform show real screens instead of drawn ones, everywhere they appear (/portfolio hero and tiles, case studies, home, industry, location and service cards). Files: `public/images/portfolio/screens/`. Sources: AIVA film stills (`public/images/aiva/film`), Thribute's own template previews (clothes photos in them are from Unsplash), the public SafarWay demo (demo.safarway.in; its headline carries the name of a bus operator, changed to "SafarWay" in these two pictures at the user's request) and the feature pages of trasys.dev. Pieces of a page are moved closer together to fit a phone; nothing in them is redrawn.
+- The drawn notification over the phones is gone for these four, so it does not cover a real screen.
+- Case studies: app screens and architecture sit in the same two columns as the challenge section, words on the left and the picture on the right at 56% of the page (were the full 1344px). Selecting a picture opens it at full size.
+
+## All 14 case study pages share one format, and no picture is cropped (2026-12-27)
+- `components/page/CaseStudy.tsx` holds the sections; `ProjectPage`, `DesignStudyPage` and `DevStudyPage` only pass content to it. Order: hero, at a glance, challenge, solution, parts, app screens, architecture, tech stack, hard parts, results, plan, next, more, call to action. `lib/caseStudies.ts` gives every study the same summary (status, sector, intro, picture) for heroes and cards. `DevStudyCards.tsx` is replaced by `CaseCards`.
+- The four live products (AIVA, Trasys AI, Zero-Commission Storefronts, Bus Operator Platform) moved to this format. New `headline` and `challengeTitle` per product in `lib/catalog.ts`, written from the existing text. The stats row and the "Our own product" chip became "Status: Live product" and the at-a-glance band; the counts of platforms and technologies are gone, the lists stay. Main button reads "Plan a system like this" on every page.
+- Pictures: 4:3 frames in heroes and cards, 16:9 for app screens, always shown whole. The Gliden and Kitcho stills, which had blurred side strips and one cut-off phone, are now one board of three whole phones each (`-gliden.webp`, `-kitcho.webp`); the Kitcho home screen still is replaced by the payment screen. The car model credit (CC BY 4.0) moved from the picture to its caption.
+- Architecture diagrams use dark versions (`-architecture-dark.webp`). On phones, tables stack into blocks and wide pictures fit the screen and open full size when tapped, instead of running off the side.
+- /portfolio: the two wide tiles show both phones whole, and tiles in a row have equal height.
+
+## Six development case studies: one updated, five added (2026-12-27)
+- `lib/devStudies.ts` holds six case studies from the "Client case studies: Development" PDF, rendered by `components/page/DevStudyPage.tsx`. In progress: Field Registration Platform, Job-Site and Office System. Planning: Healthcare Booking, Multi-Vendor E-commerce, Ride-Hailing, Multi-Vendor Food Delivery.
+- Field Registration keeps its URL but moved out of `projects` in `lib/catalog.ts`, because it is still in progress. The computed counts drop with it: "4+ projects done" and 4 industries (were 5+ and 5). It is also off the Portfolio hero line-up of shipped products.
+- Every page shows its status. Numbers are labelled as estimates or targets, as in the PDF.
+- /portfolio has a new "In progress and planned" section; the Portfolio > Development menu lists all six after the delivered projects (menu limit raised from 6 to 8); the sitemap includes them.
+- App screens and architecture diagrams are cut from the PDF (`public/images/portfolio/<slug>-app`, `-panels`, `-architecture`) and captioned as concept designs with sample data.
+
+## Planned food delivery and ride-hailing studies show our own app screens (2026-12-27)
+- `/portfolio/multi-vendor-food-delivery-platform` now shows three stills from our Kitcho app film, and `/portfolio/ride-hailing-platform` three from our Gliden app film, in place of the concept screen boards (`lib/devStudies.ts`, helpers `kitcho()` and `gliden()`). Captions say "From our Kitcho/Gliden app, with sample data." The first still is also the hero and the card picture on /portfolio.
+- The concept boards for the website, vendor portal, staff and admin panels are no longer shown on those two pages; their files stay in `public/images/portfolio/`.
+
+## /portfolio polish (unslop, 2026-12-27)
+- Hero: text left-aligned over the phone stage; the stage is one solid brand blue instead of a gradient. Stats left-aligned with tabular figures; "Projects done" shows the plain count (4).
+- Project tiles: only the first wide tile stands on the brand blue, the rest are graphite with a hairline; hover changes the border and lifts the phones 4px (was a blue gradient fade, an 8px lift and an icon redraw). Small tiles size to their content (min 520px).
+- In-progress cards show the whole screen board instead of a crop that cut a phone in half.
+- Copy: "modelled on a proven product category" removed from the hero, the meta description and "How to read these case studies"; the CTA headline lost its full stop.
+- Impeccable critique fixes: "View case study" on every tile; filter counts at 4.5:1; breadcrumb links 24px tall (also in the shared PageHero); a 2px white focus ring on tabs, tiles and cards; in-progress screen boards set in a dark frame and dimmed until hover; the "How to read" column capped at 56ch; balanced line breaks on card text.
+- Not changed, waiting for a decision: "100% IP ownership". The Testimonials section has no quotes, so it does not render.
+
+## 13 case studies removed: products that are not ours (2026-12-27)
+- Removed from `lib/catalog.ts` (the user's list): Omnichannel Helpdesk, Legal Practice Suite, Enterprise HRMS, Field Service Platform, Property Management Cloud, Shared Inbox Help Desk, Browser Telehealth, Trade Job Manager, Landlord Management App, Visual Inventory Tracker, Construction Field Reporting, Salon & Spa Booking, AI Hair Intelligence Platform. Each was modelled on another company's product and linked to it.
+- Kept: AIVA, Trasys AI, Zero-Commission Storefronts, Bus Operator Platform, Field Registration Platform.
+- Each removed `/portfolio/<slug>` now 301-redirects to `/portfolio` (`next.config.ts`).
+- Counts that are computed from the catalog drop with it: "5+ projects done" and "5 industries" (were 18+ and 13).
+- Country pages (`app/[country]/[service]/page.tsx`) list only case studies that still exist; the Portfolio hero line-up uses remaining projects.
+- Left in place, now unused: the removed projects' phone screens, logos, icons and images (`components/ui/PhoneMockups.tsx`, `ProjectIcon.tsx`, `Artwork.tsx`, `app/render-kit/logos.tsx`, `lib/image-registry.ts`).
+
+## Four AI automation case studies added (2026-12-27)
+- `lib/designStudies.ts` holds four design-stage case studies from the "Four AI automation case studies" PDF: Autonomous Incident Investigator, Call-to-CRM Agent, Self-Healing Driver Onboarding, Invoice and GST Reconciliation Engine. Each has its problem, steps, three-stage architecture, hard parts, technology and test plan.
+- They live at `/portfolio/<slug>` (rendered by `components/page/DesignStudyPage.tsx`), are in the sitemap, and are the only entries in Portfolio > AI Automation & Integrations (desktop and mobile menu). The six delivered AI projects were taken out of that menu list; their pages and the /portfolio grid are unchanged.
+- Visuals: each study opens with a free-licence photo from Wikimedia Commons, cropped to 4:3 and credited under it with its licence (`public/images/case-studies/`, credits in `lib/designStudies.ts`): a blue-lit data centre (BalticServers.com, CC BY-SA 3.0), a call centre (Singhira, CC BY-SA 4.0), a phone on a car dashboard (Shixart1985, CC BY 2.0) and a warehouse loading bay (PattayaPatrol, CC BY-SA 4.0). The "at a glance" row is a brand-blue band, and the "More case studies" cards show the photos. The earlier line illustrations, phone mockups and tab pill were removed.
+- AI-generated pictures replaced the Wikimedia photos on the four pages: a "problem" picture in the challenge section, and a "fix" picture in the hero, the solution section and the "More case studies" cards. They carry no caption (the "AI-generated illustration" caption was removed at the user's request). Made with FLUX.2 Klein; files are `public/images/case-studies/<slug>-problem` and `-fix` (`.jpg` and `.webp`), set in `scenes` in `lib/designStudies.ts`. The Wikimedia photos and their credits stay in the repo as a fallback.
+- The page order follows an analysis of 10 studio and AI-company case studies (`docs/case-study-pattern-analysis.md`): hero, at a glance, challenge, solution with the worked example and a concept screen (`components/page/DesignShowcase.tsx`), architecture, hard parts, results (not measured yet, with how it will be tested), tech stack, next and related case studies, call to action. Titles and descriptions are set per study in `lib/designStudies.ts`.
+- They are labelled "Design stage". Every results table reads "Not measured yet", as in the PDF, and no figure beyond the PDF is stated.
+- They are kept out of `projects` in `lib/catalog.ts`, so the "projects done" count and the portfolio grid are unchanged.
+
 ## Ridora and Delivora renamed to Gliden and Kitcho (2026-12-27)
 - `lib/products.ts`: `RIDE_APP_NAME` is now "Gliden" and `DELIVERY_APP_NAME` is "Kitcho"; pages, menus and metadata follow.
 - `components/ui/ProductLogo.tsx`: own logo marks for both (Gliden: a navigation arrow on brand blue; Kitcho: a steaming bowl on orange).

@@ -27,12 +27,12 @@ export default function PageHero({
       <div className={`wrap relative grid items-end gap-14 pb-16 lg:pb-24 ${aside ? "lg:grid-cols-[1.15fr_1fr]" : ""}`}>
         <div className="max-w-4xl">
           <nav aria-label="Breadcrumb" className="anim-hero mb-8 flex flex-wrap items-center gap-2 text-sm text-muted">
-            <Link href="/" className="hover:text-white">Home</Link>
+            <Link href="/" className="-my-1 py-1 hover:text-white">Home</Link>
             {crumbs.map((c) => (
               <span key={c.label} className="flex items-center gap-2">
                 <Icon name="chevron" className="size-3.5 -rotate-90" />
                 {c.href ? (
-                  <Link href={c.href} className="hover:text-white">{c.label}</Link>
+                  <Link href={c.href} className="-my-1 py-1 hover:text-white">{c.label}</Link>
                 ) : (
                   <span className="text-white">{c.label}</span>
                 )}
