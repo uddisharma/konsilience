@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin", label: "Posts", match: (p: string) => p === "/admin" || p.startsWith("/admin/posts") },
   { href: "/admin/posts/new", label: "New post", match: () => false },
   { href: "/admin/media", label: "Media", match: (p: string) => p.startsWith("/admin/media") },
+  { href: "/admin/pricing", label: "Pricing", match: (p: string) => p.startsWith("/admin/pricing") },
   { href: "/admin/mcp", label: "MCP / Claude", match: (p: string) => p.startsWith("/admin/mcp") },
   { href: "/admin/admins", label: "Admins", match: (p: string) => p.startsWith("/admin/admins") },
 ];

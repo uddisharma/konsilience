@@ -12,6 +12,7 @@ export type SiteConfig = {
   name: string;
   baseUrl: string;
   blogPath: string;
+  blogLabel: string; // the blog's name in breadcrumbs
   categories: string[];
   defaultAuthor: { name: string; role: string };
   defaultCta: { title: string; text: string; label: string; href: string };
@@ -24,6 +25,7 @@ export const siteConfigs: Record<Site, SiteConfig> = {
     name: "Konsilience",
     baseUrl: "https://www.konsilience.tech",
     blogPath: "/blog",
+    blogLabel: "Insights",
     categories: ["AI", "Engineering", "Design", "Cloud", "Business", "SEO", "Growth"],
     defaultAuthor: { name: "Konsilience Team", role: "Engineering & AI practice" },
     defaultCta: {
@@ -54,6 +56,7 @@ Writing rules:
     name: "Trasys",
     baseUrl: "https://www.trasys.dev",
     blogPath: "/resources/blog",
+    blogLabel: "Blog",
     categories: ["LLM Cost", "Observability", "OpenTelemetry", "Agents", "Engineering", "Product"],
     defaultAuthor: { name: "Trasys Team", role: "LLM observability" },
     defaultCta: {

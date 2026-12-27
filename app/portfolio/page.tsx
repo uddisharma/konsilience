@@ -13,7 +13,7 @@ import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 
 const PORTFOLIO_URL = `${siteUrl}/portfolio`;
 const PORTFOLIO_DESC =
-  "Case studies of SaaS platforms, web and mobile apps, and AI systems Konsilience designed and built end to end, with the problem, the build and the stack behind each.";
+  "Case studies of SaaS platforms, web and mobile apps, and AI systems we designed and built end to end, with the problem, the build and the stack.";
 
 export const metadata: Metadata = {
   title: "Portfolio | SaaS, App & AI Case Studies",

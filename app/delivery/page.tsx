@@ -7,8 +7,8 @@ import { image, ogImage } from "@/lib/images";
 import { DELIVERY_APP_NAME } from "@/lib/products";
 import { siteUrl } from "@/lib/routes";
 
-const title = `${DELIVERY_APP_NAME}: Food Delivery App Platform`;
-const description = "A food delivery platform with customer, restaurant and courier apps and an admin console: courier dispatch, live tracking, kitchen display and payouts.";
+const title = "White-Label Food Delivery App for Your Brand";
+const description = `${DELIVERY_APP_NAME} is a white-label food delivery app: customer, restaurant and courier apps and an admin console under your own brand, with live tracking.`;
 
 export const metadata: Metadata = {
   title,
@@ -34,9 +34,10 @@ const product: AppProduct = {
   path: "/delivery",
   placement: "delivery",
   hero: {
-    lines: ["Your own food", "delivery app, from", "kitchen to door"],
-    text: "Customer, restaurant and courier apps with one admin console, all working from the same live order.",
+    lines: ["White-label food", "delivery app, ready", "for your brand"],
+    text: `${DELIVERY_APP_NAME} is a food delivery platform you run under your own name. Customer, restaurant and courier apps and one admin console all work from the same live order.`,
     note: "Customer app · Restaurant app · Courier app · Admin console",
+    guide: { label: "Planning your own? Read how to launch an app like Talabat", href: "/app-like-talabat" },
     demo: (
       <AdVideo
         src="/kitcho-food-delivery-app-4x5-v8.mp4"
@@ -89,7 +90,7 @@ const product: AppProduct = {
     ],
   },
   audience: {
-    lines: ["For restaurants", "and marketplaces"],
+    lines: ["A delivery app for", "restaurants and", "marketplaces"],
     text: "Run it for one restaurant group, or for a marketplace that covers a whole city. Customers, kitchens, couriers and your own staff each get their own screens.",
     labels: ["Built for", "Includes"],
     rows: [
@@ -104,6 +105,8 @@ const product: AppProduct = {
   },
   faqs: [
     { q: `What is ${DELIVERY_APP_NAME}?`, a: `${DELIVERY_APP_NAME} by Konsilience is a food delivery platform you run under your own brand. Customer, restaurant and courier apps share one live order, and you manage it all from an admin console.` },
+    { q: "What is a white-label food delivery app?", a: "It is a food delivery app that is already built and carries your brand instead of the maker's. Customers, restaurants and couriers see your name, logo and colours. You start from working apps instead of building them from zero." },
+    { q: "Is it an app like Talabat or Uber Eats?", a: `It works in a similar way: customers order from many restaurants in one app, and a courier brings the food. The difference is that you run the marketplace and set the commission. ${DELIVERY_APP_NAME} is our own product and is not connected to Talabat or Uber Eats. Read [how to launch an app like Talabat](/app-like-talabat).` },
     { q: "Which apps are included?", a: "There are four: a customer app to order and track, a restaurant app to accept orders and manage the menu, a courier app for pickups and drop-offs, and an admin console for orders, restaurants, offers, refunds and support." },
     { q: "How does courier dispatch work?", a: "It checks how busy the kitchen is, then sends a nearby courier who arrives as the food is packed. It does not send one the moment the order is placed." },
     { q: "Does it work with a restaurant's billing system?", a: "POS sync matches sold-out dishes and prices in the app to the restaurant's own system. On the call, tell us which system you use and we will plan the connection." },

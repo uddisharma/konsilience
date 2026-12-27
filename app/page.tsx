@@ -15,6 +15,7 @@ import Stats from "@/components/sections/Stats";
 import StrategyCta from "@/components/sections/StrategyCta";
 import Testimonials from "@/components/sections/Testimonials";
 import ContactModal from "@/components/ContactModal";
+import { LatestInsights } from "@/components/page/BlogPosts";
 import JsonLd from "@/components/JsonLd";
 import { industryList } from "@/lib/catalog";
 import { industryImage } from "@/lib/images";
@@ -25,6 +26,9 @@ import { getTrasysSchema } from "@/lib/schema";
 // Set here, not in the root layout, so other routes don't inherit the homepage canonical.
 // languages mirrors each hub's own hreflang block (which already points its x-default back here),
 // so the homepage <-> /ae, /us, /sa, etc. reciprocal links are complete in both directions.
+// Refreshed every 5 minutes, like /blog, so new posts reach the "Latest insights" section.
+export const revalidate = 300;
+
 export const metadata: Metadata = { alternates: { canonical: siteUrl, languages: hubHreflangLanguages(siteUrl) } };
 
 export default function Home() {
@@ -46,6 +50,7 @@ export default function Home() {
       <StrategyCta />
       <Partners />
       <Industries images={Object.fromEntries(industryList.map((i) => [i.slug, industryImage(i.slug)]))} />
+      <LatestInsights />
       <Faq />
       <ContactModal />
     </>

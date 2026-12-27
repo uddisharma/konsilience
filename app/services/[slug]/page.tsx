@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import AiOverview, { AI_SERVICE_SLUG, aiFaqs } from "@/components/page/AiOverview";
 import { CardGrid, Chips, CtaBand, ProcessSteps, SectionHead } from "@/components/page/Blocks";
+import { RelatedInsights } from "@/components/page/BlogPosts";
+import { SERVICE_GUIDES, SERVICE_POSTS } from "@/lib/guides";
 import PageHero from "@/components/page/PageHero";
 import ProjectCard from "@/components/page/ProjectCard";
 import Faq from "@/components/sections/Faq";
@@ -134,6 +136,19 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       )}
 
       {s.slug === AI_SERVICE_SLUG && <AiOverview />}
+
+      {SERVICE_GUIDES[s.slug] && (
+        <section className="sec bg-black">
+          <div className="wrap">
+            <SectionHead title={["Guides to launching", "your own app"]} text="How ride-hailing and food delivery apps work, shown on our own apps." />
+            <div className="mt-14">
+              <CardGrid cols={2} items={SERVICE_GUIDES[s.slug]} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {SERVICE_POSTS[s.slug] && <RelatedInsights slugs={SERVICE_POSTS[s.slug]} className="bg-black" />}
 
       <section className="sec bg-black">
         <div className="wrap">

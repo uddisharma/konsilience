@@ -414,7 +414,7 @@ export function buildBlogArticleSchema(post: Post) {
     },
     buildBreadcrumbSchema([
       { name: "Home", item: siteUrl },
-      { name: "Blog", item: `${siteUrl}/blog` },
+      { name: "Insights", item: `${siteUrl}/blog` },
       { name: post.title, item: pageUrl },
     ]),
   ];

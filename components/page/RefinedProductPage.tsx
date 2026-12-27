@@ -53,6 +53,11 @@ export default function RefinedProductPage({ product: p }: { readonly product: A
                 <Button href="#features" variant="outline" icon={false}>See features</Button>
               </div>
               <p className="av-meta anim-hero mt-8" style={{ animationDelay: "480ms" }}>{p.hero.note}</p>
+              {p.hero.guide && (
+                <p className="anim-hero mt-4 text-sm" style={{ animationDelay: "520ms" }}>
+                  <Link href={p.hero.guide.href} className="text-[var(--av-t1)] underline underline-offset-4 transition-colors hover:text-primary">{p.hero.guide.label}</Link>
+                </p>
+              )}
             </div>
 
             <figure className="anim-hero mx-auto w-full max-w-[420px]" style={{ animationDelay: "300ms" }}>

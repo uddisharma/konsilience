@@ -49,6 +49,7 @@ export type NavItem = {
   products?: boolean; // desktop layout: one card per product (Products)
   activeOn?: string[]; // pages that light up this item even though they sit outside its href (Products)
   plain?: boolean; // a plain link with no mega menu (Academy); groups stay empty
+  afterDivisions?: boolean; // desktop bar: shown after the Konsilience Digital button (Insights)
 };
 
 // Which service category a case study belongs to, by matching its `service` to serviceList.
@@ -77,7 +78,7 @@ export const nav: NavItem[] = [
     label: "Products",
     href: "/products",
     products: true,
-    activeOn: ["/trasys", "/aiva", "/ride-hailing", "/delivery"],
+    activeOn: ["/trasys", "/aiva", "/ride-hailing", "/delivery", "/app-like-uber", "/app-like-talabat"],
     groups: [{ title: "Our products", links: products.map((p) => ({ label: p.name, href: p.href })) }],
   },
   {
@@ -167,6 +168,8 @@ export const nav: NavItem[] = [
   },
   // Our training arm: a plain top-level link after About, kept apart from the client menus.
   { label: "Academy", href: "/academy", groups: [], plain: true },
+  // The blog, under the name most studios use for it.
+  { label: "Insights", href: "/blog", groups: [], plain: true, afterDivisions: true },
 ];
 
 // Dedicated header button for the Digital practice, shown last, after the nav links. AI is no longer a header
@@ -260,13 +263,13 @@ export const faqs = [
 
 export const footer = {
   columns: [
-    { title: "Services", links: [{ label: "AI Agents & Automation", href: "/services/ai-agents-and-workflow-automation" }, { label: "Cloud Migration", href: "/services/cloud-migration" }, { label: "Penetration Testing", href: "/services/penetration-testing" }, { label: "SaaS & MVP Development", href: "/services/saas-and-mvp-development" }, { label: "SEO & Local SEO", href: "/services/seo-and-local-seo" }, { label: "Our Products", href: "/products" }, { label: "Trasys AI", href: "/trasys" }, { label: "AIVA (AI Voice Agent)", href: siteConfig.aiva.siteUrl }] },
+    { title: "Services", links: [{ label: "AI Agents & Automation", href: "/services/ai-agents-and-workflow-automation" }, { label: "Cloud Migration", href: "/services/cloud-migration" }, { label: "Penetration Testing", href: "/services/penetration-testing" }, { label: "SaaS & MVP Development", href: "/services/saas-and-mvp-development" }, { label: "SEO & Local SEO", href: "/services/seo-and-local-seo" }, { label: "Our Products", href: "/products" }, { label: "Trasys AI", href: "/trasys" }, { label: "AIVA (AI Voice Agent)", href: siteConfig.aiva.siteUrl }, { label: "App like Uber", href: "/app-like-uber" }, { label: "App like Talabat", href: "/app-like-talabat" }] },
     { title: "Industries", links: [{ label: "Travel & Hospitality", href: "/industries/travel" }, { label: "Aviation", href: "/industries/aviation" }, { label: "Healthcare", href: "/industries/healthcare" }, { label: "Finance", href: "/industries/finance" }, { label: "Logistics", href: "/industries/logistics" }, { label: "All 18 Industries →", href: "/industries" }] },
     { title: "Markets we serve", links: [{ label: "Dubai / UAE (App Dev)", href: "/ae/mobile-app-development-company-dubai" }, { label: "Canada (Software Dev)", href: "/ca/software-development-company-canada" }, { label: "USA (Enterprise Dev)", href: "/us/software-development-company-usa" }, { label: "UK / London (Mobile Apps)", href: "/uk/mobile-app-development-company-london" }, { label: "Australia (Tech Studio)", href: "/au/mobile-app-development-company-australia" }, { label: "All Global Locations →", href: "/locations" }] },
     { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Portfolio", href: "/portfolio" }, { label: "Our Team", href: "/about/team" }, { label: "How We Work", href: "/how-we-work" }, { label: "Contact", href: "/contact" }] },
     { title: "Academy", links: [{ label: "Konsilience Academy", href: "/academy" }, { label: "Developer Roadmap", href: "/academy/developer-roadmap" }, { label: "Batches", href: "/academy#tracks" }, { label: "How It Works", href: "/academy#method" }, { label: "Reserve a Seat", href: "/academy#apply" }] },
     // Guides, whitepapers and press releases are noindexed placeholders; link them here once they have real content.
-    { title: "Resources", links: [{ label: "Blog", href: "/blog" }, { label: "Developer Roadmap", href: "/academy/developer-roadmap" }, { label: "FAQ", href: "/faq" }] },
+    { title: "Resources", links: [{ label: "Insights", href: "/blog" }, { label: "Developer Roadmap", href: "/academy/developer-roadmap" }, { label: "FAQ", href: "/faq" }] },
   ],
 };
 

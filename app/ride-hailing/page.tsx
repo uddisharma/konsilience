@@ -7,8 +7,8 @@ import { image, ogImage } from "@/lib/images";
 import { RIDE_APP_NAME } from "@/lib/products";
 import { siteUrl } from "@/lib/routes";
 
-const title = `${RIDE_APP_NAME}: Ride-Hailing App Platform`;
-const description = "A ride-hailing platform with a rider app, driver app and admin console: upfront fares, live tracking, PIN-verified pickups, wallet and driver payouts.";
+const title = "White-Label Taxi App & Ride-Hailing Platform";
+const description = `${RIDE_APP_NAME} is a white-label taxi app you launch under your own brand: rider app, driver app and admin console, with live tracking and driver payouts.`;
 
 export const metadata: Metadata = {
   title,
@@ -34,9 +34,10 @@ const product: AppProduct = {
   path: "/ride-hailing",
   placement: "ride_hailing",
   hero: {
-    lines: ["Your own", "ride-hailing app,", "ready to brand"],
-    text: "A rider app, a driver app and an admin console that work as one, with upfront fares, live tracking and driver payouts built in.",
+    lines: ["White-label", "taxi app, ready", "for your brand"],
+    text: `${RIDE_APP_NAME} is a ride-hailing platform you run under your own name. The rider app, driver app and admin console work as one, with upfront fares, live tracking and driver payouts built in.`,
     note: "Rider app · Driver app · Admin console",
+    guide: { label: "Planning your own? Read how to launch an app like Uber", href: "/app-like-uber" },
     demo: (
       <AdVideo
         src="/gliden-ride-hailing-app-4x5-v8.mp4"
@@ -90,7 +91,7 @@ const product: AppProduct = {
     ],
   },
   audience: {
-    lines: ["Built for anyone", "moving people"],
+    lines: ["A taxi booking app", "for fleets and cities"],
     text: "From a taxi fleet going digital to a new ride service for one city, with a screen for everyone in the trip.",
     labels: ["Built for", "Includes"],
     rows: [
@@ -105,6 +106,8 @@ const product: AppProduct = {
   },
   faqs: [
     { q: `What is ${RIDE_APP_NAME}?`, a: `${RIDE_APP_NAME} by Konsilience is a ride-hailing platform you run under your own brand. It has a rider app, a driver app and an admin console that share the same live trip.` },
+    { q: "What is a white-label taxi app?", a: "It is a taxi app that is already built and carries your brand instead of the maker's. Riders and drivers see your name, logo and colours. You start from working apps instead of building them from zero." },
+    { q: "Is it an app like Uber?", a: `It works in a similar way: a rider books, a nearby driver accepts, and both follow the trip on a map. The difference is that you run the service, set the fares and approve the drivers. ${RIDE_APP_NAME} is our own product and is not connected to Uber, Bolt or Careem. Read [how to launch an app like Uber](/app-like-uber).` },
     { q: "What can riders do in the app?", a: "Set a destination, see the fare for every ride type, book, follow the driver on the map, chat during the trip, and pay from a wallet or in cash. Trip history and receipts stay in the app." },
     { q: "What do drivers get?", a: "One ride offer at a time, a guided flow from accept to drop-off, and an earnings screen where they can cash out to a bank account." },
     { q: "What can we control from the admin console?", a: "You see the fleet on a live map with the key numbers, approve or suspend drivers, set pricing and surge caps, and answer riders and drivers from a support inbox." },

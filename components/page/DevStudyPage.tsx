@@ -38,7 +38,7 @@ export default function DevStudyPage({ study: s }: { readonly study: DevStudy })
       <TechStack
         rows={s.tech.map(([label, tech, job]) => ({ label, items: tech.split(", "), job }))}
         note={s.techNote}
-        links={serviceHref ? [{ label: `Explore our ${SERVICE} services`, href: serviceHref }] : []}
+        links={[...(serviceHref ? [{ label: `Explore our ${SERVICE} services`, href: serviceHref }] : []), ...(s.related ?? [])]}
       />
       <TableSection title={["Hard parts and", "how they are handled"]} head={["Hard part", "How the system handles it"]} rows={s.hardParts} />
       <TableSection title={[s.goals.title]} text={s.goals.text} head={s.goals.head} rows={s.goals.rows}>

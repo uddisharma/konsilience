@@ -14,7 +14,7 @@ export type DesignStudy = {
   photo: { src: string; alt: string; credit: string; page: string; license: string; licenseUrl: string }; // a free-licence photo from Wikimedia Commons, credited on the page
   // AI-generated pictures. Once set, `fix` replaces `photo` everywhere.
   scenes?: { problem: { src: string; alt: string }; fix: { src: string; alt: string } };
-  seoTitle: string; // 50-60 characters
+  seoTitle: string; // at most 46 characters, so the title with " | Konsilience" stays within 60
   seoDescription: string; // 130-150 characters
   challengeTitle: string;
   solutionTitle: string;
@@ -51,7 +51,7 @@ export const designStudies: DesignStudy[] = [
     photo: { src: "/images/case-studies/autonomous-incident-investigator.webp", alt: "Rows of server racks lit in blue in a data centre", credit: "BalticServers.com", page: "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg", license: "CC BY-SA 3.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/" },
     headline: ["Autonomous Incident Investigator:", "finding why an app broke, with proof"],
     ctaTitle: "Need an incident investigator like this?",
-    seoTitle: "AI Incident Investigator: Find the Cause, With Proof",
+    seoTitle: "AI Incident Investigator: Find Why Apps Break",
     seoDescription: "A design for an AI agent that finds the likely cause of an outage and shows the proof, so engineers go straight to the fix. Plan a system like it.",
     challengeTitle: "The place that looks broken is rarely where it began",
     solutionTitle: "An AI agent that must prove the cause",
@@ -128,7 +128,7 @@ export const designStudies: DesignStudy[] = [
     photo: { src: "/images/case-studies/call-to-crm-agent.webp", alt: "People at desks with headsets and screens in a large call centre", credit: "Singhira", page: "https://commons.wikimedia.org/wiki/File:Call_Centre.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
     headline: ["Call-to-CRM Agent:", "a sales call turned into a Salesforce update"],
     ctaTitle: "Need a call-to-CRM agent like this?",
-    seoTitle: "Call-to-CRM AI Agent: Salesforce Updates From Calls",
+    seoTitle: "Call-to-CRM AI Agent: Salesforce From Calls",
     seoDescription: "A design for an AI agent that turns a sales call into a Salesforce update and follow-up email that the salesperson approves. Plan a system like it.",
     challengeTitle: "Salesforce is only useful when it is up to date",
     solutionTitle: "The salesperson only checks and approves",
@@ -206,7 +206,7 @@ export const designStudies: DesignStudy[] = [
     photo: { src: "/images/case-studies/self-healing-driver-onboarding.webp", alt: "A smartphone in a holder on a car dashboard", credit: "Shixart1985", page: "https://commons.wikimedia.org/wiki/File:Smartphone_mounted_on_car_dashboard_during_a_drive_in_a_modern_vehicle_with_a_focus_on_navigation_use.jpg", license: "CC BY 2.0", licenseUrl: "https://creativecommons.org/licenses/by/2.0/" },
     headline: ["Self-Healing Driver Onboarding:", "document checks that repair themselves"],
     ctaTitle: "Need driver onboarding like this?",
-    seoTitle: "Self-Healing Driver Onboarding: AI Document Checks",
+    seoTitle: "Self-Healing Driver Onboarding with AI",
     seoDescription: "A design for an AI system that checks driver documents on many websites and repairs its own steps when a site changes. Plan a system like it.",
     challengeTitle: "Every document is checked on a different website",
     solutionTitle: "A bot that repairs its own steps",
@@ -286,7 +286,7 @@ export const designStudies: DesignStudy[] = [
     photo: { src: "/images/case-studies/invoice-and-gst-reconciliation-engine.webp", alt: "Delivery trucks at a warehouse loading bay at night", credit: "PattayaPatrol", page: "https://commons.wikimedia.org/wiki/File:DFC_5396_Night_shift_at_the_loading_bay_delivery_trucks_parked_inside_a_dimly_lit_warehouse_in_Pattaya.jpg", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/" },
     headline: ["Invoice and GST Reconciliation Engine:", "only the problem bills to review"],
     ctaTitle: "Need bill matching like this?",
-    seoTitle: "AI Invoice and GST Reconciliation: A Design Case Study",
+    seoTitle: "AI Invoice and GST Reconciliation Engine",
     seoDescription: "A design for a system that matches supplier bills with orders, deliveries and GST records, so accountants review only the problems. Plan one with us.",
     challengeTitle: "Four records, four formats, one bill to approve",
     solutionTitle: "Rules match first, and AI explains what is left",

@@ -2,6 +2,15 @@
 
 Every page, section, claim or URL that is removed or changed is logged here with the reason. Removed URLs get a 301 in `next.config.ts`.
 
+## New pages: /app-like-uber and /app-like-talabat (2026-12-27)
+- Guides for people who search for an app like Uber or like Talabat: the apps needed, real screens, five decisions, ready-made against custom, steps and questions. Shared layout: `components/page/LikeAppPage.tsx`. They link to `/ride-hailing` and `/delivery`, which link back from their FAQ. Listed in both sitemaps and llms.txt.
+- Price, launch time and source code are left out until they are decided. The South Africa registration rule links to the government news agency.
+
+## Product pages use the words buyers search for (2026-12-27)
+- `/ride-hailing`: title "White-Label Taxi App & Ride-Hailing Platform", H1 "White-label taxi app, ready for your brand". `/delivery`: title "White-Label Food Delivery App for Your Brand", H1 "White-label food delivery app, ready for your brand". Product names moved from the titles into the descriptions and first paragraphs. Addresses are unchanged.
+- Audience headings name the product ("A taxi booking app for fleets and cities", "A delivery app for restaurants and marketplaces"). Two questions added per page: what a white-label app is, and whether it is an app like Uber / like Talabat or Uber Eats, with a line that we are not connected to those companies.
+- Words chosen from Google autocomplete and the pages that rank, not from search volumes.
+
 ## Portfolio wording pass (2026-12-27)
 - Checked /portfolio and all 14 case studies with the unslop skill. Long sentences are split, sentences that repeated their heading are rewritten, figures of speech ("ate the margin", "a detective", "behind the scenes") are replaced with plain words, and curly quotes are straight. No numbers changed and no claim was removed.
 
@@ -26,6 +35,38 @@ Every page, section, claim or URL that is removed or changed is logged here with
 - Every page shows its status. Numbers are labelled as estimates or targets, as in the PDF.
 - /portfolio has a new "In progress and planned" section; the Portfolio > Development menu lists all six after the delivered projects (menu limit raised from 6 to 8); the sitemap includes them.
 - App screens and architecture diagrams are cut from the PDF (`public/images/portfolio/<slug>-app`, `-panels`, `-architecture`) and captioned as concept designs with sample data.
+
+## Blog made easier to find, as "Insights" (2026-12-27)
+- Header: a plain "Insights" link to /blog after Academy (desktop and mobile menu). 11 of 13 competitor studios checked link their blog from the header, most as "Blog" or "Insights".
+- Homepage: a "Latest insights" section with the 3 newest posts, after Industries and before the FAQ (`LatestInsights` in `components/page/BlogPosts.tsx`); the homepage now refreshes every 5 minutes like /blog.
+- The blog is named "Insights" everywhere on the site: the /blog title ("Insights | Konsilience Engineering & AI Blog"), breadcrumbs on /blog and every post (page and structured data), and the footer. The URL stays /blog. The Trasys blog keeps "Blog" (`blogLabel` in `lib/blog/sites.ts`).
+- "Related insights" lists on topic pages (`RelatedInsights`, map in `lib/guides.ts`): the app cost post on /app-like-uber and /app-like-talabat; app, AI, RAG, cloud and legacy posts on the matching service pages.
+
+## More ways to reach the "app like" guides (2026-12-27)
+- Footer (Services column, every page): "App like Uber" and "App like Talabat", so both are one click from the homepage.
+- `/ride-hailing` and `/delivery`: a visible "Planning your own? Read how to launch an app like Uber/Talabat" link under the hero (new optional `hero.guide`).
+- `/services/web-and-mobile-apps` and `/services/saas-and-mvp-development`: a "Guides to launching your own app" section with both guides.
+- Country service pages for mobile and delivery app development: the Uber guide everywhere, plus the Talabat guide in the Gulf (UAE, Saudi Arabia, Qatar, Bahrain, Kuwait, Oman). Logic in `lib/guides.ts`.
+- Result: /app-like-uber is linked from 15 pages in body content and /app-like-talabat from 11, plus the footer everywhere.
+
+## SEO audit fixes on new pages (2026-12-27)
+- Headings split over several lines (LineReveal, PageHero, home Hero, PortfolioHero) now put a space between the lines, so their text reads "The three apps you need" instead of "appsyou" for search engines and screen readers. No visual change.
+- Titles shortened to 60 characters or less with " | Konsilience": the four AI design studies and five in-progress/planned studies (`lib/designStudies.ts`, `lib/devStudies.ts`).
+- Meta descriptions: `/portfolio` shortened to 144 characters, `/services/ai-solutions` lengthened to 145.
+- `/blog`: a visually hidden "Latest articles" H2 so headings go H1, H2, H3; the featured post's cover loads eagerly (it is above the fold).
+
+## Internal links to the new pages (2026-12-27)
+- Every new page now has at least 4 pages linking to it from body content (checked by crawling all 156 sitemap pages):
+  - `/app-like-uber` and `/ride-hailing`: also linked from `/industries/on-demand` ("Our apps and guides") and `/portfolio/ride-hailing-platform`.
+  - `/app-like-talabat` and `/delivery`: also linked from `/industries/food-delivery` and `/portfolio/multi-vendor-food-delivery-platform`.
+  - The four AI automation case studies: also linked from `/services/ai-solutions` (new "AI automation case studies" section).
+- Code: `INDUSTRY_GUIDES` in `app/industries/[slug]/page.tsx`, `related` links in `lib/devStudies.ts` (shown beside the tech stack), and the new section in `components/page/AiOverview.tsx`.
+
+## Pricing and seasonal offers, editable in the admin panel (2026-12-27)
+- New admin page `/admin/pricing` (nav: Pricing): base prices for the Launch, Growth and Custom packages (one-time USD, "from" switch, monthly fee, timeline, what is included), an AED rate, and any number of offers (occasion label, % off, first and last day, which packages, on/off). A preview shows what the site shows today.
+- Stored as one document (`_id: "pricing"`) in the MongoDB `settings` collection (`lib/server/pricing.ts`, API `app/api/admin/pricing`, admin only). Offer maths in `lib/pricing.ts`: the running offer is the active one whose dates include today (UTC); the bigger discount wins; prices round down to $100.
+- Shown on `/app-like-uber` and `/app-like-talabat` (`components/page/PricingSection.tsx`, inside `LikeAppPage`) only when "Show prices on the site" is on; off by default. Saving refreshes both pages, and they also refresh hourly so offers start and end on their dates.
+- Default numbers (used until the first save): standard prices $18k Launch ($900/month), $35k Growth ($1,200/month), from $90k Custom, with a "New Year 2027" offer of 30% off Launch and Growth from 27 Dec 2026 to 31 Jan 2027 ($12,600 and $24,500). They stay hidden until the founders confirm and publish them.
 
 ## Planned food delivery and ride-hailing studies show our own app screens (2026-12-27)
 - `/portfolio/multi-vendor-food-delivery-platform` now shows three stills from our Kitcho app film, and `/portfolio/ride-hailing-platform` three from our Gliden app film, in place of the concept screen boards (`lib/devStudies.ts`, helpers `kitcho()` and `gliden()`). Captions say "From our Kitcho/Gliden app, with sample data." The first still is also the hero and the card picture on /portfolio.

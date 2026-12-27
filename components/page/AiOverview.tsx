@@ -2,6 +2,7 @@ import Link from "next/link";
 import AiScene from "@/components/features/AiScenes";
 import AivaScene from "@/components/features/AivaScenes";
 import FeatureGrid from "@/components/features/FeatureGrid";
+import { designStudies } from "@/lib/designStudies";
 import TrasysScene from "@/components/features/TrasysScenes";
 import Icon from "@/components/ui/Icon";
 import Reveal, { LineReveal } from "@/components/ui/Reveal";
@@ -85,6 +86,27 @@ export default function AiOverview() {
                   </div>
                 </Link>
               </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- AI automation case studies ---------- */}
+      <section className="sec av-sec">
+        <div className="wrap">
+          <div className="max-w-2xl">
+            <LineReveal className="av-h2 text-[var(--av-t1)]" lines={["AI automation", "case studies"]} />
+            <p className="av-p mt-6 !text-base">Four systems we have designed, each with its problem, architecture and test plan.</p>
+          </div>
+          <ul className="mt-12 grid gap-4 md:grid-cols-2">
+            {designStudies.map((d) => (
+              <li key={d.slug}>
+                <Link href={`/portfolio/${d.slug}`} className="group block h-full rounded-3xl border border-[var(--av-line)] p-7 transition-colors hover:border-primary">
+                  <p className="av-meta">{d.who}</p>
+                  <h3 className="av-h3 mt-3 text-[var(--av-t1)] transition-colors group-hover:text-primary">{d.name}</h3>
+                  <p className="av-p mt-3">{d.does}</p>
+                </Link>
+              </li>
             ))}
           </ul>
         </div>
