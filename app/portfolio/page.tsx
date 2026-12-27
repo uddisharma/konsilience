@@ -59,13 +59,13 @@ export default function PortfolioPage() {
               We are a small senior team, so the people who designed and built these products are the same people you would work with. Across {facts.industries} industries we have shipped SaaS platforms, web and mobile apps, and AI tools, taking each one from an early MVP to something real users depend on every day.
             </p>
             <p>
-              Rather than list every feature, each case study shows the problem it set out to solve, what we built and the stack behind it. And whatever we build with you stays yours: the code, the designs and the intellectual property are handed over in full at the end of the engagement.
+              Whatever we build with you is yours. At the end of the engagement we hand over the code, the designs and the intellectual property in full.
             </p>
           </div>
         </div>
       </section>
       <Testimonials />
-      <CtaBand title="Your success story could be next" text="Let's talk about what you want to build." />
+      <CtaBand title="Planning a product of your own?" text="Let's talk about what you want to build." />
     </>
   );
 }

@@ -2,6 +2,9 @@
 
 Every page, section, claim or URL that is removed or changed is logged here with the reason. Removed URLs get a 301 in `next.config.ts`.
 
+## Portfolio wording pass (2026-12-27)
+- Checked /portfolio and all 14 case studies with the unslop skill. Long sentences are split, sentences that repeated their heading are rewritten, figures of speech ("ate the margin", "a detective", "behind the scenes") are replaced with plain words, and curly quotes are straight. No numbers changed and no claim was removed.
+
 ## Captions under the case study pictures removed (2026-12-27)
 - The lines "From our Gliden app, with sample data. Car model: Eric Chadwick, DGG, CC BY 4.0." and "From our Kitcho app, with sample data." are gone, and so are "Concept design with sample data." and "App screens with sample data." on the others, at the user's request. Each page still states its status at the top. The car model's licence (CC BY 4.0) asks for a credit; it still appears on `/ride-hailing`, not next to the case study picture.
 

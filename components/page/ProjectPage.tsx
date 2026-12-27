@@ -24,7 +24,7 @@ export default function ProjectPage({ p }: { readonly p: Project }) {
           ["Platforms", p.platforms.join(", ")],
           ...(p.url && host ? [["Website", host, p.url] as const] : []),
         ]}
-        action={p.url ? { label: "Visit Live Platform", href: p.url } : undefined}
+        action={p.url ? { label: "Visit live platform", href: p.url } : undefined}
       />
       <Challenge title={p.challengeTitle} intro={p.challenge} />
       <Solution title="What we built" text={p.about} steps={p.solution} ordered={false} />

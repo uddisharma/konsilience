@@ -54,14 +54,14 @@ export const designStudies: DesignStudy[] = [
     seoTitle: "AI Incident Investigator: Find the Cause, With Proof",
     seoDescription: "A design for an AI agent that finds the likely cause of an outage and shows the proof, so engineers go straight to the fix. Plan a system like it.",
     challengeTitle: "The place that looks broken is rarely where it began",
-    solutionTitle: "A detective that has to show its proof",
+    solutionTitle: "An AI agent that must prove the cause",
     testSet: "40 known failures",
     name: "Autonomous Incident Investigator",
     who: "Engineers",
     problem: "Finding why an app broke takes hours",
     does: "Finds the likely cause, with proof",
     intro: "When an app breaks, this system finds the most likely cause and shows the proof, so engineers can go straight to fixing it.",
-    problemIntro: "An online app is usually made of many small services. When one fails, others start showing errors too, so the place that looks broken is often not where the trouble began.",
+    problemIntro: "An online app is usually made of many small services. When one fails, others start showing errors too.",
     problems: [
       ["Slow search", "engineers move between logs, traces, recent code changes and server status."],
       ["Hidden cause", "one slow database can make five healthy services look broken."],
@@ -99,7 +99,7 @@ export const designStudies: DesignStudy[] = [
       forward: ["an alert starts the investigation", "strong proof"],
       loop: "weak proof: try the next cause",
       base: "Under every step: saved progress, a cost limit and a full activity log",
-      note: "Weak proof sends the agent back to test another cause. If it reaches its cost limit without proof, it says “not sure” and hands over what it has ruled out.",
+      note: "Weak proof sends the agent back to test another cause. If it reaches its cost limit without proof, it says \"not sure\" and hands over what it has ruled out.",
     },
     hardParts: [
       ["Telling the cause from its side effects", "Follows the service map and checks which service failed first"],
@@ -138,7 +138,7 @@ export const designStudies: DesignStudy[] = [
     problem: "Call notes are typed by hand or forgotten",
     does: "Prepares the Salesforce update and follow-up",
     intro: "After a sales call, this system prepares the Salesforce update and the follow-up email, so the salesperson only checks and approves.",
-    problemIntro: "Salesforce is where the company keeps its customer records. It is useful only when people keep it up to date.",
+    problemIntro: "Salesforce is where the company keeps its customer records. People have to update it by hand after every call.",
     problems: [
       ["Repeated typing", "after each call, the salesperson writes notes, changes the deal and sets a reminder."],
       ["Lost details", "notes written in the evening miss what the customer said in the morning."],
@@ -153,7 +153,7 @@ export const designStudies: DesignStudy[] = [
       "The salesperson sees the changes in Slack and approves, edits or rejects each one.",
       "The system saves the approved changes and sends the approved email.",
     ],
-    example: "A customer says, “Our budget is ₹5 lakh, call me on Friday.” The card shows a budget of ₹5,00,000, a Friday reminder and a draft email, with that sentence beside them.",
+    example: "A customer says, \"Our budget is ₹5 lakh, call me on Friday.\" The card shows a budget of ₹5,00,000, a Friday reminder and a draft email, with that sentence beside them.",
     flow: {
       title: "Nothing reaches Salesforce until the salesperson approves",
       stages: [
@@ -179,7 +179,7 @@ export const designStudies: DesignStudy[] = [
       note: "A fact without a quote is read once more. If there is still no quote, the field is left empty and marked for the salesperson.",
     },
     hardParts: [
-      ["“Maybe ₹5 lakh next year” is not a confirmed budget", "Saves the value with a label: confirmed, possible or rejected"],
+      ["\"Maybe ₹5 lakh next year\" is not a confirmed budget", "Saves the value with a label: confirmed, possible or rejected"],
       ["Two customers have similar names", "Asks the salesperson to choose; it never guesses"],
       ["The same call arrives twice", "One call ID creates only one set of changes"],
       ["Someone edited the deal in the meantime", "Checks the current value again before saving"],
@@ -215,12 +215,12 @@ export const designStudies: DesignStudy[] = [
     who: "Ride app operations",
     problem: "Driver documents are checked on many websites",
     does: "Runs the checks and repairs itself when a site changes",
-    intro: "This system checks a new driver’s documents for a ride-hailing app, and repairs its own steps when a website changes.",
+    intro: "This system checks a new driver's documents for a ride-hailing app, and repairs its own steps when a website changes.",
     problemIntro: "Before a driver takes the first ride, the company checks the driving licence, car registration, insurance, permit and police verification. Each check may be on a different website.",
     problems: [
       ["Copy-paste work", "staff type the same name and numbers again and again."],
       ["Drivers wait", "a driver who cannot start earning may join another app."],
-      ["Normal bots break", "a bot looks for a “Search” button. If the button becomes “Check Policy”, it stops."],
+      ["Normal bots break", "a bot looks for a \"Search\" button. If the button becomes \"Check Policy\", it stops."],
       ["Silent mistakes", "a bot may read the wrong box and still report success."],
       ["Expired papers", "a document that was valid on day one can expire later without anyone noticing."],
     ],
@@ -232,7 +232,7 @@ export const designStudies: DesignStudy[] = [
       "If the website has changed, the repair agent finds the new button or box, tests the new steps and saves them as a new version.",
       "Fixed rules compare all the results, and a staff member makes the final decision.",
     ],
-    example: "Ravi’s licence and registration are fine, but his insurance ends in 3 days. The app asks him for the new policy. The insurance website has also renamed its button, so the system repairs that step and other drivers are not delayed.",
+    example: "Ravi's licence and registration are fine, but his insurance ends in 3 days. The app asks him for the new policy. The insurance website has also renamed its button, so the system repairs that step and other drivers are not delayed.",
     flow: {
       title: "The system repairs itself, but a person approves the driver",
       stages: [
@@ -299,7 +299,7 @@ export const designStudies: DesignStudy[] = [
     problemIntro: "Before paying a bill, the accountant needs four answers: what was ordered, what arrived, what was billed, and whether the supplier reported the bill for GST. GSTR-2B is the GST statement that lists purchases reported by suppliers.",
     problems: [
       ["Slow checking", "the four records are in different files and formats."],
-      ["Different names", "“Office Chair Black” on the order may be “CHR-BLK-01” on the bill."],
+      ["Different names", "\"Office Chair Black\" on the order may be \"CHR-BLK-01\" on the bill."],
       ["Part deliveries", "one order may arrive in three deliveries and be billed twice."],
       ["Costly mistakes", "a company may pay twice, pay for missing goods or face trouble claiming GST credit."],
     ],

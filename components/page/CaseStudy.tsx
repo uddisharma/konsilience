@@ -253,7 +253,7 @@ export type StackRow = { readonly label: string; readonly items: readonly string
 export function TechStack({ rows, note, links }: { readonly rows: readonly StackRow[]; readonly note?: string; readonly links: readonly { readonly label: string; readonly href: string }[] }) {
   return (
     <Section>
-      <SectionHead title={["Tech Stack"]} text={note} />
+      <SectionHead title={["Tech stack"]} text={note} />
       <dl className="mt-12 overflow-hidden rounded-3xl border border-line bg-card">
         {rows.filter((r) => r.items.length > 0).map((r) => (
           <div key={r.label} className="grid gap-3 border-b border-line p-5 last:border-0 md:grid-cols-[28%_1fr] md:items-center">
