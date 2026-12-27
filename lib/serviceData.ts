@@ -18,7 +18,7 @@ export const serviceMeta: Record<string, { title: string; description: string }>
   // The former /ai landing page (301 to this page since 2026-12-27): it keeps that page's title and description.
   "ai-solutions": {
     title: "Enterprise AI & Agentic Solutions",
-    description: "Agentic AI systems, custom LLM fine-tuning, RAG architecture, and production copilots built by Konsilience.",
+    description: "Agentic AI systems, custom LLM fine-tuning, RAG architecture and production copilots, built by Konsilience with guardrails, evals and monitoring.",
   },
   "ai-agents-and-workflow-automation": {
     title: "AI Workflow Automation Services",

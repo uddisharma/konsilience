@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Inline from "@/components/blog/Inline";
 import { projects } from "@/lib/catalog";
+import { regionalGuides } from "@/lib/guides";
 import { siteUrl } from "@/lib/routes";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 import { brand } from "@/lib/content";
@@ -75,6 +76,7 @@ export default async function RegionalServicePage({ params }: PageProps) {
   if (!data) notFound();
   // Only case studies that still exist: the ones for products that are not ours were removed.
   const shownCases = data.caseStudies.filter((cs) => projects.some((p) => p.slug === cs.slug));
+  const guides = regionalGuides(country, service);
 
   const countryHub = getCountryHub(country);
   const otherServices = getServicesForCountry(country).filter(
@@ -478,6 +480,23 @@ export default async function RegionalServicePage({ params }: PageProps) {
           </div>
         </Container>
       </Section>
+
+      {/* Guides to launching an app like Uber or Talabat */}
+      {guides.length > 0 && (
+        <Section className="border-b border-line bg-black">
+          <Container>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-white">Guides to launching your own app</h2>
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+              {guides.map((g) => (
+                <Link key={g.href} href={g.href} className="group p-8 rounded-2xl border border-line bg-surface/30 hover:border-primary/40 transition-colors">
+                  <h3 className="text-xl font-semibold text-white group-hover:text-primary transition-colors">{g.title}</h3>
+                  <p className="mt-3 text-sm text-white/65 leading-relaxed">{g.text}</p>
+                </Link>
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Case Studies / Track Record */}
       {shownCases.length > 0 && (

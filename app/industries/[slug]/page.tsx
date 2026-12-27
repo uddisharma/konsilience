@@ -20,6 +20,18 @@ import { industryImage, ogImage } from "@/lib/images";
 
 const find = (slug: string) => industryList.find((i) => i.slug === slug);
 
+
+// Our own products and guides that match an industry, linked from its page.
+const INDUSTRY_GUIDES: Record<string, { title: string; text: string; href: string }[]> = {
+  "on-demand": [
+    { title: "Gliden, our ride-hailing app", text: "Rider app, driver app and admin console, ready to carry your brand.", href: "/ride-hailing" },
+    { title: "How to launch an app like Uber", text: "The three apps, the rules you set and the steps to first trips.", href: "/app-like-uber" },
+  ],
+  "food-delivery": [
+    { title: "Kitcho, our food delivery app", text: "Customer, restaurant and courier apps with one admin console.", href: "/delivery" },
+    { title: "How to launch an app like Talabat", text: "The four apps, the rules you set and the steps to first orders.", href: "/app-like-talabat" },
+  ],
+};
 export function generateStaticParams() {
   return industryList.map((i) => ({ slug: i.slug }));
 }
@@ -123,6 +135,17 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
           </div>
         </div>
       </section>
+
+      {INDUSTRY_GUIDES[ind.slug] && (
+        <section className="sec bg-black">
+          <div className="wrap">
+            <SectionHead title={["Our apps and guides", `for ${ind.name}`]} />
+            <div className="mt-14">
+              <CardGrid cols={2} items={INDUSTRY_GUIDES[ind.slug]} />
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="sec bg-black">
         <div className="wrap">

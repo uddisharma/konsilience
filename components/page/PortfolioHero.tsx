@@ -24,6 +24,7 @@ export default function PortfolioHero({ stats }: { readonly stats: [string, stri
           {["A portfolio of", <>products we&rsquo;ve shipped</>].map((l, i) => (
             <span key={i} className="lr-line">
               <span className="anim-line inline-block" style={{ animationDelay: `${100 + i * 110}ms` }}>{l}</span>
+              {i === 0 && " "}
             </span>
           ))}
         </h1>

@@ -35,7 +35,7 @@ export const routeGroups: { title: string; links: Route[] }[] = [
     ],
   },
   { title: "Services", links: [{ label: "All Services", href: "/services" }, { label: "Digital Marketing & Growth", href: "/digital" }, ...serviceList.map((s) => ({ label: s.name, href: `/services/${s.slug}` }))] },
-  { title: "Products", links: [{ label: "All Products", href: "/products" }, { label: `${RIDE_APP_NAME} (Ride-Hailing App)`, href: "/ride-hailing" }, { label: `${DELIVERY_APP_NAME} (Delivery App)`, href: "/delivery" }] },
+  { title: "Products", links: [{ label: "All Products", href: "/products" }, { label: `${RIDE_APP_NAME} (Ride-Hailing App)`, href: "/ride-hailing", updated: "2026-12-27" }, { label: `${DELIVERY_APP_NAME} (Delivery App)`, href: "/delivery", updated: "2026-12-27" }, { label: "App Like Uber: How to Launch Your Own", href: "/app-like-uber", updated: "2026-12-27" }, { label: "App Like Talabat: How to Launch Your Own", href: "/app-like-talabat", updated: "2026-12-27" }] },
   { title: "AI", links: [{ label: brand.product.name, href: "/trasys" }, { label: siteConfig.aiva.name, href: "/aiva" }, ...aiSolutions.map((a) => ({ label: a.name, href: `/ai/${a.slug}` }))] },
   { title: "Industries", links: [{ label: "All Industries", href: "/industries" }, ...industryList.map((i) => ({ label: i.name, href: `/industries/${i.slug}` }))] },
   {
@@ -70,7 +70,7 @@ export const routeGroups: { title: string; links: Route[] }[] = [
   {
     title: "Resources",
     links: [
-      { label: "Blog", href: "/blog" },
+      { label: "Insights", href: "/blog" },
       ...posts.map((p) => ({ label: p.title, href: `/blog/${p.slug}`, updated: p.date })),
     ],
   },

@@ -50,6 +50,7 @@ export default function PageHero({
                 <span className="anim-line inline-block" style={{ animationDelay: `${150 + i * 130}ms` }}>
                   {l}
                 </span>
+                {i < title.length - 1 && " "}
               </span>
             ))}
           </h1>

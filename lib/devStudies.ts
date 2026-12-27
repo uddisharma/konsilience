@@ -34,6 +34,7 @@ export type DevStudy = {
   architecture: { text: string; note?: string; src: string; alt: string; width: number; height: number };
   tech: Row3[]; // [layer, technology, its job]
   techNote?: string;
+  related?: { label: string; href: string }[]; // extra links beside the tech stack, to our own pages on the same topic
   hardParts: [string, string][];
   goals: { title: string; text: string; head: Row3; rows: Row3[]; delivery?: string };
   plan?: [string, string][];
@@ -54,7 +55,7 @@ export const devStudies: DevStudy[] = [
     sector: "Civic and political organising",
     headline: ["Field Registration Platform:", "supporters registered, even offline"],
     does: "Offline supporter registration, in progress",
-    seoTitle: "Offline Field Registration App: Case Study in Progress",
+    seoTitle: "Offline Field Registration App Case Study",
     seoDescription: "How we are building an offline-first app that registers supporters door to door and sends every record to one central database. In progress.",
     ctaTitle: "Need a field app that works offline?",
     intro: "Field teams register people door to door on a phone, even with no signal, and every record reaches one central database.",
@@ -140,7 +141,7 @@ export const devStudies: DevStudy[] = [
     sector: "Construction and renovation",
     headline: ["Job-Site and Office System:", "hours, jobs and bills in one place"],
     does: "Site hours, jobs and invoices, in progress",
-    seoTitle: "Construction Time Tracking and Invoicing: Case Study",
+    seoTitle: "Construction Time Tracking App Case Study",
     seoDescription: "How we are building a worker app and office panel that turn site hours, tasks and photos into payroll, quotes and invoices. In progress.",
     ctaTitle: "Need a job-site system like this?",
     intro: "Workers record their hours, tasks and photos on site, and the office uses the same information for pay, quotes and invoices.",
@@ -231,7 +232,7 @@ export const devStudies: DevStudy[] = [
     sector: "Healthcare",
     headline: ["Healthcare Booking Platform:", "doctors, tests and scans in one app"],
     does: "Doctor, lab and scan booking, in planning",
-    seoTitle: "Healthcare Appointment Booking Platform: Case Study",
+    seoTitle: "Healthcare Booking Platform Case Study",
     seoDescription: "Our plan for one app where patients book doctors, lab tests and scans, and one portal where clinics and labs manage it all. In planning.",
     ctaTitle: "Planning a healthcare booking platform?",
     intro: "Patients book doctors, lab tests, scans and other health services in one app, while hospitals, clinics and labs manage everything from one portal.",
@@ -333,7 +334,7 @@ export const devStudies: DevStudy[] = [
     sector: "E-commerce and retail",
     headline: ["Multi-Vendor E-commerce Platform:", "a store for every seller"],
     does: "Online stores for many sellers, in planning",
-    seoTitle: "Multi-Vendor E-commerce Platform: Planning Case Study",
+    seoTitle: "Multi-Vendor E-commerce Platform Case Study",
     seoDescription: "Our plan for a platform where any seller opens an online store, connects a web address and sells, with payments and delivery built in.",
     ctaTitle: "Planning a multi-vendor marketplace?",
     intro: "Anyone can open an online store in a few steps, choose a design, connect a web address and start selling, with payments and delivery already built in.",
@@ -439,6 +440,7 @@ export const devStudies: DevStudy[] = [
   },
   {
     slug: "ride-hailing-platform",
+    related: [{ label: "See Gliden, our ride-hailing app", href: "/ride-hailing" }, { label: "How to launch an app like Uber", href: "/app-like-uber" }],
     name: "Ride-Hailing Platform",
     status: "Planning",
     sector: "Transport and mobility",
@@ -556,12 +558,13 @@ export const devStudies: DevStudy[] = [
   },
   {
     slug: "multi-vendor-food-delivery-platform",
+    related: [{ label: "See Kitcho, our food delivery app", href: "/delivery" }, { label: "How to launch an app like Talabat", href: "/app-like-talabat" }],
     name: "Multi-Vendor Food Delivery Platform",
     status: "Planning",
     sector: "Food and restaurants",
     headline: ["Multi-Vendor Food Delivery:", "one live order for everyone"],
     does: "Ordering, kitchen and delivery, in planning",
-    seoTitle: "Multi-Vendor Food Delivery Platform: Case Study",
+    seoTitle: "Multi-Vendor Food Delivery Case Study",
     seoDescription: "Our plan for a food delivery platform: customers order on an app or website, restaurants run the kitchen, and staff watch every live order.",
     ctaTitle: "Planning a food delivery platform?",
     intro: "Customers order from many restaurants on an app or website, each restaurant runs its kitchen from one portal, and the platform team watches every live order.",

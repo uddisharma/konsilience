@@ -67,7 +67,7 @@ export default function BlogArticle({ post, related = [] }: { post: PostRecord; 
     <nav className="anim-hero flex flex-wrap items-center gap-2 text-sm text-muted">
       <Link href="/" className="hover:text-white">Home</Link>
       <Icon name="chevron" className="size-3.5 -rotate-90" />
-      <Link href="/blog" className="hover:text-white">Blog</Link>
+      <Link href="/blog" className="hover:text-white">Insights</Link>
       {post.category && (
         <>
           <Icon name="chevron" className="size-3.5 -rotate-90" />

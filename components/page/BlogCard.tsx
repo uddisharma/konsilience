@@ -43,7 +43,7 @@ export default function BlogCard({ post, large = false }: { post: CardPost; larg
       <div className="overflow-hidden">
         {post.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element -- admin-uploaded images can come from any host
-          <img src={post.coverImage} alt={post.coverAlt ?? ""} width={1200} height={750} loading="lazy" className={`${media} w-full object-cover`} />
+          <img src={post.coverImage} alt={post.coverAlt ?? ""} width={1200} height={750} loading={large ? "eager" : "lazy"} className={`${media} w-full object-cover`} />
         ) : (
           <SceneArt hue={art.hue} icon={art.icon} className={media} />
         )}

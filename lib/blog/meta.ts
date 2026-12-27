@@ -84,7 +84,7 @@ export function postSchema(p: PostRecord) {
     },
     buildBreadcrumbSchema([
       { name: "Home", item: cfg.baseUrl },
-      { name: "Blog", item: `${cfg.baseUrl}${cfg.blogPath}` },
+      { name: cfg.blogLabel, item: `${cfg.baseUrl}${cfg.blogPath}` },
       { name: p.title, item: s.canonical },
     ]),
   ];

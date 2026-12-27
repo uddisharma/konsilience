@@ -28,6 +28,7 @@ export default async function Hero() {
                   <span className="inline-block anim-line" style={{ animationDelay: `${200 + i * 140}ms` }}>
                     {l}
                   </span>
+                  {i < lines.length - 1 && " "}
                 </span>
               ))}
             </h1>

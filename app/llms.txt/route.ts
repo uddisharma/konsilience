@@ -39,6 +39,8 @@ ${phones}
 - [All products](${u}/products): Trasys AI, AIVA, a ride-hailing app and a delivery app.
 - [${RIDE_APP_NAME}](${u}/ride-hailing): Ride-hailing platform. Rider app, driver app and admin console with live tracking, upfront fares, PIN-verified pickups, wallet and driver payouts.
 - [${DELIVERY_APP_NAME}](${u}/delivery): Food delivery platform. Customer, restaurant and courier apps with an admin console.
+- [App like Uber](${u}/app-like-uber): What a ride-hailing service needs before launch: the three apps, decisions, ready-made or custom, and steps.
+- [App like Talabat](${u}/app-like-talabat): What a food delivery marketplace needs before launch: the four apps, decisions, ready-made or custom, and steps.
 - [Trasys AI](${u}/trasys): Full-stack LLM observability, distributed tracing, token spend tracking, loop detection, and incident routing for production AI applications.
 - [AIVA](${u}/aiva): Multilingual AI voice agent and 24/7 AI receptionist for phone lines. Answers calls, books appointments, takes orders, and answers FAQs in ${c.aiva.languages.length} languages (${c.aiva.languages.join(", ")}), with human handoff and call analytics. Built for clinics, salons, restaurants and hotels.
 

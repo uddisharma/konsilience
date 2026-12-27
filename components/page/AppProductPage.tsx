@@ -27,6 +27,7 @@ export type AppProduct = {
     lines: [string, string, string]; // the third line is highlighted
     text: string;
     note: string;
+    guide?: { label: string; href: string }; // a visible link near the top, to the matching "app like X" guide
     demo: ReactNode; // demo of the app: a video, or a playable one drawn for this product
     pins: [string, string];
     facts: [string, string][]; // [value, label]

@@ -49,6 +49,8 @@ export function LineReveal({
           <span className="lr-inner" style={{ transitionDelay: `${delay + i * 110}ms` }}>
             {l}
           </span>
+          {/* a space between lines, so the heading's text reads "apps you" and not "appsyou" to search engines and screen readers */}
+          {i < lines.length - 1 && " "}
         </span>
       ))}
     </Tag>

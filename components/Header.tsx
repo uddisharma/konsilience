@@ -201,7 +201,36 @@ export default function Header() {
           {/* Everything but the logo sits on the right, evenly spaced. */}
           <div className={`flex h-full items-center ${NAV_GAP}`}>
             <nav className={`hidden h-full items-center lg:flex ${NAV_GAP}`}>
-              {nav.map((item) => (
+              {nav.filter((item) => !item.afterDivisions).map((item) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onMouseEnter={() => setOpen(item.plain ? null : item.label)}
+                  onFocus={() => setOpen(item.plain ? null : item.label)}
+                  className={`group relative h-full items-center gap-1.5 text-[15px] font-medium transition-colors ${item.wideOnly ? WIDE_ONLY : "flex"} ${open === item.label || isCurrent(item, pathname) ? "text-white" : "text-white/80 hover:text-white"}`}
+                >
+                  {item.label}
+                  {!item.plain && <Icon name="chevron" className={`size-3.5 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} />}
+                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label || isCurrent(item, pathname) ? "scale-x-100" : item.plain ? "scale-x-0 group-hover:scale-x-100" : "scale-x-0"}`} />
+                </Link>
+              ))}
+              {navDivisions.map((d) => (
+                <Link
+                  key={d.href}
+                  href={d.href}
+                  aria-label={`${brand.name} ${d.name}`}
+                  className="group relative hidden py-2 text-[15px] font-semibold whitespace-nowrap transition-transform duration-300 hover:-translate-y-0.5 lg:inline-flex"
+                >
+                  <span className={d.shine ? `shine-text ${pathname.startsWith(d.href) ? "on" : ""}` : pathname.startsWith(d.href) ? "text-primary" : "text-white"}>
+                    {/* Brand prefix only where the desktop nav has room (xl and up). */}
+                    <span className="hidden xl:inline">{brand.name}&nbsp;</span>
+                    {d.name}
+                  </span>
+                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left rounded-full bg-primary transition-transform duration-300 group-hover:scale-x-100 ${pathname.startsWith(d.href) ? "scale-x-100" : "scale-x-0"}`} />
+                </Link>
+              ))}
+              {/* Items flagged afterDivisions (Insights) come after the Digital button. */}
+              {nav.filter((item) => item.afterDivisions).map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
@@ -215,21 +244,6 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
-            {navDivisions.map((d) => (
-              <Link
-                key={d.href}
-                href={d.href}
-                aria-label={`${brand.name} ${d.name}`}
-                className="group relative hidden py-2 text-[15px] font-semibold whitespace-nowrap transition-transform duration-300 hover:-translate-y-0.5 lg:inline-flex"
-              >
-                <span className={d.shine ? `shine-text ${pathname.startsWith(d.href) ? "on" : ""}` : pathname.startsWith(d.href) ? "text-primary" : "text-white"}>
-                  {/* Brand prefix only where the desktop nav has room (xl and up). */}
-                  <span className="hidden xl:inline">{brand.name}&nbsp;</span>
-                  {d.name}
-                </span>
-                <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left rounded-full bg-primary transition-transform duration-300 group-hover:scale-x-100 ${pathname.startsWith(d.href) ? "scale-x-100" : "scale-x-0"}`} />
-              </Link>
-            ))}
             <BookCallButton placement="header" className="!hidden !px-6 !py-3 sm:!inline-flex">
               {/* Short label where the desktop nav leaves little room (lg to xl). */}
               <span className="hidden lg:inline xl:hidden">Book a call</span>
