@@ -27,7 +27,7 @@ export default function PortfolioMenu({ item }: { readonly item: NavItem }) {
           </ul>
           {g.href && (
             <Link href={g.href} className="w-fit px-4 text-sm font-semibold text-primary underline-offset-4 hover:underline">
-              {g.cta ?? "View all"} →
+              View all →
             </Link>
           )}
         </div>

@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { brand, nav, navDivisions, type NavItem } from "@/lib/content";
 import { products } from "@/lib/products";
 import BookCallButton, { BOOK_CALL_LABEL } from "./BookCallButton";
-import PortfolioMenu from "./PortfolioMenu";
 import ProductCard from "./ProductCard";
 import Button from "./ui/Button";
 import Icon from "./ui/Icon";
@@ -40,7 +39,7 @@ const NAV_GAP = "gap-4 lg:gap-7";
 // Links flagged wideOnly appear only past 12-inch laptop widths (those top out near 1366px).
 const WIDE_ONLY = "hidden min-[1400px]:flex";
 
-/** Right-hand card in a mega menu: the item's featured link, or a "view all" for Portfolio. */
+/** Right-hand card in a mega menu: the item's featured link. */
 function FeaturedCard({ item, cta = "Learn More", children }: { item: NavItem; cta?: string; children?: ReactNode }) {
   return (
     <div className="relative flex w-80 shrink-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#111215] p-8 text-white">
@@ -53,8 +52,8 @@ function FeaturedCard({ item, cta = "Learn More", children }: { item: NavItem; c
   );
 }
 
-/** Services: groups listed on the left as tabs; the chosen group's links on the right. */
-function ServicesMenu({ item }: { item: NavItem }) {
+/** Services and Portfolio: groups listed on the left as tabs; the chosen group's links on the right. */
+function TabsMenu({ item }: { item: NavItem }) {
   const [tab, setTab] = useState(item.groups[0].title);
   const group = item.groups.find((g) => g.title === tab) ?? item.groups[0];
   return (
@@ -94,7 +93,7 @@ function ServicesMenu({ item }: { item: NavItem }) {
           </Link>
         </div>
         <ul className="mt-6 grid gap-x-6 gap-y-1 grid-cols-2">
-          {group.links.map((l) => {
+          {group.links.slice(0, item.maxLinks).map((l) => {
             return (
               <li key={l.href}>
                 <Link href={l.href} className="group flex items-center gap-4 rounded-xl px-4 py-3 transition-colors hover:bg-black/[.04]">
@@ -247,11 +246,9 @@ export default function Header() {
           // Floating card: pt-3 (not margin) keeps the pointer inside the header while it crosses the gap.
           <div key={active.label} className="absolute inset-x-0 top-full hidden pt-3 lg:block">
            <div className="wrap anim-fade-up rounded-2xl bg-white text-[#111]">
-            <div className={`relative z-10 flex gap-12 ${active.products ? "p-5 xl:p-7" : active.portfolio ? "p-6 xl:p-8" : "p-10"}`}>
-              {active.portfolio ? (
-                <PortfolioMenu item={active} />
-              ) : active.tabs ? (
-                <ServicesMenu item={active} />
+            <div className={`relative z-10 flex gap-12 ${active.products ? "p-5 xl:p-7" : "p-10"}`}>
+              {active.tabs ? (
+                <TabsMenu key={active.label} item={active} />
               ) : active.products ? (
                 <ProductsMenu item={active} />
               ) : (
@@ -280,7 +277,6 @@ export default function Header() {
             <div className="rounded-b-3xl border-t border-black/10 bg-[rgb(var(--brand-rgb)/.06)]">
               <div className="flex items-center justify-between gap-6 px-10 py-5">
                 <span className="text-sm text-black/65">Didn&apos;t find what you&apos;re looking for? Tell us your needs and we&apos;ll suggest an approach.</span>
-                {active.portfolio && <Link href={active.href} className="ml-auto shrink-0 text-sm font-semibold text-[#111] underline-offset-4 hover:underline">All case studies</Link>}
                 <Link href="/contact" className="shrink-0 text-sm font-semibold text-primary underline-offset-4 hover:underline">Schedule Free Consultation →</Link>
               </div>
             </div>

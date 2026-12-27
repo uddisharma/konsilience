@@ -35,14 +35,14 @@ export const facts = {
 };
 
 export type NavLink = { label: string; href: string; text?: string; note?: string }; // text: one-line description; note: small suffix after the label
-export type NavGroup = { title: string; icon?: string; text?: string; href?: string; cta?: string; links: NavLink[] }; // cta: label of the link to `href` (Portfolio)
+export type NavGroup = { title: string; icon?: string; text?: string; href?: string; links: NavLink[] };
 export type NavItem = {
   label: string;
   href: string;
   groups: NavGroup[];
   featured?: { title: string; text: string; href: string };
-  tabs?: boolean; // desktop layout: groups listed on the left, the chosen group's links on the right (Services)
-  portfolio?: boolean; // desktop layout: one column per practice, with descriptions (Portfolio)
+  tabs?: boolean; // desktop layout: groups listed on the left, the chosen group's links on the right (Services, Portfolio)
+  maxLinks?: number; // with tabs: links shown per group on desktop; the mobile menu lists them all (Portfolio)
   wideOnly?: boolean; // header shows it only on screens wider than a 12-inch laptop (About)
   products?: boolean; // desktop layout: one card per product (Products)
   activeOn?: string[]; // pages that light up this item even though they sit outside its href (Products)
@@ -52,11 +52,18 @@ export type NavItem = {
 // Which service category a case study belongs to, by matching its `service` to serviceList.
 const categoryOf = (p: Project) => serviceList.find((s) => s.name === p.service)?.category ?? p.category;
 
-// The Portfolio menu: AI work in its own column, everything else we built under Development.
-const aiProjects = projects.filter((p) => categoryOf(p) === "AI & Automation");
+// The Portfolio menu: AI work in its own tab, everything else we built under Development. These products are filed as
+// SaaS or apps but have AI features (see their case studies), so here they sit with the AI work, with a line saying why.
+const AI_FEATURE_TEXT: Record<string, string> = {
+  "omnichannel-helpdesk": "Helpdesk with an AI copilot",
+  "property-management-cloud": "AI assistant for property teams",
+  "shared-inbox-help-desk": "Shared inbox with AI-drafted replies",
+};
+const aiProjects = projects.filter((p) => categoryOf(p) === "AI & Automation" || p.slug in AI_FEATURE_TEXT)
+  .sort((a, b) => Number(a.slug in AI_FEATURE_TEXT) - Number(b.slug in AI_FEATURE_TEXT)); // AI products first
 const devProjects = projects.filter((p) => !aiProjects.includes(p));
-const projectLink = (p: Project): NavLink => ({ label: p.client, href: `/portfolio/${p.slug}`, text: p.category });
-// One-line versions of the service descriptions, short enough for a menu column.
+const projectLink = (p: Project): NavLink => ({ label: p.client, href: `/portfolio/${p.slug}`, text: AI_FEATURE_TEXT[p.slug] ?? p.category });
+// One-line versions of the service descriptions, short enough for the Portfolio menu.
 const MARKETING_MENU_TEXT: Record<string, string> = {
   "Website & SEO Audit": "Find what holds your website back",
   "SEO & Local SEO": "Rank where your customers search",
@@ -92,29 +99,33 @@ export const nav: NavItem[] = [
     groups: [
       {
         title: "Development",
+        icon: "code",
         text: "SaaS platforms, web and mobile apps.",
         href: "/portfolio",
-        cta: `All ${devProjects.length} projects`,
         links: devProjects.map(projectLink),
       },
       {
         title: "AI Automation & Integrations",
+        icon: "agent",
         text: "AI agents and tools in real products.",
-        href: "/services#ai-and-automation",
-        cta: "All AI services",
+        href: "/portfolio",
         links: aiProjects.map(projectLink),
       },
-      // No marketing case studies in the catalog yet, so this column lists the services themselves.
+      // No marketing case studies in the catalog yet, so this tab lists the services themselves.
       {
         title: "Digital Marketing",
+        icon: "chart",
         text: "Get found and win more customers.",
         href: "/digital",
-        cta: "Explore Digital",
-        links: serviceList.filter((s) => s.category === "Digital Marketing").map((s) => ({ label: s.name, href: `/services/${s.slug}`, text: MARKETING_MENU_TEXT[s.name] ?? s.short })),
+        links: [
+          ...serviceList.filter((s) => s.category === "Digital Marketing").map((s) => ({ label: s.name, href: `/services/${s.slug}`, text: MARKETING_MENU_TEXT[s.name] ?? s.short })),
+          { label: "Free SEO Audit", href: "/free-seo-audit", text: "A free review of your website" },
+        ],
       },
     ],
     featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and built.", href: "/portfolio" },
-    portfolio: true,
+    tabs: true,
+    maxLinks: 6,
   },
   {
     label: "About",
