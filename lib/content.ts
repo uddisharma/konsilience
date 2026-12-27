@@ -55,7 +55,15 @@ const categoryOf = (p: Project) => serviceList.find((s) => s.name === p.service)
 // The Portfolio menu: AI work in its own column, everything else we built under Development.
 const aiProjects = projects.filter((p) => categoryOf(p) === "AI & Automation");
 const devProjects = projects.filter((p) => !aiProjects.includes(p));
-const projectLink = (p: Project): NavLink => ({ label: p.client, href: `/portfolio/${p.slug}`, text: p.text });
+const projectLink = (p: Project): NavLink => ({ label: p.client, href: `/portfolio/${p.slug}`, text: p.category });
+// One-line versions of the service descriptions, short enough for a menu column.
+const MARKETING_MENU_TEXT: Record<string, string> = {
+  "Website & SEO Audit": "Find what holds your website back",
+  "SEO & Local SEO": "Rank where your customers search",
+  "Performance Marketing": "Paid search and social campaigns",
+  "Content & Social Media": "Articles and posts that build trust",
+  "AI Marketing Automation": "Capture and follow up with leads",
+};
 
 export const nav: NavItem[] = [
   // Our four products, from lib/products.ts.
@@ -84,14 +92,14 @@ export const nav: NavItem[] = [
     groups: [
       {
         title: "Development",
-        text: "SaaS platforms, web and mobile apps we have designed and built.",
+        text: "SaaS platforms, web and mobile apps.",
         href: "/portfolio",
         cta: `All ${devProjects.length} projects`,
         links: devProjects.map(projectLink),
       },
       {
         title: "AI Automation & Integrations",
-        text: "AI agents and tools that put AI to work in real products.",
+        text: "AI agents and tools in real products.",
         href: "/services#ai-and-automation",
         cta: "All AI services",
         links: aiProjects.map(projectLink),
@@ -99,10 +107,10 @@ export const nav: NavItem[] = [
       // No marketing case studies in the catalog yet, so this column lists the services themselves.
       {
         title: "Digital Marketing",
-        text: "Get found, earn the click and turn visitors into customers.",
+        text: "Get found and win more customers.",
         href: "/digital",
         cta: "Explore Digital",
-        links: serviceList.filter((s) => s.category === "Digital Marketing").map((s) => ({ label: s.name, href: `/services/${s.slug}`, text: s.short })),
+        links: serviceList.filter((s) => s.category === "Digital Marketing").map((s) => ({ label: s.name, href: `/services/${s.slug}`, text: MARKETING_MENU_TEXT[s.name] ?? s.short })),
       },
     ],
     featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and built.", href: "/portfolio" },
