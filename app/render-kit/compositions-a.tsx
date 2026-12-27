@@ -762,9 +762,105 @@ function TrasysTokenCost({ e, og }: P) {
   );
 }
 
+/* ---------- AIVA, booking: week grid drawn in line, the booked slot and its confirmation on the right ---------- */
+const BOOKING_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const BOOKING_TIMES = ["9:00", "11:00", "13:00", "15:00", "17:00"];
+// Slots already taken, as "day-time" indexes. The booked one is Friday at 15:00, the slot in the AIVA demo.
+const BOOKING_TAKEN = new Set(["0-0", "0-2", "1-1", "1-3", "1-4", "2-0", "2-2", "2-3", "3-1", "3-4", "4-0", "4-2"]);
+const BOOKING_SLOT = "4-3";
+const BOOKING_NOTES: [string, string][] = [
+  ["Sunrise Family Clinic", "Tomorrow, 15:00"],
+  ["booked", "SMS confirmation sent"],
+  ["waitlist", "Texted when a slot opens"],
+];
+
+function AivaBooking({ e, og }: P) {
+  const [, ink, ac] = e.palette;
+  const rule = `1px solid ${tint(ink, 0.22)}`;
+  return (
+    <Frame e={e} og={og} logo="tr">
+      <div className="absolute flex" style={{ inset: "8% 5%", gap: u(4) }}>
+        <div className="grid" style={{ width: "62%", gridTemplateColumns: `${u(7)} repeat(${BOOKING_DAYS.length}, 1fr)`, gridTemplateRows: `${u(4.5)} repeat(${BOOKING_TIMES.length}, 1fr)`, fontFamily: MONO, fontSize: u(1.7) }}>
+          <span />
+          {BOOKING_DAYS.map((day) => (
+            <span key={day} className="text-center" style={{ color: tint(ink, 0.6) }}>{day}</span>
+          ))}
+          {BOOKING_TIMES.map((time, t) => [
+            <span key={time} style={{ borderTop: rule, paddingTop: u(0.8), color: tint(ink, 0.6) }}>{time}</span>,
+            ...BOOKING_DAYS.map((day, d) => {
+              const slot = `${d}-${t}`;
+              const booked = slot === BOOKING_SLOT;
+              return (
+                <span key={slot} style={{ borderTop: rule, borderLeft: rule, padding: u(0.8) }}>
+                  {(booked || BOOKING_TAKEN.has(slot)) && (
+                    <span className="grid size-full place-items-center" style={booked ? { background: ac, color: ink, fontWeight: 600 } : { background: tint(ink, 0.12) }}>{booked && time}</span>
+                  )}
+                </span>
+              );
+            }),
+          ])}
+        </div>
+        <div className="flex flex-1 flex-col justify-center" style={{ border: `1px solid ${ac}`, padding: `${u(2)} ${u(2.6)}`, gap: u(2.2) }}>
+          {BOOKING_NOTES.map(([field, value], i) => (
+            <div key={field} style={i ? { borderTop: rule, paddingTop: u(2) } : undefined}>
+              <div style={{ fontFamily: MONO, fontSize: u(1.5), letterSpacing: ".14em", textTransform: "uppercase", color: tint(ink, 0.6) }}>{field}</div>
+              <div style={{ fontSize: u(2.3), fontWeight: 600, lineHeight: 1.25, marginTop: u(0.7) }}>{value}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
+/* ---------- AIVA, phone orders: the read-back on the left, the kitchen ticket it becomes on the right ---------- */
+const ORDER_TURNS: [string, string][] = [
+  ["caller", "Two margheritas, for pickup."],
+  ["aiva", "Two margheritas. Anything else with that?"],
+  ["caller", "No, that's everything, thanks."],
+];
+const ORDER_ITEMS: [string, string][] = [["2 ×", "Margherita"]];
+
+function AivaOrder({ e, og }: P) {
+  const [bg, ink, ac] = e.palette;
+  return (
+    <Frame e={e} og={og} logo="tr">
+      <div className="absolute flex items-center" style={{ inset: "8% 5%", gap: u(5) }}>
+        <div className="flex flex-1 flex-col" style={{ gap: u(2) }}>
+          {ORDER_TURNS.map(([who, text]) => {
+            const mine = who === "aiva";
+            return (
+              <div key={text} style={{ width: "88%", marginLeft: mine ? "auto" : 0, padding: `${u(1.5)} ${u(2)}`, background: mine ? ac : "transparent", border: `1px solid ${mine ? ac : tint(ink, 0.3)}` }}>
+                <div style={{ fontFamily: MONO, fontSize: u(1.4), letterSpacing: ".14em", textTransform: "uppercase", color: tint(ink, 0.7) }}>{who}</div>
+                <div style={{ fontSize: u(2.2), fontWeight: 600, lineHeight: 1.3, marginTop: u(0.6) }}>{text}</div>
+              </div>
+            );
+          })}
+        </div>
+        <div style={{ width: "36%", background: ink, color: bg, padding: `${u(2.8)} ${u(2.8)} ${u(3.4)}`, fontFamily: MONO }}>
+          <div className="flex justify-between" style={{ fontSize: u(1.8), fontWeight: 600, paddingBottom: u(1.6), borderBottom: `1px dashed ${bg}` }}>
+            <span>ORDER</span>
+            <span>PICKUP</span>
+          </div>
+          <div style={{ fontSize: u(1.6), marginTop: u(2) }}>Bella Notte Trattoria</div>
+          {ORDER_ITEMS.map(([count, item]) => (
+            <div key={item} className="flex" style={{ gap: u(1.6), fontSize: u(2.2), marginTop: u(2) }}>
+              <span style={{ fontWeight: 600 }}>{count}</span>
+              <span>{item}</span>
+            </div>
+          ))}
+          <div style={{ fontSize: u(1.6), marginTop: u(2.8), paddingTop: u(1.6), borderTop: `1px dashed ${bg}`, color: ac, fontWeight: 600 }}>Confirmed item by item</div>
+        </div>
+      </div>
+    </Frame>
+  );
+}
+
 export const sectionCompositions: Record<string, (p: P) => ReactNode> = {
   "trasys-llm-trace": TrasysLlmTrace,
   "trasys-token-cost": TrasysTokenCost,
+  "aiva-booking": AivaBooking,
+  "aiva-order": AivaOrder,
   "services-overview": ServicesOverview,
   "svc-product-engineering": ProductEngineering,
   "svc-digital-marketing": DigitalMarketing,
@@ -774,6 +870,8 @@ export const sectionCompositions: Record<string, (p: P) => ReactNode> = {
   "ai-overview": AiOverview,
   "ai-production-stack": AiProductionStack,
   "ai-agentic": AgenticAi,
+  "ai-agent-run": AgenticAi,
+  "ai-cited-answer": GenerativeAi,
   "ai-generative": GenerativeAi,
   "ai-copilots": AiCopilots,
   "ai-vision": ComputerVision,

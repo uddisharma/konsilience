@@ -1141,7 +1141,124 @@ const hairAi: Pair = {
   toast: { icon: "spark", title: "HairID™ generated", sub: "94% Match · 3 Custom Products" },
 };
 
+// Sample data only. Features shown are the ones listed on aiva.konsilience.tech.
+const aiva: Pair = {
+  front: (t) => (
+    <>
+      <Body>
+        <Header t={t} title="Live call" sub="Front desk · sample call" right={<Pill bg={alpha(GREEN, 0.14)} fg={GREEN}>● On call</Pill>} />
+        <Card t={t} className="flex items-center gap-[.6em]" style={{ background: t.soft }}>
+          <IconTile name="phone" c={t.a} />
+          <div><Txt s={0.74} w={750} c={t.tx}>AIVA is answering</Txt><Txt s={0.58} c={t.mu}>English · switched to Español</Txt></div>
+        </Card>
+        <div className="mt-[.8em] flex flex-col gap-[.45em]">
+          <Bubble t={t}>Hi, can I book a haircut for tomorrow?</Bubble>
+          <Bubble t={t} me>Of course. 3:00 PM and 4:30 PM are free.</Bubble>
+          <Bubble t={t}>A las tres, por favor.</Bubble>
+          <Bubble t={t} me>Perfecto, reservado para las 15:00.</Bubble>
+        </div>
+      </Body>
+      <TabBar t={t} icons={["phone", "calendar", "chart", "menu"]} />
+    </>
+  ),
+  back: (t) => (
+    <Body>
+      <Header t={t} title="Call summary" sub="Just now" back right={<Pill bg={alpha(GREEN, 0.14)} fg={GREEN}>Positive</Pill>} />
+      <Card t={t}>
+        <Txt s={0.56} w={700} c={t.a} className="uppercase tracking-wider">Booked</Txt>
+        <Txt s={0.9} w={800} c={t.tx} className="mt-[.2em]">Tomorrow, 15:00</Txt>
+        <Txt s={0.6} c={t.mu} className="mt-[.15em]">Haircut · new caller</Txt>
+      </Card>
+      {[["SMS confirmation", "Sent to caller", "mail"], ["Follow-up", "Reminder the day before", "calendar"], ["Staff handover", "Not needed", "users"]].map(([a, b, ic], i) => (
+        <Row key={a} t={t} lead={<IconTile name={ic} c={t.a} />} title={a} sub={b} last={i === 2} />
+      ))}
+      <div className="mt-[.8em]"><Btn t={t}>Open dashboard</Btn></div>
+    </Body>
+  ),
+  toast: { icon: "calendar", title: "Appointment booked", sub: "SMS confirmation sent" },
+};
+
+// Sample data only.
+const rideHailing: Pair = {
+  front: (t) => (
+    <div className="relative flex flex-1 flex-col">
+      <MapArt t={t} h={30}>
+        <span className="absolute grid size-[2.2em] place-items-center rounded-full border-[.2em] border-white shadow-lg" style={{ left: "38%", top: "44%", background: t.a, color: t.on }}>
+          <Ico name="pin" size={1} />
+        </span>
+      </MapArt>
+      <div className="absolute inset-x-0 bottom-0 rounded-t-[1.4em] px-[1.1em] pt-[.5em] pb-[2.2em]" style={{ background: t.bg, boxShadow: "0 -.5em 2em rgba(0,0,0,.15)" }}>
+        <span className="mx-auto mb-[.6em] block h-[.3em] w-[2.6em] rounded-full" style={{ background: t.line }} />
+        <Txt s={1} w={800} c={t.tx}>Choose a ride</Txt>
+        <div className="mt-[.4em]">
+          {[["Go", "2 min away", "$8"], ["Comfort", "4 min away", "$12"], ["XL", "6 min away", "$18"]].map(([n, eta, fare], i) => (
+            <Row key={n} t={t} lead={<IconTile name="truck" c={t.a} />} title={n} sub={eta} right={<Txt s={0.78} w={800} c={t.tx}>{fare}</Txt>} last={i === 2} />
+          ))}
+        </div>
+        <div className="mt-[.6em]"><Btn t={t}>Book Go</Btn></div>
+      </div>
+    </div>
+  ),
+  back: (t) => (
+    <Body>
+      <Header t={t} title="On trip" sub="Arriving 4:18 PM" back right={<Pill bg={alpha(GREEN, 0.14)} fg={GREEN}>● Live</Pill>} />
+      <Card t={t} className="flex items-center gap-[.6em]">
+        <Avatar i={2} label="AK" size={2.3} />
+        <div><Txt s={0.78} w={750} c={t.tx}>Arjun K.</Txt><Txt s={0.58} c={t.mu}>4.9 rating · White sedan</Txt></div>
+      </Card>
+      {[["Pickup", "Central Station", "pin"], ["Drop-off", "Airport, Terminal 2", "plane"], ["Payment", "Wallet · $12.00", "bank"]].map(([a, b, ic], i) => (
+        <Row key={a} t={t} lead={<IconTile name={ic} c={t.a} />} title={a} sub={b} last={i === 2} />
+      ))}
+      <div className="mt-[.8em]"><Btn t={t}>Share trip</Btn></div>
+    </Body>
+  ),
+  toast: { icon: "pin", title: "Driver is 2 min away", sub: "Your PIN is 4821" },
+};
+
+// Sample data only.
+const delivery: Pair = {
+  front: (t) => (
+    <>
+      <Body>
+        <Header t={t} title="Hungry?" sub="Deliver to · Home" right={<IconTile name="cart" c={t.a} />} />
+        <Card t={t} className="flex items-center gap-[.6em]" style={{ background: t.soft }}>
+          <IconTile name="clock" c={t.a} />
+          <div><Txt s={0.74} w={750} c={t.tx}>Your order is on its way</Txt><Txt s={0.58} c={t.mu}>Arriving in 12 min</Txt></div>
+        </Card>
+        <Txt s={0.8} w={800} c={t.tx} className="mt-[1em] mb-[.2em]">Near you</Txt>
+        {[["Pizza Corner", "Italian · 25 min", "4.8"], ["Green Bowl", "Salads · 20 min", "4.7"], ["Spice Route", "Indian · 30 min", "4.9"]].map(([n, d, r], i) => (
+          <Row key={n} t={t} lead={<IconTile name="food" c={PALETTE[i]} />} title={n} sub={d} right={<Pill bg={t.soft} fg={t.a}>{r}</Pill>} last={i === 2} />
+        ))}
+        <div className="mt-[.8em]"><Btn t={t}>View all</Btn></div>
+      </Body>
+      <TabBar t={t} icons={["home", "search", "cart", "users"]} />
+    </>
+  ),
+  back: (t) => (
+    <Body>
+      <Header t={t} title="Order #204" sub="Pizza Corner" back right={<Pill bg={t.soft} fg={t.a}>12 min</Pill>} />
+      {[["Order accepted", "7:02 PM", "check"], ["Packed by kitchen", "7:16 PM", "food"], ["Courier on the way", "Now", "truck"], ["Delivered", "Expected 7:32 PM", "home"]].map(([a, b, ic], i) => (
+        <Row key={a} t={t} lead={<IconTile name={ic} c={i < 3 ? t.a : "#9ca3af"} />} title={a} sub={b} last={i === 3} />
+      ))}
+      <div className="mt-[.8em]"><Btn t={t}>Track on map</Btn></div>
+    </Body>
+  ),
+  toast: { icon: "truck", title: "Courier picked up", sub: "Order #204 · 12 min" },
+};
+
+/** One of the four real screens in Field Registration's own picture (1800 × 950, screens side by side). */
+const FieldScreen = ({ n }: { n: number }) => (
+  // eslint-disable-next-line @next/next/no-img-element -- cropped by position, already an optimised WebP
+  <img src="/images/portfolio/field-registration-app-screens.webp" alt="" loading="lazy" className="absolute max-w-none" style={{ width: "443%", left: `${-8.4 - n * 108.6}%`, top: "-3.900%" }} />
+);
+const fieldRegistration: Pair = {
+  front: () => <FieldScreen n={0} />,
+  back: () => <FieldScreen n={2} />,
+  toast: { icon: "pin", title: "GPS position saved", sub: "Works without signal" },
+};
+
 export const phoneScreens: Record<string, Pair> = {
+  aiva,
   "omnichannel-helpdesk": helpdesk,
   "legal-practice-suite": legal,
   "enterprise-hrms": hrms,
@@ -1158,7 +1275,10 @@ export const phoneScreens: Record<string, Pair> = {
   "trasys-ai": trasys,
   "zero-commission-storefronts": storefront,
   "bus-operator-platform": bus,
+  "field-registration-platform": fieldRegistration,
+  "ride-hailing-app": rideHailing,
+  "delivery-app": delivery,
 };
 
 // Screens that draw their own full-bleed top area (camera, video) manage their status bar.
-export const flushScreens = new Set(["browser-telehealth:front", "visual-inventory-tracker:back", "shared-inbox-help-desk:back"]);
+export const flushScreens = new Set(["browser-telehealth:front", "visual-inventory-tracker:back", "shared-inbox-help-desk:back", "field-registration-platform:front", "field-registration-platform:back"]);

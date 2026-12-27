@@ -10,6 +10,20 @@ import type { Project } from "@/lib/catalog";
 type Mark = (c: string, b: string) => ReactNode;
 
 export const LOGOS: Record<string, { tile: string; ink: string; mark: Mark }> = {
+  // A voice, drawn as five sound bars.
+  aiva: {
+    tile: "#ECE4F7",
+    ink: "#5B3C9E",
+    mark: (c) => (
+      <>
+        <rect x="5" y="19" width="6" height="10" rx="3" fill={c} />
+        <rect x="13" y="12" width="6" height="24" rx="3" fill={c} />
+        <rect x="21" y="6" width="6" height="36" rx="3" fill={c} />
+        <rect x="29" y="12" width="6" height="24" rx="3" fill={c} />
+        <rect x="37" y="19" width="6" height="10" rx="3" fill={c} />
+      </>
+    ),
+  },
   // Trasys keeps its T-and-spans shape.
   "trasys-ai": {
     tile: "#DDF3F1",

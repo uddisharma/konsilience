@@ -2,7 +2,7 @@ import { brand } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 import { serviceList, type Industry, type Job, type Post, type Project, type Service } from "@/lib/catalog";
 import type { RegionalService, CountryHub } from "@/lib/regionalServiceData";
-import { isSet, sameAs, siteConfig } from "@/site.config";
+import { CONTENT_UPDATED, isSet, sameAs, siteConfig } from "@/site.config";
 import { ogImage } from "./images";
 
 const toPostalAddress = (a: { street: string; city: string; region: string; postalCode: string; countryCode: string }) => ({
@@ -65,6 +65,10 @@ export function buildCourseSchema(course: { name: string; description: string; u
   };
 }
 
+// FAQ text can carry [label](/path) links, which the page turns into real links (components/FaqList.tsx).
+// Structured data is plain text, so keep only the label: otherwise the markup shows up as typed characters.
+const plainFaqText = (t: string) => t.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+
 /**
  * Helper to build a Schema.org FAQPage block
  */
@@ -74,10 +78,10 @@ export function buildFaqSchema(faqs: FaqItem[]) {
     "@type": "FAQPage",
     "mainEntity": faqs.map((f) => ({
       "@type": "Question",
-      "name": f.q,
+      "name": plainFaqText(f.q),
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": f.a,
+        "text": plainFaqText(f.a),
       },
     })),
   };
@@ -157,21 +161,44 @@ export function getGlobalSchema() {
         "areaServed": "Global",
         "address": postalAddress,
       },
-      // AIVA: our AI voice-agent product, "by Konsilience" on its own subdomain. Fields match
-      // only what aiva.konsilience.tech itself states (8 named languages, phone + SMS) — no
-      // unverified channels (WhatsApp, web chat) or languages (e.g. Arabic) are claimed here.
-      {
-        "@type": "SoftwareApplication",
-        "@id": `${siteConfig.aiva.siteUrl}/#software`,
-        "name": siteConfig.aiva.name,
-        "url": siteConfig.aiva.siteUrl,
-        "description": siteConfig.aiva.tagline,
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web, Phone",
-        "inLanguage": siteConfig.aiva.languages,
-        "creator": { "@id": `${siteUrl}/#organization` },
-      },
     ],
+  };
+}
+
+/*
+ * Product entities. Not part of the global graph: each is added only to the pages about that product
+ * (/aiva, /trasys, /products, and the homepage section that features Trasys), so legal, blog and
+ * country pages do not claim products they never mention.
+ */
+// AIVA: our AI voice-agent product, "by Konsilience" on its own subdomain. Fields match
+// only what aiva.konsilience.tech itself states (8 named languages, phone + SMS) — no
+// unverified channels (WhatsApp, web chat) or languages (e.g. Arabic) are claimed here.
+export function getAivaSchema() {
+  return {
+    "@type": "SoftwareApplication",
+    "@id": `${siteConfig.aiva.siteUrl}/#software`,
+    "name": siteConfig.aiva.name,
+    "url": siteConfig.aiva.siteUrl,
+    "description": siteConfig.aiva.tagline,
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Phone",
+    "inLanguage": siteConfig.aiva.languages,
+    "creator": { "@id": `${siteUrl}/#organization` },
+  };
+}
+
+// Trasys AI: our AI observability product, on trasys.dev. The description is the tagline shown on /trasys;
+// no price or offer is stated here because the site only says a free tier exists.
+export function getTrasysSchema() {
+  return {
+    "@type": "SoftwareApplication",
+    "@id": `${siteConfig.trasys.siteUrl}/#software`,
+    "name": siteConfig.trasys.name,
+    "url": siteConfig.trasys.siteUrl,
+    "description": brand.product.tagline,
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "creator": { "@id": `${siteUrl}/#organization` },
   };
 }
 
@@ -327,7 +354,7 @@ export function buildIndustryPageSchema(
             "name": s,
             "description":
               customSolutionsDescriptions?.[s] ??
-              `Tailored ${s.toLowerCase()} engineered for ${industry.name} workflows.`,
+              `Custom ${s.toLowerCase()} built for ${industry.name} workflows.`,
           },
         })),
       },
@@ -589,6 +616,8 @@ export function buildRegionalServiceSchema(service: RegionalService) {
     "url": pageUrl,
     "description": service.metaDescription,
     "provider": { "@id": `${siteUrl}/#organization` },
+    "author": { "@id": `${siteUrl}/#organization` },
+    "dateModified": CONTENT_UPDATED,
     "areaServed": {
       "@type": "Country",
       "name": service.countryName,
@@ -631,6 +660,8 @@ export function buildCountryHubSchema(hub: CountryHub) {
     "url": pageUrl,
     "description": hub.metaDescription,
     "provider": { "@id": `${siteUrl}/#organization` },
+    "author": { "@id": `${siteUrl}/#organization` },
+    "dateModified": CONTENT_UPDATED,
     "areaServed": {
       "@type": "Country",
       "name": hub.name,
@@ -668,7 +699,7 @@ export function buildDigitalMarketingSchema(faqs: { q: string; a: string }[]) {
     "@id": `${pageUrl}#service`,
     "name": `Digital Marketing & Performance Growth Services | ${brand.name}`,
     "url": pageUrl,
-    "description": "Full-funnel digital marketing, AI-driven PPC, enterprise SEO, conversion rate optimization, and growth engineering for ambitious global brands.",
+    "description": "Full-funnel digital marketing, AI-driven PPC, enterprise SEO, conversion rate optimization, and growth engineering for global brands.",
     "provider": { "@id": `${siteUrl}/#organization` },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",

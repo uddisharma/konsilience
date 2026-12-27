@@ -52,6 +52,8 @@ const paths: Record<string, string> = {
   mobile: "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm4 16h2",
   pen: "M15.7 21.3a1 1 0 0 1-1.4 0l-1.6-1.6a1 1 0 0 1 0-1.4l5.6-5.6a1 1 0 0 1 1.4 0l1.6 1.6a1 1 0 0 1 0 1.4l-5.6 5.6ZM18 13l-1.4-6.9a1 1 0 0 0-.7-.8L3.3 2a1 1 0 0 0-1.2 1.2l3.3 12.6a1 1 0 0 0 .8.7L13 18M2.3 2.3l7.3 7.3M11 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
   pin: "M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  "credit-card": "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-2 5h20M6 15h4",
+  "shield-check": "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Zm-3-10 2 2 4-4",
 };
 
 export default function Icon({ name, className = "size-5", strokeWidth = 1.7 }: { name: string; className?: string; strokeWidth?: number }) {

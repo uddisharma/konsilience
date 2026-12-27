@@ -9,11 +9,11 @@ export const blogArticles: Record<string, ArticleSection[]> = {
   "agentic-ai-enterprise-playbook": [
     {
       id: "agentic-paradigm-shift",
-      h: "The Shift from Passive Chatbots to Autonomous Agents",
+      h: "The shift from passive chatbots to autonomous agents",
       p: [
-        "In 2024 and 2025, enterprises invested heavily in conversational chatbot interfaces. While these provided value for customer support and internal search, they remained inherently passive: they waited for a user query, retrieved knowledge, and generated text. They could not execute workflows, navigate database transactions, or correct their own mistakes.",
+        "In 2024 and 2025, enterprises invested heavily in conversational chatbot interfaces. While these provided value for customer support and internal search, they were passive. They waited for a user query, retrieved knowledge, and generated text. They could not execute workflows, navigate database transactions, or correct their own mistakes.",
         "Agentic AI represents a fundamental architectural change. Instead of single-step text prediction, an agent operates in a continuous control loop: reasoning about an objective, breaking it down into sub-tasks, choosing and executing external tools, evaluating intermediate results, and looping until the objective is fulfilled.",
-        "Moving to agentic systems in production requires shifting from prompt engineering to systems engineering—treating model calls as probabilistic components within deterministic state machines.",
+        "Moving to agentic systems in production requires a shift from prompt engineering to systems engineering. Model calls become probabilistic components inside deterministic state machines.",
       ],
       list: [
         "Perception & Reasoning: Parsing inputs and creating a structured execution plan.",
@@ -24,16 +24,16 @@ export const blogArticles: Record<string, ArticleSection[]> = {
     },
     {
       id: "architectural-patterns",
-      h: "Production Architecture Patterns for Enterprise Agents",
+      h: "Production architecture patterns for enterprise agents",
       p: [
         "Single-agent loops (such as naive ReAct loops) quickly suffer from context drift, infinite loops, and token bloat when tasked with multi-step workflows. Production architectures in 2026 standardize on multi-agent collaboration with strict role boundaries.",
         "The Supervisor-Worker pattern has emerged as the most resilient. A lightweight orchestrator model receives the high-level intent, decomposes it into directed acyclic graphs (DAGs), and delegates execution to specialized, narrow sub-agents (e.g., Data Extraction Agent, Policy Validation Agent, Transaction Execution Agent).",
-        "By constraining each sub-agent's prompt, memory window, and permitted tool catalogue, you dramatically reduce hallucination rates and eliminate cascading reasoning errors.",
+        "By constraining each sub-agent's prompt, memory window, and permitted tool catalogue, you reduce hallucinations and stop one agent's reasoning error from spreading to the next.",
       ],
     },
     {
       id: "guardrails-and-sandboxing",
-      h: "Deterministic Guardrails and Sandboxed Tool Execution",
+      h: "Deterministic guardrails and sandboxed tool execution",
       p: [
         "An autonomous agent must never be granted direct, unmediated write access to production databases or payment gateways. Every external action must pass through an enforcement proxy that validates schemas, rate limits, and access tokens.",
         "For code generation and data analysis agents, execution must take place in isolated, ephemeral micro-VMs or serverless containers with strict CPU, memory, and network egress policies. If an agent writes Python code to compute customer churn, that script runs in an isolated sandbox with zero access to internal enterprise VPCs.",
@@ -48,25 +48,25 @@ export const blogArticles: Record<string, ArticleSection[]> = {
     },
     {
       id: "human-in-the-loop",
-      h: "Designing Resilient Human-in-the-Loop (HITL) Gateways",
+      h: "Designing resilient human-in-the-loop (HITL) gateways",
       p: [
-        "Fully autonomous execution is appropriate for reversible, low-risk actions such as drafting email summaries or classifying support tickets. However, for irreversible operations—such as issuing financial refunds, updating payroll data, or deploying infrastructure—human oversight is non-negotiable.",
+        "Fully autonomous execution is appropriate for reversible, low-risk actions such as drafting email summaries or classifying support tickets. However, irreversible operations such as issuing refunds, updating payroll data, or deploying infrastructure need human approval.",
         "Production systems implement confidence thresholds and risk categorization. When an agent's confidence score dips below a set threshold, or when an action involves a high-risk operation, the agent enters a suspended state, serializes its execution graph, and posts an interactive approval card to Slack or Teams.",
-        "Once a human operator clicks 'Approve' or provides clarifying feedback, the agent resumes execution seamlessly from the exact checkpoint without re-running previous tokens.",
+        "Once a human operator clicks 'Approve' or provides clarifying feedback, the agent resumes from the exact checkpoint without re-running previous tokens.",
       ],
     },
     {
       id: "observability-with-trasys",
-      h: "Observability, Tracing, and Cost Governance",
+      h: "Observability, tracing, and cost governance",
       p: [
-        "Traditional APM tools like Datadog or New Relic track latency and HTTP status codes, but they are blind to model drift, hallucination patterns, and recursive loop runaway. Agentic architectures require specialized LLM observability.",
-        "Using platforms like Trasys AI, engineering teams instrument every step of the agent lifecycle: capturing raw prompts, tool payloads, token consumption per sub-agent, and trajectory success metrics. This enables real-time anomaly detection—killing loops before they rack up runaway API bills.",
+        "Traditional APM tools like Datadog or New Relic track latency and HTTP status codes, but they do not show model drift, hallucination patterns, and recursive loop runaway. Agentic architectures need LLM observability.",
+        "Using platforms like [Trasys AI](/trasys), engineering teams instrument every step of the agent lifecycle: capturing raw prompts, tool payloads, token consumption per sub-agent, and trajectory success metrics. That data lets you detect a loop in real time and stop it before it runs up an API bill.",
         "Continuous evaluation pipelines periodically replay production traces against golden test suites to ensure model updates or prompt tweaks do not introduce subtle regression loops.",
       ],
     },
     {
       id: "actionable-checklist",
-      h: "Enterprise Deployment Checklist for 2026",
+      h: "Enterprise deployment checklist for 2026",
       p: [
         "Before transitioning your agentic system from internal pilot to general customer availability, ensure your engineering team verifies each of the following production criteria.",
       ],
@@ -83,23 +83,23 @@ export const blogArticles: Record<string, ArticleSection[]> = {
   "modernize-legacy-without-downtime": [
     {
       id: "the-legacy-trap",
-      h: "The High Cost of the 'Big Bang' Rewrite Illusion",
+      h: "The high cost of the 'Big Bang' rewrite illusion",
       p: [
         "The temptation to scrap an aging, monolithic codebase and rewrite it from scratch in modern frameworks is one of the most common pitfalls in enterprise software engineering. Industry data shows that over 70% of big-bang rewrites either exceed their budgets by multiples, take years longer than projected, or are cancelled entirely.",
-        "While the greenfield team writes code for the new system, business requirements continue to evolve. The legacy system continues receiving bug fixes, regulatory patches, and feature additions, creating a moving target that the new team can never catch up to.",
+        "While the greenfield team writes code for the new system, business requirements keep changing. The legacy system continues receiving bug fixes, regulatory patches, and feature additions, so the new team never catches up.",
         "The only proven, repeatable strategy for modernization in high-throughput enterprise environments is incremental, evolutionary replacement: migrating capabilities piece by piece while maintaining zero system downtime. For example, in high-volume reservation architectures like our [Bus Operator Platform](/portfolio/bus-operator-platform) and [Travel software solutions](/industries/travel), decoupling booking logic from legacy backends prevents downtime while scaling up transaction capacity.",
       ],
     },
     {
       id: "strangler-fig-pattern",
-      h: "Applying the Strangler Fig Pattern in Practice",
+      h: "Applying the Strangler Fig pattern in practice",
       p: [
-        "Inspired by Australian strangler figs that germinate in the branches of host trees and gradually replace them, the Strangler Fig pattern places an intelligent routing proxy in front of the existing legacy system.",
-        "Initially, 100% of incoming customer traffic passes through the proxy directly to the legacy monolith. When a specific domain—for instance, user authentication or invoice generation—is carved out into a modern microservice, the routing proxy directs only those specific API endpoints to the new service while routing the rest to the legacy application.",
+        "Inspired by Australian strangler figs that germinate in the branches of host trees and gradually replace them, the Strangler Fig pattern places a routing proxy in front of the existing legacy system.",
+        "Initially, 100% of incoming customer traffic passes through the proxy directly to the legacy monolith. When a specific domain, such as user authentication or invoice generation, is carved out into a modern microservice, the routing proxy directs only those specific API endpoints to the new service while routing the rest to the legacy application.",
         "This architectural pattern delivers immediate value in weeks rather than years, validates modern architectural assumptions under real production load, and keeps risk strictly bounded.",
       ],
       list: [
-        "Step 1: Deploy a high-performance API gateway or reverse proxy (e.g., Envoy, Cloudflare Workers, Kong) in front of the monolith.",
+        "Step 1: Deploy an API gateway or reverse proxy (e.g., Envoy, Cloudflare Workers, Kong) in front of the monolith.",
         "Step 2: Identify a high-value, low-coupling domain capability to extract first.",
         "Step 3: Build the modern microservice with modern CI/CD, test coverage, and cloud-native architecture.",
         "Step 4: Reroute target traffic at the gateway layer, retaining immediate fallback mechanisms.",
@@ -108,18 +108,18 @@ export const blogArticles: Record<string, ArticleSection[]> = {
     },
     {
       id: "data-sync-strategies",
-      h: "Change Data Capture (CDC) and Dual-Write Synchronization",
+      h: "Change data capture (CDC) and dual-write synchronization",
       p: [
-        "The hardest part of legacy modernization is rarely application logic—it is maintaining data consistency across old and new data stores during the transitional period.",
+        "The hardest part of legacy modernization is rarely application logic. It is maintaining data consistency across old and new data stores during the transitional period.",
         "Application-level dual writing (where the application writes to both databases simultaneously) is notoriously fragile: network drops or partial failures inevitably cause data divergence and silent corruption.",
         "Instead, production architectures rely on Change Data Capture (CDC) using engines like Debezium connected to the legacy database's write-ahead log (WAL). Changes are captured at the database level and streamed asynchronously via Kafka or AWS Kinesis to sync the new microservice's database with sub-second latency.",
       ],
     },
     {
       id: "traffic-shadowing",
-      h: "Traffic Shadowing and Dark Launches",
+      h: "Traffic shadowing and dark launches",
       p: [
-        "Before cutting live user traffic over to newly extracted services, engineering teams employ traffic shadowing (also called dark launching).",
+        "Before cutting live user traffic over to newly extracted services, teams use traffic shadowing (also called dark launching).",
         "The ingress gateway duplicates production requests asynchronously: the primary request goes to the legacy system and returns the response to the user, while an identical copy of the request is forwarded to the new service. The new service's output is compared against the legacy output in a background verification pipeline.",
         "This technique uncovers edge cases, performance bottlenecks, and discrepancies in business calculations against real-world user requests without any risk to user experience or transaction integrity.",
       ],
@@ -131,7 +131,7 @@ export const blogArticles: Record<string, ArticleSection[]> = {
     },
     {
       id: "organizational-alignment",
-      h: "Team Topologies and Cultural De-risking",
+      h: "Team topologies and cultural de-risking",
       p: [
         "Modernizing technology without modernizing operational rituals is a recipe for stagnation. If teams remain organized in functional silos (separate DBAs, frontend, backend, and QA teams), extracted services will quickly devolve into a distributed monolith.",
         "Transitioning to stream-aligned teams organized around business domains ensures that engineers have full end-to-end ownership of the extracted microservices, from infrastructure definition (Terraform) to production observability and deployment automation.",
@@ -142,16 +142,16 @@ export const blogArticles: Record<string, ArticleSection[]> = {
   "design-systems-that-scale": [
     {
       id: "why-design-systems-fail",
-      h: "Why Most Corporate Design Systems Are Abandoned",
+      h: "Why most corporate design systems are abandoned",
       p: [
         "Building a component library is easy; driving sustained adoption across twenty disparate product squads is exceptionally difficult. Most design system initiatives start with high enthusiasm, but within twelve months become neglected repositories of outdated UI snippets.",
         "The breakdown usually stems from two root causes: treating the design system as a visual artifact rather than a living software product, and failing to establish clear, bidirectional synchronization between design tools (Figma) and developer codebases.",
-        "A scalable design system is not just a UI kit—it is a shared contract, governance process, and automated toolchain that accelerates velocity and guarantees brand consistency.",
+        "A scalable design system is a UI kit plus a shared contract, a governance process, and an automated toolchain. Together they keep the brand consistent and shorten build time.",
       ],
     },
     {
       id: "multi-tier-tokens",
-      h: "The Three-Tier Design Token Architecture",
+      h: "The three-tier design token architecture",
       p: [
         "Hardcoding hex values or pixel measurements inside component files makes global rebranding or multi-theme support nearly impossible. Production design systems structure their tokens into three distinct abstraction layers.",
         "Global (Reference) Tokens define raw values across the brand palette (e.g., `blue-500: #2563eb`). These values are never used directly in component styling.",
@@ -159,26 +159,26 @@ export const blogArticles: Record<string, ArticleSection[]> = {
         "Component-Specific Tokens provide granular overrides for individual elements (e.g., `btn-primary-bg: {color-action-primary}`). This three-tier hierarchy enables rapid design iteration without breaking component interfaces.",
       ],
       list: [
-        "Tier 1 - Global Tokens: Primitive palette, raw scales, timing functions, typography scales.",
-        "Tier 2 - Semantic Tokens: Contextual aliases (surfaces, actions, text hierarchy, status indicators).",
-        "Tier 3 - Component Tokens: Scoped bindings for buttons, modals, input fields, and navigation chrome.",
+        "Tier 1, global tokens: Primitive palette, raw scales, timing functions, typography scales.",
+        "Tier 2, semantic tokens: Contextual aliases (surfaces, actions, text hierarchy, status indicators).",
+        "Tier 3, component tokens: Scoped bindings for buttons, modals, input fields, and navigation chrome.",
       ],
     },
     {
       id: "automated-figma-sync",
-      h: "Automating the Figma-to-Code Pipeline",
+      h: "Automating the Figma-to-code pipeline",
       p: [
-        "When designers update tokens in Figma, manual handoffs to developers create bottlenecks and introduce human error. Scalable organizations automate this bridge using token translation engines like Style Dictionary.",
+        "When designers update tokens in Figma, copying them into code by hand is slow and causes errors. Tools like Style Dictionary do the translation automatically.",
         "When a designer publishes variable changes in Figma, a webhook triggers a GitHub Action that pulls token JSON files, validates naming conventions, and compiles the tokens into platform-specific outputs: CSS custom properties for Web, TypeScript definitions for React, and native Swift/Kotlin constants for iOS and Android.",
         "This guarantees that design tokens in production code are always in lockstep with the design team's latest source of truth.",
       ],
     },
     {
       id: "governance-models",
-      h: "Federated Governance vs. Centralized Bottlenecks",
+      h: "Federated governance vs. centralized bottlenecks",
       p: [
         "A purely centralized design system team frequently becomes a bottleneck: product squads with urgent feature deadlines cannot afford to wait six weeks for a new date picker variant to be officially approved.",
-        "A federated governance model solves this by empowering product squads to build and propose new patterns. Squads create local extensions under defined RFC (Request for Comments) guidelines. Once a pattern proves useful across multiple squads, the central core team standardizes and graduates it into the core system.",
+        "A federated governance model solves this by letting product squads build and propose new patterns. Squads create local extensions under defined RFC (Request for Comments) guidelines. Once a pattern proves useful across multiple squads, the central core team standardizes and graduates it into the core system.",
         "This shared ownership model ensures the design system remains dynamic, responsive to real product needs, and embraced by the entire engineering org.",
       ],
       list: [
@@ -192,43 +192,43 @@ export const blogArticles: Record<string, ArticleSection[]> = {
   "cloud-cost-optimization-guide": [
     {
       id: "the-finops-imperative",
-      h: "The Cloud Economics Reckoning: Moving from Growth to Efficiency",
+      h: "Cloud spending: moving from growth to efficiency",
       p: [
         "For years, venture-backed startups and growing enterprises treated cloud infrastructure costs as an afterthought in pursuit of pure growth. In 2026, cloud spending is under strict executive scrutiny. In high-volume consumer domains like [Travel & Hospitality](/industries/travel) and eCommerce, unmonitored autoscaling and unoptimized managed databases quietly erode gross margins without dedicated [Cloud Services](/services/cloud-migration) strategy.",
-        "Effective cloud cost optimization does not mean cutting engineering velocity or compromising system resilience. By applying disciplined FinOps engineering practices, most organizations can reduce their monthly AWS, GCP, or Azure bills by 30% to 45% within 90 days.",
-        "The journey begins by building real-time cost visibility and attributing cloud expenditures directly to specific products, features, and engineering teams.",
+        "Effective cloud cost optimization does not mean slower engineering or less reliable systems. With disciplined FinOps practices, most organizations can reduce their monthly AWS, GCP, or Azure bills by 30% to 45% within 90 days.",
+        "Start by building real-time cost visibility and attributing cloud expenditures directly to specific products, features, and engineering teams.",
       ],
     },
     {
       id: "compute-rightsizing",
-      h: "Compute Rightsizing, Modern Chip Architectures, and Spot Instances",
+      h: "Compute rightsizing, modern chip architectures, and Spot instances",
       p: [
         "Compute instances represent the largest line item on most cloud invoices, and they are frequently overprovisioned by 40% to 60% as insurance against traffic spikes.",
         "The first high-ROI win is migrating workloads to ARM-based processors (such as AWS Graviton3/4 or GCP Tau T2A). Modern ARM instances provide 20% to 25% better price-performance compared to comparable x86 instances for standard web APIs, microservices, and containerized runtimes with minimal configuration changes.",
-        "For non-critical background jobs, batch processing, and asynchronous worker queues, leveraging Spot/Preemptible instances with intelligent orchestrators like Karpenter cuts compute costs by up to 70%. When spot capacity is reclaimed, Karpenter gracefully migrates pods onto alternative spot pools or temporary on-demand nodes with zero job loss.",
+        "For non-critical background jobs, batch processing, and asynchronous worker queues, running Spot/Preemptible instances under an orchestrator like Karpenter cuts compute costs by up to 70%. When spot capacity is reclaimed, Karpenter gracefully migrates pods onto alternative spot pools or temporary on-demand nodes with zero job loss.",
       ],
       list: [
         "ARM Processor Migration: Transition Node.js, Go, Python, and Java services to Graviton/ARM instances.",
-        "Intelligent Spot Orchestration: Use Karpenter in Kubernetes to combine spot pools and auto-binpack pods.",
+        "Spot orchestration: Use Karpenter in Kubernetes to combine spot pools and auto-binpack pods.",
         "Rightsize Memory & CPU: Inspect CloudWatch/Datadog P95 metrics and scale down overprovisioned container requests.",
         "Automated Scheduling: Automatically shut down development and staging environments outside of business hours.",
       ],
     },
     {
       id: "storage-and-egress",
-      h: "Taming Data Egress Fees and Storage Tiering",
+      h: "Taming data egress fees and storage tiering",
       p: [
         "Data egress fees are one of the most deceptive costs in cloud architectures. Cloud providers charge pennies per gigabyte for data leaving their regions or moving between availability zones, which compounds into tens of thousands of dollars per month at scale.",
         "Architecting services to keep inter-service communication within the same availability zone (AZ) whenever possible, deploying VPC endpoints for internal cloud services (S3, DynamoDB) to avoid public internet routing, and maximizing CDN edge caching at CloudFront or Cloudflare dramatically shrinks egress invoices.",
-        "Similarly, implementing automated S3 lifecycle rules to transition unaccessed objects from Standard to Infrequent Access (IA) and Glacier Instant Retrieval slashes object storage expenditure by over 60%.",
+        "Similarly, implementing automated S3 lifecycle rules to transition unaccessed objects from Standard to Infrequent Access (IA) and Glacier Instant Retrieval cuts object storage expenditure by over 60%.",
       ],
     },
     {
       id: "commitment-strategies",
-      h: "Modern Commitment Strategies: Savings Plans vs. Reserved Instances",
+      h: "Modern commitment strategies: Savings Plans vs. reserved instances",
       p: [
         "Running steady-state production workloads on on-demand pricing is a waste of budget. However, locking yourself into rigid 3-year standard Reserved Instances limits your flexibility to change instance families, regions, or architectures.",
-        "Compute Savings Plans offer the optimal balance of discount (up to 66%) and flexibility. They apply automatically regardless of instance family, size, AZ, region, or operating system—even extending to serverless Fargate and Lambda workloads.",
+        "Compute Savings Plans combine a discount of up to 66% with flexibility. They apply automatically regardless of instance family, size, AZ, region, or operating system, and they also cover serverless Fargate and Lambda workloads.",
         "Organizations should aim for 70% to 80% baseline compute coverage with flexible 1-year or 3-year Savings Plans, keeping the remaining 20% variable capacity on Spot instances and on-demand autoscaling.",
       ],
       list: [
@@ -239,9 +239,9 @@ export const blogArticles: Record<string, ArticleSection[]> = {
     },
     {
       id: "finops-culture",
-      h: "Institutionalizing a Proactive FinOps Culture",
+      h: "Institutionalizing a proactive FinOps culture",
       p: [
-        "Cost optimization is not a one-time quarterly audit—it is an ongoing operational ritual. If engineers do not see the cost impact of their architectural decisions, cloud bills inevitably creep back up.",
+        "Cost optimization is ongoing work, and one quarterly audit will not hold the savings. If engineers do not see the cost impact of their architectural decisions, cloud bills creep back up.",
         "Integrating cost estimation tools like Infracost into pull request workflows gives engineers real-time feedback on how Terraform changes will affect the monthly bill before code is merged. When cost becomes an engineering metric alongside latency and error rate, efficiency becomes self-sustaining.",
       ],
     },
@@ -250,46 +250,46 @@ export const blogArticles: Record<string, ArticleSection[]> = {
   "app-development-cost-2026": [
     {
       id: "the-real-cost-drivers",
-      h: "Deconstructing the True Cost Drivers of App Engineering",
+      h: "What drives the cost of an app",
       p: [
         "One of the first questions founders and enterprise leaders ask is: 'How much does it cost to build an app?' The realistic answer depends on scope, architecture, integrations, and compliance requirements.",
-        "In 2026, software development is rarely just about UI screens. An enterprise application requires cloud infrastructure, authentication systems, data encryption, CI/CD pipelines, third-party payment or API integrations, and robust automated test suites.",
+        "In 2026, the UI is a small part of a software build. An enterprise application requires cloud infrastructure, authentication systems, data encryption, CI/CD pipelines, third-party payment or API integrations, and automated test suites.",
         "A transparent breakdown of costs prevents budget surprises and enables leadership to prioritize features that deliver direct return on investment from day one.",
       ],
     },
     {
       id: "complexity-tiers",
-      h: "Realistic Cost Tiers by Project Complexity",
+      h: "Realistic cost tiers by project complexity",
       p: [
         "To provide clear benchmarks, modern software projects fall into three broad complexity categories.",
-        "Tier 1: Minimum Viable Product (MVP) - $25,000 to $50,000. Focused on validating core market hypotheses. Typically includes core mobile or web UI, authentication, basic database modeling, payment integration (Stripe), and simple administrative controls. Development timeline: 6 to 10 weeks.",
-        "Tier 2: Scale-Up Commercial Platform - $60,000 to $140,000. Designed for growing user bases. Includes custom workflows, role-based access control (RBAC), real-time messaging or notifications, automated billing, CRM integrations, and multi-tenant database partitioning. Timeline: 3 to 5 months.",
-        "Tier 3: Enterprise AI & High-Throughput Systems - $150,000 to $350,000+. Built for large-scale operations and mission-critical workflows. Includes bespoke AI model integration, custom agentic workflows, strict compliance frameworks (SOC 2, HIPAA, GDPR), legacy system connectors, and high-availability multi-region cloud deployment. Timeline: 4 to 9 months.",
+        "Tier 1: Minimum Viable Product (MVP), $25,000 to $50,000. Focused on validating core market hypotheses. Typically includes core mobile or web UI, authentication, basic database modeling, payment integration (Stripe), and simple administrative controls. Development timeline: 6 to 10 weeks.",
+        "Tier 2: Scale-Up Commercial Platform, $60,000 to $140,000. Designed for growing user bases. Includes custom workflows, role-based access control (RBAC), real-time messaging or notifications, automated billing, CRM integrations, and multi-tenant database partitioning. Timeline: 3 to 5 months.",
+        "Tier 3: Enterprise AI & High-Throughput Systems, $150,000 to $350,000+. Built for large-scale operations and workflows that cannot go down. Includes custom AI model integration, custom agentic workflows, strict compliance frameworks (SOC 2, HIPAA, GDPR), legacy system connectors, and high-availability multi-region cloud deployment. Timeline: 4 to 9 months.",
       ],
       list: [
-        "Tier 1: Validation MVP ($25k–$50k) - Fast market entry, essential features, senior team execution.",
-        "Tier 2: Commercial Scale-Up ($60k–$140k) - Scalable architecture, multi-platform, advanced integrations.",
-        "Tier 3: Enterprise Digital Platform ($150k–$350k+) - Custom AI, mission-critical security, enterprise compliance.",
+        "Tier 1: Validation MVP ($25k–$50k): fast market entry, essential features, senior team execution.",
+        "Tier 2: Commercial Scale-Up ($60k–$140k): scalable architecture, multi-platform, advanced integrations.",
+        "Tier 3: Enterprise Digital Platform ($150k–$350k+): custom AI, hardened security, enterprise compliance.",
       ],
     },
     {
       id: "platform-tradeoffs",
-      h: "Cross-Platform (Flutter/React Native) vs. Native Development",
+      h: "Cross-platform (Flutter/React Native) vs. native development",
       p: [
-        "Building separate native codebases for iOS (Swift) and Android (Kotlin) immediately doubles engineering costs and requires two specialized teams. Unless your app requires heavy hardware access, specialized Bluetooth protocols, or high-performance 3D graphics, native-only development is rarely cost-effective.",
+        "Building separate native codebases for iOS (Swift) and Android (Kotlin) immediately doubles engineering costs and requires two specialized teams. Unless your app requires heavy hardware access, specialized Bluetooth protocols, or heavy 3D graphics, native-only development is rarely cost-effective.",
         "Modern cross-platform frameworks (React Native, Flutter) now deliver 60 FPS performance, native component rendering, and near-complete code sharing across web, iOS, and Android.",
-        "Choosing a cross-platform architecture saves 35% to 45% of upfront engineering budget and halves long-term maintenance costs, allowing you to allocate capital toward customer acquisition and product iteration.",
+        "Choosing a cross-platform architecture saves 35% to 45% of upfront engineering budget and halves long-term maintenance costs. The rest of the budget can go to customer acquisition and product work.",
       ],
     },
     {
       id: "hidden-operational-costs",
-      h: "The Hidden Ongoing Costs of Running an App",
+      h: "The hidden ongoing costs of running an app",
       p: [
         "Budgeting only for initial development is a fatal mistake. Software is a living asset that requires ongoing care, infrastructure, and feature evolution.",
         "Annual maintenance, cloud hosting, and third-party SaaS services typically total 15% to 25% of the original build cost annually. These ongoing costs cover cloud hosting (AWS/Vercel), security patch updates, mobile OS compatibility updates (Apple/Google annual releases), third-party API subscription fees, and continuous monitoring.",
       ],
       list: [
-        "Cloud Hosting & Compute: $200 – $2,500+/month depending on active traffic and AI inference.",
+        "Cloud Hosting & Compute: $200 to $2,500+/month depending on active traffic and AI inference.",
         "Third-Party Services: Auth (Clerk/Auth0), Email (Resend/SendGrid), Analytics (PostHog), Storage (S3).",
         "App Store Fees: Apple Developer Program ($99/yr), Google Play ($25 one-time), plus store commission tiers.",
         "Ongoing Maintenance & Security: Routine dependency updates, security vulnerability patching, and bug fixes.",
@@ -297,7 +297,7 @@ export const blogArticles: Record<string, ArticleSection[]> = {
     },
     {
       id: "budgeting-advice",
-      h: "How to Maximize ROI on Your Engineering Budget",
+      h: "How to maximize ROI on your engineering budget",
       p: [
         "The fastest way to burn through development capital is building non-essential features before users validate the core value proposition. Prioritize features using the MoSCoW method (Must-have, Should-have, Could-have, Won't-have) and ship a polished, focused product to early users.",
         "Partner with senior-led engineering studios that provide transparent milestones, weekly demonstrable progress, and full intellectual property transfer from day one.",
@@ -308,28 +308,28 @@ export const blogArticles: Record<string, ArticleSection[]> = {
   "rag-architecture-patterns": [
     {
       id: "why-naive-rag-fails",
-      h: "Why Naive RAG Breaks in Production",
+      h: "Why naive RAG breaks in production",
       p: [
-        "Retrieval-Augmented Generation (RAG) has become the de facto architecture for connecting large language models to proprietary enterprise documents. However, early prototypes built on basic vector similarity search ('Naive RAG') almost always fail when exposed to real-world documents.",
+        "Retrieval-Augmented Generation (RAG) is the standard way to connect large language models to proprietary enterprise documents. However, early prototypes built on basic vector similarity search ('Naive RAG') almost always fail when exposed to real-world documents.",
         "Naive chunking (chopping text every 500 characters) severs semantic context across paragraphs, tables, and headers. Raw cosine similarity in vector space frequently retrieves text that sounds semantically similar but fails to answer the precise factual query.",
         "Building enterprise-ready RAG requires advanced retrieval engineering, query transformation, hybrid ranking, and evaluation loops.",
       ],
     },
     {
       id: "hybrid-search-pattern",
-      h: "Pattern 1: Hybrid Search (Dense Vectors + Sparse BM25)",
+      h: "Pattern 1: hybrid search (dense vectors + sparse BM25)",
       p: [
         "Dense embedding models are exceptional at capturing conceptual similarity, but they struggle with exact keyword matching, product SKUs, part numbers, and acronyms. Conversely, traditional sparse keyword algorithms like BM25 excel at exact matching but fail with synonyms and semantic context.",
-        "Production systems combine both techniques using Reciprocal Rank Fusion (RRF). Queries are executed concurrently against a vector database and an inverted index (e.g., Elasticsearch, OpenSearch, or Qdrant). The results are normalized and merged, delivering the highest retrieval accuracy across both conceptual and keyword-specific queries.",
+        "Production systems combine both techniques using Reciprocal Rank Fusion (RRF). Queries are executed concurrently against a vector database and an inverted index (e.g., Elasticsearch, OpenSearch, or Qdrant). The results are normalized and merged, so retrieval works for both conceptual and keyword-specific queries.",
       ],
     },
     {
       id: "contextual-chunking",
-      h: "Pattern 2: Contextual Chunking and Parent Document Retrieval",
+      h: "Pattern 2: contextual chunking and parent document retrieval",
       p: [
-        "There is an inherent tension in chunk sizing: small chunks (100–200 tokens) yield higher embedding precision for vector matching, but lack the surrounding narrative context required for the model to generate a comprehensive answer.",
+        "Chunk size is a trade-off. Small chunks (100–200 tokens) yield higher embedding precision for vector matching, but lack the surrounding narrative context required for the model to generate a complete answer.",
         "The Parent Document Retrieval pattern resolves this conflict. The ingestion pipeline indexes small child chunks for vector search, but stores references to their parent document sections (1,000–2,000 tokens).",
-        "When a child chunk matches the query, the retrieval engine fetches and injects the parent section into the LLM context window, ensuring the model has full contextual grounding without sacrificing search precision.",
+        "When a child chunk matches the query, the retrieval engine fetches and injects the parent section into the LLM context window. The model gets the full context and search stays precise.",
       ],
       list: [
         "Child Chunks: Embed precise 150-word propositions for high-density vector search.",
@@ -339,20 +339,20 @@ export const blogArticles: Record<string, ArticleSection[]> = {
     },
     {
       id: "cross-encoder-reranking",
-      h: "Pattern 3: Cross-Encoder Reranking",
+      h: "Pattern 3: cross-encoder reranking",
       p: [
         "Bi-encoders (standard embedding models) evaluate queries and documents independently to generate vector coordinates, which allows for fast approximate nearest neighbor (ANN) search over millions of vectors. However, bi-encoders miss complex token-level interactions between the question and the candidate passage.",
         "A two-stage retrieval pipeline mitigates this. The vector index retrieves the top 30 to 50 candidate passages in single-digit milliseconds. These candidates are then passed through a cross-encoder model (such as Cohere Rerank or BGE-Reranker), which performs full cross-attention between query and passage tokens.",
-        "The cross-encoder filters out semantic false positives, ensuring that only the top 3 to 5 highest-relevance passages are passed into the final LLM prompt.",
+        "The cross-encoder filters out semantic false positives. Only the top 3 to 5 passages go into the final LLM prompt.",
       ],
     },
     {
       id: "query-transformation",
-      h: "Pattern 4 & 5: Query Rewriting and Self-Reflective RAG",
+      h: "Pattern 4 & 5: query rewriting and self-reflective RAG",
       p: [
         "Users frequently submit ambiguous, underspecified, or multi-part questions. Passing these raw queries directly to a vector database yields noisy retrieval results.",
         "Query Rewriting uses a fast, lightweight model to expand the user's input into multiple search queries, resolve coreferences from chat history, and generate hypothetical document embeddings (HyDE).",
-        "In Self-Reflective RAG (Self-RAG), the model evaluates whether the retrieved documents are actually relevant to the question before attempting to generate an answer. If relevance is low, it triggers a query refinement loop or informs the user that information is unavailable, effectively eliminating ungrounded hallucinations.",
+        "In Self-Reflective RAG (Self-RAG), the model evaluates whether the retrieved documents are relevant to the question before attempting to generate an answer. If relevance is low, it triggers a query refinement loop or informs the user that information is unavailable, which reduces ungrounded answers.",
       ],
       list: [
         "HyDE: Generate a hypothetical answer first, then embed that answer to retrieve matching documents.",
@@ -362,7 +362,7 @@ export const blogArticles: Record<string, ArticleSection[]> = {
     },
     {
       id: "evaluation-and-ragas",
-      h: "Pattern 6 & 7: Graph RAG and Automated Evaluation with Ragas",
+      h: "Pattern 6 & 7: graph RAG and automated evaluation with Ragas",
       p: [
         "For complex domains with interconnected relationships (such as legal contracts, corporate hierarchies, or medical literature), vector search alone fails to traverse multi-hop connections. Graph RAG structures documents into knowledge graphs (entities, relationships, attributes) and combines graph traversals with vector similarity.",
         "Finally, continuous quality assurance requires automated evaluation frameworks like Ragas or TruLens. Rather than relying on human spot-checks, production pipelines continuously benchmark four core metrics: Faithfulness (hallucination rate), Answer Relevance, Context Precision, and Context Recall.",

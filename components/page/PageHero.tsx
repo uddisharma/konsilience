@@ -24,16 +24,6 @@ export default function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden bg-black pt-40 lg:pt-48">
-      <div className="absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_0%,rgb(var(--brand-rgb)/.32),transparent_60%),radial-gradient(40%_40%_at_0%_20%,rgb(var(--brand-light-rgb)/.14),transparent_70%)]" />
-      <div
-        className="absolute inset-0 opacity-40"
-        style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,.18) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "radial-gradient(ellipse 70% 60% at 70% 20%, #000 10%, transparent 70%)",
-        }}
-      />
-
       <div className={`wrap relative grid items-end gap-14 pb-16 lg:pb-24 ${aside ? "lg:grid-cols-[1.15fr_1fr]" : ""}`}>
         <div className="max-w-4xl">
           <nav aria-label="Breadcrumb" className="anim-hero mb-8 flex flex-wrap items-center gap-2 text-sm text-muted">
@@ -50,10 +40,9 @@ export default function PageHero({
             ))}
           </nav>
           {eyebrow && (
-            <span className="anim-hero mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5 text-xs font-semibold tracking-[.2em] uppercase" style={{ animationDelay: "80ms" }}>
-              <span className="size-1.5 rounded-full bg-primary" />
+            <p className="anim-hero mb-6 font-mono text-sm text-white/60" style={{ animationDelay: "80ms" }}>
               {eyebrow}
-            </span>
+            </p>
           )}
           <h1 className="h1">
             {title.map((l, i) => (

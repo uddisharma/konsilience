@@ -120,7 +120,7 @@ export default function DeveloperRoadmapPage() {
             <div className="min-w-0">
               {/* The small first line says what the page is, for search; the big line stays the hook. */}
               <h1 className="anim-hero h1 text-white" style={{ animationDelay: "120ms" }}>
-                <span className="mb-4 block text-sm font-semibold tracking-normal text-[var(--kc-muted)] sm:text-base">AI-Native Developer Roadmap · Week by week</span>
+                <span className="mb-4 block text-sm font-semibold tracking-normal text-[var(--kc-muted)] sm:text-base">AI-native developer roadmap · Week by week</span>
                 Your one plan to <br />become a developer.
               </h1>
               <p className="anim-hero mt-6 max-w-xl text-base leading-relaxed text-[var(--kc-muted)] sm:text-lg" style={{ animationDelay: "240ms" }}>
@@ -133,7 +133,7 @@ export default function DeveloperRoadmapPage() {
               <ul className="anim-hero kc-facts" style={{ animationDelay: "480ms" }}>
                 <li>Weeks 1–12: full-stack foundation</li>
                 <li>Weeks 13–24: advanced and AI</li>
-                <li>DSA from Week 4</li>
+                <li>DSA from week 4</li>
                 <li>Live online classes</li>
               </ul>
             </div>
@@ -235,7 +235,7 @@ export default function DeveloperRoadmapPage() {
       <AcademyFaq items={faqs} />
 
       {/* Student enquiries go to the Academy form, not /contact (the client project form). */}
-      <ClosingBanner title="Start Week 1 with a mentor." text="Reserve your seat in the next batch, or see everything a batch includes first.">
+      <ClosingBanner title="Start week 1 with a mentor." text="Reserve your seat in the next batch, or see everything a batch includes first.">
         <Button href="/academy#apply" variant="white">Reserve your seat</Button>
         <Button href="/academy" variant="outline">Explore the Academy</Button>
       </ClosingBanner>

@@ -1,0 +1,41 @@
+/* Portfolio: the header menu and the /portfolio page. Everything moves on one easing: quick to answer, slow to settle. */
+.pm, .pm-glide { --pm-ease: cubic-bezier(.22, 1, .36, 1); }
+.pm-ease { transition-timing-function: cubic-bezier(.22, 1, .36, 1); }
+
+.pm-glide { transition: transform .55s var(--pm-ease), width .55s var(--pm-ease), height .55s var(--pm-ease), opacity .3s; }
+.pm-row { animation: pm-row .6s var(--pm-ease) both; animation-delay: calc(var(--i) * 22ms); }
+@keyframes pm-row { from { opacity: 0; transform: translateY(12px); } }
+
+/* Icons: the accent part takes the brand colour, and the active icon draws itself. */
+.project-icon .k-accent { stroke: rgb(var(--brand-light-rgb)); }
+.pm-row [data-on] .project-icon > * { stroke-dasharray: 1; animation: pm-draw .8s var(--pm-ease) both; }
+.pm-row [data-on] .project-icon > .k-accent { animation-delay: .12s; }
+@keyframes pm-draw { from { stroke-dashoffset: 1; opacity: 0; } 20% { opacity: 1; } to { stroke-dashoffset: 0; } }
+
+/* Stage: brand blue, so every project stands on the same ground. */
+.pm-stage { background: linear-gradient(155deg, rgb(var(--brand-deep-rgb)) 8%, rgb(var(--brand-mid-rgb)) 52%, rgb(var(--brand-rgb)) 118%); }
+.pm-line { animation: pm-line .7s var(--pm-ease) both; animation-delay: calc(var(--d) * 45ms + 130ms); }
+.pm-phones { animation: pm-phones .9s var(--pm-ease) both; }
+@keyframes pm-line { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pm-phones { from { opacity: 0; transform: translateY(90px) scale(.97); } }
+/* The old words are gone before the new ones arrive; its phones sink a little slower. */
+.pm-scene.is-leaving { pointer-events: none; }
+.pm-scene.is-leaving .pm-line { animation: pm-out .13s ease-out both; }
+.pm-scene.is-leaving .pm-phones { animation: pm-sink .3s ease-in both; }
+@keyframes pm-out { to { opacity: 0; } }
+@keyframes pm-sink { to { opacity: 0; transform: translateY(40px) scale(.98); } }
+
+/* ---------- /portfolio ---------- */
+.pf-tile { --pm-ease: cubic-bezier(.22, 1, .36, 1); background: rgb(var(--brand-ink-rgb)); }
+/* The brand blue: always on for wide tiles, and it rises on the others when pointed at. */
+.pf-tile::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--pm-ease); background: linear-gradient(155deg, rgb(var(--brand-deep-rgb)) 8%, rgb(var(--brand-mid-rgb)) 52%, rgb(var(--brand-rgb)) 118%); }
+.pf-tile.is-wide::before, .pf-tile:focus-visible::before { opacity: 1; }
+.pf-phones { transition: transform .9s var(--pm-ease); }
+@media (hover: hover) {
+  .pf-tile:hover::before { opacity: 1; }
+  .pf-tile:hover .pf-phones { transform: translateY(-8px); }
+  .pf-tile:hover .project-icon > * { stroke-dasharray: 1; animation: pm-draw .9s var(--pm-ease) both; }
+  .pf-tile:hover .project-icon > .k-accent { animation-delay: .12s; }
+}
+.pf-rise { animation: pf-rise 1.3s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i) * 110ms + 380ms); }
+@keyframes pf-rise { from { transform: translateY(75%); } }

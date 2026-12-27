@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-10">
             <div className="text-center">
-              <p className="font-condensed text-4xl font-semibold">35+</p>
+              <p className="font-condensed text-4xl font-semibold">{facts.projectsDone}</p>
               <p className="mt-1 text-xs text-muted">Projects done</p>
             </div>
             <span className="h-14 w-px bg-line" />
@@ -50,7 +50,7 @@ export default function Footer() {
         <div className="mt-16 grid gap-10 border-t border-line pt-14 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-[repeat(6,1fr)_1.2fr]">
           {footer.columns.map((c) => (
             <div key={c.title}>
-              <p className="mb-5 text-xs font-semibold tracking-[.2em] text-muted uppercase">{c.title}</p>
+              <p className="mb-5 text-sm font-medium text-muted">{c.title}</p>
               <ul className="space-y-3">
                 {c.links.map((l) => (
                   <li key={l.href}>
@@ -65,7 +65,7 @@ export default function Footer() {
             </div>
           ))}
           <div data-placement="footer">
-            <p className="mb-5 text-xs font-semibold tracking-[.2em] text-muted uppercase">Get in touch</p>
+            <p className="mb-5 text-sm font-medium text-muted">Get in touch</p>
             <a href={`mailto:${brand.email}`} className="u-link block text-lg font-semibold">{brand.email}</a>
             <a href={`tel:${brand.phoneHref}`} className="u-link mt-2 block text-white/80">{brand.phone} (India)</a>
             <a href={`tel:${brand.usPhoneHref}`} className="u-link mt-2 block text-white/80">{brand.usPhone} (US)</a>
@@ -76,7 +76,7 @@ export default function Footer() {
             )}
             <div className="mt-6 flex flex-wrap gap-2">
               {[...socialProfiles, ...directoryProfiles].map((s) => (
-                <a key={s.label} target="_blank" rel="noopener noreferrer" href={s.url} aria-label={`${brand.name} on ${s.label}`} className="grid size-10 place-items-center rounded-full border border-line text-white/85 transition-all hover:-translate-y-1 hover:border-primary hover:bg-primary hover:text-white">
+                <a key={s.label} target="_blank" rel="noopener noreferrer" href={s.url} aria-label={`${brand.name} on ${s.label}`} className="grid size-10 place-items-center rounded-full border border-line text-white/85 transition-colors hover:border-primary hover:bg-primary hover:text-white">
                   <BrandIcon name={s.icon} className="size-4" />
                 </a>
               ))}
@@ -103,7 +103,7 @@ export default function Footer() {
         </div>
 
         {/* Oversized faded wordmark */}
-        <p aria-hidden className="mt-12 bg-gradient-to-b from-white/15 to-transparent bg-clip-text text-center text-[13.5vw] leading-[.85] font-extrabold tracking-tighter text-transparent select-none">
+        <p aria-hidden className="mt-12 text-center text-[13.5vw] leading-[.85] font-semibold tracking-tighter text-white/[.05] select-none">
           {brand.name.toLowerCase()}
         </p>
       </div>

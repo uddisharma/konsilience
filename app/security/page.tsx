@@ -7,12 +7,15 @@ import { image, ogImage } from "@/lib/images";
 import Button from "@/components/ui/Button";
 import { siteUrl } from "@/lib/routes";
 
+const TITLE = "Security Engineering & Data Protection";
+const DESCRIPTION = "Enterprise security practices that protect client data, code, secrets and cloud infrastructure at Konsilience.";
+
 export const metadata: Metadata = {
-  title: "Security Engineering & Data Protection",
-  description: "Enterprise security practices that protect client data, code, secrets and cloud infrastructure at Konsilience.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: `${siteUrl}/security` },
   openGraph: { url: `${siteUrl}/security`, images: [ogImage("/security")!] },
-  twitter: { card: "summary_large_image", images: [ogImage("/security")!.url] },
+  twitter: { card: "summary_large_image", title: `${TITLE} | Konsilience`, description: DESCRIPTION, images: [ogImage("/security")!.url] },
 };
 
 export default function SecurityPage() {
@@ -22,14 +25,14 @@ export default function SecurityPage() {
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "Security" }]}
         eyebrow="Trust & security"
-        title={["Your Data,", <span key="p" className="text-primary">Protected</span>]}
+        title={["Your data,", <span key="p" className="text-primary">protected</span>]}
         text="Security is part of how we work every day: people, processes and technology."
-        actions={<Button>Request Our Security Pack</Button>}
+        actions={<Button>Request our security pack</Button>}
         aside={<SiteImg img={image("security")} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}
       />
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Security Pillars"]} />
+          <SectionHead title={["Security pillars"]} />
           <div className="mt-14">
             <CardGrid
               cols={4}
@@ -44,7 +47,7 @@ export default function SecurityPage() {
         </div>
       </section>
       <section className="sec bg-black">
-        <Split title={["Our Commitments"]}>
+        <Split title={["Our commitments"]}>
           <NumberedRows
             items={[
               { title: "NDAs before discussion", text: "Every engagement starts with a signed NDA and IP assignment." },
@@ -57,7 +60,7 @@ export default function SecurityPage() {
       </section>
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Frameworks We Build To"]} />
+          <SectionHead title={["Frameworks we build to"]} />
           <div className="mt-12">
             <Chips items={["ISO/IEC 27001", "SOC 2", "OWASP Top 10", "NIST CSF", "CIS Benchmarks", "GDPR", "HIPAA", "PCI DSS"]} />
           </div>

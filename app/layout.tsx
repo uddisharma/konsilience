@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import BackToTop from "@/components/BackToTop";
+import MotionToggle from "@/components/MotionToggle";
 import ConversionWidgets from "@/components/ConversionWidgets";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -102,9 +104,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const pathname = (await headers()).get("x-pathname") ?? "";
+  const isArabic = pathname.endsWith("/ar");
+
   return (
-    <html lang="en" className={`${jakarta.variable} ${barlow.variable}`} suppressHydrationWarning>
+    <html
+      lang={isArabic ? "ar" : "en"}
+      dir={isArabic ? "rtl" : "ltr"}
+      className={`${jakarta.variable} ${barlow.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <JsonLd />
         {/* Re-applies a saved brand colour before first paint */}
@@ -120,6 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <>
               <Footer />
               <BackToTop />
+              <MotionToggle />
               <ConversionWidgets />
             </>
           }

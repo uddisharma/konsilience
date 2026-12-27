@@ -10,7 +10,8 @@ export default function HeroCanvas() {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, raf = 0;
+    let w = 0, h = 0, raf = 0, running = true;
+    const isPaused = () => document.documentElement.dataset.motion === "paused";
     const mouse = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
 
     const resize = () => {
@@ -67,16 +68,26 @@ export default function HeroCanvas() {
           ctx.fillRect(sx, sy, size, size);
         }
       }
-      if (!reduce) raf = requestAnimationFrame(draw);
+      if (!reduce && !isPaused()) raf = requestAnimationFrame(draw);
+      else running = false;
     };
     raf = requestAnimationFrame(draw);
+    // The page's pause control (MotionToggle) stops the frame loop and restarts it on play.
+    const onMotion = () => {
+      if (!reduce && !isPaused() && !running) {
+        running = true;
+        raf = requestAnimationFrame(draw);
+      }
+    };
+    window.addEventListener("motionchange", onMotion);
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("motionchange", onMotion);
     };
   }, []);
 
-  return <canvas ref={ref} className="absolute inset-0 size-full" aria-hidden />;
+  return <canvas ref={ref} data-motion-loop className="absolute inset-0 size-full" aria-hidden />;
 }

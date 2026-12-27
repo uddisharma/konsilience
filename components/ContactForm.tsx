@@ -22,7 +22,7 @@ export function Field({ id, label, type = "text", required = true }: { id: strin
       />
       <label
         htmlFor={id}
-        className="pointer-events-none absolute top-1 left-0 text-xs text-white/70 transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-[15px] peer-focus:top-1 peer-focus:text-xs peer-focus:text-white"
+        className="pointer-events-none absolute top-1 left-0 text-xs text-white transition-[transform,color,font-size] peer-placeholder-shown:translate-y-4 peer-placeholder-shown:text-[15px] peer-focus:translate-y-0 peer-focus:text-xs peer-focus:text-white"
       >
         {label}
         {required && " *"}
@@ -65,7 +65,7 @@ function BudgetSelect({
         aria-expanded={open}
         aria-haspopup="listbox"
       >
-        <span className={value ? "text-white text-[15px]" : "text-white/60 text-[15px]"}>
+        <span className={value ? "text-white text-[15px]" : "text-white text-[15px]"}>
           {value || "Select a Budget Range"}
         </span>
         <Icon
@@ -75,10 +75,10 @@ function BudgetSelect({
       </button>
       <label
         htmlFor={id}
-        className={`pointer-events-none absolute left-0 text-xs text-white/70 transition-all ${value || open ? "top-1 text-xs text-white" : "top-5 text-[15px] text-white/70 opacity-0"
+        className={`pointer-events-none absolute left-0 text-xs text-white transition-[transform,color,font-size,opacity] ${value || open ? "top-1 translate-y-0 text-xs text-white" : "top-1 translate-y-4 text-[15px] text-white opacity-0"
           }`}
       >
-        Budget Range
+        Budget range
       </label>
 
       {open && (
@@ -139,12 +139,12 @@ export default function ContactForm({
   };
 
   return (
-    <div className={`rounded-3xl border border-line bg-[linear-gradient(180deg,rgb(var(--brand-deep-rgb))_0%,rgb(var(--brand-strong-rgb))_100%)] p-7 sm:p-9 ${className}`}>
+    <div className={`rounded-3xl border border-line bg-primary p-7 sm:p-9 ${className}`}>
       <form onSubmit={submit} className="relative flex flex-col gap-9">
         <FormGuard action="contact" />
         <div className="flex flex-col gap-3">
-          <p className="subtitle !font-extrabold">{title}</p>
-          <p className="fs-para font-medium text-white/85">{text}</p>
+          <p className="subtitle">{title}</p>
+          <p className="fs-para font-medium text-white">{text}</p>
         </div>
         <div className="grid gap-7 sm:grid-cols-2">
           <Field id={f("name")} label="Name" />
@@ -161,13 +161,13 @@ export default function ContactForm({
               placeholder=" "
               className="peer w-full resize-none border-b border-white/40 bg-transparent pt-6 pb-2 text-white outline-none focus:border-white"
             />
-            <label htmlFor={f("project")} className="pointer-events-none absolute top-1 left-0 text-xs text-white/70 transition-all peer-placeholder-shown:top-5 peer-placeholder-shown:text-[15px] peer-focus:top-1 peer-focus:text-xs">
-              Describe Your Project *
+            <label htmlFor={f("project")} className="pointer-events-none absolute top-1 left-0 text-xs text-white transition-[transform,color,font-size] peer-placeholder-shown:translate-y-4 peer-placeholder-shown:text-[15px] peer-focus:translate-y-0 peer-focus:text-xs">
+              Describe your project *
             </label>
           </div>
         </div>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <span className="flex items-center gap-2 text-xs font-medium text-white/80">
+          <span className="flex items-center gap-2 text-xs font-medium text-white">
             <Icon name="lock" className="size-4" /> Fast response · NDA on request
           </span>
           <button type="submit" disabled={sending} className="swap-btn white justify-center disabled:opacity-60">

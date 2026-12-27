@@ -1,5 +1,6 @@
 // All site copy lives here so the brand and content can be swapped in one place.
 import type { StatVisualName } from "@/components/ui/StatVisual";
+import { products } from "./products";
 import { officeAddressLines, siteConfig, telHref } from "@/site.config";
 
 // Contact details, links and IDs come from site.config.ts; only copy lives here.
@@ -23,8 +24,8 @@ export const brand = {
 
 import { industryList, projects, serviceCategories, serviceList, slugify, type Project } from "./catalog";
 
-// NEEDS_CONFIRMATION (Phase 2/4): claimed count; the catalog currently holds 16 project records.
-const CLAIMED_PROJECT_COUNT = 35;
+// Project count shown across the site: the real number of case studies in the catalog (no inflated claim).
+const CLAIMED_PROJECT_COUNT = projects.length;
 
 export const facts = {
   platforms: `${CLAIMED_PROJECT_COUNT}+`,
@@ -41,15 +42,25 @@ export type NavItem = {
   groups: NavGroup[];
   featured?: { title: string; text: string; href: string };
   tabs?: boolean; // desktop layout: groups listed on the left, the chosen group's links on the right (Services)
-  cases?: Project[]; // desktop layout: case-study tiles with logos (Portfolio)
+  portfolio?: boolean; // desktop layout: projects by category, with a live preview (Portfolio)
   wideOnly?: boolean; // header shows it only on screens wider than a 12-inch laptop (About)
+  products?: boolean; // desktop layout: one card per product (Products)
+  activeOn?: string[]; // pages that light up this item even though they sit outside its href (Products)
   plain?: boolean; // a plain link with no mega menu (Academy); groups stay empty
 };
 
-// Case studies featured in the Portfolio mega menu, in display order.
-const NAV_CASE_STUDIES = ["trasys-ai", "omnichannel-helpdesk", "legal-practice-suite", "enterprise-hrms", "browser-telehealth", "ai-hair-intelligence-platform"];
+// Which service category a case study belongs to, by matching its `service` to serviceList.
+const categoryOf = (p: Project) => serviceList.find((s) => s.name === p.service)?.category ?? p.category;
 
 export const nav: NavItem[] = [
+  // Our four products, from lib/products.ts.
+  {
+    label: "Products",
+    href: "/products",
+    products: true,
+    activeOn: ["/trasys", "/aiva", "/ride-hailing", "/delivery"],
+    groups: [{ title: "Our products", links: products.map((p) => ({ label: p.name, href: p.href })) }],
+  },
   {
     label: "Services",
     href: "/services",
@@ -65,16 +76,19 @@ export const nav: NavItem[] = [
   {
     label: "Portfolio",
     href: "/portfolio",
-    groups: [
-      { title: "Support & Business Ops", industries: ["Customer Support", "Legal", "HR & Workforce", "Inventory & Operations"] },
-      { title: "Field Service & Property", industries: ["Field Services", "Construction", "Real Estate"] },
-      { title: "Health, Commerce & AI", industries: ["Healthcare", "Beauty & Wellness", "Retail & Ecommerce", "Travel", "Developer Tools"] },
-    ].map((g) => ({
-      title: g.title,
-      links: projects.filter((p) => g.industries.includes(p.industry)).map((p) => ({ label: p.client, href: `/portfolio/${p.slug}` })),
-    })),
-    cases: NAV_CASE_STUDIES.map((slug) => projects.find((p) => p.slug === slug)!),
-    featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and engineered.", href: "/portfolio" },
+    groups: serviceCategories
+      .map((c) => ({
+        title: c.name,
+        icon: c.icon,
+        text: c.text,
+        href: "/portfolio",
+        links: projects
+          .filter((p) => categoryOf(p) === c.name)
+          .map((p) => ({ label: p.client, href: `/portfolio/${p.slug}`, text: p.text })),
+      }))
+      .filter((g) => g.links.length > 0),
+    featured: { title: `${CLAIMED_PROJECT_COUNT}+ projects done`, text: "SaaS products, apps and AI tools our team has designed and built.", href: "/portfolio" },
+    portfolio: true,
   },
   {
     label: "About",
@@ -116,24 +130,21 @@ export const nav: NavItem[] = [
   { label: "Academy", href: "/academy", groups: [], plain: true },
 ];
 
-// Our own product: a plain header link (no dropdown), shown just before the division buttons.
-export const navProduct = { label: brand.product.name, href: "/trasys" };
-
-// Dedicated header buttons for the two practice areas, shown after the nav links.
+// Dedicated header button for the Digital practice, shown last, after the nav links. AI is no longer a header
+// button: it is the AI Solutions service page, reached from the Services menu (2026-12-27).
 export const navDivisions = [
-  { name: "AI", href: "/ai", shine: false },
   { name: "Digital", href: "/digital", shine: true }, // animated highlight sweep on the label
 ];
 
 // Capability chips in the hero marquee.
 export const heroTags = [
-  ["AI AGENTS", "RAG · Copilots · Automation", "agent"],
-  ["SAAS", "Multi-tenant platforms", "layers"],
-  ["MOBILE", "iOS · Android · Flutter", "mobile"],
-  ["WEB", "Next.js · React · Node", "code"],
-  ["CLOUD", "AWS · Azure · GCP", "cloud"],
+  ["AI agents", "RAG · Copilots · Automation", "agent"],
+  ["SaaS", "Multi-tenant platforms", "layers"],
+  ["Mobile", "iOS · Android · Flutter", "mobile"],
+  ["Web", "Next.js · React · Node", "code"],
+  ["Cloud", "AWS · Azure · GCP", "cloud"],
   ["MVP", "Idea to launch in weeks", "rocket"],
-  ["DESIGN", "UX · UI · Prototypes", "pen"],
+  ["Design", "UX · UI · Prototypes", "pen"],
 ];
 
 // Home page service cards: one per main service, linking to each of its services. Titles are split over two lines.
@@ -155,10 +166,10 @@ export const services = serviceCategories.map((c) => ({
 export const caseStudies = projects;
 
 export const stats: { value: number; suffix: string; label: string[]; text: string; visual: StatVisualName }[] = [
-  { value: CLAIMED_PROJECT_COUNT, suffix: "+", label: ["Projects", "Done"], text: "SaaS products, web applications, mobile apps and AI systems built for clients globally", visual: "devices" },
-  { value: facts.industries, suffix: "", label: ["Industries", "Served"], text: "from customer support and legal to construction, travel and beauty", visual: "industries" },
-  { value: facts.technologies, suffix: "+", label: ["Technologies", "In Production"], text: "modern web, mobile, cloud and AI tools used across our builds", visual: "network" },
-  { value: new Date().getFullYear() - brand.teamSince, suffix: "+", label: ["Years", "Building"], text: `our team has shipped products since ${brand.teamSince}, from first MVP to multi-tenant SaaS`, visual: "timeline" },
+  { value: CLAIMED_PROJECT_COUNT, suffix: "+", label: ["Projects", "done"], text: "SaaS products, web applications, mobile apps and AI systems built for clients globally", visual: "devices" },
+  { value: facts.industries, suffix: "", label: ["Industries", "served"], text: "from customer support and legal to construction, travel and beauty", visual: "industries" },
+  { value: facts.technologies, suffix: "+", label: ["Technologies", "in production"], text: "modern web, mobile, cloud and AI tools used across our builds", visual: "network" },
+  { value: new Date().getFullYear() - brand.teamSince, suffix: "+", label: ["Years", "building"], text: `our team has shipped products since ${brand.teamSince}, from first MVP to multi-tenant SaaS`, visual: "timeline" },
 ];
 
 // Trasys AI feature pillars shown on the home page.
@@ -210,7 +221,7 @@ export const faqs = [
 
 export const footer = {
   columns: [
-    { title: "Services", links: [{ label: "AI Agents & Automation", href: "/services/ai-agents-and-workflow-automation" }, { label: "Cloud Migration", href: "/services/cloud-migration" }, { label: "Penetration Testing", href: "/services/penetration-testing" }, { label: "SaaS & MVP Development", href: "/services/saas-and-mvp-development" }, { label: "SEO & Local SEO", href: "/services/seo-and-local-seo" }, { label: "Trasys AI", href: "/trasys" }, { label: "AIVA (AI Voice Agent)", href: siteConfig.aiva.siteUrl }] },
+    { title: "Services", links: [{ label: "AI Agents & Automation", href: "/services/ai-agents-and-workflow-automation" }, { label: "Cloud Migration", href: "/services/cloud-migration" }, { label: "Penetration Testing", href: "/services/penetration-testing" }, { label: "SaaS & MVP Development", href: "/services/saas-and-mvp-development" }, { label: "SEO & Local SEO", href: "/services/seo-and-local-seo" }, { label: "Our Products", href: "/products" }, { label: "Trasys AI", href: "/trasys" }, { label: "AIVA (AI Voice Agent)", href: siteConfig.aiva.siteUrl }] },
     { title: "Industries", links: [{ label: "Travel & Hospitality", href: "/industries/travel" }, { label: "Aviation", href: "/industries/aviation" }, { label: "Healthcare", href: "/industries/healthcare" }, { label: "Finance", href: "/industries/finance" }, { label: "Logistics", href: "/industries/logistics" }, { label: "All 18 Industries →", href: "/industries" }] },
     { title: "Markets we serve", links: [{ label: "Dubai / UAE (App Dev)", href: "/ae/mobile-app-development-company-dubai" }, { label: "Canada (Software Dev)", href: "/ca/software-development-company-canada" }, { label: "USA (Enterprise Dev)", href: "/us/software-development-company-usa" }, { label: "UK / London (Mobile Apps)", href: "/uk/mobile-app-development-company-london" }, { label: "Australia (Tech Studio)", href: "/au/mobile-app-development-company-australia" }, { label: "All Global Locations →", href: "/locations" }] },
     { title: "Company", links: [{ label: "About Us", href: "/about" }, { label: "Careers", href: "/careers" }, { label: "Portfolio", href: "/portfolio" }, { label: "Our Team", href: "/about/team" }, { label: "How We Work", href: "/how-we-work" }, { label: "Contact", href: "/contact" }] },

@@ -51,12 +51,12 @@ export default function OfferBar({ hidden = false }: { readonly hidden?: boolean
       data-placement="offer_bar"
       className="anim-fade-up fixed inset-x-3 bottom-[88px] z-40 mx-auto max-w-[760px] lg:bottom-6 lg:max-w-[min(760px,calc(100vw-14rem))] print:hidden"
     >
-      <div className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-[linear-gradient(110deg,rgb(var(--brand-dark-rgb)),#0d0d18_85%)] p-4 shadow-2xl sm:flex-row sm:items-center sm:gap-5 sm:px-5">
+      <div className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-[#111215] p-4 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
         {/* Shown at the file's own size so it stays sharp; the negative margin stands it on the bar's bottom edge. */}
         <Image src="/images/offer/santa.png" alt="" width={SANTA_WIDTH} height={SANTA_HEIGHT} unoptimized className="-mb-4 hidden shrink-0 self-end sm:block" />
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-bold tracking-widest text-[#f4d58d] uppercase">✦ New Year 2027</p>
-          <p className="mt-1 text-base leading-snug font-bold text-white sm:text-lg">
+          <p className="font-mono text-xs text-[#f4d58d]">New Year 2027</p>
+          <p className="mt-1 text-base leading-snug font-medium text-white sm:text-lg">
             Start 2027 with a <span className="text-[#f4d58d]">build plan</span>, not a wishlist.
           </p>
           <p className="mt-1 text-xs text-white/75 sm:text-sm">

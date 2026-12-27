@@ -82,6 +82,18 @@ export const registry: Entry[] = [
   { id: "trasys-token-cost", file: "trasys/token-cost-tracking", page: "/trasys", section: "Features", purpose: "Token cost tracking feature card",
     technique: "geometric", layout: "right", palette: ["#020615", "#CECECE", "#1A69FD"], size: "wide",
     alt: "Seven days of token spend as bars against a budget line, with the last day over budget and an alert sent, beside spend split by feature" },
+  { id: "aiva-booking", file: "aiva/appointment-booking", page: "/aiva", section: "Features", purpose: "Booking, rescheduling and waitlist feature card",
+    technique: "blueprint", layout: "right", palette: ["#020615", "#CECECE", "#0C4FCB"], size: "wide",
+    alt: "Week calendar at Sunrise Family Clinic with AIVA booking a caller into the free 15:00 slot, beside the SMS confirmation and the waitlist" },
+  { id: "aiva-order", file: "aiva/phone-order-taking", page: "/aiva", section: "Features", purpose: "Pickup and delivery order feature card",
+    technique: "fragment", layout: "split", palette: ["#031432", "#F8F7F4", "#0C4FCB"], size: "wide",
+    alt: "A caller's pickup order confirmed by AIVA on the left and the matching Bella Notte Trattoria ticket for two margheritas on the right" },
+  { id: "ai-agent-run", file: "ai-solutions/ai-agent-run-log", page: "/ai", section: "Solutions", purpose: "Agentic AI feature card (wide version of ai-agentic)",
+    technique: "mono", layout: "right", palette: ["#020615", "#888886", "#5E96FE"], size: "wide",
+    alt: "Run log of an AI agent planning a refund, calling the order, policy and payment tools, then replying to the customer" },
+  { id: "ai-cited-answer", file: "ai-solutions/generative-ai-cited-answer", page: "/ai", section: "Solutions", purpose: "Generative AI feature card (wide version of ai-generative)",
+    technique: "poster", layout: "left", palette: ["#5E96FE", "#020615", "#F8F7F4"], size: "wide",
+    alt: "A refund policy question beside a generated answer, with each claim linked to its source document" },
   { id: "ai-agentic", file: "ai-solutions/agentic-ai-development", page: "/ai/agentic-ai", section: "Hero", purpose: "Agentic AI",
     technique: "mono", layout: "right", palette: ["#020615", "#888886", "#1A69FD"], size: "hero", og: "/ai/agentic-ai",
     alt: "Terminal log of an AI agent planning a refund, calling the order, policy and payment tools, then replying to the customer" },
@@ -138,9 +150,9 @@ export const registry: Entry[] = [
   { id: "res-press-trasys", file: "resources/press-releases/konsilience-launches-trasys-ai", page: "/resources/press-releases", section: "Card", purpose: "Trasys AI launch",
     technique: "fragment", layout: "edge", palette: ["#000000", "#CECECE", "#1A69FD"], size: "cover", og: "/resources/press-releases",
     alt: "Konsilience launches Trasys AI, shown with a crop of the Trasys AI website" },
-  { id: "res-press-35", file: "resources/press-releases/35-projects-done", page: "/resources/press-releases", section: "Card", purpose: "35+ projects milestone",
+  { id: "res-press-35", file: "resources/press-releases/35-projects-done", page: "/resources/press-releases", section: "Card", purpose: "Projects milestone",
     technique: "mono", layout: "diagonal", palette: ["#FFFFFF", "#000000", "#5E96FE"], size: "cover",
-    alt: "Thirty-five marks on a diagonal for the 35+ projects the Konsilience team has shipped" },
+    alt: "Hand-drawn tally marks on a diagonal for the projects the Konsilience team has shipped" },
 
   /* ---------- Resources: webinars ---------- */
   { id: "res-webinar-rag", file: "resources/webinars/building-production-rag-systems", page: "/resources/webinars", section: "Card", purpose: "RAG webinar",
@@ -253,3 +265,30 @@ export const registry: Entry[] = [
 
 // Pages whose images sit next to each other (so they must not share technique or layout).
 export const groups = (e: Entry) => e.page;
+
+// Feature images set in a product's film rather than on the render-kit canvas, so the technique, layout and
+// palette rules above do not apply. Rendered by `node scripts/demo-videos/render.mjs <product> --cards`.
+export const filmImages: { key: string; path: string; alt: string }[] = [
+  { key: "trasys-llm-trace", path: "trasys/site/llm-call-tracing", alt: "The Trasys Traces screen: one POST /api/v1/checkout request taking 1.24 seconds across 14 spans, as a waterfall with each span's service, start offset and duration, and the details of a redis.get span opened" },
+  { key: "trasys-token-cost", path: "trasys/site/token-cost-tracking", alt: "The Trasys AI and LLM dashboard: 18.4k total calls, $142.870 total cost, 1.24 s average latency, 34.2% cache hit rate and 1.8% error rate, with an hourly cost burn rate chart and a stacked token usage chart of input, output and reasoning tokens" },
+  { key: "trasys-loops", path: "trasys/site/loop-detection", alt: "The Trasys Cost and Loop Guard panel: a spend line rising to a peak, marked Active, with LLM speed at 1,240 tokens a second and the auto-breaker Enabled" },
+  { key: "trasys-tracing", path: "trasys/site/distributed-tracing", alt: "The Trasys latency waterfall for one trace: gateway_auth at 18 ms, pea_router at 1.1 s, clickhouse_query at 42 ms and llm_groq_llama3 at 980 ms" },
+  { key: "trasys-search", path: "trasys/site/natural-language-search", alt: "The Trasys AI copilot search: the prompt Find slow LLM sessions for john@example.com, translated into the TQL query SELECT * FROM spans WHERE latency > 1.5s, marked NLP Ready" },
+  { key: "trasys-clustering", path: "trasys/site/log-pattern-clustering", alt: "The Trasys noise filter for log pattern clustering: a raw telemetry stream grouped into one pattern, db_timeout_e, with 99% match auto-grouped and 43k events, marked 98% Volume Compaction" },
+  { key: "aiva-booking", path: "aiva/film/appointment-booking", alt: "A still from the AIVA demo film: a caller asks to come in tomorrow at three, AIVA answers 15:00 is free and books them in, and the card reads Tomorrow, 15:00 at Sunrise Family Clinic, Booked, SMS sent" },
+  { key: "aiva-language", path: "aiva/film/language-switching", alt: "A still from the AIVA demo film: a caller asks in Spanish if there are vegan options, AIVA answers in Spanish, and the screen reads Switched to Español, with the eight languages English, Hindi, Spanish, French, German, Italian, Portuguese and Japanese and Spanish selected" },
+  { key: "aiva-summary", path: "aiva/film/call-summary", alt: "A still from the AIVA demo film: after a call, a call summary reading Positive, 1 follow-up, with the pickup order confirmed, and an action item for your team, Call back about catering, logged when a person is needed" },
+  { key: "aiva-order", path: "aiva/film/phone-order-taking", alt: "A still from the AIVA demo film: a caller orders two margheritas for pickup, AIVA says Got it, and the card reads 2 x Margherita, Order pickup, Confirmed item by item" },
+  { key: "ride-matching", path: "ride-hailing/film/driver-matching", alt: "A still from the Gliden film: the rider app on a Matched with the best driver screen, showing Omar, rated 4.91, 4 minutes away on the map, with the rider's 4-digit PIN" },
+  { key: "ride-fares", path: "ride-hailing/film/upfront-fares", alt: "A still from the Gliden film: the rider app on Know the fare before you book, with Go at $15.20, Comfort at $18.40 selected, XL at $24.90 and Premium at $34.50, and a Book Comfort button" },
+  { key: "ride-tracking", path: "ride-hailing/film/live-trip-tracking", alt: "A still from the Gliden film: the rider app following the car live on a map towards Central Station, with the driver, Omar, and the arrival time" },
+  { key: "ride-pin", path: "ride-hailing/film/pickup-pin", alt: "A still from the Gliden film: the rider app on Your PIN starts the trip, with Omar is here, the rider's 4-digit PIN 4 8 2 1 to give to the driver, and Chat and Call buttons" },
+  { key: "ride-chat", path: "ride-hailing/film/in-ride-chat", alt: "A still from the Gliden film: the rider app chatting with the driver, Omar, who says he is 2 minutes away, with the rider replying I'm outside the bookshop" },
+  { key: "ride-wallet", path: "ride-hailing/film/wallet-and-payouts", alt: "A still from the Gliden film: the rider app on You have arrived at Central Station, with a trip fare of $18.40 paid from the wallet and a prompt to rate the ride" },
+  { key: "food-dispatch", path: "food-delivery/film/courier-dispatch", alt: "A still from the Kitcho film: the customer app on an Order confirmed screen for order 204 from Pizza Corner, 2 x Margherita, paid $24, delivering in 25 minutes, with a Track order button" },
+  { key: "food-tracking", path: "food-delivery/film/live-order-tracking", alt: "A still from the Kitcho film: the courier on a live map on the way to the customer's door, 10 minutes away, with the four stages Order confirmed, Preparing, On the way and Delivered" },
+  { key: "food-kitchen", path: "food-delivery/film/kitchen-display", alt: "A still from the Kitcho film: the customer app on a Margherita pizza, with size and crust options, a field to add a note for the kitchen and an Add to cart button" },
+  { key: "food-pos", path: "food-delivery/film/pos-sync", alt: "A still from the Kitcho film: the Pizza Corner menu in the customer app, listing Margherita at $12, Farmhouse at $14 and Garden rocket at $13, with a View cart bar for 2 items at $24" },
+  { key: "food-payouts", path: "food-delivery/film/commission-and-payouts", alt: "A still from the Kitcho film: the payment screen for a $24 order, with Card, Wallet and Cash on delivery options and a Pay $24 button" },
+  { key: "food-peak", path: "food-delivery/film/peak-hours", alt: "A still from the Kitcho film: the customer app home screen, with Pizza, Burgers, Biryani, Noodles, Desserts and Pastries and a Popular near you list" },
+];

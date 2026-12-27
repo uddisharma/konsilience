@@ -12,8 +12,8 @@ export default function NotFound() {
           The page you&apos;re looking for doesn&apos;t exist or has moved.
         </p>
         <div className="anim-hero mt-10 flex flex-wrap justify-center gap-4" style={{ animationDelay: "360ms" }}>
-          <Button href="/">Back to Home</Button>
-          <Button variant="outline" href="/contact">Contact Us</Button>
+          <Button href="/">Back to home</Button>
+          <Button variant="outline" href="/contact">Contact us</Button>
         </div>
         <div className="anim-hero mt-12 flex flex-wrap justify-center gap-6 text-sm text-muted" style={{ animationDelay: "480ms" }}>
           {[["Services", "/services"], ["Portfolio", "/portfolio"], ["Blog", "/blog"], ["Careers", "/careers"]].map(([l, h]) => (

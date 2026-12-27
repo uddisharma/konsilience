@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Digital Marketing & Performance Growth Agency | Konsilience",
     description: "Scale customer acquisition with engineering-grade digital marketing, technical SEO, and conversion rate optimization.",
+    images: [`${siteUrl}/og-image.jpg`],
   },
 };
 
@@ -55,46 +56,46 @@ const marketingServices = serviceList
 
 const growthSteps = [
   {
-    title: "Full-Funnel Audit & Intelligence",
+    title: "Full-funnel audit & intelligence",
     text: "We audit tracking pixels, Core Web Vitals, organic search gaps, and competitor advertising hooks to uncover your highest-ROI growth opportunities.",
   },
   {
-    title: "Attribution & Server-Side CAPI",
-    text: "We deploy server-side tracking pipelines (Meta CAPI, Google Enhanced Conversions) that bypass ad blockers and restore 98%+ attribution accuracy.",
+    title: "Attribution & server-side CAPI",
+    text: "We deploy server-side tracking pipelines (Meta CAPI, Google Enhanced Conversions) that bypass ad blockers and recover attribution lost to them.",
   },
   {
-    title: "Creative Sprints & Multi-Channel Launch",
-    text: "Our design and copy squads launch high-converting ad variations, tailored landing pages, and search keyword matrices in structured sprint cycles.",
+    title: "Creative sprints & multi-channel launch",
+    text: "Our design and copy squads launch ad variations, matching landing pages, and search keyword sets in weekly sprints.",
   },
   {
-    title: "CRO & Algorithmic Bid Optimization",
-    text: "We implement weekly split testing, form friction reduction, and algorithmic Smart Bidding rules tuned strictly for revenue, not vanity clicks.",
+    title: "CRO & algorithmic bid optimization",
+    text: "We implement weekly split testing, shorter forms, and Smart Bidding rules set to optimise for revenue.",
   },
   {
-    title: "Retention Loops & Compounding Scale",
-    text: "Automated lifecycle email flows and programmatic content expansion turn one-off customers into repeat brand advocates with compounding LTV.",
+    title: "Retention & repeat customers",
+    text: "Automated lifecycle email flows and programmatic content expansion bring one-off customers back to buy again, which raises LTV.",
   },
 ];
 
 const differentiators = [
   {
-    title: "Full-Stack Technical SEO & Site Speed",
+    title: "Full-stack technical SEO & site speed",
     text: "Traditional agencies only tweak meta tags. Our full-stack Next.js and React engineers directly optimize Core Web Vitals, crawl budgets, and server-rendered schemas to win the top ranking spots.",
   },
   {
-    title: "First-Party Attribution & Server-Side CAPI",
-    text: "Client-side pixels lose over 30% of conversion data to iOS privacy and ad blockers. We build server-side CAPI pipelines (Google Enhanced Conversions, Meta CAPI) ensuring 98%+ tracking accuracy.",
+    title: "First-party attribution & server-side CAPI",
+    text: "Client-side pixels lose over 30% of conversion data to iOS privacy and ad blockers. We build server-side CAPI pipelines (Google Enhanced Conversions, Meta CAPI) recovering conversion data otherwise lost to them.",
   },
   {
-    title: "Hypothesis-Driven CRO & Code-Level Split Testing",
-    text: "Instead of unscientific visual guesses, we conduct continuous multivariate split tests, streamlined multi-step forms, and automated personalization that systematically lifts conversion rates.",
+    title: "CRO and code-level split testing",
+    text: "We run multivariate split tests, shorten multi-step forms, and personalize pages, then keep the changes that raise conversion rates.",
   },
   {
-    title: "100% Client-Owned Ad Accounts & Zero Hostage Data",
-    text: "You retain full administrative ownership of every Google Ads, Meta, LinkedIn, and GA4 property from day one. Zero hidden markups, zero proprietary locks, and complete financial transparency.",
+    title: "100% client-owned ad accounts & zero hostage data",
+    text: "You retain full administrative ownership of every Google Ads, Meta, LinkedIn, and GA4 property from day one. There are no hidden markups and no lock-in.",
   },
   {
-    title: "Strong Cost Advantage via Dedicated Growth Pods",
+    title: "Strong cost advantage via dedicated growth pods",
     text: "Access senior digital strategists, full-stack developers, copywriters, and performance media buyers at lower rates than boutique London, New York, or Dubai agencies.",
   },
 ];
@@ -105,49 +106,49 @@ const regionalHubs = [
     service: "Digital Marketing & Bilingual Arabic/EN SEO",
     href: "/ae/digital-marketing-agency-dubai",
     savings: "Strong Cost Advantage",
-    highlight: "UAE PDPL & GCC Ad Fluency",
+    highlight: "UAE PDPL & GCC ad fluency",
   },
   {
     city: "United States",
     service: "B2B SaaS Demand Gen & Enterprise PPC",
     href: "/us/digital-marketing-agency-usa",
     savings: "Strong Cost Advantage",
-    highlight: "Enterprise Growth Velocity",
+    highlight: "Enterprise growth",
   },
   {
     city: "London & UK",
-    service: "UK GDPR-Compliant PPC & Growth Engineering",
+    service: "PPC & Growth Engineering built to UK GDPR",
     href: "/uk/digital-marketing-agency-london",
     savings: "Strong Cost Advantage",
-    highlight: "4.5h Overlapping London Sync",
+    highlight: "4.5h overlapping London sync",
   },
   {
     city: "Canada (Toronto)",
     service: "Bilingual English/French Digital Marketing",
     href: "/ca/digital-marketing-agency-canada",
     savings: "Strong Cost Advantage",
-    highlight: "PIPEDA & CASL Compliant",
+    highlight: "Built to PIPEDA & CASL",
   },
   {
     city: "Australia (Sydney)",
     service: "Google.com.au SEO & Performance Ads",
     href: "/au/digital-marketing-agency-australia",
     savings: "Strong Cost Advantage",
-    highlight: "Morning Timezone Alignment",
+    highlight: "Morning timezone alignment",
   },
   {
     city: "Saudi Arabia (Riyadh)",
     service: "Arabic-First Performance & Snapchat Marketing",
     href: "/sa/digital-marketing-agency-saudi-arabia",
     savings: "Strong Cost Advantage",
-    highlight: "Vision 2030 Directives",
+    highlight: "Vision 2030 directives",
   },
   {
     city: "Germany & DACH",
     service: "GDPR/TTDSG B2B Lead Gen & Technical SEO",
     href: "/de/digital-marketing-agency-germany",
     savings: "Strong Cost Advantage",
-    highlight: "Mittelstand B2B Focus",
+    highlight: "Mittelstand B2B focus",
   },
 ];
 
@@ -166,7 +167,7 @@ const faqs = [
   },
   {
     q: "How do you handle privacy regulations like GDPR, CCPA, and UAE PDPL?",
-    a: "We architect marketing analytics with privacy by design: implementing Google Consent Mode v2, server-side data anonymization, and opt-out workflows that comply strictly with EU GDPR, UK DPA, California CCPA, and UAE PDPL mandates.",
+    a: "We architect marketing analytics with privacy by design: implementing Google Consent Mode v2, server-side data anonymization, and opt-out workflows built to EU GDPR, UK DPA, California CCPA, and UAE PDPL mandates.",
   },
   {
     q: "What is included in your Free Digital Marketing & SEO Audit?",
@@ -188,9 +189,9 @@ const platforms = [
 // Headline numbers shown in the cream band under the hero.
 const stats: [string, string][] = [
   ["ROAS-led", "Paid campaigns"],
-  ["$25M+", "Ad spend managed"],
-  ["240%+", "Organic search lift"],
-  ["60%", "Cost advantage"],
+  ["ROI-led", "Paid media management"],
+  ["SEO + GEO", "Organic search growth"],
+  ["Offshore", "Cost advantage"],
 ];
 
 // Short reassurances under the hero buttons; each is explained further down the page.
@@ -238,11 +239,8 @@ function GrowthBoard() {
   return (
     <div className="kd-board relative p-5 sm:p-7">
       <div className="flex items-center justify-between">
-        <span className="flex items-center gap-2 text-xs font-semibold tracking-[.16em] text-white/70 uppercase">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex size-full animate-ping rounded-full bg-[var(--kd-glow)] opacity-70" />
-            <span className="relative inline-flex size-2 rounded-full bg-[var(--kd-glow)]" />
-          </span>
+        <span className="flex items-center gap-2 text-sm text-white/70">
+          <span className="size-2 rounded-full bg-[var(--kd-glow)]" />
           Growth board
         </span>
         <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium text-white/55">Illustration</span>
@@ -263,15 +261,15 @@ function GrowthBoard() {
           <path className="kd-line-path" pathLength={1} d="M0 160C40 150 60 128 100 124S160 140 200 104s60-16 100-48 60-34 100-44" fill="none" stroke="#ffffff" strokeWidth="3.5" strokeLinecap="round" />
           <circle className="kd-dot" cx="396" cy="13" r="6" fill="#ffffff" />
         </svg>
-        <div className="kd-chip absolute top-1 left-2 flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[var(--kd-ink)] shadow-xl">
+        <div className="kd-chip absolute top-1 left-2 flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-xs font-medium text-[var(--kd-ink)]">
           <Icon name="search" className="size-3.5" strokeWidth={2.2} /> Organic
           <Icon name="up" className="size-3.5 text-primary" strokeWidth={2.6} />
         </div>
-        <div className="kd-chip absolute top-[46%] right-[18%] flex items-center gap-2 rounded-full bg-[var(--kd-accent)] px-3.5 py-2 text-xs font-bold text-white shadow-xl">
+        <div className="kd-chip absolute top-[46%] right-[18%] flex items-center gap-2 rounded-full bg-[var(--kd-accent)] px-3.5 py-2 text-xs font-medium text-white">
           <Icon name="target" className="size-3.5" strokeWidth={2.2} /> Paid ROAS
           <Icon name="up" className="size-3.5" strokeWidth={2.6} />
         </div>
-        <div className="kd-chip absolute bottom-3 left-[22%] hidden items-center gap-2 rounded-full border border-white/15 bg-[var(--kd-ink-2)] px-3.5 py-2 text-xs font-bold text-white shadow-xl sm:flex">
+        <div className="kd-chip absolute bottom-3 left-[22%] hidden items-center gap-2 rounded-full border border-white/15 bg-[var(--kd-ink-2)] px-3.5 py-2 text-xs font-medium text-white sm:flex">
           <Icon name="users" className="size-3.5" strokeWidth={2.2} /> Qualified leads
           <Icon name="up" className="size-3.5" strokeWidth={2.6} />
         </div>
@@ -317,9 +315,6 @@ export default function DigitalMarketingPage() {
 
       {/* ---------- Hero: ink, with the growth board ---------- */}
       <section className="relative overflow-hidden pt-36 sm:pt-40 lg:pt-44">
-        <div className="kd-grid-bg pointer-events-none absolute inset-0" />
-        <div className="kd-glow pointer-events-none -top-32 right-[-10%] size-[560px] bg-white/[.07]" />
-        <div className="kd-glow pointer-events-none bottom-[-20%] left-[-12%] size-[520px] bg-primary/15" style={{ animationDelay: "-4s" }} />
 
         <div className="wrap relative z-10">
           <nav aria-label="Breadcrumb" className="anim-hero mb-8 flex items-center gap-2 text-xs text-white/50 sm:text-sm">
@@ -409,7 +404,7 @@ export default function DigitalMarketingPage() {
               </span>
               <CountUp value={value} className="kd-display mt-5 block text-6xl sm:text-7xl xl:text-8xl" />
               <span className="kd-stat-rule mt-5" />
-              <span className="mt-4 block text-sm font-semibold tracking-wide text-black/60 uppercase">{label}</span>
+              <span className="mt-4 block text-sm text-black/60">{label}</span>
             </Reveal>
           ))}
         </div>
@@ -425,7 +420,7 @@ export default function DigitalMarketingPage() {
             </div>
             <Reveal variant="fade" className="max-w-md">
               <p className="text-base leading-relaxed font-medium text-black/65">
-                Strategy and execution in the same room. Every campaign is backed by engineers who can change your site, your tracking and your funnel, not only your ads.
+                Strategy and execution in the same room. Every campaign is backed by engineers who can change your site, your tracking and your funnel, and your ads.
               </p>
             </Reveal>
           </div>
@@ -500,7 +495,7 @@ export default function DigitalMarketingPage() {
                 <Link href={hub.href} className="kd-tile flex h-full min-h-56 flex-col justify-between gap-8 bg-[var(--kd-ink)] p-7 text-white">
                   <div className="flex items-start justify-between gap-4">
                     {/* country code from the page URL: flag emoji do not render on Windows */}
-                    <span className="kd-tile-muted rounded-full border border-current px-3 py-1 font-mono text-xs font-bold tracking-[.18em] text-[var(--kd-glow)] uppercase">{hub.href.split("/")[1]}</span>
+                    <span className="kd-tile-muted rounded-full border border-current px-3 py-1 font-mono text-xs text-[var(--kd-glow)] uppercase">{hub.href.split("/")[1]}</span>
                     <span className="kd-tile-arrow grid size-10 place-items-center rounded-full border border-white/25">
                       <Icon name="upRight" className="size-4" strokeWidth={2} />
                     </span>
@@ -508,7 +503,7 @@ export default function DigitalMarketingPage() {
                   <div>
                     <h3 className="kd-display kd-h3">{hub.city}</h3>
                     <p className="kd-tile-muted mt-3 text-sm leading-relaxed text-white/60">{hub.service}</p>
-                    <p className="kd-tile-muted mt-3 text-xs font-bold tracking-[.14em] text-[var(--kd-glow)] uppercase">{hub.highlight}</p>
+                    <p className="kd-tile-muted mt-3 text-sm text-[var(--kd-glow)]">{hub.highlight}</p>
                   </div>
                 </Link>
               </Reveal>
@@ -552,7 +547,6 @@ export default function DigitalMarketingPage() {
       <section className="px-[clamp(16px,3.4vw,48px)] pb-[clamp(56px,5.5vw,110px)]">
         <Reveal variant="zoom">
           <div className="relative overflow-hidden kd-on-paper rounded-[36px] bg-[var(--kd-paper)] px-7 py-14 text-[var(--kd-ink)] sm:px-14 sm:py-20 lg:px-20">
-            <div className="kd-cta-grid pointer-events-none absolute inset-0" />
             <Stamp className="absolute -top-8 -right-8 size-40 opacity-90 sm:size-56 lg:top-1/2 lg:right-16 lg:size-64 lg:-translate-y-1/2" />
             <div className="relative max-w-4xl">
               <LineReveal className="kd-display kd-h2" lines={["Ready to grow", "what converts?"]} />
@@ -571,7 +565,7 @@ export default function DigitalMarketingPage() {
                 <Link href="/free-seo-audit" className="kd-btn kd-btn-accent">
                   Claim free marketing audit <Arrow />
                 </Link>
-                <Link href="/contact" className="text-sm font-bold underline decoration-2 underline-offset-4">
+                <Link href="/contact" className="text-sm font-semibold underline decoration-2 underline-offset-4">
                   Or talk to the team
                 </Link>
               </div>

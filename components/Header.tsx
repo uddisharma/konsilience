@@ -1,15 +1,20 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { projects } from "@/lib/catalog";
-import { brand, nav, navDivisions, navProduct, type NavItem } from "@/lib/content";
+import { brand, nav, navDivisions, type NavItem } from "@/lib/content";
+import { products } from "@/lib/products";
 import BookCallButton, { BOOK_CALL_LABEL } from "./BookCallButton";
+import ProductCard from "./ProductCard";
 import Button from "./ui/Button";
 import Icon from "./ui/Icon";
-import ProjectLogo from "./ui/ProjectLogo";
+
+// The Portfolio menu draws every project's app screens, so its code loads only when someone reaches for the header.
+const loadPortfolioMenu = () => import("./PortfolioMenu");
+const PortfolioMenu = dynamic(loadPortfolioMenu, { ssr: false, loading: () => <div className="h-[440px] flex-1" /> });
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
@@ -42,8 +47,8 @@ const WIDE_ONLY = "hidden min-[1400px]:flex";
 /** Right-hand card in a mega menu: the item's featured link, or a "view all" for Portfolio. */
 function FeaturedCard({ item, cta = "Learn More", children }: { item: NavItem; cta?: string; children?: ReactNode }) {
   return (
-    <div className="relative flex w-80 shrink-0 flex-col overflow-hidden rounded-3xl bg-gradient-to-b from-[rgb(var(--brand-deep-rgb))] to-primary-2 p-8 text-white">
-      <p className="text-xs font-semibold tracking-[.2em] text-white/70 uppercase">Featured</p>
+    <div className="relative flex w-80 shrink-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#111215] p-8 text-white">
+      <p className="font-mono text-xs text-white/60">Featured</p>
       <p className="mt-4 text-2xl font-semibold">{item.featured?.title ?? `Explore ${item.label}`}</p>
       <p className="mt-3 text-sm leading-relaxed text-white/75">{item.featured?.text ?? "Talk to our experts and find the right path for your business."}</p>
       {children}
@@ -52,41 +57,7 @@ function FeaturedCard({ item, cta = "Learn More", children }: { item: NavItem; c
   );
 }
 
-/** Portfolio: six case studies with their logo tiles, then a "view all" card. */
-function PortfolioMenu({ item }: { item: NavItem }) {
-  const cases = item.cases ?? [];
-  const more = projects.filter((p) => !cases.includes(p)).slice(0, 5);
-  return (
-    <>
-      <div className="grid flex-1 grid-cols-2 content-start gap-x-8 gap-y-4">
-        {cases.map((p, i) => (
-          <Link
-            key={p.slug}
-            href={`/portfolio/${p.slug}`}
-            className="anim-fade-up group flex items-center gap-5 rounded-2xl p-3 transition-colors hover:bg-black/[.04]"
-            style={{ animationDelay: `${(i % 2) * MENU_STAGGER_MS + Math.floor(i / 2) * MENU_STAGGER_MS}ms` }}
-          >
-            <ProjectLogo p={p} className="size-20 shrink-0 transition-transform duration-300 group-hover:scale-105" />
-            <span className="min-w-0">
-              <span className="block text-[17px] font-semibold text-[#111] transition-colors group-hover:text-primary">{p.client}</span>
-              <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-black/60">{p.text}</span>
-            </span>
-          </Link>
-        ))}
-      </div>
-      <FeaturedCard item={item} cta="View All Case Studies">
-        <div className="mt-6 flex -space-x-3">
-          {more.map((p) => (
-            <ProjectLogo key={p.slug} p={p} className="size-12 ring-2 ring-[rgb(var(--brand-deep-rgb))]" />
-          ))}
-          <span className="grid size-12 place-items-center rounded-xl bg-white text-xs font-bold text-black ring-2 ring-[rgb(var(--brand-deep-rgb))]">+{projects.length - cases.length - more.length}</span>
-        </div>
-      </FeaturedCard>
-    </>
-  );
-}
-
-/** Services: the five main services on the left; clicking one shows its services on the right. */
+/** Services: groups listed on the left as tabs; the chosen group's links on the right. */
 function ServicesMenu({ item }: { item: NavItem }) {
   const [tab, setTab] = useState(item.groups[0].title);
   const group = item.groups.find((g) => g.title === tab) ?? item.groups[0];
@@ -110,7 +81,7 @@ function ServicesMenu({ item }: { item: NavItem }) {
                 </span>
               )}
               <span className="flex-1 text-base font-semibold">{g.title}</span>
-              <Icon name="arrow" className={`size-4 transition-all duration-300 ${on ? "opacity-100" : "-translate-x-1 opacity-0"}`} />
+              <Icon name="arrow" className={`size-4 transition-[transform,opacity] duration-200 ${on ? "opacity-100" : "-translate-x-1 opacity-0"}`} />
             </button>
           );
         })}
@@ -126,23 +97,49 @@ function ServicesMenu({ item }: { item: NavItem }) {
             View all →
           </Link>
         </div>
-        <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-1">
-          {group.links.map((l) => (
-            <li key={l.href}>
-              <Link href={l.href} className="group block rounded-xl px-4 py-3 transition-colors hover:bg-black/[.04]">
-                <span className="flex items-center gap-2 text-[15px] font-semibold text-[#111] transition-colors group-hover:text-primary">
-                  {l.label}
-                  <Icon name="upRight" className="size-3.5 -translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
-                </span>
-                {l.note && <span className="mt-0.5 block text-xs font-medium text-black/45">{l.note}</span>}
-                {l.text && <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-black/60">{l.text}</span>}
-              </Link>
-            </li>
-          ))}
+        <ul className="mt-6 grid gap-x-6 gap-y-1 grid-cols-2">
+          {group.links.map((l) => {
+            return (
+              <li key={l.href}>
+                <Link href={l.href} className="group flex items-center gap-4 rounded-xl px-4 py-3 transition-colors hover:bg-black/[.04]">
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-center gap-2 text-[15px] font-semibold text-[#111] transition-colors group-hover:text-primary">
+                      {l.label}
+                      <Icon name="upRight" className="size-3.5 -translate-x-1 opacity-0 transition-[transform,opacity] duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                    </span>
+                    {l.note && <span className="mt-0.5 block text-xs font-medium text-black/45">{l.note}</span>}
+                    {l.text && <span className="mt-1 line-clamp-2 block text-sm leading-relaxed text-black/60">{l.text}</span>}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </>
   );
+}
+
+/** Products: one card per product. */
+function ProductsMenu({ item }: { item: NavItem }) {
+  return (
+    <div className="flex-1">
+      <div className="grid grid-cols-4 gap-4">
+        {products.map((p, i) => (
+          <ProductCard key={p.slug} product={p} index={i} />
+        ))}
+      </div>
+      <Link href={item.href} className="mt-5 inline-block text-sm font-semibold text-primary underline-offset-4 hover:underline">
+        See all products →
+      </Link>
+    </div>
+  );
+}
+
+/** Whether the current page belongs to a nav item. */
+function isCurrent(item: NavItem, pathname: string): boolean {
+  const roots = item.plain ? [item.href] : item.activeOn ? [item.href, ...item.activeOn] : [];
+  return roots.some((r) => pathname === r || pathname.startsWith(`${r}/`));
 }
 
 export default function Header() {
@@ -181,18 +178,24 @@ export default function Header() {
   }, [mobile]);
 
   const active = nav.find((n) => n.label === open);
+  const dark = active?.portfolio; // Portfolio opens on a dark panel, the other menus on white
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-transform duration-500 ${hidden && !open ? "-translate-y-full" : ""}`}
+      onMouseEnter={loadPortfolioMenu}
       onMouseLeave={() => setOpen(null)}
     >
       {strip && (
         <div className="relative flex h-10 items-center justify-center gap-3 bg-primary px-10 text-center text-xs font-medium text-white sm:text-sm">
-          <span className="hidden rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase sm:inline">New</span>
+          <span className="hidden font-mono text-xs text-white sm:inline">New</span>
           <Link href="/blog/agentic-ai-enterprise-playbook" className="truncate hover:underline">The Enterprise AI Playbook 2026 is live. Get your free copy</Link>
           <Icon name="arrow" className="hidden size-4 sm:block" />
-          <button onClick={() => setStrip(false)} aria-label="Dismiss" className="absolute right-3 opacity-80 hover:opacity-100">
+          <button
+            onClick={() => setStrip(false)}
+            aria-label="Dismiss"
+            className="absolute inset-y-0 right-1 flex w-9 shrink-0 items-center justify-center opacity-80 hover:opacity-100"
+          >
             <Icon name="close" className="size-4" />
           </button>
         </div>
@@ -211,22 +214,14 @@ export default function Header() {
                   href={item.href}
                   onMouseEnter={() => setOpen(item.plain ? null : item.label)}
                   onFocus={() => setOpen(item.plain ? null : item.label)}
-                  className={`group relative h-full items-center gap-1.5 text-[15px] font-medium transition-colors ${item.wideOnly ? WIDE_ONLY : "flex"} ${open === item.label || (item.plain && pathname.startsWith(item.href)) ? "text-white" : "text-white/80 hover:text-white"}`}
+                  className={`group relative h-full items-center gap-1.5 text-[15px] font-medium transition-colors ${item.wideOnly ? WIDE_ONLY : "flex"} ${open === item.label || isCurrent(item, pathname) ? "text-white" : "text-white/80 hover:text-white"}`}
                 >
                   {item.label}
                   {!item.plain && <Icon name="chevron" className={`size-3.5 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} />}
-                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label || (item.plain && pathname.startsWith(item.href)) ? "scale-x-100" : item.plain ? "scale-x-0 group-hover:scale-x-100" : "scale-x-0"}`} />
+                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label || isCurrent(item, pathname) ? "scale-x-100" : item.plain ? "scale-x-0 group-hover:scale-x-100" : "scale-x-0"}`} />
                 </Link>
               ))}
             </nav>
-            <Link
-              href={navProduct.href}
-              onMouseEnter={() => setOpen(null)}
-              className={`group relative hidden h-full items-center text-[15px] font-medium whitespace-nowrap transition-colors lg:flex ${pathname.startsWith(navProduct.href) ? "text-white" : "text-white/80 hover:text-white"}`}
-            >
-              {navProduct.label}
-              <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 group-hover:scale-x-100 ${pathname.startsWith(navProduct.href) ? "scale-x-100" : "scale-x-0"}`} />
-            </Link>
             {navDivisions.map((d) => (
               <Link
                 key={d.href}
@@ -257,24 +252,26 @@ export default function Header() {
         {active && (
           // Floating card: pt-3 (not margin) keeps the pointer inside the header while it crosses the gap.
           <div key={active.label} className="absolute inset-x-0 top-full hidden pt-3 lg:block">
-           <div className="wrap anim-fade-up rounded-3xl bg-white text-[#111] shadow-[0_30px_70px_-20px_rgba(0,0,0,.55)]">
-            <div className="relative z-10 flex gap-12 p-10">
-              {active.cases ? (
+           <div className={`wrap anim-fade-up rounded-2xl ${dark ? "border border-white/10 bg-[rgb(var(--brand-ink-rgb))] text-white" : "bg-white text-[#111]"}`}>
+            <div className={`relative z-10 flex gap-12 ${active.products || dark ? "p-5 xl:p-7" : "p-10"}`}>
+              {active.portfolio ? (
                 <PortfolioMenu item={active} />
               ) : active.tabs ? (
                 <ServicesMenu item={active} />
+              ) : active.products ? (
+                <ProductsMenu item={active} />
               ) : (
                 <>
                   <div className={`grid flex-1 gap-10 ${active.groups.length > MAX_THREE_COLUMN_GROUPS ? "grid-cols-4" : "grid-cols-3"}`}>
                     {active.groups.map((g, gi) => (
                       <div key={g.title} className="anim-fade-up" style={{ animationDelay: `${gi * MENU_STAGGER_MS}ms` }}>
-                        <p className="mb-5 border-b border-black/10 pb-3 text-xs font-semibold tracking-[.2em] text-black/50 uppercase">{g.title}</p>
+                        <p className="mb-5 border-b border-black/10 pb-3 text-sm font-medium text-black/50">{g.title}</p>
                         <ul className="space-y-3.5">
                           {g.links.map((l) => (
                             <li key={l.href}>
                               <Link href={l.href} className="group flex items-center justify-between text-[15px] text-black/80 transition-colors hover:text-primary">
                                 <span className="u-link">{l.label}</span>
-                                <Icon name="upRight" className="size-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                                <Icon name="upRight" className="size-4 -translate-x-2 opacity-0 transition-[transform,opacity] duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                               </Link>
                             </li>
                           ))}
@@ -286,10 +283,11 @@ export default function Header() {
                 </>
               )}
             </div>
-            <div className="rounded-b-3xl border-t border-black/10 bg-[rgb(var(--brand-rgb)/.06)]">
-              <div className="flex items-center justify-between gap-6 px-10 py-5">
-                <span className="text-sm text-black/65">Didn&apos;t find what you&apos;re looking for? Tell us your needs and we&apos;ll tailor a solution for you.</span>
-                <Link href="/contact" className="shrink-0 text-sm font-semibold text-primary underline-offset-4 hover:underline">Schedule Free Consultation →</Link>
+            <div className={`rounded-b-3xl border-t ${dark ? "border-white/10" : "border-black/10 bg-[rgb(var(--brand-rgb)/.06)]"}`}>
+              <div className={`flex items-center justify-between gap-6 py-5 ${dark ? "px-7" : "px-10"}`}>
+                <span className={`text-sm ${dark ? "text-white/65" : "text-black/65"}`}>Didn&apos;t find what you&apos;re looking for? Tell us your needs and we&apos;ll suggest an approach.</span>
+                {dark && <Link href={active.href} className="ml-auto shrink-0 text-sm font-semibold text-white underline-offset-4 hover:underline">All case studies</Link>}
+                <Link href="/contact" className={`shrink-0 text-sm font-semibold underline-offset-4 hover:underline ${dark ? "text-[rgb(var(--brand-light-rgb))]" : "text-primary"}`}>Schedule Free Consultation →</Link>
               </div>
             </div>
            </div>
@@ -299,7 +297,7 @@ export default function Header() {
 
       {/* Mobile drawer */}
       <div className={`fixed inset-0 z-50 lg:hidden ${mobile ? "" : "pointer-events-none"}`}>
-        <div className={`absolute inset-0 flex flex-col bg-black transition-all duration-500 ${mobile ? "opacity-100" : "translate-y-4 opacity-0"}`}>
+        <div className={`absolute inset-0 flex flex-col bg-black transition-[transform,opacity] duration-300 ${mobile ? "opacity-100" : "translate-y-4 opacity-0"}`}>
           <div className="wrap flex h-[72px] shrink-0 items-center justify-between border-b border-line">
             <Logo />
             <button onClick={() => setMobile(false)} aria-label="Close menu" className="text-white">
@@ -321,11 +319,12 @@ export default function Header() {
                   {item.label}
                   <Icon name={mobileGroup === item.label ? "minus" : "plus"} className="size-5" />
                 </button>
-                <div className={`grid transition-all duration-500 ${mobileGroup === item.label ? "grid-rows-[1fr] pb-5" : "grid-rows-[0fr]"}`}>
+                <div className={`grid transition-[grid-template-rows,padding] duration-300 ${mobileGroup === item.label ? "grid-rows-[1fr] pb-5" : "grid-rows-[0fr]"}`}>
                   <div className="overflow-hidden">
+                    {item.products && <Link href={item.href} className="mb-3 block py-1.5 font-semibold">All products</Link>}
                     {item.groups.map((g) => (
                       <div key={g.title} className="mb-4">
-                        <p className="mb-2 text-xs font-semibold tracking-[.2em] text-muted uppercase">{g.title}</p>
+                        <p className="mb-2 text-sm font-medium text-muted">{g.title}</p>
                         {g.links.map((l) => (
                           <Link key={l.href} href={l.href} className="block py-1.5 text-white/80">
                             {l.label}
@@ -338,10 +337,6 @@ export default function Header() {
               </div>
               ),
             )}
-            <Link href={navProduct.href} className="flex items-center justify-between border-b border-line py-5 text-lg font-semibold">
-              {navProduct.label}
-              <Icon name="upRight" className="size-5" />
-            </Link>
           </div>
           <div className="wrap flex flex-col items-center gap-3 py-5">
             <div className="grid w-full grid-cols-2 gap-3">

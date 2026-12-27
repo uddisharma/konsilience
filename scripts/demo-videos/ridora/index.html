@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ridora film</title>
+<!--
+  Source of /public/ridora-ride-hailing-film-4x5-v6.mp4 (1080×1350, 60 fps with motion blur, silent, plays once on /ride-hailing).
+  One shape, Ridora's blue tile, turns into every part of the app in turn: search, map, ride choice, driver, chat, PIN, trip, payment.
+  Everything moves on springs and is a function of time: window.seek(seconds). See ../render.mjs. All names and prices are sample data.
+-->
+<script type="importmap">{"imports":{"@mapbox/vector-tile":"https://unpkg.com/@mapbox/vector-tile@2.0.4/index.js","@mapbox/point-geometry":"https://unpkg.com/@mapbox/point-geometry@1.1.0/index.js","pbf":"https://unpkg.com/pbf@4.0.1/index.js"}}</script>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { width: 1080px; height: 1350px; position: relative; }
+  .o { position: absolute; left: 0; top: 0; white-space: nowrap; transform-origin: 50% 50%; will-change: transform, opacity; }
+  #box { overflow: hidden; will-change: auto; }
+  .h { font-size: 128px; font-weight: 700; letter-spacing: -.055em; line-height: 1; }
+  .ride { width: 860px; height: 170px; display: flex; align-items: center; font-size: 46px; }
+  .ride img { width: 210px; margin: 0 26px 0 6px; } .ride b { margin-left: auto; font-size: 50px; font-weight: 700; } .ride small { display: block; font-size: 31px; font-weight: 500; color: var(--soft); letter-spacing: -.01em; }
+  .face { width: 220px; height: 220px; margin: 0; font-size: 88px; font-weight: 700; background: #dfe9ff; color: var(--blue); }
+  .c { text-align: center; } .c small { display: block; font-size: 34px; font-weight: 500; color: var(--soft); }
+  .num { font-size: 84px; font-weight: 700; letter-spacing: -.05em; line-height: 1.1; }
+  .digit { width: 200px; height: 230px; border-radius: 40px; background: #fff; }
+  .say { font-size: 44px; padding: 0 44px; height: 130px; line-height: 126px; border-radius: 48px; background: #e9edf4; }
+  .tile { width: 72px; height: 72px; border-radius: 20px; background: var(--blue); display: grid; place-items: center; }
+</style>
+</head>
+<body>
+<div class="o" id="box"><div class="o" id="mapwrap" style="width:920px;height:1010px;left:50%;top:50%;margin:-505px 0 0 -460px"><canvas id="map" width="1840" height="2020" style="position:absolute;width:920px;height:1010px"></canvas><svg id="line" viewBox="0 0 920 1010" style="position:absolute;width:920px;height:1010px"></svg><span class="credit" style="right:26px;bottom:22px">© OpenStreetMap contributors</span></div></div>
+<div id="on"></div>
+<script src="routes.js"></script>
+<script type="module">
+import { Path, drawMap, loadMap } from "./map.js";
+import { FARES, image } from "./screens.js";
+const BLUE = [26, 105, 253, 1], WHITE = [255, 255, 255, 1], INK = [10, 10, 10, 1], PALE = [243, 245, 249, 1], NAVY = [10, 22, 52, 1], CLEAR = [255, 255, 255, 0];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), $ = (id) => document.getElementById(id);
+
+/* ---------- Motion: every change is a spring, and springs add up, so nothing ever stops or jerks ---------- */
+const spring = (s, w = 10.5) => { if (s <= 0) return 0; const z = 0.88, d = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * s) * (Math.cos(d * s) + ((z * w) / d) * Math.sin(d * s)); };
+const add = (a, b, k) => (Array.isArray(a) ? a.map((v, i) => v + (b[i]) * k) : a + b * k), less = (a, b) => (Array.isArray(a) ? a.map((v, i) => v - b[i]) : a - b);
+/** keys: [time, value, "cut"?]. The value at t is the last cut plus one spring for each change since. */
+function at(t, keys, w) {
+  let n = 0; keys.forEach((k, i) => { if (i && k[2] === "cut" && t >= k[0]) n = i; });
+  let v = keys[n][1]; for (let i = n + 1; i < keys.length && keys[i][2] !== "cut" && keys[i][0] <= t; i++) v = add(v, less(keys[i][1], keys[i - 1][1]), spring(t - keys[i][0], w)); return v;
+}
+const inOut = (x) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
+const rgba = (c) => `rgba(${c.slice(0, 3).map((v) => clamp(Math.round(v), 0, 255)).join()},${clamp(c[3])})`;
+
+/* ---------- When things happen ---------- */
+const T = { open: 0.15, name: 1.05, find: 2.4, map: 4.1, pick: 6.1, rows: 6.9, comfort: 7.8, chosen: 8.6, press: 9.3, best: 9.5, faces: 10.35, maya: 10.8, omar: 11.8, driver: 12.65, chat: 14.2, pin: 16.2, go: 17.75, start: 18.1, trip: 18.55, pay: 21.75, end: 24, stop: 27.2 };
+
+/* ---------- Things on stage ---------- */
+const make = (html, cls = "", css = "") => { $("on").insertAdjacentHTML("beforeend", `<div class="o ${cls}" style="${css}">${html}</div>`); return $("on").lastElementChild; };
+/** Puts an element's centre (or left edge) at x, y. In: rises and grows. Out: quick, upwards. */
+function show(el, t, from, to, { x = 540, y = 675, s = 1, rise = 60, left = false, fade = 1, grow = 0.92, out = -40 } = {}) {
+  const on = t > from && t < to + 0.22; el.style.visibility = on ? "visible" : "hidden"; if (!on) return;
+  const a = spring(t - from), z = inOut((t - to) / 0.22);
+  el.style.opacity = clamp((t - from) / 0.16) * (1 - z) * fade; el.style.transform = `translate(${x}px, ${y + (1 - a) * rise + z * out}px) translate(${left ? 0 : -50}%, -50%) scale(${s * (grow + (1 - grow) * a) * (1 - z * 0.04)})`;
+}
+const pinMark = (size, hole) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" style="display:block"><path fill="#fff" d="M12 1.8c-4.6 0-8.2 3.5-8.2 8 0 5.700 8.200 12.400 8.200 12.400s8.200-6.700 8.200-12.400c0-4.500-3.600-8-8.200-8z"/><circle cx="12" cy="9.800" r="3.300" fill="${hole}"/></svg>`;
+const mark = make(pinMark(170, "#1a69fd"));
+const word = make(`<div id="wm" style="padding:0 16px 30px 0"><span style="display:block;font-size:208px;font-weight:700;letter-spacing:-.065em;line-height:1">Ridora</span></div>`, "", "overflow:hidden");
+const tagline = make("Your own ride-hailing platform", "", "font-size:54px;letter-spacing:-.035em");
+const by = make("Car model: Eric Chadwick, Darmstadt Graphics Group, CC BY 4.0", "", "font-size:21px;font-weight:500;letter-spacing:0;color:#8a919c");
+const query = make("", "", "font-size:54px"), glass = make(`<svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="2.400" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20.500 20.500"/></svg>`);
+const pickTitle = make("Pick your ride", "h");
+const rows = FARES.map(([n, d, f, car]) => make(`<img src="cars/${car}.png"><span>${n}<small>${d}</small></span><b>${f}</b>`, "ride"));
+const best = make("Best driver first", "h");
+const drivers = [["Maya", 96], ["Omar", 92], ["Daniel", 78]].map(([n, score]) => ({ face: make(n[0], "face"), info: make(`<div class="num">${score}</div><small style="font-size:38px;color:#0a0a0a">${n}</small><small class="why"></small>`, "c") }));
+const omar = make(`<div class="num" style="font-size:112px">Omar</div><small style="font-size:42px;margin-top:10px">White car, T684 KC</small>`, "c");
+const stats = [["4.91", "Rating"], ["94%", "Accepts"], ["2 min", "Away"]].map(([a, b]) => make(`<div class="num">${a}</div><small>${b}</small>`, "c"));
+const meet = make("Agree the spot", "h"), mine = make("I’m outside the bookshop", "", "font-size:44px;font-weight:500;color:#fff"), reply = make("Got it. Pulling up on your side", "say");
+const noPin = make("No PIN, no trip", "h", "color:#fff"), slots = [0, 1, 2, 3].map(() => make("", "digit")), digits = [..."4821"].map((d) => make(d, "num", "font-size:138px")), startText = make("Start trip", "", "font-size:52px;color:#fff");
+const tripTop = make(`<div class="row" style="width:800px"><span style="display:flex;align-items:center;gap:22px;font-size:46px;font-weight:700"><span class="tile">${pinMark(44, "#1a69fd")}</span>Ridora</span><span class="soft" style="font-size:36px">T684 KC</span></div>`);
+const mins = make("", "num", "font-size:196px;letter-spacing:-.07em"), dest = make("to Grand Central", "soft", "font-size:46px"), road = make(`<div style="width:800px;height:12px;border-radius:6px;background:#e3e8f1"></div>`), done = make("", "", "height:12px;border-radius:6px;background:#1a69fd"), flag = make(`<div style="width:40px;height:40px;background:#0a0a0a;border-radius:6px;display:grid;place-items:center"><div style="width:14px;height:14px;background:#fff"></div></div>`), cab = make(`<img src="cars/top.png" style="display:block;height:210px;transform:rotate(90deg);filter:drop-shadow(8px 0 10px rgba(10,16,30,.3))">`);
+const tick = make(`<svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="75" fill="#1a69fd"/><path id="tk" d="M45 77l21 21 40-44" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></svg>`);
+const money = make("", "num", "font-size:200px;letter-spacing:-.07em"), wallet = make("Paid from wallet", "soft", "font-size:46px"), payout = make(`<div class="row" style="width:760px;height:140px;padding:0 40px;border-radius:36px;background:#f3f5f9;font-size:42px"><span>Driver payout</span><span style="color:#1a69fd;font-weight:700">Sent to bank</span></div>`);
+
+/* ---------- The shape ---------- */
+let L = 108, lock = 213; // set once the name has been measured
+const shape = () => [
+  [T.open, { x: 540, y: 675, w: 0, h: 0, r: 0, b: 0, c: BLUE, e: INK }, "cut"],
+  [T.open + 0.02, { w: 320, h: 320, r: 92 }], [T.name, { x: lock, w: 210, h: 210, r: 60 }],
+  [T.find, { x: 540, w: 900, h: 156, r: 44, c: WHITE, b: 6 }], [T.map, { w: 920, h: 1010, r: 64, b: 0 }],
+  [T.pick, { y: 780, w: 260, h: 16, r: 8, c: BLUE }], [T.rows, { y: 470, w: 940, h: 180, r: 44, c: WHITE, b: 6 }], [T.comfort, { y: 660 }],
+  [T.chosen, { y: 675, w: 960, h: 230, r: 56, b: 0 }], [T.press, { w: 915, h: 212 }], [T.press + 0.14, { w: 1500, h: 1800, r: 60 }],
+  [T.maya - 0.02, { x: 210, y: 660, w: 120, h: 120, r: 60, b: 0, c: CLEAR, e: BLUE }, "cut"], [T.maya, { w: 264, h: 264, r: 132, b: 12 }], [T.omar, { x: 540 }],
+  [T.driver, { y: 420, w: 382, h: 382, r: 191 }], [T.chat, { x: 706, y: 610, w: 620, h: 130, r: 48, b: 0, c: BLUE }],
+  [T.pin, { x: 540, y: 960, w: 890, h: 160, r: 44, c: [38, 54, 92, 1] }], [T.pin + 1.2, { c: BLUE }], [T.go, { w: 846, h: 148 }], [T.start, { y: 675, w: 1500, h: 1800, r: 60 }],
+  [T.trip - 0.02, { x: 540, y: 1800, w: 940, h: 700, r: 76, b: 0, c: WHITE, e: INK }, "cut"], [T.trip, { y: 675 }], [T.pay, { w: 920, h: 860 }],
+  [T.end, { x: lock, y: 620, w: 210, h: 210, r: 60, c: BLUE }],
+];
+let KEYS = {};
+function plan() { let now = {}; const list = shape().map(([t, v, cut]) => { now = { ...now, ...v }; return [t, now, cut]; }); for (const k of ["x", "y", "w", "h", "r", "b", "c", "e"]) KEYS[k] = list.map(([t, v, cut]) => [t, v[k], cut]); }
+const BACK = [[0, WHITE], [T.find, PALE], [T.chosen, BLUE], [T.best + 0.32, WHITE, "cut"], [T.pin, NAVY], [T.trip - 0.02, BLUE, "cut"], [T.end, WHITE]];
+const MOVES = [...shape().map(([t]) => t), T.faces, T.best, T.trip + 0.5, T.pay + 0.6, T.end + 0.3];
+
+let length = 1;
+window.VIDEO = {
+  file: "ridora-ride-hailing-film-4x5-v6.mp4", poster: "ridora-ride-hailing-film-poster-v6.jpg", posterAt: T.stop - 0.3, duration: T.stop, fps: 60, scale: 1.5, crf: 18,
+  fonts: ['500 40px "Plus Jakarta Sans"', '600 40px "Plus Jakarta Sans"', '700 40px "Plus Jakarta Sans"'],
+  samples: (t) => (MOVES.some((m) => t > m - 0.02 && t < m + 0.42) ? 6 : 1),
+  ready: (async () => {
+    const [map] = await Promise.all([loadMap(), ...FARES.map((f) => image(`cars/${f[3]}.png`)), image("cars/top.png")]);
+    await Promise.all(['500 40px "Plus Jakarta Sans"', '600 40px "Plus Jakarta Sans"', '700 40px "Plus Jakarta Sans"'].map((f) => document.fonts.load(f))); await Promise.all([...document.images].map((i) => i.decode()));
+    const trip = new Path(ROUTES.trip), a = trip.point(0), b = trip.point(trip.length), m = drawMap($("map").getContext("2d"), 1840, 2020, map, { c: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], k: 0.44, at: [920, 1040] });
+    const q = (p) => m.to(p).map((v) => v / 2), d = trip.pts.map((p, i) => `${i ? "L" : "M"}${q(p).map((v) => v.toFixed(1)).join(" ")}`).join(""), [x0, y0] = q(a), [x1, y1] = q(b);
+    $("line").innerHTML = `<path class="r" d="${d}" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path class="r" d="${d}" fill="none" stroke="#1a69fd" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><g id="pa"><circle cx="${x0}" cy="${y0}" r="21" fill="#0a0a0a"/><circle cx="${x0}" cy="${y0}" r="8" fill="#fff"/></g><g id="pb"><rect x="${x1 - 20}" y="${y1 - 20}" width="40" height="40" rx="6" fill="#0a0a0a"/><rect x="${x1 - 7}" y="${y1 - 7}" width="14" height="14" fill="#fff"/></g>`;
+    $("pa").style.transformOrigin = `${x0}px ${y0}px`; $("pb").style.transformOrigin = `${x1}px ${y1}px`; length = $("line").querySelector("path").getTotalLength();
+    const w = word.offsetWidth; L = (1080 - (210 + 34 + w)) / 2; lock = L + 105; plan();
+  })(),
+};
+const text = (el, v) => { if (el.dataset.v !== v) { el.dataset.v = v; el.innerHTML = v; } };
+window.seek = (t) => {
+  /* Shape and background */
+  document.body.style.background = rgba(at(t, BACK, 13));
+  const v = Object.fromEntries(Object.entries(KEYS).map(([k, keys]) => [k, at(t, keys)])), w = Math.max(0, v.w), h = Math.max(0, v.h), box = $("box");
+  const full = (t > T.best + 0.32 && t < T.maya) || t < T.open; box.style.visibility = full ? "hidden" : "visible";
+  Object.assign(box.style, { width: `${w}px`, height: `${h}px`, borderRadius: `${clamp(v.r, 0, Math.min(w, h) / 2)}px`, background: rgba(v.c), boxShadow: v.b > 0.3 ? `inset 0 0 0 ${v.b}px ${rgba(v.e)}` : "none", transform: `translate(${v.x - w / 2}px, ${v.y - h / 2}px)` });
+
+  /* Name, at the start and the end */
+  const last = t > T.end - 0.1, name = last ? T.end + 0.12 : T.name + 0.06, open = spring(t - name, 9) * (last ? 1 : 1 - spring(t - T.find + 0.06, 13)), ms = clamp((last ? 210 : v.w) / 320, 0.3, 1.1);
+  const mk = last ? clamp((t - T.end - 0.12) / 0.25) : clamp((t - T.open - 0.1) / 0.15) * (1 - clamp((t - T.find) / 0.12)); mark.style.visibility = mk > 0 ? "visible" : "hidden"; mark.style.opacity = mk; mark.style.transform = `translate(${v.x}px, ${v.y}px) translate(-50%, -50%) scale(${ms * (last ? 0.7 + 0.3 * spring(t - T.end - 0.12) : 1)})`;
+  word.style.visibility = open > 0.002 ? "visible" : "hidden"; word.style.transform = `translate(${v.x + 105 + 34}px, ${v.y + 12}px) translate(0, -50%)`; $("wm").style.transform = `translateX(${(open - 1) * 102}%)`;
+  show(tagline, t, T.end + 0.45, 99, { y: 810 }); show(by, t, T.end + 0.9, 99, { y: 1296, rise: 0 });
+
+  /* Search, then the route */
+  show(glass, t, T.find + 0.18, T.map - 0.05, { x: 156, rise: 0, grow: 0.5, out: 0 });
+  const typed = "Grand Central".slice(0, clamp(Math.floor((t - T.find - 0.62) / 0.055), 0, 13)); text(query, typed || `<span style="color:#9aa1ad">Where to?</span>`); show(query, t, T.find + 0.22, T.map - 0.05, { x: 212, left: true, rise: 0, out: 0, grow: 1 });
+  const mo = clamp((t - T.map) / 0.2) * (1 - clamp((t - T.pick) / 0.16)); $("mapwrap").style.visibility = mo > 0 ? "visible" : "hidden"; $("mapwrap").style.opacity = mo; $("mapwrap").style.transform = `scale(${1.24 - 0.2 * spring(t - T.map, 5) - 0.012 * (t - T.map)})`;
+  const run = inOut((t - T.map - 0.35) / 1.15); for (const p of document.querySelectorAll("#line .r")) { p.style.strokeDasharray = `${length} ${length}`; p.style.strokeDashoffset = length * (1 - run); p.style.visibility = run > 0 ? "visible" : "hidden"; }
+  if ($("pa")) { $("pa").style.transform = `scale(${Math.max(0, spring(t - T.map - 0.2, 13))})`; $("pb").style.transform = `scale(${Math.max(0, spring(t - T.map - 1.35, 13))})`; }
+
+  /* Choosing a ride */
+  const up = spring(t - T.rows, 9.5); show(pickTitle, t, T.pick + 0.1, T.chosen - 0.02, { y: 660 - 410 * up, s: 1 - 0.3 * up });
+  rows.forEach((el, i) => { const on = i === 1, k = spring(t - T.chosen); show(el, t, T.rows + 0.1 + i * 0.07, on ? T.press + 0.1 : T.chosen, { y: 470 + i * 190 + (on ? 15 * k : 0), s: on ? 1 + 0.03 * k - 0.05 * spring(t - T.press, 16) : 1, rise: 150, out: on ? 0 : i < 1 ? -90 : 90 }); });
+
+  /* Finding the driver */
+  const go = spring(t - T.faces, 9.5); show(best, t, T.best + 0.18, T.driver - 0.05, { y: 660 - 390 * go, s: 1 - 0.28 * go });
+  drivers.forEach((d, i) => { const mid = i === 1, from = T.faces + 0.12 + i * 0.09, x = 210 + i * 330, gone = i === 0 ? spring(t - T.omar) : 0;
+    const k = mid ? spring(t - T.driver) : 0, c = mid ? spring(t - T.chat) : 0; show(d.face, t, from, mid ? T.pin - 0.05 : T.driver - 0.05, { x: x + (150 - 540) * c * (mid ? 1 : 0), y: 660 - 240 * k + 350 * c, s: 1 + 0.5 * k - 1.0 * c, fade: 1 - 0.65 * gone, grow: 0.4 });
+    text(d.info.querySelector(".why"), i === 0 ? (t < T.maya ? "0.7 mi" : t < T.omar ? "Offered" : "Passed") : i === 1 ? (t < T.omar ? "0.5 mi" : "Accepted") : "0.8 mi"); show(d.info, t, from + 0.08, T.driver - 0.05, { x, y: 905, fade: 1 - 0.6 * gone }); });
+  show(omar, t, T.driver + 0.14, T.chat - 0.05, { y: 735 }); stats.forEach((el, i) => show(el, t, T.driver + 0.26 + i * 0.08, T.chat - 0.05, { x: 230 + i * 310, y: 985 }));
+
+  /* Chat */
+  show(meet, t, T.chat + 0.08, T.pin - 0.05, { y: 400, s: 0.86 }); show(mine, t, T.chat + 0.2, T.pin - 0.02, { x: 706, y: 608, rise: 0, out: 0 }); show(reply, t, T.chat + 0.8, T.pin - 0.05, { x: 226, y: 770, left: true });
+
+  /* PIN */
+  show(noPin, t, T.pin + 0.1, T.start - 0.02, { y: 380, s: 0.92 }); slots.forEach((el, i) => show(el, t, T.pin + 0.12 + i * 0.06, T.start, { x: 540 + (i - 1.5) * 230, y: 660, rise: 110 })); digits.forEach((el, i) => show(el, t, T.pin + 0.5 + i * 0.19, T.start, { x: 540 + (i - 1.5) * 230, y: 660, rise: 34, grow: 0.5 }));
+  show(startText, t, T.pin + 0.25, T.start - 0.04, { y: 958, rise: 20, out: 0, s: 1 - 0.05 * spring(t - T.go, 16), fade: 0.45 + 0.55 * clamp((t - T.pin - 1.2) / 0.25) });
+
+  /* The trip: the car crosses the card while the minutes run down */
+  const ty = v.y - 675, k = inOut((t - T.trip - 0.55) / 2.45), end = T.pay - 0.06, x = 190 + 700 * k, still = { rise: 0, out: 0, grow: 1 };
+  show(tripTop, t, T.trip, end, { ...still, y: 420 + ty }); text(mins, k > 0.985 ? "Arrived" : `${Math.max(1, Math.ceil(11 * (1 - k)))} min`); mins.style.fontSize = k > 0.985 ? "160px" : "196px"; show(mins, t, T.trip, end, { ...still, x: 134, y: 590 + ty, left: true }); show(dest, t, T.trip, end, { ...still, x: 144, y: 730 + ty, left: true });
+  show(road, t, T.trip, end, { ...still, y: 890 + ty }); done.style.width = `${Math.max(0, x - 140)}px`; show(done, t, T.trip, end, { ...still, x: 140, y: 890 + ty, left: true }); show(flag, t, T.trip, end, { ...still, x: 930, y: 890 + ty }); show(cab, t, T.trip, end, { ...still, x, y: 890 + ty });
+
+  /* Payment */
+  const off = T.end - 0.08; show(tick, t, T.pay + 0.12, off, { y: 400, grow: 0.3, rise: 0 }); $("tk").style.strokeDashoffset = 1 - inOut((t - T.pay - 0.3) / 0.4);
+  text(money, `$${(18.4 * (1 - (1 - clamp((t - T.pay - 0.2) / 0.9)) ** 4)).toFixed(2)}`); show(money, t, T.pay + 0.18, off, { y: 610 }); show(wallet, t, T.pay + 0.28, off, { y: 745 }); show(payout, t, T.pay + 0.75, off, { y: 940, rise: 90 });
+};
+if (!location.hash.includes("render")) window.VIDEO.ready.then(() => { const t0 = performance.now(); (function play() { window.seek(((performance.now() - t0) / 1000) % T.stop); requestAnimationFrame(play); })(); });
+</script>
+</body>
+</html>

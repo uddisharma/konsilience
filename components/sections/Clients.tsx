@@ -4,7 +4,7 @@ import Marquee from "../ui/Marquee";
 import Reveal, { LineReveal } from "../ui/Reveal";
 
 // Wall of platforms the team has built (from the portfolio), shown as wordmarks.
-const styles = ["font-extrabold tracking-tight", "font-serif italic font-bold", "font-black tracking-[.12em] uppercase", "font-semibold", "font-condensed text-[1.6rem] font-semibold uppercase"];
+const styles = ["font-medium"];
 
 function Wordmark({ name, i }: { name: string; i: number }) {
   return (
@@ -18,8 +18,8 @@ export default function Clients() {
   const half = Math.ceil(projects.length / 2);
   return (
     <section className="sec bg-black">
-      <div className="bg-[radial-gradient(50%_60%_at_50%_0%,rgb(var(--brand-rgb)/.18),transparent_70%)]">
-        <LineReveal className="h2 wrap-sm text-center" lines={["Platforms We've", "Engineered"]} />
+      <div>
+        <LineReveal className="h2 wrap-sm text-center" lines={["Platforms we've", "built"]} />
         <ul className="wrap mt-14 hidden grid-cols-5 gap-x-10 gap-y-2 md:grid">
           {projects.slice(0, 15).map((p, i) => (
             <Reveal as="li" key={p.slug} delay={(i % 5) * 70 + Math.floor(i / 5) * 90} variant="fade">

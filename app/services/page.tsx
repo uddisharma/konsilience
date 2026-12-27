@@ -11,18 +11,21 @@ import { brand, facts } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 import { buildServicesIndexSchema } from "@/lib/schema";
 
+const SHARE_TITLE = "Technology & Software Engineering Services | Konsilience";
+const SHARE_DESCRIPTION = "Five practices under one roof: AI and automation, cloud and DevOps, security, product engineering and digital marketing.";
+
 export const metadata: Metadata = {
   title: "Digital Engineering & Technology Services",
   description: "AI and automation, cloud and DevOps, security, product engineering and digital marketing services from Konsilience.",
   keywords: ["AI Automation Services", "Cloud and DevOps Services", "Security Services", "Product Engineering", "Digital Marketing Services"],
   alternates: { canonical: `${siteUrl}/services` },
   openGraph: {
-    title: "Technology & Software Engineering Services | Konsilience",
-    description: "Five practices under one roof: AI and automation, cloud and DevOps, security, product engineering and digital marketing.",
+    title: SHARE_TITLE,
+    description: SHARE_DESCRIPTION,
     url: `${siteUrl}/services`,
     images: [ogImage("/services")!],
   },
-  twitter: { card: "summary_large_image", images: [ogImage("/services")!.url] },
+  twitter: { card: "summary_large_image", title: SHARE_TITLE, description: SHARE_DESCRIPTION, images: [ogImage("/services")!.url] },
 };
 
 export default function ServicesPage() {
@@ -34,16 +37,16 @@ export default function ServicesPage() {
       <PageHero
         crumbs={[{ label: "Services" }]}
         eyebrow="What we do"
-        title={["Technology Services", "Built Around Your", <span key="g" className="text-primary">Business Goals</span>]}
+        title={["Technology services", "built around your", <span key="g" className="text-primary">business goals</span>]}
         text="AI and automation, cloud and DevOps, security, product engineering and digital marketing: the capabilities you need to launch, run and grow."
         actions={
           <>
-            <Button>Get a Free Consultation</Button>
-            <Button variant="outline" href="/portfolio">See Our Work</Button>
+            <Button>Get a free consultation</Button>
+            <Button variant="outline" href="/portfolio">See our work</Button>
           </>
         }
         aside={<SiteImg img={image("services-overview")} priority className="hidden aspect-[4/3] w-full rounded-3xl border border-line object-cover lg:block" />}
-        stats={[[`${serviceList.length}`, "Specialized services"], ["35+", "Projects done"], [String(facts.industries), "Industries served"], ["24h", "Response time"]]}
+        stats={[[`${serviceList.length}`, "Specialized services"], [facts.projectsDone, "Projects done"], [String(facts.industries), "Industries served"], ["24h", "Response time"]]}
       />
 
       {serviceCategories.map((c, i) => (
@@ -61,7 +64,7 @@ export default function ServicesPage() {
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["How We Deliver"]} text="A proven five-phase process that keeps projects predictable." />
+          <SectionHead title={["How we deliver"]} text="A five-phase process with a demo every week." />
           <div className="mt-14">
             <ProcessSteps steps={deliveryProcess} />
           </div>
@@ -70,7 +73,7 @@ export default function ServicesPage() {
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Engagement Models"]} text="Choose the way of working that fits your stage, budget and team." />
+          <SectionHead title={["Engagement models"]} text="Choose the way of working that fits your stage, budget and team." />
           <div className="mt-14">
             <CardGrid items={engagementModels} />
           </div>
@@ -79,7 +82,7 @@ export default function ServicesPage() {
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Our Technology Stack"]} text="Modern, proven tools we use to build and run your products." />
+          <SectionHead title={["Our technology stack"]} text="Modern, proven tools we use to build and run your products." />
           <div className="mt-12">
             <Chips items={techStack} />
           </div>

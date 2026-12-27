@@ -1,3 +1,4 @@
+import { DELIVERY_APP_NAME, RIDE_APP_NAME } from "@/lib/products";
 import { serviceCategories, serviceList } from "@/lib/catalog";
 import { countryHubs } from "@/lib/regionalServiceData";
 import { isSet, registeredOfficeLine, siteConfig as c } from "@/site.config";
@@ -25,18 +26,21 @@ const body = `# Konsilience
 > Konsilience is an AI-first digital engineering and product studio. We combine business strategy, human-centered UI/UX design, cloud architecture, and autonomous AI systems to build scalable software platforms, enterprise SaaS, mobile apps, and LLM observability solutions.
 
 ## Organization & Contact
-- Website: ${c.siteUrl}
+- Website: [${u}](${u})
 - Email: ${c.contact.salesEmail}
 ${phones}
 - Office: ${registeredOfficeLine}
-- Flagship Observability Product: ${c.trasys.name} (${c.trasys.siteUrl})
-- Flagship Voice-AI Product: ${c.aiva.name} (${c.aiva.siteUrl})
+- Flagship Observability Product: [${c.trasys.name}](${c.trasys.siteUrl})
+- Flagship Voice-AI Product: [${c.aiva.name}](${c.aiva.siteUrl})
 
 ---
 
 ## Flagship Products
+- [All products](${u}/products): Trasys AI, AIVA, a ride-hailing app and a delivery app.
+- [${RIDE_APP_NAME}](${u}/ride-hailing): Ride-hailing platform. Rider app, driver app and admin console with live tracking, upfront fares, PIN-verified pickups, wallet and driver payouts.
+- [${DELIVERY_APP_NAME}](${u}/delivery): Food delivery platform. Customer, restaurant and courier apps with an admin console.
 - [Trasys AI](${u}/trasys): Full-stack LLM observability, distributed tracing, token spend tracking, loop detection, and incident routing for production AI applications.
-- [AIVA](${c.aiva.siteUrl}): AI voice agent and 24/7 AI receptionist for phone lines. Answers calls, books appointments, takes orders, and answers FAQs in ${c.aiva.languages.length} languages (${c.aiva.languages.join(", ")}), with human handoff and call analytics. Built for clinics, salons, restaurants and hotels.
+- [AIVA](${u}/aiva): Multilingual AI voice agent and 24/7 AI receptionist for phone lines. Answers calls, books appointments, takes orders, and answers FAQs in ${c.aiva.languages.length} languages (${c.aiva.languages.join(", ")}), with human handoff and call analytics. Built for clinics, salons, restaurants and hotels.
 
 ---
 
@@ -48,7 +52,7 @@ ${services}
 ## AI & Autonomous Agent Solutions
 - [Agentic AI Systems](${u}/ai/agentic-ai): Autonomous multi-agent workflows, tool-use execution, self-healing tasks, and human-in-the-loop validation frameworks.
 - [Generative AI & RAG](${u}/ai/generative-ai): Enterprise search, retrieval-augmented generation (RAG) over proprietary knowledge bases, vector indexing, and embeddings.
-- [AI Copilots](${u}/ai/ai-copilots): Embedded in-product intelligent assistants tailored to user workflows with real-time UI synchronization.
+- [AI Copilots](${u}/ai/ai-copilots): Assistants built into your product that follow the user's workflow and update the UI in real time.
 - [Computer Vision](${u}/ai/computer-vision): Image and video intelligence, quality inspection, OCR, and multimodal diagnostics.
 - [Conversational AI](${u}/ai/conversational-ai): Sub-500ms voice bots, omnichannel WhatsApp and CRM chat assistants with warm human handoff.
 
@@ -78,11 +82,11 @@ ${regions}
 ---
 
 ## Technical Insights & Research
-- [The Enterprise Playbook for Agentic AI in 2026](${u}/blog/agentic-ai-enterprise-playbook): Best practices for moving from simple chat pilots to resilient autonomous agents.
+- [The Enterprise Playbook for Agentic AI in 2026](${u}/blog/agentic-ai-enterprise-playbook): Best practices for moving from simple chat pilots to reliable autonomous agents.
 - [Modernizing Legacy Systems Without Downtime](${u}/blog/modernize-legacy-without-downtime): Applying the strangler-fig pattern to replace legacy backends incrementally.
 - [7 RAG Architecture Patterns for Production](${u}/blog/rag-architecture-patterns): In-depth comparison of hybrid retrieval, chunking strategies, and hallucination guardrails.
 - [Design Systems That Scale](${u}/blog/design-systems-that-scale): Token architecture, accessibility standards, and governance for distributed engineering teams.
-- [Cloud Cost Optimization Guide](${u}/blog/cloud-cost-optimization-guide): Proven techniques to reduce cloud and AI inference bills by 30% without sacrificing performance.
+- [Cloud Cost Optimization Guide](${u}/blog/cloud-cost-optimization-guide): Techniques to reduce cloud and AI inference bills by 30% without sacrificing performance.
 
 ---
 
@@ -95,16 +99,16 @@ ${regions}
 ---
 
 ## Key Site Endpoints
-- Homepage: ${u}
-- All Services: ${u}/services
-- AI Solutions: ${u}/ai
-- Digital Marketing: ${u}/digital
-- Portfolio & Case Studies: ${u}/portfolio
-- Careers: ${u}/careers
-- Frequently Asked Questions: ${u}/faq
-- Contact & Free Quote: ${u}/contact
-- XML Sitemap: ${u}/sitemap.xml
-- Robots Policy: ${u}/robots.txt
+- [Homepage](${u})
+- [All Services](${u}/services)
+- [AI Solutions](${u}/ai)
+- [Digital Marketing](${u}/digital)
+- [Portfolio & Case Studies](${u}/portfolio)
+- [Careers](${u}/careers)
+- [Frequently Asked Questions](${u}/faq)
+- [Contact & Free Quote](${u}/contact)
+- [XML Sitemap](${u}/sitemap.xml)
+- [Robots Policy](${u}/robots.txt)
 `;
 
 export function GET(): Response {

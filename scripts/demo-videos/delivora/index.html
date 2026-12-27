@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Delivora film</title>
+<!--
+  Source of /public/delivora-food-delivery-film-4x5-v4.mp4 (1080×1350, 60 fps, silent, plays once on /delivery).
+  One bowl, from order to door. It stays on screen the whole time, with two lines of text under it. Keep it this plain.
+  Everything is a function of time: window.seek(seconds). See ../render.mjs.
+-->
+<script type="importmap">{"imports":{"@mapbox/vector-tile":"https://unpkg.com/@mapbox/vector-tile@2.0.4/index.js","@mapbox/point-geometry":"https://unpkg.com/@mapbox/point-geometry@1.1.0/index.js","pbf":"https://unpkg.com/pbf@4.0.1/index.js"}}</script>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 1080px; height: 1350px; position: relative; } .a { left: 0; top: 0; }
+  #map { width: 1080px; height: 960px; -webkit-mask-image: linear-gradient(#000 78%, transparent); }
+  .title { font-size: 76px; letter-spacing: -.035em; } .sub { font-size: 44px; }
+</style>
+</head>
+<body>
+<div class="a" id="map"><div id="street"></div><span class="credit" style="right:24px;top:20px">© OpenStreetMap contributors</span></div>
+<script src="../ridora/routes.js"></script>
+<script type="module">
+import { loadMap } from "../ridora/map.js";
+import { AROUND, FONTS, SHARES, dish, ring, scooter, street, truck } from "./parts.js";
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), $ = (id) => document.getElementById(id);
+const ease = (x) => { x = clamp(x); return x * x * x * (x * (6 * x - 15) + 10); };
+const glide = (s, w = 6.5) => (s <= 0 ? 0 : 1 - (1 + w * s) * Math.exp(-w * s)); // settles softly, never overshoots
+/** keys: [time, value]. Each change glides in on top of the last, so movement never jerks. */
+const at = (t, keys) => keys.reduce((v, k, i) => (i ? v + (k[1] - keys[i - 1][1]) * glide(t - k[0]) : v), keys[0][1]);
+
+const T = { order: 2.3, kitchen: 2.9, courier: 5.4, packed: 8, ready: 8.9, map: 9.5, ride: 10.3, door: 13.5, menu: 14.8, sold: 16, rush: 18, pay: 20.9, end: 24, stop: 27 };
+const make = (html, cls = "", css = "") => { document.body.insertAdjacentHTML("beforeend", `<div class="a ${cls}" style="${css}">${html}</div>`); return document.body.lastElementChild; };
+const place = (el, x, y, s = 1, o = 1) => { el.style.visibility = o > 0.002 && s > 0.002 ? "visible" : "hidden"; el.style.opacity = o; el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${s})`; };
+/** Fades in with a small rise, fades out in place. */
+const show = (el, t, from, to, x, y, s = 1) => place(el, x, y + 22 * (1 - glide(t - from, 8)), s, ease((t - from) / 0.4) * (1 - ease((t - to) / 0.22)));
+
+const halo = make(ring(418)), others = AROUND.map((n) => make(dish(n, 300))), bowl = make(dish("bowl", 760)), chip = make(scooter(62), "chip", "width:116px;height:116px"), photo = bowl.querySelector("img"), full = halo.querySelector(".full");
+// [from, to, title, line below]
+const WORDS = [[0.5, T.kitchen - 0.25, "Power bowl", "$12.00"], [T.kitchen, T.courier - 0.25, "In the kitchen", "Dressing on the side"], [T.courier, T.packed - 0.25, "Courier on the way", "Arriving as the food is packed"], [T.packed, T.map - 0.25, "Packed", "Courier at the counter"], [T.map + 0.2, T.door - 0.25, "", "to your door"], [T.door, T.menu - 0.25, "Delivered", "7:38"], [T.menu + 0.1, T.sold - 0.2, "Power bowl", "$12.00"], [T.sold + 0.05, T.rush - 0.25, "Sold out", "On the till and in the app"], [T.rush + 0.2, T.pay - 0.25, "Ready for the rush", "Lunch, dinner and festivals"]]
+  .map(([from, to, a, b]) => ({ from, to, title: make(a, "title"), sub: make(b, "sub soft") }));
+const buttons = [["Order", 0.8, T.order], ["Mark ready", T.packed + 0.15, T.ready]].map(([n, from, tap]) => ({ el: make(n, "button", "width:380px;height:108px;font-size:42px"), from, tap }));
+const total = make("$36.00", "title", "font-size:120px"), rows = SHARES.map(([n, v]) => make(`<div class="row" style="width:760px;font-size:48px"><span class="soft">${n}</span><span>${v}</span></div>`));
+const logo = make(`<div style="display:flex;align-items:center;gap:34px"><div style="width:170px;height:170px;border-radius:48px;background:#c2410c;display:grid;place-items:center">${truck(96)}</div><span style="font-size:150px;letter-spacing:-.05em;line-height:1;padding-bottom:12px">Delivora</span></div>`), tagline = make("Your own food delivery platform", "sub soft");
+
+const X = [[0, 540]], Y = [[0, 520], [T.pay, 270], [T.end, 270]], SIZE = [[0, 0.93], [0.02, 1], [T.map, 0.17], [T.menu, 1], [T.rush, 0.395], [T.pay, 0.42]];
+const MOVES = [T.map, T.menu, T.rush, T.pay];
+let ride;
+window.VIDEO = {
+  file: "delivora-food-delivery-film-4x5-v4.mp4", poster: "delivora-food-delivery-film-poster-v4.jpg", posterAt: 1.8, duration: T.stop, fps: 60, scale: 1.5, crf: 20, fonts: FONTS,
+  samples: (t) => (MOVES.some((m) => t > m && t < m + 0.6) ? 4 : 1),
+  ready: (async () => { const [map] = await Promise.all([loadMap(), ...FONTS.map((f) => document.fonts.load(f)), ...[...document.images].map((i) => i.decode())]); ride = street($("street"), map, 1080, 960, 190); })(),
+};
+window.seek = (t) => {
+  /* The bowl, and the map it crosses */
+  const k = ease((t - T.ride) / (T.door - T.ride)), [px, py] = ride(k), on = glide(t - T.map) - glide(t - T.menu), seen = ease((t - T.map) / 0.6) * (1 - ease((t - T.menu) / 0.5));
+  $("map").style.opacity = seen; $("map").style.visibility = seen > 0.002 ? "visible" : "hidden";
+  const x = at(t, X), y = at(t, Y); place(bowl, x + (px - x) * on, y + (py - y) * on, at(t, SIZE), ease((t + 0.05) / 0.5) * (1 - ease((t - T.end + 0.1) / 0.35)));
+  photo.style.transform = `rotate(${3.5 * t - 8}deg)`; const grey = ease((t - T.sold) / 0.5) * (1 - ease((t - T.rush) / 0.5)); photo.style.filter = grey > 0.002 ? `grayscale(${grey}) opacity(${1 - 0.55 * grey})` : "none";
+  /* Cooking fills the ring, and the courier closes it */
+  const cook = ease((t - T.kitchen - 0.1) / (T.packed - T.kitchen - 0.1)), a = cook * 2 * Math.PI, here = ease((t - T.kitchen) / 0.5) * (1 - ease((t - T.map + 0.1) / 0.3));
+  place(halo, 540, 520, 1, here); full.style.strokeDashoffset = 1 - cook; full.style.opacity = cook > 0.002 ? 1 : 0; place(chip, 540 + 418 * Math.sin(a), 520 - 418 * Math.cos(a), glide(t - T.courier, 9), here);
+  /* The rush: more plates around the bowl */
+  others.forEach((el, i) => { const g = glide(t - T.rush - 0.1 - i * 0.05), d = (i * Math.PI) / 3; place(el, 540 + 335 * Math.cos(d) * (1.35 - 0.35 * g), 520 + 335 * Math.sin(d) * (1.35 - 0.35 * g), 0.85 + 0.15 * g, ease((t - T.rush - 0.1 - i * 0.05) / 0.5) * (1 - ease((t - T.pay) / 0.3))); el.querySelector("img").style.transform = `rotate(${3.5 * (t - T.rush)}deg)`; });
+  /* Words */
+  const left = `${Math.max(1, Math.ceil(12 * (1 - k)))} min`; if (WORDS[4].title.textContent !== left) WORDS[4].title.textContent = left;
+  WORDS.forEach((w) => { show(w.title, t, w.from, w.to, 540, 1050); show(w.sub, t, w.from + 0.06, w.to, 540, 1126); });
+  buttons.forEach(({ el, from, tap }) => show(el, t, from, tap + 0.4, 540, 1246, 1 - 0.06 * (ease((t - tap) / 0.12) - ease((t - tap - 0.12) / 0.2))));
+  /* The money, then the name */
+  show(total, t, T.pay + 0.25, T.end - 0.1, 540, 580); rows.forEach((el, i) => show(el, t, T.pay + 0.45 + i * 0.15, T.end - 0.1, 540, 780 + i * 110));
+  show(logo, t, T.end + 0.3, 99, 540, 620); show(tagline, t, T.end + 0.55, 99, 540, 780);
+};
+if (!location.hash.includes("render")) window.VIDEO.ready.then(() => { const t0 = performance.now(); (function play() { window.seek(((performance.now() - t0) / 1000) % T.stop); requestAnimationFrame(play); })(); });
+</script>
+</body>
+</html>

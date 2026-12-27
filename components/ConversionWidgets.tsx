@@ -144,7 +144,7 @@ export default function ConversionWidgets(): ReactNode {
           data-placement="sticky_mobile"
           inert={!atFooter}
           aria-hidden={!atFooter}
-          className={`fixed bottom-4 left-4 z-40 flex items-center gap-2 transition-all duration-300 lg:hidden print:hidden ${atFooter ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+          className={`fixed bottom-4 left-4 z-40 flex items-center gap-2 transition-[transform,opacity] duration-300 lg:hidden print:hidden ${atFooter ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
         >
           <BookCallButton placement="sticky_mobile" className="!px-5 !py-3 text-sm shadow-2xl" />
           {whatsappUrl && (

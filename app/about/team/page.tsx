@@ -4,14 +4,16 @@ import { CtaBand, NumberedRows, SectionHead, Split } from "@/components/page/Blo
 import PageHero from "@/components/page/PageHero";
 import { RoleCard } from "@/components/page/People";
 import Button from "@/components/ui/Button";
-import { team } from "@/lib/catalog";
+import { team, teamSize } from "@/lib/catalog";
 import { brand, facts, office } from "@/lib/content";
+import { pageOpenGraph } from "@/lib/og";
 import { siteUrl } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: "Our Team | Senior Engineers & AI Specialists",
   description: `Meet the senior engineers, designers and AI specialists behind ${brand.name}, the team building SaaS platforms, mobile apps and AI agents for clients.`,
   alternates: { canonical: `${siteUrl}/about/team` },
+  openGraph: pageOpenGraph({ path: "/about/team", title: `Our Team | Senior Engineers & AI Specialists | ${brand.name}`, description: `Meet the senior engineers, designers and AI specialists behind ${brand.name}, the team building SaaS platforms, mobile apps and AI agents for clients.` }),
 };
 
 const why = [
@@ -28,14 +30,14 @@ export default function TeamPage() {
       <PageHero
         crumbs={[{ label: "About", href: "/about" }, { label: "Our Team" }]}
         eyebrow="Our people"
-        title={["Small Team.", <span key="b" className="text-primary">Big Output.</span>]}
-        text={`${brand.name} is an AI-first team of engineers, designers and product people based in ${office.city}, ${office.region}.`}
-        actions={<Button href="/careers">Join the Team</Button>}
-        stats={[[String(brand.teamSince), "Team since"], ["35+", "Projects done"], [String(facts.industries), "Industries served"], [String(team.length), "Disciplines"]]}
+        title={["Small team.", <span key="b" className="text-primary">Big output.</span>]}
+        text={`${brand.name} is an AI-first team of ${teamSize} engineers, designers and product people based in ${office.city}, ${office.region}.`}
+        actions={<Button href="/careers">Join the team</Button>}
+        stats={[[String(brand.teamSince), "Team since"], [facts.projectsDone, "Projects done"], [String(facts.industries), "Industries served"], [String(teamSize), "Team members"]]}
       />
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["Who Builds", "Your Product"]} text="Every project gets a dedicated squad drawn from these roles." />
+          <SectionHead title={["Who builds", "your product"]} text="Every project gets a dedicated squad drawn from these roles." />
           <div className="mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {team.map((t, i) => (
               <RoleCard key={t.role} {...t} i={i} />
@@ -44,7 +46,7 @@ export default function TeamPage() {
         </div>
       </section>
       <section className="sec bg-black">
-        <Split title={["Why a Small", "Team Works"]}>
+        <Split title={["Why a small", "team works"]}>
           <NumberedRows items={why} />
         </Split>
       </section>

@@ -16,8 +16,8 @@ export default function Industries({ images }: { images: Record<string, SiteImag
     <section className="sec bg-black">
       <div className="wrap flex flex-col gap-12">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <LineReveal className="h2" lines={["Solving Complex Challenges", "Across Every Major Sector"]} />
-          <Button variant="ghost" href="/industries">Check All Industries</Button>
+          <LineReveal className="h2" lines={["Solving complex challenges", "across every major sector"]} />
+          <Button variant="ghost" href="/industries">Check all industries</Button>
         </div>
 
         {/* Desktop: image swaps as you hover the list */}
@@ -27,7 +27,7 @@ export default function Industries({ images }: { images: Record<string, SiteImag
               {industries.map((ind, i) => (
                 <div
                   key={ind.name}
-                  className="absolute inset-0 transition-all duration-700 ease-out"
+                  className="absolute inset-0 transition-[opacity,transform] duration-500 ease-out"
                   style={{ opacity: i === active ? 1 : 0, transform: `scale(${i === active ? 1 : 1.08})` }}
                 >
                   <SiteImg img={images[ind.slug]} sizes="(min-width: 1024px) 55vw, 1px" className="size-full object-cover" />
@@ -41,7 +41,7 @@ export default function Industries({ images }: { images: Record<string, SiteImag
                 key={ind.name}
                 href={`/industries/${ind.slug}`}
                 onMouseEnter={() => setActive(i)}
-                className={`h3 border-b border-line py-3 font-semibold transition-all duration-300 ${i === active ? "pl-4 text-white" : "text-white/30 hover:text-white/60"}`}
+                className={`h3 border-b border-line py-3 font-semibold transition-[padding,color] duration-200 ${i === active ? "pl-4 text-white" : "text-white/50 hover:text-white"}`}
               >
                 {ind.name}
               </Link>

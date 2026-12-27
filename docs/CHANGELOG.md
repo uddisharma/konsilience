@@ -2,6 +2,12 @@
 
 Every page, section, claim or URL that is removed or changed is logged here with the reason. Removed URLs get a 301 in `next.config.ts`.
 
+## Ridora and Delivora renamed to Gliden and Kitcho (2026-12-27)
+- `lib/products.ts`: `RIDE_APP_NAME` is now "Gliden" and `DELIVERY_APP_NAME` is "Kitcho"; pages, menus and metadata follow.
+- `components/ui/ProductLogo.tsx`: own logo marks for both (Gliden: a navigation arrow on brand blue; Kitcho: a steaming bowl on orange).
+- Renamed `public/ridora-…` and `public/delivora-…` videos/posters and `public/app-screens/{ridora,delivora}` to the new names.
+- The two hero films (now `…-v8.mp4`, with posters) and the 12 film stills had the old name in the top-left lockup and on the end card. The lockup was removed with ffmpeg `delogo` and redrawn with the new mark and name, so the films are the same footage. The film source for the v7 videos is not in the repo, so a full re-render from `scripts/demo-videos` (which builds older v6/v4 films) was not possible.
+
 ## Phase 1: Discovery and inventory (2026-11-17)
 
 ### Added
@@ -221,3 +227,114 @@ From `KONSILIENCE_SEO_ISSUE_REGISTER.md` (audit of 2026-11-24). IDs in brackets.
 | What | Where | Reason |
 | --- | --- | --- |
 | New-office press release, its image and artwork | `/resources/press-releases` | It announced the old team office. |
+
+## AIVA and Konsilience AI pages match Trasys AI (2026-12-26)
+
+### Added
+- Looping 15-second card videos in the hero of `/aiva` and `/ai` (`public/aiva-voice-agent-ad-4x5-v1.mp4`, `public/konsilience-ai-ad-4x5-v1.mp4`, each with a poster), in the same player as `/trasys`.
+- Four feature-card images: `aiva-booking`, `aiva-order`, `ai-agent-run`, `ai-cited-answer`.
+
+### Changed
+- `/aiva` and `/ai` now have the same eight sections as `/trasys`, in the same order, and share `app/trasys/trasys.css`. `app/ai/ai.css` and `app/ai/Interactive.tsx` are no longer used.
+
+### Removed
+| What | Where | Reason |
+| --- | --- | --- |
+| Sample call, business-type cards and handover section | `/aiva` | Not in the Trasys layout. Business types moved to the marquee; handover stays in the features and FAQ. |
+| Case-study cards, solution tabs and trace illustration | `/ai` | Not in the Trasys layout. Solutions are feature cards; the closing banner links to `/portfolio`. |
+
+## Ridora and Delivora product pages (2026-12-26)
+
+### Added
+- Playable hero demos in `components/demos/`: `RideDemo` on `/ride-hailing` (map, fares, driver offer, PIN, trip) and `FoodDemo` on `/delivery` (menu, kitchen, courier ride, doorstep). They play by themselves, hand over on the first tap and do not auto-play with reduced motion. All names, prices and orders in them are sample data.
+- Four feature-card images: `ride-matching`, `ride-fares`, `food-dispatch`, `food-tracking` (`app/render-kit/compositions-f.tsx`).
+
+### Changed
+- `/ride-hailing` and `/delivery` now have the same eight sections as `/trasys` and `/aiva`, in the same order, through `components/page/AppProductPage.tsx`, and share `app/trasys/trasys.css`.
+
+## AIVA hero video and feature cards match the live product (2026-12-26)
+
+### Added
+- `public/aiva-voice-agent-demo-4x5-v2.mp4` and its poster: a 21-second video, played once, built from the look and features of aiva.konsilience.tech and `/demo` (orb, business and language selectors, Start/End button). It shows a booking, a switch to Spanish, a pickup order and the call summary. The conversations are sample calls. Source and renderer: `scripts/demo-videos/aiva/`.
+- Four feature cards on `/aiva`: remembers callers, call analytics, drafts its own setup, learns as you edit. All are listed on aiva.konsilience.tech.
+
+### Changed
+- `/aiva` hero plays the new video, and the two floating labels moved so they no longer cover its text.
+- Feature-card texts and the `aiva-booking` and `aiva-order` images now use the businesses and examples from the live demo.
+- Header Products menu: all cards share one brand-blue background and the site's card hover.
+
+## Portfolio menu and page redesign (2026-12-26)
+
+### Changed
+- The header's Portfolio menu is now a dark, brand-blue showcase (`components/PortfolioMenu.tsx`): category tabs, the full project list without scrolling, and a live preview of the project pointed at. Its code loads only when someone reaches for the header.
+- AIVA and Trasys AI show their official logos, and every other case study has an icon from one custom line set (`components/ui/ProjectIcon.tsx`), including Field Registration Platform, whose image was missing. The menu no longer uses `components/ui/ProjectLogo.tsx`.
+- `/portfolio` has its own look, matching the menu: a hero with five product screens on the blue stage (`components/page/PortfolioHero.tsx`), and all 18 projects in one dark blue style with the new icons, in rows of two and three (`components/page/PortfolioGrid.tsx`). The project texts and figures are unchanged, and "How to read these case studies" now follows the projects.
+
+### Fixed
+- Field Registration Platform showed the helpdesk app's screens in its previews. It now shows its own, everywhere the previews appear.
+
+### Removed
+| What | Where | Reason |
+| --- | --- | --- |
+| "Platforms We've Engineered" name wall | `/portfolio` | It repeated project names from the grid above it. Still on the home, about and contact pages. |
+
+## Delivora film and feature cards (2026-12-26)
+
+### Added
+- `public/delivora-food-delivery-film-4x5-v4.mp4` and its poster: a 27-second video at 60 frames a second, played once. One bowl of food on a plain background, followed from order to door, with a moment for each of the six features. Source: `scripts/demo-videos/delivora/`. Dishes, prices and the commission are sample data.
+- Six feature-card images, in the same plain style (`public/images/food-delivery/bowl/`), registered as `filmImages`.
+- Food photos are from Unsplash (no credit needed). Credit to keep, already in the video and image: map data © OpenStreetMap contributors (ODbL).
+
+### Removed
+| What | Where | Reason |
+| --- | --- | --- |
+| Playable `FoodDemo` in the hero | `/delivery` | Replaced by the film. The component is still in `components/demos/`. |
+| Old `food-dispatch` and `food-tracking` images and `app/render-kit/compositions-f.tsx` | `/delivery` | Replaced by the film images. |
+
+## Ridora film and feature cards (2026-12-26)
+
+### Added
+- `public/ridora-ride-hailing-film-4x5-v6.mp4` and its poster: a 27.2-second video at 60 frames a second, played once. Ridora's blue logo tile turns into each part of the app in turn: search, map, ride choice, driver, chat, PIN, live trip and payment. Source: `scripts/demo-videos/ridora/`.
+- Six feature-card images, each one moment of the film (`public/images/ride-hailing/cards/`), registered as `filmImages` in `lib/image-registry.ts`.
+- Credits to keep, already in the video and images: map data © OpenStreetMap contributors (ODbL); car model by Eric Chadwick, Darmstadt Graphics Group (CC BY 4.0), repainted and reshaped, logos removed.
+- One renderer for all product videos: `scripts/demo-videos/render.mjs <product>`.
+
+### Changed
+- Product pages whose features all have a picture show it edge to edge at the top of the card, without the icon and number.
+
+### Removed
+| What | Where | Reason |
+| --- | --- | --- |
+| Playable `RideDemo` in the hero | `/ride-hailing` | Replaced by the film. The component is still in `components/demos/`. |
+| `ride-matching` and `ride-fares` render-kit images | `/ride-hailing` | Replaced by the film images. |
+
+## Site copy pass with the "unslop" skill (2026-12-26)
+
+Every page's wording was edited against the unslop rules (`cursor/plugins`, `pstack/skills/unslop`). Wording only: no URLs, prices, rates or legal references changed.
+
+- Stock phrases removed (seamless, bespoke, world-class, empowering, mastery, velocity, "not just X").
+- Em dashes replaced with full stops, commas or colons.
+- Headings, buttons and card titles moved from Title Case to sentence case. H1 text on regional pages, meta titles, menus and the footer keep their case.
+- Arabic pages, blog posts stored in MongoDB, admin screens and text inside generated images were not touched.
+- `/delivery` had a second, closer pass: headings that were slogans now say what the section covers, and each "How an order works" step is labelled with who does it. `components/page/RefinedProductPage.tsx` was not changed.
+
+### Second pass with the saved "unslop" skill (2026-12-26)
+
+- About 120 more lines on country, service, blog and company pages: leftover hype, "rather than X" contrasts and filler removed.
+- Stat labels and "Why ... partner with Konsilience" headings now use sentence case too.
+- The Oman software description no longer calls Oman a Kingdom.
+- The separate `/delivery` pass was kept as it is.
+
+## Feature cards on the product pages (2026-12-27)
+
+### Changed
+- `/trasys` and `/aiva`: the ten feature cards are now live, animated drawings in the site's own graphite and blue (`components/features/`), in rows of one wide and one narrow card. Titles, texts and sample data are unchanged.
+- `/ride-hailing` and `/delivery`: the twelve feature cards show the same app screens as before, now each on a drawn phone in equal cards (`components/features/AppScreen.tsx`). The screens are short clips cut from the product films (`public/app-screens/`).
+- Every card plays once when scrolled to and replays when pointed at. With reduced motion switched on, only the finished picture is shown.
+- Credit to keep, now a line under the Ridora cards: car model by Eric Chadwick, Darmstadt Graphics Group (CC BY 4.0), and map data © OpenStreetMap contributors.
+
+### Removed
+| What | Where | Reason |
+| --- | --- | --- |
+| Film-still and screenshot pictures in the feature cards | The four product pages | Replaced as above. The image files are kept. |
+| Four feature images in the image sitemap | `/aiva`, `/trasys` | No longer on those pages. |

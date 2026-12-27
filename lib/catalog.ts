@@ -1,5 +1,6 @@
 // Structured data that drives the template pages (/services/[slug], /industries/[slug], ...).
 // PLACEHOLDER COPY: replace with Konsilience's real offerings, projects and people.
+import { siteConfig } from "@/site.config";
 
 export const slugify = (s: string) =>
   s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -42,6 +43,13 @@ export const serviceCategories = [
 
 export const serviceList: Service[] = [
   /* AI & Automation */
+  svc("AI Solutions", "AI & Automation", "spark", "Agentic, generative and multimodal AI systems built for production, with guardrails, evals and monitoring from day one.", [
+    ["Agentic AI", "Autonomous agents that plan, use tools and complete multi-step business workflows."],
+    ["Generative AI", "LLM-powered content, search and knowledge experiences grounded in your data."],
+    ["AI Copilots", "In-product assistants that help your users and employees get more done."],
+    ["Computer Vision", "Image and video intelligence for inspection, safety, retail and healthcare."],
+    ["Conversational AI", "Voice and chat assistants that resolve requests across every channel."],
+  ], ["OpenAI", "Claude", "Gemini", "LangGraph", "LlamaIndex", "pgvector"]),
   svc("AI Agents & Workflow Automation", "AI & Automation", "agent", "AI agents that take over multi-step work across your tools, with a human in the loop where it matters.", [
     ["Workflow Discovery", "Map the manual steps in a process and pick the ones an agent can take over safely."],
     ["Custom AI Agents", "Agents that plan, call your tools and APIs, and finish multi-step tasks end to end."],
@@ -231,12 +239,15 @@ export type Project = {
   slug: string;
   client: string; // display name of the platform
   style: string; // reference product, e.g. "Freshdesk"
-  url: string; // website link shown on the case study
+  url?: string; // website link shown on the case study; left out when there is no public site to link to
   live?: boolean; // true = `url` is the platform WE built and run (button says "Visit Live Platform"); default = reference product
   category: string;
   industry: string;
   service: string; // must match a serviceList name to cross-link
   text: string; // one-line summary
+  /** Overrides the generated case-study <title> (without the site suffix) and meta description, when the defaults would compete with another page. */
+  seoTitle?: string;
+  seoDescription?: string;
   about: string;
   challenge: string;
   solution: string[];
@@ -255,6 +266,29 @@ export type Project = {
 const proj = (p: Omit<Project, "slug">): Project => ({ slug: slugify(p.client), ...p });
 
 export const projects: Project[] = [
+  // Our own product. Every fact here is stated on aiva.konsilience.tech; the site publishes no stack
+  // beyond Twilio, so `tech` stays empty until the team confirms it.
+  proj({
+    client: "AIVA",
+    style: "AIVA",
+    url: siteConfig.aiva.siteUrl,
+    live: true,
+    category: "AI voice agent",
+    industry: "Customer Support",
+    service: "AI Agents & Workflow Automation",
+    text: "An AI receptionist that answers phone calls, books appointments, takes orders and hands over to staff when a person is needed.",
+    // Case-study intent only: "AI voice agent" belongs to /aiva and the product site, so this page does not use it.
+    seoTitle: "AIVA Case Study: Building a Phone Agent",
+    seoDescription: "The AIVA case study: how we built an AI phone agent that answers calls, books appointments, takes orders and hands over to staff.",
+    about: "AIVA is our AI voice agent for businesses that run on phone calls, such as clinics, salons, restaurants and hotels. It greets callers, understands what they need, checks availability, completes the booking or order, and leaves a summary of every call on a dashboard.",
+    challenge: "Phones ring while the front desk is busy with people in the room, and after closing time. We built AIVA so those calls are answered in the caller's own language, and staff only step in when they are needed.",
+    solution: ["Appointment booking, rescheduling and waitlists with SMS confirmations", "Order taking with item-by-item confirmation for pickup or delivery", "Automatic language detection and switching during a call", "FAQ answers from the business's own knowledge base", "Handover to staff, or a logged callback request", "Call summaries, caller sentiment and an analytics dashboard"],
+    metrics: [["24/7", "call answering"], [String(siteConfig.aiva.languages.length), "languages, detected during the call"]],
+    platforms: ["Phone", "SMS", "Web dashboard"],
+    tech: [],
+    tools: ["Twilio"],
+    bg: "#ece4f7", dark: false, accent: "#6d4bb3",
+  }),
   proj({
     client: "Omnichannel Helpdesk",
     style: "Freshdesk",
@@ -337,7 +371,7 @@ export const projects: Project[] = [
     service: "Web & Mobile Apps",
     text: "A cloud platform for property managers covering accounting, leasing, maintenance, payments and resident communication.",
     about: "An end-to-end property management system for residential and commercial portfolios, with a resident portal and AI assistants for leasing and maintenance.",
-    challenge: "Property managers ran rent collection, accounting, leasing and maintenance across spreadsheets and disconnected tools, creating manual work, slow responses and little visibility into portfolio performance.",
+    challenge: "Property managers ran rent collection, accounting, leasing and maintenance across spreadsheets and disconnected tools. That meant manual work, slow responses and little visibility into portfolio performance.",
     solution: ["Property accounting and portfolio reporting", "Resident portal for rent payments and maintenance requests", "Maintenance workflows with vendor dispatch and instant payouts", "Leasing automation for lead follow-up and tour scheduling", "AI assistant for messages and everyday tasks", "Flexible rent payment options"],
     metrics: [["End-to-end", "accounting, leasing and maintenance"], ["24/7", "resident self-service portal"]],
     platforms: ["Web", "iOS", "Android"],
@@ -480,7 +514,7 @@ export const projects: Project[] = [
     industry: "Beauty & Wellness",
     service: "AI Agents & Workflow Automation",
     text: "An AI-driven hair care platform delivering HairAI™ strand diagnostics, digital HairID™ profiles and salon CRM.",
-    about: "A pioneering beauty tech ecosystem combining HairAI™ computer vision strand diagnostics, microscopic laboratory testing (HairSI™) and personalized hair health scoring for consumers, salons and enterprise cosmetic brands.",
+    about: "A beauty tech platform combining HairAI™ computer vision strand diagnostics, microscopic laboratory testing (HairSI™) and personalized hair health scoring for consumers, salons and enterprise cosmetic brands.",
     challenge: "Consumers suffer from trial-and-error product choices due to generic hair typing, while stylists and hair care brands lack data-driven diagnostics to prescribe precise hair health regimens.",
     solution: [
       "HairAI™ computer vision engine analyzing hair texture, curl pattern, density and strand health from photos",
@@ -552,8 +586,7 @@ export const projects: Project[] = [
   }),
   proj({
     client: "Field Registration Platform",
-    style: "Ecanvasser",
-    url: "https://www.ecanvasser.com",
+    style: "Field Registration Platform",
     live: true,
     category: "Civic / field-operations platform",
     industry: "Civic & Political Organising",
@@ -583,6 +616,8 @@ export type Post = {
   date: string;
   read: number;
   excerpt: string;
+  /** Search-result description (90-160 chars). Falls back to the excerpt. */
+  metaDescription?: string;
   tags?: string[];
   author?: { name: string; role?: string };
 };
@@ -590,12 +625,12 @@ export type Post = {
 export const blogCategories = ["AI", "Engineering", "Design", "Cloud", "Business"];
 
 export const posts: Post[] = [
-  { slug: "agentic-ai-enterprise-playbook", title: "The Enterprise Playbook for Agentic AI in 2026", category: "AI", date: "2026-09-12", read: 9, excerpt: "How to move from chatbot pilots to agents that complete real work, safely and measurably.", tags: ["Agentic AI", "Enterprise", "LLM"] },
-  { slug: "modernize-legacy-without-downtime", title: "How to Modernize a Legacy System Without Downtime", category: "Engineering", date: "2026-08-28", read: 7, excerpt: "A phased strangler-fig approach that keeps the business running while you rebuild.", tags: ["Legacy", "Architecture", "Refactoring"] },
-  { slug: "design-systems-that-scale", title: "Design Systems That Actually Scale Across Teams", category: "Design", date: "2026-08-10", read: 6, excerpt: "Tokens, governance and the rituals that keep 20 squads shipping consistent UI.", tags: ["Design Systems", "UI/UX", "Governance"] },
-  { slug: "cloud-cost-optimization-guide", title: "Cloud Cost Optimization: Cut 30% Without Cutting Corners", category: "Cloud", date: "2026-07-22", read: 8, excerpt: "Rightsizing, commitments and architecture changes that pay for themselves.", tags: ["Cloud", "AWS", "Cost Optimization"] },
-  { slug: "app-development-cost-2026", title: "How Much Does It Cost to Build an App in 2026?", category: "Business", date: "2026-07-05", read: 10, excerpt: "A transparent breakdown by complexity, platform, team model and region.", tags: ["App Development", "Pricing", "Strategy"] },
-  { slug: "rag-architecture-patterns", title: "7 RAG Architecture Patterns for Production", category: "AI", date: "2026-06-18", read: 11, excerpt: "From naive retrieval to agentic RAG: what works, what breaks and how to evaluate.", tags: ["RAG", "AI", "Vector DB"] },
+  { slug: "agentic-ai-enterprise-playbook", title: "The Enterprise Playbook for Agentic AI in 2026", category: "AI", date: "2026-09-12", read: 9, excerpt: "How to move from chatbot pilots to agents that complete real work, safely and measurably.", metaDescription: "How to move from chatbot pilots to agents that complete real work, safely and measurably. A 2026 playbook for enterprise teams.", tags: ["Agentic AI", "Enterprise", "LLM"] },
+  { slug: "modernize-legacy-without-downtime", title: "How to Modernize a Legacy System Without Downtime", category: "Engineering", date: "2026-08-28", read: 7, excerpt: "A phased strangler-fig approach that keeps the business running while you rebuild.", metaDescription: "A phased strangler-fig approach that keeps the business running while you rebuild. How to modernize a legacy system without downtime.", tags: ["Legacy", "Architecture", "Refactoring"] },
+  { slug: "design-systems-that-scale", title: "Design Systems That Actually Scale Across Teams", category: "Design", date: "2026-08-10", read: 6, excerpt: "Tokens, governance and the rituals that keep 20 squads shipping consistent UI.", metaDescription: "Tokens, governance and the rituals that keep 20 squads shipping consistent UI. How to scale a design system across teams.", tags: ["Design Systems", "UI/UX", "Governance"] },
+  { slug: "cloud-cost-optimization-guide", title: "Cloud Cost Optimization: Cut 30% of Your Bill", category: "Cloud", date: "2026-07-22", read: 8, excerpt: "Rightsizing, commitments and architecture changes that pay for themselves.", metaDescription: "Rightsizing, commitments and architecture changes that pay for themselves: a practical guide to cutting your cloud bill.", tags: ["Cloud", "AWS", "Cost Optimization"] },
+  { slug: "app-development-cost-2026", title: "How Much Does It Cost to Build an App in 2026?", category: "Business", date: "2026-07-05", read: 10, excerpt: "A transparent breakdown by complexity, platform, team model and region.", metaDescription: "A transparent breakdown of what it costs to build an app in 2026, by complexity, platform, team model and region.", tags: ["App Development", "Pricing", "Strategy"] },
+  { slug: "rag-architecture-patterns", title: "7 RAG Architecture Patterns for Production", category: "AI", date: "2026-06-18", read: 11, excerpt: "From naive retrieval to agentic RAG: what works, what breaks and how to evaluate.", metaDescription: "From naive retrieval to agentic RAG: what works, what breaks and how to evaluate seven architecture patterns for production.", tags: ["RAG", "AI", "Vector DB"] },
 ];
 
 /* ---------------- Careers ---------------- */
@@ -628,7 +663,7 @@ export const jobs: Job[] = [
     type: "Full-time",
     exp: "3+ years",
     summary:
-      "Design and build the high-performance services behind our SaaS platforms and Trasys AI, from APIs and data pipelines to real-time tracing and alerting at scale.",
+      "Design and build the services behind our SaaS platforms and Trasys AI, from APIs and data pipelines to real-time tracing and alerting at scale.",
     responsibilities: [
       "Design, build and own backend services and APIs in Go",
       "Model data and write efficient queries for PostgreSQL, Redis and other stores",
@@ -701,6 +736,9 @@ export const team = [
   { role: "QA & DevOps Engineer", count: 1, icon: "shield", text: "Test automation, CI/CD, monitoring and releases." },
 ];
 
+// Headcount shown on the About and Team pages (12, confirmed 2026-12-25): the sum of the roles above.
+export const teamSize = team.reduce((n, t) => n + t.count, 0);
+
 /* ---------------- Shared delivery content ---------------- */
 
 export const deliveryProcess = [
@@ -719,7 +757,7 @@ export const engagementModels = [
 
 export const whyUs = [
   { icon: "users", title: "Senior-led teams", text: "Every engagement is led by architects and product leads with 10+ years of experience." },
-  { icon: "spark", title: "AI-first delivery", text: "AI-assisted engineering and QA shorten timelines without cutting corners." },
+  { icon: "spark", title: "AI-first delivery", text: "AI-assisted engineering and QA shorten timelines, and engineers review every change." },
   { icon: "shield", title: "Secure by design", text: "ISO 27001-aligned processes, NDAs and compliance mapping from day one." },
   { icon: "clock", title: "Weekly demos", text: "Working software every sprint, so you see progress, not status reports." },
 ];
@@ -781,7 +819,7 @@ export const resourceTypes = [
     cta: "Read More",
     items: [
       { title: "Konsilience launches Trasys AI", text: "Our AI observability platform for teams running LLMs and agents in production.", meta: "Sep 2026" },
-      { title: "35+ projects done and counting", text: "A look back at the SaaS products, mobile apps and AI systems our team has shipped so far.", meta: "Mar 2026" },
+      { title: "Projects done and counting", text: "A look back at the SaaS products, mobile apps and AI systems our team has shipped so far.", meta: "Mar 2026" },
     ],
   },
   {

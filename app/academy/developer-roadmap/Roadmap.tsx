@@ -197,9 +197,9 @@ export default function Roadmap() {
           </div>
           {duration === "3" && (
             <div className="kc-more">
-              <p>Want to keep going after Week 12?</p>
+              <p>Want to keep going after week 12?</p>
               <button type="button" aria-controls="kc-weeks-more" aria-expanded={false} onClick={() => setDuration("6")}>
-                Show Weeks 13–24 of the 6-month path
+                Show weeks 13–24 of the 6-month path
               </button>
             </div>
           )}

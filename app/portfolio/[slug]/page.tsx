@@ -32,20 +32,24 @@ export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]"
     height: 630,
     alt: `${p.client} Case Study`,
   };
+  // Short client names (e.g. "AIVA Case Study", 15 chars) make a thin title; append the category
+  // for those so the title carries the extra keyword, while long client names stay as-is.
+  const baseTitle = `${p.client} Case Study`;
+  const pageTitle = p.seoTitle ?? (baseTitle.length < 24 ? `${baseTitle}: ${p.category}` : baseTitle);
   return {
-    title: `${p.client} Case Study`,
-    description: `${p.text} Engineered by Konsilience.`,
+    title: pageTitle,
+    description: p.seoDescription ?? `${p.text} Built by Konsilience.`,
     keywords: [p.client, p.category, p.service, p.industry, ...p.tech, "Case Study", "Konsilience Portfolio"],
     alternates: { canonical: url },
     openGraph: {
-      title: `${p.client} Case Study | Konsilience`,
+      title: `${pageTitle} | Konsilience`,
       description: p.text,
       url,
       images: [share],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${p.client} Case Study | Konsilience`,
+      title: `${pageTitle} | Konsilience`,
       description: p.text,
       images: [share.url],
     },
@@ -62,7 +66,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
   const service = serviceList.find((s) => s.name === p.service);
   const industry = industryList.find((i) => i.name.toLowerCase() === p.industry.toLowerCase());
   const linkLabel = p.live ? "Visit Live Platform" : `Visit ${p.style}`;
-  const host = new URL(p.url).hostname.replace(/^www./, "");
+  const host = p.url && new URL(p.url).hostname.replace(/^www./, "");
   const schema = buildCaseStudySchema(p);
 
   return (
@@ -79,14 +83,15 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
         text={p.text}
         actions={
           <>
-            <Button href="/contact">Build a Platform Like This</Button>
-            <Button variant="outline" href={p.url}>{linkLabel}</Button>
+            <Button href="/contact">Build a platform like this</Button>
+            {p.slug === "aiva" && <Button variant="outline" href="/aiva">See the AIVA product page</Button>}
+            {p.url && <Button variant="outline" href={p.url}>{linkLabel}</Button>}
             <span className="flex items-center gap-2 self-center rounded-full border border-line bg-card px-4 py-2.5 text-sm text-white/80">
               <Icon name="layers" className="size-4 text-primary" /> {p.live ? `Our own product` : `${p.style}-style platform`}
             </span>
           </>
         }
-        stats={[...p.metrics, [String(p.platforms.length), "Platforms"], [String(p.tech.length), "Core technologies"]]}
+        stats={[...p.metrics, [String(p.platforms.length), "Platforms"], ...(p.tech.length ? [[String(p.tech.length), "Core technologies"] as [string, string]] : [])]}
       />
 
       {/* Showcase banner */}
@@ -100,7 +105,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
       </section>
 
       <section className="sec bg-black">
-        <Split title={["About the", "Platform"]}>
+        <Split title={["About the", "platform"]}>
           <div className="flex flex-col gap-8">
             <Reveal>
               <p className="subtitle !font-normal text-white/85">{p.about}</p>
@@ -111,6 +116,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
                   ["Industry", p.industry],
                   ["Category", p.category],
                   [p.live ? "Product" : "Comparable to", p.style],
+                  ...(p.url ? [] : [["Platforms", p.platforms.join(", ")]]),
                 ].map(([k, v]) => (
                   <div key={k} className="bg-card p-6">
                     <dt className="text-xs font-semibold tracking-[.2em] text-muted uppercase">{k}</dt>
@@ -125,14 +131,16 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
                     </dd>
                   </div>
                 ))}
-                <div className="bg-card p-6">
-                  <dt className="text-xs font-semibold tracking-[.2em] text-muted uppercase">Website</dt>
-                  <dd className="subtitle mt-2">
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="u-link inline-flex items-center gap-2 text-primary">
-                      {host} <Icon name="upRight" className="size-4" strokeWidth={2} />
-                    </a>
-                  </dd>
-                </div>
+                {p.url && (
+                  <div className="bg-card p-6">
+                    <dt className="text-xs font-semibold tracking-[.2em] text-muted uppercase">Website</dt>
+                    <dd className="subtitle mt-2">
+                      <a href={p.url} target="_blank" rel="noopener noreferrer" className="u-link inline-flex items-center gap-2 text-primary">
+                        {host} <Icon name="upRight" className="size-4" strokeWidth={2} />
+                      </a>
+                    </dd>
+                  </div>
+                )}
               </dl>
             </Reveal>
           </div>
@@ -140,7 +148,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
       </section>
 
       <section className="sec bg-black pt-0">
-        <Split title={["The Challenge"]}>
+        <Split title={["The challenge"]}>
           <Reveal>
             <p className="subtitle !font-normal text-white/85">{p.challenge}</p>
           </Reveal>
@@ -149,7 +157,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["What We Built"]} text="The core capabilities we designed, engineered and shipped." />
+          <SectionHead title={["What we built"]} text="The core capabilities we designed, built and shipped." />
           <div className="mt-14">
             <CardGrid items={p.solution.map((s) => ({ title: s }))} />
           </div>
@@ -159,7 +167,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
       {p.images && p.images.length > 0 && (
         <section className="sec bg-black">
           <div className="wrap">
-            <SectionHead title={["Inside the Platform"]} text="Architecture and concept screens from the build." />
+            <SectionHead title={["Inside the platform"]} text="Architecture and concept screens from the build." />
             <div className="mt-14 grid gap-8 md:grid-cols-2">
               {p.images.map((img) => (
                 <Reveal key={img.src}>
@@ -176,7 +184,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["The Outcome"]} />
+          <SectionHead title={["The outcome"]} />
           <div className="mt-14 grid gap-3 md:grid-cols-2">
             {p.metrics.map(([v, l], i) => (
               <Reveal key={l} delay={i * 120}>
@@ -196,7 +204,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
             ["Tech Stack", p.tech],
             ["Integrations & Tools", p.tools],
             ["Platforms", p.platforms],
-          ].map(([title, items]) => (
+          ].filter(([, items]) => items.length > 0).map(([title, items]) => (
             <div key={title as string}>
               <Reveal>
                 <h2 className="h3 mb-8 font-semibold">{title as string}</h2>
@@ -213,7 +221,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
           )}
           {industry && (
             <Link href={`/industries/${industry.slug}`} className="u-link inline-flex items-center gap-2 font-semibold text-white/80 hover:text-primary">
-              Explore {industry.name} Software & AI Solutions <Icon name="arrow" className="size-4" />
+              Explore {industry.name} software & AI solutions <Icon name="arrow" className="size-4" />
             </Link>
           )}
         </div>
@@ -223,7 +231,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
       <section className="bg-black">
         <Link href={`/portfolio/${next.slug}`} className="group wrap flex items-center justify-between gap-8 border-y border-line py-12">
           <div>
-            <p className="text-sm font-semibold tracking-[.2em] text-muted uppercase">Next Project</p>
+            <p className="text-sm font-semibold tracking-[.2em] text-muted uppercase">Next project</p>
             <p className="h2 mt-3 transition-colors group-hover:text-primary">{next.client}</p>
           </div>
           <span className="grid size-16 shrink-0 place-items-center rounded-full border border-line transition-all duration-500 group-hover:rotate-45 group-hover:border-primary group-hover:bg-primary">
@@ -234,7 +242,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/portfolio/[s
 
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["More Case Studies"]} />
+          <SectionHead title={["More case studies"]} />
           <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {more.map((m, i) => (
               <Reveal key={m.slug} delay={i * 100}>
