@@ -11,7 +11,7 @@ import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
 import JsonLd from "@/components/JsonLd";
-import { deliveryProcess, engagementModels, industryList, projects, serviceList, whyUs } from "@/lib/catalog";
+import { deliveryProcess, engagementModels, industryList, projects, serviceList } from "@/lib/catalog";
 import { locationsList } from "@/lib/locationData";
 import { getCountryHub } from "@/lib/regionalServiceData";
 import { siteUrl } from "@/lib/routes";
@@ -201,7 +201,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       </section>
 
       {/* Proven Case Studies */}
-      <section className="sec bg-black">
+      {work.length > 0 && <section className="sec bg-black">
         <div className="wrap">
           <SectionHead
             title={["Featured production", "platforms delivered"]}
@@ -216,7 +216,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Industries We Serve in this Region */}
       <section className="sec bg-black">

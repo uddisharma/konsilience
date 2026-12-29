@@ -1,5 +1,5 @@
 import JsonLd from "@/components/JsonLd";
-import { projectCases, projectSummary } from "@/lib/caseStudies";
+import { designCases, projectCases, projectSummary } from "@/lib/caseStudies";
 import { industryList, serviceList, type Project } from "@/lib/catalog";
 import { buildCaseStudySchema } from "@/lib/schema";
 import { CaseEnd, CaseHero, Challenge, Screens, Solution, TableSection, TechStack } from "./CaseStudy";
@@ -42,7 +42,7 @@ export default function ProjectPage({ p }: { readonly p: Project }) {
         ]}
       />
       <TableSection title={["The outcome"]} head={["Outcome", "What it covers"]} rows={p.metrics.map(([v, l]) => [v, l.charAt(0).toUpperCase() + l.slice(1)])} />
-      <CaseEnd item={item} group={projectCases} ctaTitle={`Planning a product like ${p.client}?`} />
+      <CaseEnd item={item} group={[...projectCases, ...designCases]} ctaTitle={`Planning a product like ${p.client}?`} />
     </>
   );
 }

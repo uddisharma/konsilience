@@ -7,7 +7,7 @@ import PortfolioHero from "@/components/page/PortfolioHero";
 import Testimonials from "@/components/sections/Testimonials";
 import { projects } from "@/lib/catalog";
 import { facts } from "@/lib/content";
-import { devCases } from "@/lib/caseStudies";
+import { designCases, devCases } from "@/lib/caseStudies";
 import { siteUrl } from "@/lib/routes";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH } from "@/lib/og";
 
@@ -45,9 +45,17 @@ export default function PortfolioPage() {
       </section>
       <section className="sec bg-black">
         <div className="wrap">
-          <SectionHead title={["In progress and planned"]} text="These systems are not finished, so they are not counted in the projects above. Their numbers are estimates or targets." />
+          <SectionHead title={["Development case studies"]} text="Six systems in progress or being planned. They are not finished, so they are not counted in the projects above, and their numbers are estimates or targets." />
           <div className="mt-14">
             <CaseCards items={devCases} />
+          </div>
+        </div>
+      </section>
+      <section className="sec bg-black">
+        <div className="wrap">
+          <SectionHead title={["AI automation case studies"]} text="Six systems we have designed but not built yet. Each page has the problem, the architecture and the test plan." />
+          <div className="mt-14">
+            <CaseCards items={designCases} />
           </div>
         </div>
       </section>

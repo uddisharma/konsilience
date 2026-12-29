@@ -211,7 +211,7 @@ export default function Header() {
                 >
                   {item.label}
                   {!item.plain && <Icon name="chevron" className={`size-3.5 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} />}
-                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label || isCurrent(item, pathname) ? "scale-x-100" : item.plain ? "scale-x-0 group-hover:scale-x-100" : "scale-x-0"}`} />
+                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label || isCurrent(item, pathname) ? "scale-x-100" : "scale-x-0"}`} />
                 </Link>
               ))}
               {navDivisions.map((d) => (
@@ -219,14 +219,14 @@ export default function Header() {
                   key={d.href}
                   href={d.href}
                   aria-label={`${brand.name} ${d.name}`}
-                  className="group relative hidden py-2 text-[15px] font-semibold whitespace-nowrap transition-transform duration-300 hover:-translate-y-0.5 lg:inline-flex"
+                  className="group relative hidden h-full items-center text-[15px] font-semibold whitespace-nowrap lg:flex"
                 >
                   <span className={d.shine ? `shine-text ${pathname.startsWith(d.href) ? "on" : ""}` : pathname.startsWith(d.href) ? "text-primary" : "text-white"}>
                     {/* Brand prefix only where the desktop nav has room (xl and up). */}
                     <span className="hidden xl:inline">{brand.name}&nbsp;</span>
                     {d.name}
                   </span>
-                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left rounded-full bg-primary transition-transform duration-300 group-hover:scale-x-100 ${pathname.startsWith(d.href) ? "scale-x-100" : "scale-x-0"}`} />
+                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${pathname.startsWith(d.href) ? "scale-x-100" : "scale-x-0"}`} />
                 </Link>
               ))}
               {/* Items flagged afterDivisions (Insights) come after the Digital button. */}
@@ -240,7 +240,7 @@ export default function Header() {
                 >
                   {item.label}
                   {!item.plain && <Icon name="chevron" className={`size-3.5 transition-transform duration-300 ${open === item.label ? "rotate-180" : ""}`} />}
-                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label || isCurrent(item, pathname) ? "scale-x-100" : item.plain ? "scale-x-0 group-hover:scale-x-100" : "scale-x-0"}`} />
+                  <span className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-primary transition-transform duration-300 ${open === item.label || isCurrent(item, pathname) ? "scale-x-100" : "scale-x-0"}`} />
                 </Link>
               ))}
             </nav>

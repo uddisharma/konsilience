@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { projects } from "@/lib/catalog";
-import { Phone, flushScreens, makeTheme, phoneScreens } from "../ui/PhoneMockups";
+import { Phone, phoneScreens } from "../ui/PhoneMockups";
 import Button from "../ui/Button";
 import Icon from "../ui/Icon";
 import "../portfolio.css";
 
-// The four apps on stage, left to right. The middle two stand highest; the outer two are hidden on small screens.
-const LINE_UP = ["zero-commission-storefronts", "trasys-ai", "aiva", "bus-operator-platform"];
+// The four screens on stage, left to right: two from each product. The middle two stand highest; the outer two are hidden on small screens.
+const LINE_UP = [["trasys-ai", "back"], ["trasys-ai", "front"], ["aiva", "front"], ["aiva", "back"]] as const;
 const DROP = ["mt-[7%]", "mt-0", "mt-0", "mt-[7%]"];
 
 /** Opening of /portfolio: a left-aligned headline over a stage of real product screens. */
@@ -37,13 +37,12 @@ export default function PortfolioHero({ stats }: { readonly stats: [string, stri
       <div className="wrap mt-12 lg:mt-16">
         <div className="pm-stage anim-hero relative h-[340px] overflow-hidden rounded-3xl sm:h-[420px] lg:h-[500px]" style={{ animationDelay: "250ms" }} aria-hidden>
           <div className="mx-auto flex max-w-[1240px] items-start justify-center gap-[3%] px-[5%] pt-10 lg:pt-14">
-            {LINE_UP.map((slug, i) => {
+            {LINE_UP.map(([slug, side], i) => {
               const p = projects.find((x) => x.slug === slug);
               if (!p) return null;
-              const t = makeTheme(p.accent, p.dark);
               return (
-                <div key={slug} className={`pf-rise w-[34%] shrink-0 md:w-[17.600%] md:shrink ${DROP[i]} ${i === 0 || i === LINE_UP.length - 1 ? "hidden md:block" : ""}`} style={{ "--i": Math.abs(i - 1.5) - 0.5 } as CSSProperties}>
-                  <Phone t={t} flush={flushScreens.has(`${slug}:front`)}>{phoneScreens[slug].front(t)}</Phone>
+                <div key={`${slug}-${side}`} className={`pf-rise w-[34%] shrink-0 md:w-[17.600%] md:shrink ${DROP[i]} ${i === 0 || i === LINE_UP.length - 1 ? "hidden md:block" : ""}`} style={{ "--i": Math.abs(i - 1.5) - 0.5 } as CSSProperties}>
+                  <Phone dark={p.dark}>{phoneScreens[slug][side]}</Phone>
                 </div>
               );
             })}

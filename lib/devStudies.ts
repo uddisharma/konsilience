@@ -30,7 +30,8 @@ export type DevStudy = {
   extras?: { title: string; text?: string; head: string[]; rows: string[][]; note?: string }[];
   joining?: { title: string; steps: string[] };
   screensText: string;
-  screens: [Shot, ...Shot[]]; // the first one is also the hero and card picture
+  cover?: Shot; // hero and card picture; without one, the first screen is used
+  screens: [Shot, ...Shot[]];
   architecture: { text: string; note?: string; src: string; alt: string; width: number; height: number };
   tech: Row3[]; // [layer, technology, its job]
   techNote?: string;
@@ -95,7 +96,8 @@ export const devStudies: DevStudy[] = [
       ["Reports", "Admins", "Exports coverage and registration reports to Excel or PDF"],
     ],
     screensText: "The agent sees today's count and waiting entries, records the person's identity and home, then checks everything before saving.",
-    screens: [shot("field-registration-platform-app", 951, "Four field agent app screens: home with today's count, identity form, home location on a map, and review before saving")],
+    cover: { src: `${IMG}field-registration-platform-cover.webp`, alt: "Two field agent app screens: a zone map with 12 of 25 homes done and no signal, and a home location with its landmark and directions", width: 1600, height: 1200 },
+    screens: [shot("field-registration-platform-screens", 1012, "Four field agent app screens: home with today's count, identity form, home location on a map, and review before saving")],
     architecture: {
       text: "Every phone connects through one secure entry point, called the API gateway. Many teams may send their entries in the evening, so a queue holds them and passes them on at a safe speed.",
       src: `${IMG}field-registration-platform-architecture-dark.webp`,
@@ -186,7 +188,8 @@ export const devStudies: DevStudy[] = [
     ],
     partsNote: "Later versions are planned to add team messages, material and expense tracking, and the real cost of each job.",
     screensText: "The worker sees today's work location, a timer for the current shift and the plan for the week. The last screen shows a task waiting for its after photo.",
-    screens: [shot("job-site-and-office-system-app", 951, "Four worker app screens: today's job site on a map, a running shift timer, the week's plan, and a task waiting for its after photo")],
+    cover: { src: `${IMG}job-site-and-office-system-cover.webp`, alt: "Two worker app screens: a running shift timer with the GPS check passed at the garden wall repair, and a task with a before photo that still needs its after photo", width: 1600, height: 1200 },
+    screens: [shot("job-site-and-office-system-screens", 1012, "Four worker app screens: today's job site on a map, a running shift timer, the week's plan, and a task waiting for its after photo")],
     architecture: {
       text: "Workers, office staff and customers all enter through the same secure gateway, and it checks the user's role first. Jobs that take longer, like calculating pay or making a PDF, run in the background so the app stays quick.",
       src: `${IMG}job-site-and-office-system-architecture-dark.webp`,
@@ -277,7 +280,8 @@ export const devStudies: DevStudy[] = [
     ],
     partsNote: "The platform does not diagnose, prescribe or handle emergencies. Video visits, insurance and national health ID (ABHA) links are planned for later phases.",
     screensText: "The patient finds a service, picks a free time, checks the price and later opens the report.",
-    screens: [shot("healthcare-booking-platform-app", 951, "Four patient app screens: search for care, choose a time, check the price and pay, and a blood test with its report")],
+    cover: { src: `${IMG}healthcare-booking-platform-cover.webp`, alt: "Two patient app screens: the home screen with doctor visits, lab tests, scans and surgery, and choosing a free time with a doctor", width: 1600, height: 1200 },
+    screens: [shot("healthcare-booking-platform-screens", 1012, "Four patient app screens: search for care, choose a time, check the price and pay, and a blood test with its report")],
     architecture: {
       text: "All apps use one secure API gateway. The booking service controls every slot, so online and walk-in bookings share the same calendar.",
       src: `${IMG}healthcare-booking-platform-architecture-dark.webp`,
@@ -384,10 +388,13 @@ export const devStudies: DevStudy[] = [
         note: "The system suggests an option using distance, weight, price and delivery time. If a courier cannot take the parcel, it suggests the next one.",
       },
     ],
-    screensText: "The first two screens show a vendor creating a store. The next two show a shopper paying once and following two parcels.",
+    screensText: "A vendor creates a store, then a shopper pays once and follows two parcels. The vendor portal and the admin panel come after.",
+    cover: { src: `${IMG}multi-vendor-ecommerce-platform-cover.webp`, alt: "Two app screens: a vendor choosing a store design, and a shopper following an order on a map", width: 1600, height: 1200 },
     screens: [
-      shot("multi-vendor-ecommerce-platform-app", 948, "Four app screens: choosing a store design, connecting a web address, one cart with items from two stores, and tracking two parcels"),
-      shot("multi-vendor-ecommerce-platform-panels", 785, "Vendor portal with orders, payout and low stock, beside the admin panel with new vendors to check"),
+      shot("multi-vendor-ecommerce-platform-screens", 1350, "Two vendor screens: choosing a store design and connecting a web address"),
+      shot("multi-vendor-ecommerce-platform-shopper", 1350, "Two shopper screens: one cart with items from two stores, and tracking two parcels on a map"),
+      shot("multi-vendor-ecommerce-platform-portals", 1350, "Vendor portal with today's orders, the next payout and low stock"),
+      shot("multi-vendor-ecommerce-platform-admin", 1350, "Admin panel with new vendors to check, deliveries today and items that need attention"),
     ],
     architecture: {
       text: "All stores run on one shared system. The store finder reads the web address, opens the correct store and applies its theme. Every private record carries a store ID, so one vendor cannot see another vendor's orders.",

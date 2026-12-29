@@ -11,7 +11,7 @@ export type Picture =
 
 export type CaseSummary = { slug: string; name: string; status: string; sector: string; intro: string; picture: Picture };
 
-export const scene = (s: { src: string; alt: string }): Picture => ({ ...s, width: 1152, height: 864 });
+export const scene = (s: { src: string; alt: string }): Picture => ({ ...s, width: 1600, height: 1200 });
 
 export const projectSummary = (p: Project): CaseSummary => ({
   slug: p.slug,
@@ -28,10 +28,10 @@ export const designSummary = (d: DesignStudy): CaseSummary => ({
   status: "Design stage",
   sector: d.who,
   intro: d.intro,
-  picture: d.scenes ? scene(d.scenes.fix) : { src: d.photo.src, alt: d.photo.alt, width: 1600, height: 1200 },
+  picture: scene(d.cover),
 });
 
-export const devSummary = (d: DevStudy): CaseSummary => ({ slug: d.slug, name: d.name, status: d.status, sector: d.sector, intro: d.intro, picture: d.screens[0] });
+export const devSummary = (d: DevStudy): CaseSummary => ({ slug: d.slug, name: d.name, status: d.status, sector: d.sector, intro: d.intro, picture: d.cover ?? d.screens[0] });
 
 export const projectCases = projects.map(projectSummary);
 export const designCases = designStudies.map(designSummary);

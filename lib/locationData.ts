@@ -116,7 +116,6 @@ export const locationsList: LocationDetail[] = [
       "food-delivery",
     ],
     featuredCaseStudies: [
-      "bus-operator-platform",
       "property-management-cloud",
       "omnichannel-helpdesk",
     ],
@@ -236,7 +235,6 @@ export const locationsList: LocationDetail[] = [
       "healthcare",
     ],
     featuredCaseStudies: [
-      "bus-operator-platform",
       "omnichannel-helpdesk",
       "trasys-ai",
     ],
@@ -573,7 +571,6 @@ export const locationsList: LocationDetail[] = [
     featuredCaseStudies: [
       "legal-practice-suite",
       "omnichannel-helpdesk",
-      "bus-operator-platform",
     ],
     faqs: [
       {
@@ -683,7 +680,6 @@ export const locationsList: LocationDetail[] = [
     ],
     featuredCaseStudies: [
       "property-management-cloud",
-      "bus-operator-platform",
       "omnichannel-helpdesk",
     ],
     faqs: [
@@ -794,7 +790,6 @@ export const locationsList: LocationDetail[] = [
       "retail-and-ecommerce",
     ],
     featuredCaseStudies: [
-      "bus-operator-platform",
       "omnichannel-helpdesk",
       "trasys-ai",
     ],
@@ -905,7 +900,6 @@ export const locationsList: LocationDetail[] = [
       "food-delivery",
     ],
     featuredCaseStudies: [
-      "bus-operator-platform",
       "property-management-cloud",
       "omnichannel-helpdesk",
     ],

@@ -102,7 +102,7 @@ export const nav: NavItem[] = [
         icon: "code",
         text: "SaaS platforms, web and mobile apps.",
         href: "/portfolio",
-        // Delivered projects first, then the ones in progress or planned (their text says which). Only the first count as done.
+        // The six development case studies, in progress or planned (their text says which). They do not count as projects done.
         links: [...devProjects.map(projectLink), ...devStudies.map((d) => ({ label: d.name, href: `/portfolio/${d.slug}`, text: d.does }))],
       },
       {
@@ -110,7 +110,7 @@ export const nav: NavItem[] = [
         icon: "agent",
         text: "AI agents and tools in real products.",
         href: "/portfolio",
-        // The four AI automation designs. They are designs, not delivered projects, so they live outside `projects`
+        // The AI automation designs (lib/designStudies.ts). They are designs, not delivered projects, so they live outside `projects`
         // and out of the "projects done" count. The delivered AI projects stay on /portfolio.
         links: designStudies.map((d) => ({ label: d.name, href: `/portfolio/${d.slug}`, text: d.does })),
       },

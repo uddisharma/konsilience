@@ -40,7 +40,7 @@ export default function ProjectCard({ p, compact = false }: { p: Project; compac
       {!compact && (
         <div className="relative -mx-7 -mb-7 flex h-[42%] items-start justify-center overflow-hidden pt-5">
           <div className="absolute inset-x-6 bottom-0 h-3/4 rounded-t-[2rem]" style={{ background: p.dark ? "rgba(255,255,255,.06)" : "rgba(0,0,0,.05)" }} />
-          <PhoneArt slug={p.slug} accent={p.accent} dark={p.dark} className="relative w-[74%]" />
+          <PhoneArt slug={p.slug} dark={p.dark} className="relative w-[74%]" />
         </div>
       )}
       <span className={`absolute top-7 right-7 grid size-10 place-items-center rounded-full transition-[transform,background-color,border-color,color] duration-300 group-hover:rotate-45 ${p.dark ? "bg-white text-black" : "bg-black text-white"}`}>

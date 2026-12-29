@@ -432,7 +432,7 @@ export const industryData: Record<string, IndustryDetailData> = {
       },
       {
         q: "Have you built production transportation or booking platforms before?",
-        a: "Yes. For example, explore our [Bus Operator Platform case study (SafarWay)](/portfolio/bus-operator-platform). It has live GPS fleet tracking, automated trip scheduling, driver workflows, and QR-code scan-to-board mobile ticketing.",
+        a: "Yes. [Gliden](/ride-hailing) is our own ride-hailing app, with rider and driver apps, upfront fares, live trip tracking and an admin console.",
       },
       {
         q: "How do you manage currency exchange and international payments?",

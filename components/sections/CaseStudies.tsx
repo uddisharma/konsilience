@@ -17,6 +17,9 @@ function accentInk(hex: string) {
   return 1.05 / (lum + 0.05) >= 3 ? "#fff" : "#111";
 }
 
+// One or two products fit side by side on a desktop, so the pills, arrows and drag cursor are dropped there.
+const FITS = caseStudies.length < 3;
+
 export default function CaseStudies() {
   const track = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLDivElement>(null);
@@ -75,7 +78,7 @@ export default function CaseStudies() {
       <LineReveal className="h2 wrap-sm text-center" lines={["Products we designed and built"]} />
 
       {/* client pills */}
-      <div className="wrap mt-12 flex items-center gap-3">
+      <div className={`wrap mt-12 flex items-center gap-3 ${FITS ? "lg:hidden" : ""}`}>
         <button onClick={() => goTo(active - 1)} aria-label="Previous" className="grid size-11 shrink-0 place-items-center bg-card text-white transition-colors hover:bg-primary">
           <Icon name="arrowLeft" className="size-4" />
         </button>
@@ -98,14 +101,14 @@ export default function CaseStudies() {
       {/* draggable track */}
       <div
         ref={area}
-        className="relative mt-10 lg:cursor-none"
+        className={`relative mt-10 ${FITS ? "" : "lg:cursor-none"}`}
         onPointerMove={onMove}
         onPointerLeave={() => { onUp(); setCursor((c) => ({ ...c, on: false })); }}
         onPointerDown={onDown}
         onPointerUp={onUp}
       >
         <div
-          className="pointer-events-none absolute z-20 hidden size-24 place-items-center rounded-full bg-primary text-xs font-semibold tracking-widest text-white transition-[transform,opacity] duration-200 lg:grid"
+          className={`pointer-events-none absolute z-20 hidden size-24 place-items-center rounded-full bg-primary text-xs font-semibold tracking-widest text-white transition-[transform,opacity] duration-200 ${FITS ? "" : "lg:grid"}`}
           style={{
             left: cursor.x - 48,
             top: cursor.y - 48,
@@ -130,7 +133,7 @@ export default function CaseStudies() {
                 key={c.client}
                 href={`/portfolio/${c.slug}`}
                 draggable={false}
-                className={`group relative flex h-[560px] w-[82vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl p-7 sm:w-[400px] xl:h-[600px] ${txt} ${i % 2 ? "lg:mt-16" : ""}`}
+                className={`group relative flex h-[560px] w-[82vw] shrink-0 flex-col justify-between overflow-hidden rounded-3xl p-7 sm:w-[400px] xl:h-[600px] ${txt} ${FITS ? "lg:w-auto lg:flex-1" : i % 2 ? "lg:mt-16" : ""}`}
                 style={{ backgroundColor: c.bg }}
               >
                 <div className="flex flex-col gap-6">
@@ -155,7 +158,7 @@ export default function CaseStudies() {
                 </div>
                 <div className="relative -mx-7 -mb-7 flex h-[46%] items-start justify-center overflow-hidden pt-5">
                   <div className="absolute inset-x-6 bottom-0 h-3/4 rounded-t-[2rem]" style={{ background: c.dark ? "rgba(255,255,255,.06)" : "rgba(0,0,0,.05)" }} />
-                  <PhoneArt slug={c.slug} accent={c.accent} dark={c.dark} className="relative w-[78%]" />
+                  <PhoneArt slug={c.slug} dark={c.dark} className="relative w-[78%] max-w-[330px]" />
                 </div>
                 <span className={`absolute top-7 right-7 grid size-10 place-items-center rounded-full transition-[transform,background-color,color] duration-300 group-hover:rotate-45 ${c.dark ? "bg-white text-black" : "bg-black text-white"}`}>
                   <Icon name="upRight" className="size-4" strokeWidth={2} />

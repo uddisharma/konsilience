@@ -38,6 +38,9 @@ const nextConfig: NextConfig = {
       { source: "/portfolio/construction-field-reporting", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
       { source: "/portfolio/salon-and-spa-booking", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
       { source: "/portfolio/ai-hair-intelligence-platform", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      // Two more removed on 2026-12-28, so the Development list holds the six case studies.
+      { source: "/portfolio/zero-commission-storefronts", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
+      { source: "/portfolio/bus-operator-platform", destination: "/portfolio", statusCode: MOVED_PERMANENTLY },
       // Regional consolidation (2026-12-24): the /locations/<country> overview pages duplicated the
       // /<country> hubs for the same "software development <country>" intent. The hubs now render the
       // former locations content, so each /locations/<slug> 301s to its hub. /locations (index) stays.

@@ -7,7 +7,7 @@ import { image, ogImage } from "@/lib/images";
 import Button from "@/components/ui/Button";
 import JsonLd from "@/components/JsonLd";
 import { deliveryProcess, engagementModels, serviceCategories, serviceList, slugify, techStack } from "@/lib/catalog";
-import { brand, facts } from "@/lib/content";
+import { facts } from "@/lib/content";
 import { siteUrl } from "@/lib/routes";
 import { buildServicesIndexSchema } from "@/lib/schema";
 
