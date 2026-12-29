@@ -58,5 +58,4 @@ next-env.d.ts
 /skills-lock.json
 /docs/skill-tests/
 /docs/pending-seo-tasks.md
-/docs/konsilience.tech-audit/
-/docs/localhost-audit-*/
+/docs/audits/

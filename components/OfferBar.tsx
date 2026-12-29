@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { siteConfig } from "@/site.config";
 import BookCallButton from "./BookCallButton";
-import Icon from "./ui/Icon";
 
 // Seasonal floating bar. Closing it keeps it closed for the rest of the browser session.
 // To retire the offer, remove <OfferBar /> from ConversionWidgets.
 const DISMISSED_KEY = "offer_bar_2027_dismissed";
+// The offer is for client projects, so it stays off the Academy (student) pages.
+const ACADEMY_PATH = "/academy";
 const SHOW_DELAY_MS = 2000;
 const SANTA_WIDTH = 113;
 const SANTA_HEIGHT = 80;
@@ -31,6 +33,8 @@ function rememberDismissed(): void {
 
 export default function OfferBar({ hidden = false }: { readonly hidden?: boolean }): ReactNode {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() ?? "";
+  const onAcademy = pathname === ACADEMY_PATH || pathname.startsWith(`${ACADEMY_PATH}/`);
 
   useEffect(() => {
     if (wasDismissed()) return;
@@ -38,7 +42,7 @@ export default function OfferBar({ hidden = false }: { readonly hidden?: boolean
     return () => window.clearTimeout(timer);
   }, []);
 
-  if (!open || hidden) return null;
+  if (!open || hidden || onAcademy) return null;
 
   const close = (): void => {
     rememberDismissed();

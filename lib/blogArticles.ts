@@ -87,7 +87,7 @@ export const blogArticles: Record<string, ArticleSection[]> = {
       p: [
         "The temptation to scrap an aging, monolithic codebase and rewrite it from scratch in modern frameworks is one of the most common pitfalls in enterprise software engineering. Industry data shows that over 70% of big-bang rewrites either exceed their budgets by multiples, take years longer than projected, or are cancelled entirely.",
         "While the greenfield team writes code for the new system, business requirements keep changing. The legacy system continues receiving bug fixes, regulatory patches, and feature additions, so the new team never catches up.",
-        "The only proven, repeatable strategy for modernization in high-throughput enterprise environments is incremental, evolutionary replacement: migrating capabilities piece by piece while maintaining zero system downtime. For example, in high-volume reservation architectures like our [Bus Operator Platform](/portfolio/bus-operator-platform) and [Travel software solutions](/industries/travel), decoupling booking logic from legacy backends prevents downtime while scaling up transaction capacity.",
+        "The only proven, repeatable strategy for modernization in high-throughput enterprise environments is incremental, evolutionary replacement: migrating capabilities piece by piece while maintaining zero system downtime. For example, in high-volume reservation architectures such as [travel software](/industries/travel), decoupling booking logic from legacy backends prevents downtime while scaling up transaction capacity.",
       ],
     },
     {

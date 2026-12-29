@@ -33,7 +33,7 @@ function Flow({ flow }: { readonly flow: DesignStudy["flow"] }) {
           </div>
           {i < 2 && (
             <div className="flex flex-wrap items-center gap-x-8 gap-y-2 pb-6 text-sm text-white/65">
-              {i === 1 && <span className="inline-flex items-center gap-2"><Up /> {flow.loop}</span>}
+              {i === 1 && flow.loop && <span className="inline-flex items-center gap-2"><Up /> {flow.loop}</span>}
               <span className="inline-flex items-center gap-2"><Down /> {flow.forward[i]}</span>
             </div>
           )}
@@ -65,11 +65,10 @@ export default function DesignStudyPage({ study: s }: { readonly study: DesignSt
           ["Stack", s.tech.slice(0, 4).join(", ")],
           ["Results", "Not measured yet"],
         ]}
-        caption={s.scenes ? undefined : `Photo: ${s.photo.credit}, ${s.photo.license}, via Wikimedia Commons`}
         action={serviceHref ? { label: "Our AI automation service", href: serviceHref } : undefined}
       />
-      <Challenge title={s.challengeTitle} intro={s.problemIntro} problems={s.problems} picture={s.scenes && scene(s.scenes.problem)} />
-      <Solution title={s.solutionTitle} text="The steps, in order. A person still makes every important decision." steps={s.steps} picture={s.scenes && scene(s.scenes.fix)} example={s.example} />
+      <Challenge title={s.challengeTitle} intro={s.problemIntro} problems={s.problems} />
+      <Solution title={s.solutionTitle} text="The steps, in order. A person still makes every important decision." steps={s.steps} picture={scene(s.detail)} example={s.example} />
       <Architecture note={s.flow.note}><Flow flow={s.flow} /></Architecture>
       <TechStack rows={[{ label: "Core technologies", items: s.tech }]} links={serviceHref ? [{ label: `Explore our ${SERVICE} services`, href: serviceHref }] : []} />
       <TableSection title={["Hard parts and", "how they are handled"]} head={["Hard part", "How the system handles it"]} rows={s.hardParts}>

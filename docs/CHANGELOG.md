@@ -2,6 +2,66 @@
 
 Every page, section, claim or URL that is removed or changed is logged here with the reason. Removed URLs get a 301 in `next.config.ts`.
 
+## Cleanup: unused pictures and code (2026-12-29)
+- Removed 40 pictures no page loads any more: the old photos and scenes of the AI studies, the old app-screen boards, the light versions of the architecture diagrams, and the SafarWay and Thribute screens.
+- Removed the drawn phone screens and icons of projects that are no longer in the portfolio. `components/ui/PhoneMockups.tsx` now holds only the phone frame and the AIVA and Trasys screens. Nothing changes on the pages.
+
+## Header: light and spark on "Konsilience Digital" (2026-12-29)
+- At the user's request, a blue light passes over the name and ends in a small spark: twice after the page opens, then once per hover or keyboard focus. It does not loop, and with reduced motion on, the name only turns blue on hover. Styles: `.shine-text` in `app/globals.css`.
+
+## Safe AI Gateway: the canvas screens as they are (2026-12-29)
+- The cover is now the assistant screen and the second picture the manager's approval screen of the "Konsilience portfolio screens" canvas, in the site's Plus Jakarta Sans, at the user's request. Words, numbers and colours are unchanged. The second picture shows one phone instead of two, because the canvas screen holds the approval and the activity record together. Its description (alt text) matches.
+- Sources: `scripts/case-study-images/gateway/`. Render: `node scripts/render-case-studies.mjs safe-ai`.
+
+## Delivery Rescue Agent: the canvas screens as they are (2026-12-29)
+- The cover is now the dispatcher screen and the second picture the driver and customer phone screens of the "Konsilience portfolio screens" canvas, in the site's Plus Jakarta Sans, at the user's request. Words, numbers and colours are unchanged; the van labels sit slightly further in on the map so they are not cut off. The picture descriptions (alt text) match the new screens.
+- The map is from OpenStreetMap; its credit is shown on the screens and must stay.
+- Sources: `scripts/case-study-images/rescue/`. Render: `node scripts/render-case-studies.mjs delivery-rescue`.
+
+## Invoice and GST Reconciliation Engine: the canvas screens as they are (2026-12-29)
+- The cover is now the bills screen and the second picture the bill beside the supplier message, from the "Konsilience portfolio screens" canvas, in the site's Plus Jakarta Sans, at the user's request. Words, numbers and colours are unchanged. The picture descriptions (alt text) match the new screens.
+- Sources: `scripts/case-study-images/invoice/`. Render: `node scripts/render-case-studies.mjs invoice`.
+
+## Self-Healing Driver Onboarding: the canvas screens as they are (2026-12-29)
+- The cover is now the staff review screen and the second picture the two driver app screens of the "Konsilience portfolio screens" canvas, in the site's Plus Jakarta Sans, at the user's request. Words, numbers and colours are unchanged; the log column is slightly narrower because the font is wider. The picture descriptions (alt text) match the new screens.
+- Sources: `scripts/case-study-images/driver/`. Render: `node scripts/render-case-studies.mjs self-healing-driver`.
+
+## Call-to-CRM Agent: the canvas screens as they are (2026-12-29)
+- The cover is now the call review screen and the second picture the Slack approval screen of the "Konsilience portfolio screens" canvas, in the site's Plus Jakarta Sans, at the user's request. Words, numbers and colours are unchanged; the changes table has slightly closer cells because the font is wider.
+- Sources: `scripts/case-study-images/crm/`. Render: `node scripts/render-case-studies.mjs call-to-crm`.
+
+## Autonomous Incident Investigator: the canvas screens as they are (2026-12-29)
+- The cover and the proof picture are now the two incident screens of the "Konsilience portfolio screens" canvas, unchanged apart from the font, which is the site's Plus Jakarta Sans (code keeps a code font), at the user's request.
+- Sources: `scripts/case-study-images/incident/`. Render: `node scripts/render-case-studies.mjs incident`.
+
+## Multi-Vendor E-commerce: new pictures (2026-12-29)
+- The cover and app screens follow the store-design and parcels screens of the "Konsilience portfolio screens" canvas; "web address", "cart" and the portals are drawn to match. Kitcho font and phones, buttons in equal pairs, no yellow. The study's old plum is replaced by white and black with burnt orange details, at the user's request.
+- Larger and sharper, at the user's request: two phones to a picture instead of four, one portal to a picture instead of two, saved 2400 px wide. The app-screens frame on the page is now 4:3 for pictures of that shape; the other studies keep 16:9.
+- The photos are CC0 (no rights reserved), sources listed in `scripts/case-study-images/shop/shop.mjs`. The example store is "Riya's Clay". The canvas map showed real street names, so a drawn map is used. Names, prices and totals are made-up examples.
+- Render: `node scripts/render-case-studies.mjs ecommerce`.
+
+## Healthcare Booking: new pictures from the design canvas (2026-12-29)
+- The cover and the app-screen board follow the home and time screens of the "Konsilience portfolio screens" canvas; "check and pay" and "report" are not on the canvas and are drawn to match. Same rules as the two studies below: Kitcho font and phones, larger text, buttons in equal pairs. The canvas green and the study's old teal are replaced by violet on pale lilac, at the user's request for a different theme; coral marks only a new report and a result outside its usual range. A design review then raised the contrast of booked times and filled the empty space on the report.
+- Names, dates, prices and blood results are made-up examples. The drawn doctor is replaced by the photos from the canvas.
+- Sources: `scripts/case-study-images/health/`. Render: `node scripts/render-case-studies.mjs healthcare`.
+
+## Job-Site and Office System: new pictures from the design canvas (2026-12-29)
+- The cover and the app-screen board follow the shift and task screens of the "Konsilience portfolio screens" canvas; "today" and "week" are not on the canvas and are drawn to match. Same rules as Field Registration below: Kitcho font and phones, larger text, buttons in equal pairs. The canvas yellow and the study's old brick red are replaced by a deep green on pale stone, at the user's request for a different theme; red is left to the brick photos and the small wall that counts the week's hours.
+- The canvas map showed real street names and house numbers, so a drawn map is used, and the place is "Site A".
+- Sources: `scripts/case-study-images/job/`. Render: `node scripts/render-case-studies.mjs job-site`.
+
+## Field Registration: new pictures from the design canvas (2026-12-29)
+- The cover, the app-screen board and the small phone mockup (not shown on a page today) now use the home and home-location screens from the "Konsilience portfolio screens" canvas. The identity form and the review screen are not on the canvas; they keep their content, in the canvas colours, with the landmark changed to match. The mockup no longer uses the older French screens.
+- Font and phone frame follow the Kitcho phones on `/delivery` (Plus Jakarta Sans, silver edge, island), at the user's request; the canvas used Lexend. Text and buttons are larger than on the canvas to match; to make room, the language button is an icon and the "Add photo" tile is gone. All four screens end in, or show, two buttons of one size. The yellow cover background, "No signal" bar and notice box are pale blue, at the user's request.
+- Sources: `scripts/case-study-images/field/`. Render: `node scripts/render-case-studies.mjs field-registration`. The map keeps its OpenStreetMap credit.
+
+## Portfolio: six development and six AI case studies, with new design pictures (2026-12-28)
+- Removed Zero-Commission Storefronts and Bus Operator Platform at the user's request. `/portfolio/zero-commission-storefronts` and `/portfolio/bus-operator-platform` 301 to `/portfolio`. They are also gone from the home, service, industry and location pages, the menu, the sitemap, one blog article, the blog sidebar links and the travel FAQ (which now points to Gliden). The "projects done" figure is counted from the catalogue, so it goes from 4 to 2.
+- Home and location pages: with only two products, the product row fills the width on desktop and its pills, arrows and drag cursor are hidden there.
+- The Development menu holds exactly six case studies, like AI Automation. /portfolio has a second section, "AI automation case studies"; the filter shows only when there are four or more delivered products; the hero stage shows two screens each of AIVA and Trasys AI.
+- New pictures: a cover and a close-up for each AI study, in place of the photos of people and the Wikimedia photos; a cover and an app-screen board for Field Registration, Job-Site, Healthcare and E-commerce, plus new vendor and admin portals. They are drawn in HTML and SVG: `node scripts/render-case-studies.mjs`, sources in `scripts/case-study-images/`.
+- Not changed, at the user's request: the Gliden and Kitcho pictures and all architecture diagrams.
+
 ## New pages: /app-like-uber and /app-like-talabat (2026-12-27)
 - Guides for people who search for an app like Uber or like Talabat: the apps needed, real screens, five decisions, ready-made against custom, steps and questions. Shared layout: `components/page/LikeAppPage.tsx`. They link to `/ride-hailing` and `/delivery`, which link back from their FAQ. Listed in both sitemaps and llms.txt.
 - Price, launch time and source code are left out until they are decided. The South Africa registration rule links to the government news agency.
@@ -35,6 +95,12 @@ Every page, section, claim or URL that is removed or changed is logged here with
 - Every page shows its status. Numbers are labelled as estimates or targets, as in the PDF.
 - /portfolio has a new "In progress and planned" section; the Portfolio > Development menu lists all six after the delivered projects (menu limit raised from 6 to 8); the sitemap includes them.
 - App screens and architecture diagrams are cut from the PDF (`public/images/portfolio/<slug>-app`, `-panels`, `-architecture`) and captioned as concept designs with sample data.
+
+## Two more AI automation case studies (2026-12-28)
+- Added from the updated "AI automation case studies" PDF: `/portfolio/delivery-rescue-agent` (Delivery Rescue Agent) and `/portfolio/safe-ai-gateway` (Safe AI Gateway for Company Tools). Same template and honesty rules as the other four: design stage, every result "Not measured yet".
+- They appear automatically in the Portfolio menu, the AI Solutions list ("Six systems we have designed"), "More case studies" on the other study pages and the sitemap.
+- Photos from Wikimedia Commons, credited on the page: a delivery van with parcels (Kgbo, CC BY-SA 4.0) and a man at a laptop in an office (Bench Accounting, CC0). No AI-generated problem/fix pictures yet for these two.
+- The architecture diagram's "way back" label is now optional (`flow.loop`), since the gateway's flow has no loop.
 
 ## Blog made easier to find, as "Insights" (2026-12-27)
 - Header: a plain "Insights" link to /blog after Academy (desktop and mobile menu). 11 of 13 competitor studios checked link their blog from the header, most as "Blog" or "Insights".

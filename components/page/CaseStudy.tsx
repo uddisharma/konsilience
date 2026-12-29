@@ -16,14 +16,14 @@ import PageHero from "./PageHero";
 // architecture, tech stack, hard parts, results, plan, next, more, call to action. A page leaves out what it has no
 // content for, but never changes the order or the look of a section.
 
-/** Every picture sits in a frame of one shape (4:3, or 16:9 for app screens) and is always shown whole: the frame's
+/** Every picture sits in a frame of one shape (4:3, or 16:9 for wide app screens) and is always shown whole: the frame's
     colour matches the picture's own edge, so a wider or narrower picture is never cropped to fit. */
 export function Frame({ pic, wide = false, priority = false, dim = false, sizes = "(min-width: 1024px) 45vw, 100vw" }: { readonly pic: Picture; readonly wide?: boolean; readonly priority?: boolean; readonly dim?: boolean; readonly sizes?: string }) {
   return (
     <div className={`grid place-items-center overflow-hidden bg-[#f5f3ef] ${wide ? "aspect-video" : "aspect-[4/3]"} ${dim ? "opacity-85 transition-opacity group-hover:opacity-100" : ""}`}>
       {"phones" in pic ? (
         <div role="img" aria-label={pic.alt} className={wide ? "w-[45%]" : "w-[60%]"}>
-          <PhoneArt slug={pic.phones} accent={pic.accent} dark={pic.dark} />
+          <PhoneArt slug={pic.phones} dark={pic.dark} />
         </div>
       ) : (
         <SiteImg img={pic} priority={priority} sizes={sizes} className="size-full object-contain" />
@@ -219,7 +219,7 @@ export function Screens({ text, items }: { readonly text: string; readonly items
     <PictureSplit title="App screens" text={text}>
       <div className="grid gap-10">
         {items.map((pic, i) => {
-          const frame = <Frame pic={pic} wide sizes={HALF} />;
+          const frame = <Frame pic={pic} wide={!("src" in pic) || pic.height / pic.width < 0.7} sizes={HALF} />;
           return (
             <figure key={i}>
               {"src" in pic ? <Zoom src={pic.src}>{frame}</Zoom> : <div className="overflow-hidden rounded-3xl border border-line">{frame}</div>}

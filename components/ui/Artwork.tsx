@@ -1,41 +1,24 @@
 import Icon from "./Icon";
-import { Phone, flushScreens, makeTheme, phoneScreens } from "./PhoneMockups";
+import { Phone, phoneScreens } from "./PhoneMockups";
 
-// Product visuals drawn in code: realistic app screens per portfolio project (see PhoneMockups).
-
-export function PhoneArt({ slug, accent, dark = false, className = "" }: { slug: string; accent: string; dark?: boolean; className?: string }) {
-  const pair = phoneScreens[slug] ?? phoneScreens["omnichannel-helpdesk"];
-  const t = makeTheme(accent, dark);
+/** Two real app screens of one of our products, in phones (see PhoneMockups). */
+export function PhoneArt({ slug, dark = false, className = "" }: { slug: string; dark?: boolean; className?: string }) {
+  const pair = phoneScreens[slug];
+  if (!pair) return null;
   return (
     <div className={`@container relative ${className}`} aria-hidden>
       <div className="relative flex items-start justify-center gap-[4cqw]">
         {(["front", "back"] as const).map((k, i) => (
           <Phone
             key={k}
-            t={t}
-            flush={flushScreens.has(`${slug}:${k}`)}
+            dark={dark}
             className={`${i === 0 ? "z-10 w-[50%]" : "mt-[10cqw] w-[43%]"} transition-transform duration-700 group-hover:-translate-y-2`}
             style={{ transitionDelay: `${i * 80}ms` }}
           >
-            {pair[k](t)}
+            {pair[k]}
           </Phone>
         ))}
       </div>
-      {/* floating notification, only on drawn screens: a real one is left uncovered */}
-      {pair.toast && (
-      <div
-        className="absolute top-[16cqw] -left-[3cqw] z-20 flex items-center gap-[.6em] rounded-[1.1em] px-[.85em] py-[.65em] text-[2.7cqw] shadow-[0_1em_2.5em_-.6em_rgba(0,0,0,.45)]"
-        style={{ background: dark ? "rgba(20,20,22,.88)" : "rgba(255,255,255,.92)", border: `1px solid ${dark ? "rgba(255,255,255,.1)" : "rgba(0,0,0,.06)"}` }}
-      >
-        <span className="grid size-[2.2em] shrink-0 place-items-center rounded-full" style={{ background: t.a, color: t.on }}>
-          <Icon name={pair.toast.icon} className="size-[1.1em]" strokeWidth={2.2} />
-        </span>
-        <span className="leading-tight">
-          <span className="block font-bold whitespace-nowrap" style={{ color: dark ? "#fff" : "#0f0f12" }}>{pair.toast.title}</span>
-          <span className="block text-[.82em] font-medium whitespace-nowrap" style={{ color: dark ? "rgba(255,255,255,.6)" : "rgba(15,15,18,.55)" }}>{pair.toast.sub}</span>
-        </span>
-      </div>
-      )}
     </div>
   );
 }

@@ -96,7 +96,7 @@ export default function AiOverview() {
         <div className="wrap">
           <div className="max-w-2xl">
             <LineReveal className="av-h2 text-[var(--av-t1)]" lines={["AI automation", "case studies"]} />
-            <p className="av-p mt-6 !text-base">Four systems we have designed, each with its problem, architecture and test plan.</p>
+            <p className="av-p mt-6 !text-base">Six systems we have designed, each with its problem, architecture and test plan.</p>
           </div>
           <ul className="mt-12 grid gap-4 md:grid-cols-2">
             {designStudies.map((d) => (

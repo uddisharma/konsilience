@@ -9,6 +9,8 @@ import ProjectIcon from "../ui/ProjectIcon";
 import Reveal from "../ui/Reveal";
 import "../portfolio.css";
 
+const FILTER_FROM = 4; // a filter over two or three tiles helps nobody
+
 const categoryOf = (p: Project) => serviceList.find((s) => s.name === p.service)?.category ?? p.category;
 
 /** Rows of two and three in turn. In a row of two, one project gets the wide blue stage, on alternating sides. */
@@ -44,7 +46,7 @@ export default function PortfolioGrid({ items }: { readonly items: Project[] }) 
 
   return (
     <>
-      <div ref={bar} role="group" aria-label="Filter projects" className="no-scrollbar relative flex gap-7 overflow-x-auto border-b border-white/10 sm:gap-10">
+      {items.length >= FILTER_FROM && <div ref={bar} role="group" aria-label="Filter projects" className="no-scrollbar relative flex gap-7 overflow-x-auto border-b border-white/10 sm:gap-10">
         {filters.map((f, i) => (
           <button
             key={f.name}
@@ -58,7 +60,7 @@ export default function PortfolioGrid({ items }: { readonly items: Project[] }) 
           </button>
         ))}
         <span aria-hidden className="pm-glide absolute bottom-0 left-0 h-0.5 bg-primary" style={line} />
-      </div>
+      </div>}
       <ul key={active} className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
         {shown.map((p, i) => (
           <Reveal as="li" key={p.slug} delay={(i % 3) * 70} className={size[i] === "wide" ? "md:col-span-2 lg:col-span-8" : "lg:col-span-4"}>
@@ -96,7 +98,7 @@ function Tile({ p, wide, lead }: { readonly p: Project; readonly wide: boolean; 
         </span>
       </div>
       <div className={`pf-phones mt-7 ${wide ? "mx-auto w-full max-w-[420px] md:absolute md:top-1/2 md:right-[5%] md:mt-0 md:w-[47%] md:max-w-[450px] md:-translate-y-1/2" : "mx-auto w-[92%] max-w-[420px]"}`}>
-        <PhoneArt slug={p.slug} accent={p.accent} dark={p.dark} />
+        <PhoneArt slug={p.slug} dark={p.dark} />
       </div>
     </Link>
   );

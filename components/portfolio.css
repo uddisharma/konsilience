@@ -4,9 +4,6 @@
 
 .pm-glide { transition: transform .55s var(--pm-ease), width .55s var(--pm-ease), height .55s var(--pm-ease), opacity .3s; }
 
-/* Icons: the accent part takes the brand colour. */
-.project-icon .k-accent { stroke: rgb(var(--brand-light-rgb)); }
-
 /* Stage: one solid deep blue, so the product screens on it carry the colour. */
 .pm-stage { background: rgb(var(--brand-mid-rgb)); }
 

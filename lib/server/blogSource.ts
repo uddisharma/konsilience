@@ -30,7 +30,6 @@ function sectionsToBlocks(sections: ArticleSection[]): Block[] {
 
 const LEGACY_SIDEBAR_LINKS = [
   { label: "Travel & Hospitality", href: "/industries/travel" },
-  { label: "Bus Operator Platform", href: "/portfolio/bus-operator-platform" },
   { label: "Web & Booking Engines", href: "/services/web-and-mobile-apps" },
   { label: "Conversational AI", href: "/ai/conversational-ai" },
 ];

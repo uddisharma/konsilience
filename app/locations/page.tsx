@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
-import { CardGrid, Chips, CtaBand, ProcessSteps, SectionHead, Split } from "@/components/page/Blocks";
+import { CardGrid, CtaBand, ProcessSteps, SectionHead, Split } from "@/components/page/Blocks";
 import PageHero from "@/components/page/PageHero";
 import ProjectCard from "@/components/page/ProjectCard";
 import Compliance from "@/components/sections/Compliance";
@@ -9,7 +9,7 @@ import Testimonials from "@/components/sections/Testimonials";
 import Button from "@/components/ui/Button";
 import Icon from "@/components/ui/Icon";
 import Reveal from "@/components/ui/Reveal";
-import { deliveryProcess, engagementModels, projects, whyUs } from "@/lib/catalog";
+import { deliveryProcess, engagementModels, projects } from "@/lib/catalog";
 import { locationsList } from "@/lib/locationData";
 import { countryHubs } from "@/lib/regionalServiceData";
 import { siteUrl } from "@/lib/routes";
