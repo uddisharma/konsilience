@@ -134,7 +134,7 @@ body {
 .u-link:hover { background-size: 100% 1px; }
 
 /* Header division link (Konsilience Digital): a light passes over the letters and ends in a spark.
-   Plays twice after the page opens, then once per hover or keyboard focus. It never loops. */
+   Repeats every 3 seconds: just over a second of light and spark, then a rest. The motion toggle stops it. */
 .shine-text {
   --shine-base: #fff;
   --shine-hi: rgb(var(--brand-light-rgb));
@@ -142,26 +142,25 @@ body {
   color: transparent;
   background: linear-gradient(100deg, var(--shine-base) 42%, var(--shine-hi) 48% 52%, var(--shine-base) 58%) 100% 0 / 300% 100% no-repeat;
   background-clip: text;
-  animation: shine-sweep 1.8s linear 1s 2;
+  animation: shine-sweep 3s linear 1s infinite;
 }
 .shine-text.on { --shine-base: rgb(var(--brand-light-rgb)); --shine-hi: #fff; }
-.shine-text::before, .shine-text::after {
+.shine-text::before {
   content: ""; position: absolute; right: -18px; top: -5px; width: 16px; height: 16px; opacity: 0; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M6 3Q6.700 8.300 12 9 6.700 9.700 6 15 5.300 9.700 0 9 5.300 8.300 6 3zM13 0Q13.300 2.700 16 3 13.300 3.300 13 6 12.700 3.300 10 3 12.700 2.700 13 0z'/%3E%3C/svg%3E") center / contain no-repeat;
   filter: drop-shadow(0 0 3px rgb(var(--brand-light-rgb))) drop-shadow(0 0 7px rgb(var(--brand-rgb)));
+  animation: shine-spark 3s 1s infinite;
 }
-.shine-text::before { animation: shine-spark 1.8s 1s 2; }
-a:is(:hover, :focus-visible) > .shine-text { background-position: 0 0; transition: background-position 0.7s linear; }
-a:is(:hover, :focus-visible) > .shine-text::after { animation: shine-spark 1.2s; }
-@keyframes shine-sweep { 0% { background-position: 100% 0; } 55%, 100% { background-position: 0 0; } }
+@keyframes shine-sweep { 0% { background-position: 100% 0; } 28%, 100% { background-position: 0 0; } }
 @keyframes shine-spark {
-  0%, 40% { opacity: 0; transform: scale(0.2) rotate(-45deg); }
-  58% { opacity: 1; transform: none; }
-  100% { opacity: 0; transform: scale(0.5) rotate(30deg); }
+  0%, 18% { opacity: 0; transform: scale(0.2) rotate(-45deg); }
+  28% { opacity: 1; transform: none; }
+  46%, 100% { opacity: 0; transform: scale(0.5) rotate(30deg); }
 }
+html[data-motion="paused"] .shine-text, html[data-motion="paused"] .shine-text::before { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .shine-text, .shine-text::before, a:is(:hover, :focus-visible) > .shine-text::after { animation: none; }
-  a:is(:hover, :focus-visible) > .shine-text { --shine-base: rgb(var(--brand-light-rgb)); transition: none; }
+  .shine-text, .shine-text::before { animation: none; }
+  a:is(:hover, :focus-visible) > .shine-text { --shine-base: rgb(var(--brand-light-rgb)); }
 }
 
 /* ---------- Marquee ---------- */
