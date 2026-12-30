@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { siteConfig } from "@/site.config";
@@ -12,8 +11,36 @@ const DISMISSED_KEY = "offer_bar_2027_dismissed";
 // The offer is for client projects, so it stays off the Academy (student) pages.
 const ACADEMY_PATH = "/academy";
 const SHOW_DELAY_MS = 2000;
-const SANTA_WIDTH = 113;
-const SANTA_HEIGHT = 80;
+const GOLD = "#f4d58d";
+
+/** One firework: rays of two lengths around a centre, each ending in a spark. */
+function Burst({ x, y, r, rays, color }: { readonly x: number; readonly y: number; readonly r: number; readonly rays: number; readonly color: string }): ReactNode {
+  return (
+    <g transform={`translate(${x} ${y})`} stroke={color} fill={color} strokeLinecap="round">
+      {Array.from({ length: rays }, (_, i) => {
+        const reach = i % 2 ? r * 0.68 : r;
+        return (
+          <g key={i} transform={`rotate(${(360 / rays) * i})`}>
+            <line y1={-r * 0.28} y2={-reach * 0.78} strokeWidth={1.5} />
+            <circle cy={-reach} r={1.4} stroke="none" />
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+/** Fireworks over the year. Drawn in code, so it stays sharp on every screen. */
+function NewYearArt(): ReactNode {
+  return (
+    <svg viewBox="0 0 112 84" width={112} height={84} aria-hidden className="hidden shrink-0 sm:block">
+      <Burst x={56} y={27} r={25} rays={16} color={GOLD} />
+      <Burst x={15} y={36} r={12} rays={12} color="rgb(var(--brand-light-rgb))" />
+      <Burst x={97} y={33} r={12} rays={12} color="#ffffff" />
+      <text x={56} y={80} textAnchor="middle" fill={GOLD} fontSize={27} fontWeight={700} letterSpacing={1}>2027</text>
+    </svg>
+  );
+}
 
 function wasDismissed(): boolean {
   try {
@@ -56,10 +83,9 @@ export default function OfferBar({ hidden = false }: { readonly hidden?: boolean
       className="anim-fade-up fixed inset-x-3 bottom-[88px] z-40 mx-auto max-w-[760px] lg:bottom-6 lg:max-w-[min(760px,calc(100vw-14rem))] print:hidden"
     >
       <div className="flex flex-col gap-3 rounded-2xl border border-white/15 bg-[#111215] p-4 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
-        {/* Shown at the file's own size so it stays sharp; the negative margin stands it on the bar's bottom edge. */}
-        <Image src="/images/offer/santa.png" alt="" width={SANTA_WIDTH} height={SANTA_HEIGHT} unoptimized className="-mb-4 hidden shrink-0 self-end sm:block" />
+        <NewYearArt />
         <div className="min-w-0 flex-1">
-          <p className="font-mono text-xs text-[#f4d58d]">New Year 2027</p>
+          <p className="font-mono text-xs text-[#f4d58d]">Happy New Year</p>
           <p className="mt-1 text-base leading-snug font-medium text-white sm:text-lg">
             Start 2027 with a <span className="text-[#f4d58d]">build plan</span>, not a wishlist.
           </p>

@@ -107,7 +107,8 @@ export function CaseHero({ item, title, glance, caption, action }: { readonly it
       <PageHero
         crumbs={[{ label: "Portfolio", href: "/portfolio" }, { label: item.name }]}
         eyebrow={`Status: ${item.status}`}
-        title={[...title]}
+        // The name is the headline; what it is sits below it at the size of the intro. Both stay in the H1.
+        title={[title[0], <span key="what" className="fs-base mt-4 block leading-relaxed font-semibold tracking-normal text-white">{title[1]}</span>]}
         text={item.intro}
         aside={<Picture4x3 pic={item.picture} priority caption={caption} />}
         actions={
