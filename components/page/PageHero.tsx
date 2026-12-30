@@ -13,6 +13,7 @@ export default function PageHero({
   actions,
   aside,
   stats,
+  centered = false,
 }: {
   crumbs: Crumb[];
   eyebrow?: string;
@@ -21,10 +22,11 @@ export default function PageHero({
   actions?: ReactNode;
   aside?: ReactNode;
   stats?: [string, string][];
+  centered?: boolean; // text level with the middle of the visual instead of its bottom edge
 }) {
   return (
     <section className="relative overflow-hidden bg-black pt-40 lg:pt-48">
-      <div className={`wrap relative grid items-end gap-14 pb-16 lg:pb-24 ${aside ? "lg:grid-cols-[1.15fr_1fr]" : ""}`}>
+      <div className={`wrap relative grid ${centered ? "items-center" : "items-end"} gap-14 pb-16 lg:pb-24 ${aside ? "lg:grid-cols-[1.15fr_1fr]" : ""}`}>
         <div className="max-w-4xl">
           <nav aria-label="Breadcrumb" className="anim-hero mb-8 flex flex-wrap items-center gap-2 text-sm text-muted">
             <Link href="/" className="-my-1 py-1 hover:text-white">Home</Link>

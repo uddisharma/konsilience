@@ -105,6 +105,7 @@ export function CaseHero({ item, title, glance, caption, action }: { readonly it
   return (
     <>
       <PageHero
+        centered
         crumbs={[{ label: "Portfolio", href: "/portfolio" }, { label: item.name }]}
         // Hidden for now: the status line above the name, and the line saying what it is below it (title[1]).
         // eyebrow={`Status: ${item.status}`}
