@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { siteConfig } from "@/site.config";
 import BookCallButton from "./BookCallButton";
+import Icon from "./ui/Icon";
 
 // Seasonal floating bar. Closing it keeps it closed for the rest of the browser session.
 // To retire the offer, remove <OfferBar /> from ConversionWidgets.
@@ -101,9 +102,9 @@ export default function OfferBar({ hidden = false }: { readonly hidden?: boolean
         type="button"
         onClick={close}
         aria-label="Close offer"
-        className="absolute -top-3 -right-1 grid size-8 place-items-center rounded-full bg-white text-xl leading-none text-black shadow-lg hover:bg-[#f4d58d]"
+        className="absolute -top-3 -right-1 grid size-8 place-items-center rounded-full bg-white text-black shadow-lg hover:bg-[#f4d58d]"
       >
-        &times;
+        <Icon name="close" className="size-4" strokeWidth={2} />
       </button>
     </aside>
   );
