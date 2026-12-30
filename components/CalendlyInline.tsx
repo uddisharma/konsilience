@@ -7,12 +7,27 @@ import ConsentEmbed from "./consent/ConsentEmbed";
 
 // Start loading Calendly a little before the calendar scrolls into view.
 const PRELOAD_MARGIN = "300px";
-const DEFAULT_HEIGHT_PX = 700;
-// Calendly's inline widget needs at least this width to lay out.
-const CALENDLY_MIN_WIDTH_PX = 320;
+const HEIGHT_PX = 700;
+// The booking page is compact (details, dates and times side by side, no scrolling) from about this width. Narrower than
+// that it stacks into one long column with large dates, so in a smaller box it is laid out this wide and scaled down.
+const COMPACT_WIDTH_PX = 820;
+// Below this scale its text is too small to read: phones and slim columns get the stacked layout at full size instead.
+const MIN_SCALE = 0.7;
+const STACKED_MAX_WIDTH_PX = 420;
 
-function InlineFrame({ url, height }: { readonly url: string; readonly height: number }): ReactNode {
+type Fit = { readonly width: number; readonly scale: number };
+
+/** The width to lay the booking page out at, and how much to shrink it, for a box of the given width. */
+function fitTo(box: number): Fit {
+  if (box >= COMPACT_WIDTH_PX) return { width: box, scale: 1 };
+  const scale = box / COMPACT_WIDTH_PX;
+  return scale >= MIN_SCALE ? { width: COMPACT_WIDTH_PX, scale } : { width: Math.min(box, STACKED_MAX_WIDTH_PX), scale: 1 };
+}
+
+function InlineFrame({ url }: { readonly url: string }): ReactNode {
+  const box = useRef<HTMLDivElement>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<Fit | null>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -43,6 +58,16 @@ function InlineFrame({ url, height }: { readonly url: string; readonly height: n
     };
   }, [url]);
 
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([entry]) => {
+      if (entry) setFit(fitTo(entry.contentRect.width));
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   if (failed) {
     return (
       <p className="rounded-3xl border border-line bg-card p-8 text-center text-sm text-white/75">
@@ -51,17 +76,17 @@ function InlineFrame({ url, height }: { readonly url: string; readonly height: n
       </p>
     );
   }
-  return <div ref={ref} className="overflow-hidden rounded-3xl bg-white" style={{ minWidth: CALENDLY_MIN_WIDTH_PX, height }} />;
+  return (
+    <div ref={box} className="min-w-0">
+      <div className="mx-auto overflow-hidden rounded-3xl bg-[#111]" style={fit ? { width: fit.width * fit.scale, height: HEIGHT_PX * fit.scale } : { height: HEIGHT_PX }}>
+        <div ref={ref} className="origin-top-left" style={{ height: HEIGHT_PX, ...(fit && { width: fit.width, transform: fit.scale < 1 ? `scale(${fit.scale})` : undefined }) }} />
+      </div>
+    </div>
+  );
 }
 
 /** Calendly calendar embedded in the page, loaded when scrolled near and when consent allows. */
-export default function CalendlyInline({
-  url,
-  height = DEFAULT_HEIGHT_PX,
-}: {
-  readonly url: string;
-  readonly height?: number;
-}): ReactNode {
+export default function CalendlyInline({ url }: { readonly url: string }): ReactNode {
   // Bookings made here are tracked by the global Calendly listener in ConversionWidgets.
   if (!isSet(url)) return null;
   return (
@@ -71,7 +96,7 @@ export default function CalendlyInline({
       className="min-h-[320px]"
       fallback={{ href: url, label: "Open in a new tab" }}
     >
-      <InlineFrame url={url} height={height} />
+      <InlineFrame url={url} />
     </ConsentEmbed>
   );
 }
