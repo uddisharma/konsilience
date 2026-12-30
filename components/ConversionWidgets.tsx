@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
 import { startGa4, stopGa4, track } from "@/lib/analytics";
 import { isCalendlyBooking, warmCalendly } from "@/lib/calendly";
-import { effectiveConsent, initConsent, isBannerVisible } from "@/lib/consent";
+import { effectiveConsent, getConsentState, initConsent, isBannerVisible } from "@/lib/consent";
 import { runOnFirstInteraction, runWhenIdle } from "@/lib/idle";
 import { suppressContactModal } from "@/lib/popups";
 import { loadTawk, TAWK_DIRECT_CHAT_URL, warmTawk } from "@/lib/tawk";
@@ -17,7 +18,7 @@ import Icon from "./ui/Icon";
 import WhatsAppIcon from "./ui/WhatsAppIcon";
 
 // Mounted once in the root layout. Owns everything that sits on top of the page:
-// • cookie banner, plus GA4 started or stopped to match consent
+// • cookie banner, plus GA4 and Vercel Web Analytics started or stopped to match consent
 // • tawk.to chat: never shown on its own. Our lightweight chat button loads tawk.to on click and
 //   opens it directly, so visitors never get tawk's greeting pop-up over the page.
 //   When consent allows, tawk.to is preloaded hidden on the first scroll/tap so our button
@@ -40,6 +41,11 @@ function subscribeDesktop(cb: () => void): () => void {
 }
 const isDesktopNow = (): boolean => window.matchMedia(DESKTOP_QUERY).matches;
 const isDesktopOnServer = (): boolean => false;
+
+// Vercel's script stays on the page once loaded, so every hit re-checks consent: opting out stops it at once.
+const onlyWithConsent = (event: BeforeSendEvent): BeforeSendEvent | null => (effectiveConsent(getConsentState()).analytics ? event : null);
+// Vercel serves the script only on its own deployments; in development it would load from a host the CSP blocks.
+const vercelAnalyticsOn = process.env.NODE_ENV === "production";
 
 type ChatState = "idle" | "loading" | "ready" | "failed";
 
@@ -135,6 +141,7 @@ export default function ConversionWidgets(): ReactNode {
   return (
     <>
       <CookieBanner />
+      {vercelAnalyticsOn && regionKnown && allowed.analytics && <Analytics beforeSend={onlyWithConsent} />}
 
       {/* Waits for the cookie banner, and makes way for the footer (where the mobile booking bar appears). */}
       {!bannerOpen && <OfferBar hidden={atFooter} />}
